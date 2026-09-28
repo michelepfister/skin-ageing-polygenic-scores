@@ -1,0 +1,24 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# --- Pipeline caches and generated outputs ---
+.cache/
+
+# --- Raw input databases (too large / restricted to commit to GitHub) ---
+/data/gwas-catalog-download-associations-v1.0-full.tsv
+/data/rna_tissue_gtex.tsv
+/data/GTEx_eQTL/
+/data/pQTL/
+/data/Reactome/*.txt
+!/tests/fixtures/**
+
+# --- OS / editor ---
+.DS_Store
+*.pdf

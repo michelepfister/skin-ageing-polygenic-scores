@@ -1,0 +1,6 @@
+UNIPROT_GSTP1	R-HSA-156590	https://reactome.org/PathwayBrowser/#/R-HSA-156590	Glutathione conjugation	TAS	Homo sapiens
+UNIPROT_GSTP1	R-HSA-3299685	https://reactome.org/PathwayBrowser/#/R-HSA-3299685	Detoxification of Reactive Oxygen Species	TAS	Homo sapiens
+UNIPROT_GSTM2	R-HSA-156590	https://reactome.org/PathwayBrowser/#/R-HSA-156590	Glutathione conjugation	TAS	Homo sapiens
+UNIPROT_APOE	R-HSA-8963899	https://reactome.org/PathwayBrowser/#/R-HSA-8963899	Plasma lipoprotein assembly	TAS	Homo sapiens
+UNIPROT_CABIN1	R-HSA-2559583	https://reactome.org/PathwayBrowser/#/R-HSA-2559583	Cellular Senescence	TAS	Homo sapiens
+UNIPROT_GSS	R-HSA-156590	https://reactome.org/PathwayBrowser/#/R-HSA-156590	Glutathione conjugation	TAS	Mus musculus

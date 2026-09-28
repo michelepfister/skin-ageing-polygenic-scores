@@ -1,0 +1,21 @@
+[project]
+name = "oxidative-stress-snp-pipeline"
+version = "1.0.0"
+description = "Integrative evidence-based pipeline for prioritizing oxidative-stress-related SNPs in skin health"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.0,<3.0",
+    "requests>=2.31,<3.0",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

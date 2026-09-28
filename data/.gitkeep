@@ -1,0 +1,3 @@
+This directory holds all raw input databases used by the pipeline.
+All files here are git-ignored (too large / access-restricted).
+See README.md for the expected layout and download sources.

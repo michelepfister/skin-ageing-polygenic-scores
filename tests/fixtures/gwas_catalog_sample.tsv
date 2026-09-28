@@ -1,0 +1,9 @@
+PUBMEDID	STUDY	DISEASE/TRAIT	CHR_ID	CHR_POS	REPORTED GENE(S)	MAPPED_GENE	STRONGEST SNP-RISK ALLELE	SNPS	P-VALUE
+100	Test study A	Oxidative stress biomarkers	11	67352689	GSTP1	GSTP1	rs1695-A	rs1695	5E-15
+101	Test study B	Type 2 diabetes	10	114758349	TCF7L2	TCF7L2	rs7903146-T	rs7903146	1E-50
+102	Test study C	Type 2 diabetes	1	100	GSTM1	GSTM1	rs9999999-G	rs9999999	2E-8
+103	Test study D	Glutathione metabolism biomarkers	14	111	GSS	GSS	rs6088655-A	rs6088655	2E-14
+104	Test study E	Oxidative stress response	1	222	GSTM2, GSTM1	GSTM2, GSTM1	rs3815026-T	rs3815026	4E-305
+105	Test study F	Oxidative stress response	1	333	GSTM5	GSTM5	rs11807-A	rs11807; rs929166	9E-40
+106	Test study G	Reactive oxygen species levels	1	444	UNRELATED_GENE	UNRELATED_GENE	rs2222222-A	rs2222222	1E-9
+107	Test study H	Oxidative stress biomarkers	11	67352689	GSTP1	GSTP1	rs1695-A	rs1695	2E-8

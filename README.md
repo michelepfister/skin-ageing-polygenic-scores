@@ -1,0 +1,196 @@
+# Skin Aging and Longevity SNP Prioritization Pipeline
+
+An integrative pipeline for prioritizing variants across the major mechanisms
+of skin aging and longevity. Oxidative stress and redox homeostasis remain
+important, but are evaluated as one biological domain among several rather
+than defining the model. The pipeline writes a TSV file after every step.
+
+## Pipeline steps
+
+| # | Methods section | Script | Output |
+|---|---|---|---|
+| 1 | 2.1 Filter GWAS Catalog | [`pipeline/filter_gwas_catalog.py`](pipeline/filter_gwas_catalog.py) | `results/01_filtered_gwas_snps.tsv` |
+| 2 | 2.2 Skin expression evidence | [`pipeline/skin_expression.py`](pipeline/skin_expression.py) | `results/02_skin_expression_scores.tsv` |
+| 3 | 2.3 GTEx eQTL / deCODE pQTL evidence | [`pipeline/eQTL_pQTL.py`](pipeline/eQTL_pQTL.py) | `results/03_eqtl_pqtl_evidence.tsv` |
+| 4 | 2.4a Literature evidence (PubMed) | [`pipeline/literature_evidence.py`](pipeline/literature_evidence.py) | `results/04_literature_evidence.tsv` |
+| 5 | 2.4b Pathway evidence (Reactome) | [`pipeline/pathway_evidence.py`](pipeline/pathway_evidence.py) | `results/05_pathway_evidence.tsv` |
+| 6 | 2.5 Final score and ranking | [`pipeline/final_score.py`](pipeline/final_score.py) | `results/06_final_ranked_snps.tsv` |
+
+All gene lists, keyword lists, scoring thresholds and the final-score weights
+are defined in one place: [`pipeline/config.py`](pipeline/config.py).
+
+## Requirements
+
+* Python 3.10+
+* The raw input databases (see below) - **not included in this repository**
+  because they are far too large and/or subject to third-party redistribution
+  terms.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt   # includes runtime deps + pytest/ruff
+```
+
+Or simply:
+
+```bash
+make install-dev
+```
+
+## Input data
+
+Place the following files/folders under `data/` at the repository root (this
+matches the default `pipeline/config.py` paths; override with the environment
+variables below if you keep the data elsewhere):
+
+```
+data/
+  gwas-catalog-download-associations-v1.0-full.tsv   # NHGRI-EBI GWAS Catalog, full associations download
+  rna_tissue_gtex.tsv                                # Human Protein Atlas, "RNA GTEx tissue gene data"
+  GTEx_eQTL/                                        # extracted from GTEx_Analysis_v10_eQTL.tar
+    Skin_Sun_Exposed_Lower_leg.v10.eGenes.txt.gz
+    Skin_Not_Sun_Exposed_Suprapubic.v10.eGenes.txt.gz
+    Cells_Cultured_fibroblasts.v10.eGenes.txt.gz
+  pQTL/
+    <SeqId>_<SomaId>_<GENE>_<protein_name>.txt.gz     # one file per protein, deCODE genetics
+  Reactome/
+    UniProt2Reactome_All_Levels.txt
+```
+
+Sources:
+* GWAS Catalog: https://www.ebi.ac.uk/gwas/docs/file-downloads
+* Human Protein Atlas RNA GTEx tissue data: https://www.proteinatlas.org/about/download
+* GTEx eQTL eGenes files (from the `GTEx_Analysis_v10_eQTL.tar` archive): https://www.gtexportal.org/home/downloads/adult-gtex/qtl
+* deCODE genetics pQTL summary statistics: https://www.decode.com/summarydata/
+* Reactome UniProt2Reactome mapping file: https://reactome.org/download-data
+
+Override any path with an environment variable instead of moving the data:
+
+```bash
+export GWAS_PIPELINE_DATA_DIR=/path/to/databases/data
+# or set individual paths:
+export GWAS_PIPELINE_GWAS_CATALOG_FILE=/path/to/gwas-catalog-download-associations-v1.0-full.tsv
+export GWAS_PIPELINE_RNA_TISSUE_FILE=/path/to/rna_tissue_gtex.tsv
+export GWAS_PIPELINE_GTEX_EQTL_DIR=/path/to/GTEx_eQTL
+export GWAS_PIPELINE_PQTL_DIR=/path/to/pQTL
+export GWAS_PIPELINE_REACTOME_FILE=/path/to/Reactome/UniProt2Reactome_All_Levels.txt
+```
+
+Step 4 (literature evidence) and Step 5 (pathway evidence) call public web
+APIs (NCBI E-utilities and UniProt REST) and therefore require internet
+access. Results are cached under `.cache/` so repeated runs do not
+re-query the same gene twice. An optional `NCBI_API_KEY` environment
+variable raises the PubMed rate limit from 3 to 10 requests/second.
+
+## Running the pipeline
+
+Run everything end to end:
+
+```bash
+python run_pipeline.py
+```
+
+With no `--domains` argument, Step 1 evaluates all eight configured longevity
+domains. A targeted run can select one or more domains explicitly:
+
+```bash
+python run_pipeline.py --domains genomic_stability cellular_senescence
+python run_pipeline.py --domains oxidative_stress
+```
+
+Run (or re-run) a subset of steps, e.g. only Step 3:
+
+```bash
+python run_pipeline.py --start-from 3 --stop-after 3
+```
+
+Each script can also be run standalone with its own CLI flags, e.g.:
+
+```bash
+python -m pipeline.filter_gwas_catalog --output results/01_filtered_gwas_snps.tsv
+```
+
+Runtime note: Step 3 streams the full deCODE pQTL summary statistic files
+(tens of millions of rows each), which can take several minutes depending on
+disk speed and how many protein files are present.
+
+## Tests
+
+Unit tests run against small synthetic fixtures in `tests/fixtures/` (not the
+full raw databases), and mock the PubMed/UniProt network calls, so they run
+quickly and without internet access:
+
+```bash
+make test
+# or:
+pytest -v
+```
+
+## Continuous Integration
+
+[`\.github/workflows/ci.yml`](.github/workflows/ci.yml) installs dependencies,
+lints with `ruff`, and runs the fixture-based test suite on every push/PR.
+It intentionally does not download or process the real databases (the GWAS
+Catalog file alone is ~550 MB, and the deCODE pQTL files are several GB each,
+some behind a data-access agreement).
+
+## Notes on methodology and reproducibility
+
+* **Domain gene/keyword lists** are registered in `BIOLOGICAL_DOMAINS`.
+  `DEFAULT_DOMAIN_NAMES` includes all eight peer domains: genomic stability,
+  mitochondrial function, cellular senescence, inflammation, oxidative
+  stress/redox homeostasis, barrier and epidermal maintenance, extracellular
+  matrix/structural aging, and pigmentation/photobiology. Oxidative stress is
+  not the default or umbrella domain, and pigmentation is a tissue-level
+  manifestation rather than the definition of longevity. Step 1 requires
+  both a domain gene and a domain trait keyword.
+  Select a subset with, for example,
+  `python run_pipeline.py --domains cellular_senescence inflammation`.
+  Overlapping SNPs are merged into one row: `DOMAIN_TAGS` records every match,
+  `PRIMARY_DOMAIN` comes from the lowest-p-value retained association, and the
+  two columns are preserved in the final ranked output. Domain lists and all
+  **scoring thresholds** are defined in `pipeline/config.py` and are
+  meant to be inspected/adjusted — they implement the *heuristic* described in
+  the report, not a fixed ground truth.
+* **Duplicate SNPs are resolved in Step 2.1**, before any downstream scoring:
+  if the same rsID is retained from more than one GWAS Catalog entry, only
+  the association with the lowest reported p-value is kept
+  (`pipeline.filter_gwas_catalog.deduplicate_by_min_pvalue`), so every later
+  step operates on exactly one row per unique SNP.
+* **eQTL/pQTL evidence (Step 2.3, `pipeline/eQTL_pQTL.py`)** summarizes
+  multiple QTL matches per SNP (e.g. across skin eGene files or deCODE
+  protein files) by the *minimum* p-value and the *number of hits*; the
+  minimum p-value drives the tiered score.
+* **PubMed hit counts change over time** as new literature is published, so
+  re-running Step 4 on a different date will not reproduce the exact counts
+  reported in the paper's supplement — the category thresholds (0 / 1–10 /
+  11–100 / >100 hits) are what matters for scoring.
+* **Literature evidence (Step 2.4a) and pathway evidence (Step 2.4b) are
+  gene-level, not SNP-specific.** Both PubMed searches and Reactome pathway
+  lookups target a gene symbol, not an rsID; a SNP that maps to more than one
+  gene is assigned the *maximum* gene-level score across its mapped genes
+  (see `pipeline.final_score`).
+* **Pathway evidence (Step 2.4b) is partly keyword-based.** A gene's Reactome
+  pathway names are matched (case-insensitive substring) against predefined
+  keyword categories — glutathione metabolism, ROS detoxification,
+  antioxidant defense, and oxidative stress (direct); cellular senescence,
+  collagen/ECM biology, inflammation, lipid metabolism,
+  detoxification/xenobiotic metabolism, and skin aging (related) — see
+  `pipeline.config.PATHWAY_DIRECT_CATEGORIES` / `PATHWAY_RELATED_CATEGORIES`.
+  This is a transparent text-matching heuristic, not a curated ontology
+  mapping.
+* **GSR has a manually curated pathway-evidence fallback.** Automatic
+  Reactome/UniProt mapping does not reliably return a human pathway
+  annotation for GSR (glutathione reductase), so a manual biological
+  correction (`pipeline.config.PATHWAY_CURATED_OVERRIDES`) assigns it direct
+  pathway relevance, reflecting its well-established role in glutathione
+  recycling. This is explicitly labelled as curated in the `PATHWAY_REASON`
+  output column and only applies as a fallback (it never overrides a
+  better automatic result).
+* **`MAIN_REASON`** in the final ranked table (Step 6) is generated
+  automatically from the evidence layers with the largest weighted
+  contribution; it is a simplified heuristic summary, not a manual
+  curation.
