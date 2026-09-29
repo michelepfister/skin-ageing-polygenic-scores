@@ -14,7 +14,17 @@ than defining the model. The pipeline writes a TSV file after every step.
 | 3 | 2.3 GTEx eQTL / deCODE pQTL evidence | [`pipeline/eQTL_pQTL.py`](pipeline/eQTL_pQTL.py) | `results/03_eqtl_pqtl_evidence.tsv` |
 | 4 | 2.4a Literature evidence (PubMed) | [`pipeline/literature_evidence.py`](pipeline/literature_evidence.py) | `results/04_literature_evidence.tsv` |
 | 5 | 2.4b Pathway evidence (Reactome) | [`pipeline/pathway_evidence.py`](pipeline/pathway_evidence.py) | `results/05_pathway_evidence.tsv` |
-| 6 | 2.5 Final score and ranking | [`pipeline/final_score.py`](pipeline/final_score.py) | `results/06_final_ranked_snps.tsv` |
+| 6 | 2.5 Biological prioritization | [`pipeline/final_score.py`](pipeline/final_score.py) | `results/06_biological_prioritization.tsv` |
+| 7 | Within-domain normalization and ranking | [`pipeline/domain_ranking.py`](pipeline/domain_ranking.py) | `results/07_domain_normalized_ranked_snps.tsv` |
+
+Steps 6 and 7 retain every SNP and preserve the SNP evidence columns. Step 6
+computes `FINAL_SCORE`; Step 7 retains it and adds `DOMAIN_RANK`,
+`DOMAIN_PERCENTILE` and `DOMAIN_SIZE`, grouped by existing `PRIMARY_DOMAIN` values.
+Tied scores share competition ranks; best scores and singleton domains receive
+percentile 1.0. Missing scores rank last. Outputs use deterministic SNP ordering.
+See [methodology and output contract](docs/biological_prioritization.md) for the
+formula, missing-score rules, normalization comparison and scientific limitations.
+LD clumping (Step 8) and PRS/panel construction (Step 9) remain future work.
 
 All gene lists, keyword lists, scoring thresholds and the final-score weights
 are defined in one place: [`pipeline/config.py`](pipeline/config.py).
@@ -99,6 +109,12 @@ domains. A targeted run can select one or more domains explicitly:
 ```bash
 python run_pipeline.py --domains genomic_stability cellular_senescence
 python run_pipeline.py --domains oxidative_stress
+```
+
+Run Steps 6–7 from the existing evidence snapshots without network access:
+
+```bash
+python run_pipeline.py --start-from 6 --stop-after 7
 ```
 
 Run (or re-run) a subset of steps, e.g. only Step 3:

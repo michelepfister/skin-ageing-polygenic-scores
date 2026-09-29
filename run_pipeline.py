@@ -9,6 +9,7 @@ Executes, in order, every step described in the Methods section:
     4. literature_evidence  (2.4a)
     5. pathway_evidence     (2.4b)
     6. final_score          (2.5)
+    7. domain_ranking      (within-primary-domain rank / percentile)
 
 Each step reads the previous step's output (or a raw database file) and
 writes a TSV file to ``results/``. Use ``--start-from`` / ``--stop-after`` to
@@ -26,6 +27,7 @@ import time
 import pandas as pd
 
 from pipeline import config
+from pipeline.domain_ranking import rank_snps_within_domain
 from pipeline.eQTL_pQTL import build_eqtl_pqtl_table
 from pipeline.filter_gwas_catalog import filter_gwas_domains
 from pipeline.final_score import calculate_final_scores
@@ -42,7 +44,8 @@ STEPS = {
     3: "Combined eQTL/pQTL evidence (2.3)",
     4: "Literature evidence (2.4a)",
     5: "Pathway evidence (2.4b)",
-    6: "Final score and ranking (2.5)",
+    6: "Biological prioritization (2.5)",
+    7: "Within-domain ranking and percentiles",
 }
 
 
@@ -54,7 +57,7 @@ def _write(df: pd.DataFrame, path) -> None:
 
 def run(
     start_from: int = 1,
-    stop_after: int = 6,
+    stop_after: int = 7,
     use_cache: bool = True,
     domain_names: list[str] | None = None,
 ) -> None:
@@ -100,6 +103,11 @@ def run(
             )
             _write(result, config.STEP6_OUTPUT)
 
+        elif step == 7:
+            final_scores = pd.read_csv(config.STEP6_OUTPUT, sep="\t", dtype={"SNP": str})
+            result = rank_snps_within_domain(final_scores)
+            _write(result, config.STEP7_OUTPUT)
+
         logger.info("Step %d finished in %.1fs", step, time.time() - started)
 
 
@@ -115,10 +123,10 @@ def main() -> None:
         help="Biological domain(s) for Step 1 (default: all longevity domains)",
     )
     parser.add_argument(
-        "--start-from", type=int, default=1, choices=range(1, 7), help="First step to run (1-6)"
+        "--start-from", type=int, default=1, choices=range(1, 8), help="First step to run (1-7)"
     )
     parser.add_argument(
-        "--stop-after", type=int, default=6, choices=range(1, 7), help="Last step to run (1-6)"
+        "--stop-after", type=int, default=7, choices=range(1, 8), help="Last step to run (1-7)"
     )
     parser.add_argument(
         "--no-cache",

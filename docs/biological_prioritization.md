@@ -1,0 +1,155 @@
+# Biological prioritization and domain ranking
+
+Steps 6 and 7 retain every input SNP and prepare a single annotated table for
+future domain-aware selection. They do not perform LD clumping, PRS construction,
+or candidate filtering. `FINAL_SCORE` remains the biological score for backward
+compatibility; it is not a probability or an estimated genetic effect.
+
+## Data flow and output contract
+
+The existing architecture is a branching evidence pipeline: Step 3 supplies the
+one-row-per-SNP backbone, while Steps 2, 4 and 5 supply gene-level evidence tables.
+Step 5 is not a SNP table and therefore cannot serve as the row-count baseline.
+Step 6 preserves all Step 3 columns (including GWAS p-values, QTL annotations and
+domain identifiers) and adds the integrated evidence scores and explanation.
+Gene-level evidence files remain separate provenance artifacts; their rows are
+not joined directly because that would multiply SNP rows.
+
+- Step 6 writes `results/06_biological_prioritization.tsv`.
+- Step 7 reads that file and writes `results/07_domain_normalized_ranked_snps.tsv`.
+- Both outputs contain exactly the same unique SNP identifiers as Step 3.
+- Invalid, blank or duplicate SNP identifiers cause an error, never deduplication.
+- Step 7 requires nonempty `PRIMARY_DOMAIN` values and does not infer identifiers.
+  Existing values such as `genomic_stability`, `inflammation` and
+  `oxidative_stress` are used without renaming. `DOMAIN_TAGS` does not cause
+  duplication into multiple ranking groups.
+- Step 6 orders by descending score, then ascending SNP identifier. Step 7 orders
+  by domain identifier, domain rank, then SNP identifier (lexicographic).
+- Empty tables with the required schema remain empty with output columns present.
+
+## Step 6 methodology review
+
+The retained heuristic is:
+
+```
+FINAL_SCORE = 2.0 * PATHWAY_SCORE
+            + 1.5 * EQTL_SCORE
+            + 1.5 * PQTL_SCORE
+            + 1.0 * SKIN_EXPRESSION_SCORE
+            + 0.5 * LITERATURE_SCORE
+```
+
+All five upstream scores use bounded 0–3 evidence tiers. The total ranges from
+0 to 19.5 with the default weights. Additional sample-dependent normalization
+before summation is unnecessary: dividing every layer by 3 would only rescale
+the total, preserving its ranking. Standardizing against the observed cohort
+would change the meaning of these explicit weights. If tier scales change,
+revisit their comparability before changing the formula.
+
+The weights are defensible as transparent prior preferences for exploratory
+prioritization, but have not been validated as optimal for skin ageing or
+longevity. Pathway evidence contributes at most 6 points, each QTL layer 4.5,
+expression 3 and literature 1.5. GWAS significance remains an independent,
+preserved annotation: mixing p-values from heterogeneous traits and study sizes
+into this biological score would make interpretation harder.
+
+For each gene-level layer, the maximum over a SNP's mapped genes is used.
+Duplicate gene records (for example multiple tissues) also use their maximum,
+so input row order cannot change the score. Missing support contributes zero;
+original missing QTL values are preserved. Zero means no available supporting
+evidence, not demonstrated absence of biological activity. Nonmissing scores
+outside 0–3, nonnumeric scores and infinities are rejected.
+
+Limitations and recommended follow-up analyses:
+
+- Annotation and publication density favor well-studied genes. The Reactome
+  direct-category keywords still emphasize oxidative stress, even though domains
+  now cover wider biology. Within-domain ranking cannot repair this bias.
+- Expression, eQTL, pQTL and pathway evidence can be correlated. Their sum can
+  double-count related evidence; it is not five independent confirmations.
+- Gene maxima favor SNPs assigned to more genes, and different layers may select
+  different genes. They do not establish one coherent causal mechanism.
+- The current GTEx input contains lead eGene variants rather than all significant
+  variant–gene associations, and available pQTL proteins constrain coverage.
+  Lack of a match cannot establish lack of regulatory function.
+- QTL significance does not establish shared causality with a GWAS signal.
+  The [GTEx Consortium atlas](https://pmc.ncbi.nlm.nih.gov/articles/PMC7737656/)
+  uses colocalization to assess whether GWAS and QTL signals share a causal variant.
+- Before downstream selection, assess weight sensitivity and leave-one-layer-out
+  rank stability, audit domain-specific annotation coverage, and validate against
+  independent functional data. These are proposed analyses, not performed here.
+
+Legacy `RANK`, `PRIORITY` and `MAIN_REASON` remain for compatibility. `RANK` is
+only the global display position; `PRIORITY` uses the historical 40%/35%/remainder
+cutoffs and can split tied scores. Neither should determine domain-aware
+selection. `MAIN_REASON` is an automatic evidence summary, not causal inference.
+
+## Step 7 method selection
+
+| Method | Assessment for these discrete evidence scores |
+|---|---|
+| Within-domain rank percentile | Selected: transparent, bounded, insensitive to score spacing and compatible with ties |
+| Raw rank | Useful locally, but rank 10 has different meaning in domains of 10 and 100 SNPs |
+| Inverse-normal rank transformation | Adds an unnecessary distributional assumption and awkward extreme/singleton handling |
+| Min–max scaling | Depends on domain score extremes; undefined for constant scores without a special rule |
+| Z-score | Sensitive to distribution and extremes; undefined at zero variance and unbounded |
+| Median/IQR robust scaling | Less sensitive to extremes, but often undefined when coarse scores have zero IQR |
+
+This is a design choice for ordinal prioritization, not a claim that percentiles
+remove all biological or ascertainment bias. Small domains have coarse resolution;
+a top SNP with weak absolute evidence still receives 1.0. Retain `FINAL_SCORE`
+and `DOMAIN_SIZE` when interpreting the percentile. Normalization does not equalize
+domain representation or establish equivalent biological strength across domains.
+
+## Exact ranking definitions
+
+Within each `PRIMARY_DOMAIN`, let N be the number of SNPs, including missing
+scores. Finite scores receive competition rank R = 1 + the number of strictly
+higher finite scores. Ties receive identical ranks (for example 1, 1, 3).
+Missing scores share rank 1 + the number of finite scores and follow all finite
+scores. Their identifiers provide deterministic display order only.
+
+For finite scores and N > 1:
+
+```
+DOMAIN_PERCENTILE = 1 - (DOMAIN_RANK - 1) / (DOMAIN_SIZE - 1)
+```
+
+Best finite scores receive 1.0. Missing scores receive 0.0 except in singleton
+domains: all singletons receive 1.0, explicitly giving the singleton requirement
+precedence. All-missing nonsingleton domains have rank 1 and percentile 0.0.
+All-equal finite domains have rank 1 and percentile 1.0. Bottom ties need not
+reach zero. With scores [10, 10, 5, missing, missing], ranks are [1, 1, 3, 4, 4]
+and percentiles are [1, 1, 0.5, 0, 0]. These are rescaled competition ranks, not
+an empirical CDF or pandas' default percentile-rank convention.
+
+Step 7 preserves every Step 6 column and its values, including `FINAL_SCORE`,
+and adds (or recomputes on rerun):
+
+| Column | Meaning |
+|---|---|
+| `DOMAIN_RANK` | Integer competition rank within the primary domain |
+| `DOMAIN_PERCENTILE` | Relative position on the scale defined above |
+| `DOMAIN_SIZE` | Total SNP count in the primary domain, including missing scores |
+
+## Reproducibility and future stages
+
+Run only these stages against existing evidence snapshots:
+
+```bash
+python run_pipeline.py --start-from 6 --stop-after 7
+python -m pipeline.final_score --help
+python -m pipeline.domain_ranking --help
+```
+
+These stages use no network calls or randomness. Fixed input tables, configuration
+and software versions produce deterministic TSVs; permuting input rows does not
+change the results. Archive the evidence files, configuration, dependency versions
+and upstream database/cache snapshots for thesis reproducibility. Earlier PubMed
+and annotation queries may change over time.
+
+The combined Step 7 table supplies domain memberships, original biological scores
+and within-domain ordering for future LD clumping. Future stages still need
+appropriate LD reference ancestry, genome coordinates/build, allele harmonization
+and an explicit cross-domain overlap policy. Percentile ranking does not identify
+independent loci or produce PRS weights. Steps 8 and 9 are not implemented.

@@ -83,3 +83,39 @@ def test_final_score_preserves_domain_columns():
 
     assert set(result["DOMAIN_TAGS"]) == {"oxidative_stress; inflammation"}
     assert set(result["PRIMARY_DOMAIN"]) == {"oxidative_stress"}
+
+
+def test_preservation_missing_evidence_and_determinism():
+    from pandas.testing import assert_frame_equal
+
+    tables = list(_evidence_tables())
+    tables[0]["GWAS_P_VALUE"] = "1e-12"
+    tables[0]["CUSTOM_ANNOTATION"] = range(5)
+    tables[0].loc[0, "EQTL_SCORE"] = float("nan")
+    source = tables[0].copy()
+    result = calculate_final_scores(*tables)
+    assert len(result) == len(source) == result.SNP.nunique()
+    assert_frame_equal(result[source.columns].sort_values("SNP").reset_index(drop=True),
+                       source.sort_values("SNP").reset_index(drop=True))
+    assert result.set_index("SNP").loc["rs3754446", "FINAL_SCORE"] == 13.5
+    shuffled = [table.sample(frac=1, random_state=17) for table in tables]
+    assert_frame_equal(result, calculate_final_scores(*shuffled))
+
+
+def test_duplicate_snps_rejected_and_empty_preserved():
+    import pytest
+
+    tables = list(_evidence_tables())
+    empty = calculate_final_scores(tables[0].iloc[:0], *tables[1:])
+    assert empty.empty
+    assert set(tables[0].columns) <= set(empty.columns)
+    tables[0] = pd.concat([tables[0], tables[0].iloc[:1]])
+    with pytest.raises(ValueError, match="unique"):
+        calculate_final_scores(*tables)
+
+
+def test_duplicate_gene_rows_use_maximum():
+    tables = list(_evidence_tables())
+    tables[1] = pd.concat([tables[1], pd.DataFrame({"GENE": ["GSTM2"], "SKIN_EXPRESSION_SCORE": [0]})])
+    result = calculate_final_scores(*tables)
+    assert result.set_index("SNP").loc["rs3754446", "SKIN_EXPRESSION_SCORE"] == 2

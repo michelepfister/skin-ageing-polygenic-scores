@@ -1,4 +1,4 @@
-"""Step 2.5 - Calculate final evidence score and rank SNPs.
+"""Step 6 - Non-filtering biological prioritization of SNPs.
 
 For each SNP, evidence scores from Reactome pathway relevance, eQTL support,
 pQTL support, skin RNA expression, and PubMed literature support are
@@ -16,7 +16,7 @@ SNPs are ranked from highest to lowest final score. A simple heuristic then
 buckets the ranked list into High / Medium / Low priority tiers (see
 ``pipeline.config.PRIORITY_HIGH_FRACTION`` / ``PRIORITY_MEDIUM_FRACTION``).
 
-Output: one row per SNP, written to ``results/06_final_ranked_snps.tsv``.
+Output: one row per SNP, written to ``results/06_biological_prioritization.tsv``.
 """
 from __future__ import annotations
 
@@ -56,6 +56,32 @@ _LAYER_LABELS = {
 }
 
 
+def validate_snps(frame: pd.DataFrame) -> None:
+    """Reject ambiguous identifiers rather than silently dropping SNPs."""
+    if "SNP" not in frame:
+        raise ValueError("Missing required SNP column")
+    ids = frame["SNP"]
+    if ids.isna().any() or ids.astype(str).str.strip().eq("").any() or ids.duplicated().any():
+        raise ValueError("SNP identifiers must be nonempty and unique")
+
+
+def _evidence_score(value) -> float:
+    # Missing support contributes zero, without changing the original evidence.
+    if pd.isna(value):
+        return 0.0
+    score = float(value)
+    if not math.isfinite(score) or not 0 <= score <= 3:
+        raise ValueError("Evidence scores must be finite and in [0, 3]")
+    return score
+
+
+def _gene_lookup(frame: pd.DataFrame, column: str) -> dict:
+    values = frame[["GENE", column]].copy()
+    values[column] = values[column].map(_evidence_score)
+    # Multiple tissue records are aggregated independently of input row order.
+    return values.groupby("GENE")[column].max().to_dict()
+
+
 def _max_gene_score(genes: list[str], lookup: dict[str, int]) -> int:
     scores = [lookup.get(gene, 0) for gene in genes]
     return max(scores) if scores else 0
@@ -90,9 +116,10 @@ def calculate_final_scores(
     literature_evidence: pd.DataFrame,
     pathway_evidence: pd.DataFrame,
 ) -> pd.DataFrame:
-    skin_lookup = dict(zip(skin_expression["GENE"], skin_expression["SKIN_EXPRESSION_SCORE"]))
-    literature_lookup = dict(zip(literature_evidence["GENE"], literature_evidence["LITERATURE_SCORE"]))
-    pathway_lookup = dict(zip(pathway_evidence["GENE"], pathway_evidence["PATHWAY_SCORE"]))
+    validate_snps(eqtl_pqtl_evidence)
+    skin_lookup = _gene_lookup(skin_expression, "SKIN_EXPRESSION_SCORE")
+    literature_lookup = _gene_lookup(literature_evidence, "LITERATURE_SCORE")
+    pathway_lookup = _gene_lookup(pathway_evidence, "PATHWAY_SCORE")
 
     rows = []
     for _, record in eqtl_pqtl_evidence.iterrows():
@@ -100,8 +127,8 @@ def calculate_final_scores(
 
         scores = {
             "pathway_score": _max_gene_score(genes, pathway_lookup),
-            "eqtl_score": int(record["EQTL_SCORE"]),
-            "pqtl_score": int(record["PQTL_SCORE"]),
+            "eqtl_score": _evidence_score(record["EQTL_SCORE"]),
+            "pqtl_score": _evidence_score(record["PQTL_SCORE"]),
             "skin_expression_score": _max_gene_score(genes, skin_lookup),
             "literature_score": _max_gene_score(genes, literature_lookup),
         }
@@ -109,25 +136,24 @@ def calculate_final_scores(
 
         rows.append(
             {
+                **record.to_dict(),
                 "SNP": record["SNP"],
                 "GENE(S)": record["GENE(S)"],
-                "DOMAIN_TAGS": record.get("DOMAIN_TAGS", config.DEFAULT_DOMAIN_NAME),
-                "PRIMARY_DOMAIN": record.get("PRIMARY_DOMAIN", config.DEFAULT_DOMAIN_NAME),
+                "DOMAIN_TAGS": record.get("DOMAIN_TAGS", pd.NA),
+                "PRIMARY_DOMAIN": record.get("PRIMARY_DOMAIN", pd.NA),
                 "FINAL_SCORE": final_score,
                 "PATHWAY_SCORE": scores["pathway_score"],
-                "EQTL_SCORE": scores["eqtl_score"],
-                "PQTL_SCORE": scores["pqtl_score"],
                 "SKIN_EXPRESSION_SCORE": scores["skin_expression_score"],
                 "LITERATURE_SCORE": scores["literature_score"],
                 "MAIN_REASON": _main_reason(scores),
             }
         )
 
-    result = pd.DataFrame(rows)
+    result = pd.DataFrame(rows, columns=list(dict.fromkeys([*eqtl_pqtl_evidence.columns, *OUTPUT_COLUMNS])))
     result = result.sort_values(["FINAL_SCORE", "SNP"], ascending=[False, True]).reset_index(drop=True)
-    result.insert(0, "RANK", range(1, len(result) + 1))
+    result["RANK"] = range(1, len(result) + 1)
     result["PRIORITY"] = _assign_priority(len(result))
-    return result[OUTPUT_COLUMNS]
+    return result
 
 
 def main() -> None:
