@@ -14,9 +14,13 @@ clump a SNP in another domain, even if their r² is 1. Cross-domain overlap is
 left for explicit consideration in Step 9.
 
 Required input columns are `SNP`, `PRIMARY_DOMAIN` and `DOMAIN_RANK`. Step 8
-matches `SNP` identifiers to the PVAR ID column. It rejects ambiguous duplicate
-candidate identifiers and malformed inputs instead of silently deduplicating.
-Unmatched SNPs remain `missing_reference` and do not enter greedy selection.
+matches `SNP` identifiers to the PVAR ID column. Duplicate SNP IDs in Step 7
+and malformed inputs are errors. A candidate ID occurring in multiple reference
+records remains `ambiguous_reference`: all its records are excluded from PLINK
+extraction and greedy selection, without choosing an allele or deduplicating
+genotypes. This applies even to records with identical coordinates and alleles.
+Unmatched SNPs remain `missing_reference`. Both kinds of unresolved SNPs are
+preserved with blank LD values and cannot clump other candidates.
 
 Within each domain, reference-matched SNPs are ordered using:
 
@@ -63,10 +67,16 @@ The variant-count window is expanded to cover the entire candidate list,
 while `--ld-window-kb` applies the configured physical window. Pair reports use
 `--ld-window-r2 0` so Python applies the redundancy threshold explicitly and
 low/undefined correlations can be audited. The written-variant report checks
-that candidate variants were actually processed; allele frequencies are retained
-for audit. Unavailable or
-undefined LD for a relevant within-domain pair is an error, not evidence that
-the pair is independent.
+that candidate variants were actually processed. Founder allele counts from
+`--freq counts --ac-founders` are retained for audit. Exact counts identify
+monomorphic variants (one allele accounts for all observations) and variants
+with no observed founder alleles. These remain `unevaluable_reference`, with
+blank LD values, and cannot be selected or clump another SNP. This check uses
+all alleles for multiallelic records and avoids rounded allele frequencies.
+See [PLINK allele-count documentation](https://www.cog-genomics.org/plink/2.0/basic_stats#freq).
+Required pairs are computed among the remaining candidates. Any other missing
+or undefined LD for a relevant within-domain pair remains an error; no missing
+pair is treated as evidence of independence.
 
 The supplied panel retains pedigrees. PLINK's LD statistics use pedigree
 founders by default: 525 of the 633 EUR samples in this prepared panel.
@@ -116,8 +126,8 @@ All Step 7 columns and values are preserved; Step 8 adds:
 | Column | Interpretation |
 |---|---|
 | `LD_REFERENCE_MATCH` | Boolean indicating an unambiguous rsID match in the reference |
-| `LD_STATUS` | `retained`, `clumped` or `missing_reference` |
-| `LD_INDEX_SNP` | Self for retained SNPs; higher-priority retained SNP in the same domain for clumped SNPs; blank for missing-reference SNPs |
+| `LD_STATUS` | `retained`, `clumped`, `missing_reference`, `ambiguous_reference` or `unevaluable_reference` |
+| `LD_INDEX_SNP` | Self for retained SNPs; higher-priority retained SNP in the same domain for clumped SNPs; blank for unresolved SNPs |
 | `LD_R2` | Pairwise r² with the retained index for clumped SNPs; blank otherwise |
 | `LD_DISTANCE_BP` | Absolute reference-position separation from the retained index for clumped SNPs; blank otherwise |
 
@@ -125,19 +135,31 @@ All Step 7 columns and values are preserved; Step 8 adds:
 does not establish causal importance or global independence. `clumped` SNPs
 remain available for audit. `missing_reference` means LD could not be
 evaluated; it is neither retention nor exclusion from a final panel.
+`ambiguous_reference` means the rsID occurs in multiple reference records and
+LD could not be assigned to a unique record. `LD_REFERENCE_MATCH` is false for
+both unresolved statuses; neither is assumed independent.
+`unevaluable_reference` means a unique reference match has monomorphic/no-call
+founder genotypes, so LD cannot be evaluated. Its `LD_REFERENCE_MATCH` is true,
+but it is neither retained nor clumped. The manifest records the reason.
 
 On successful completion, `results/08_domain_ld_clumped_snps_report.txt` records
 PLINK version, reference prefix/build, build-compatibility limitations, sample information, parameters,
-total rows, matched/missing counts and match percentage, and retained/clumped
-counts. Per-domain input, matched, missing, retained and clumped counts support
-reconciliation to the full output. The logger reports the same core counts.
-Missing executable, reference files or input; malformed records; duplicate
-ambiguous candidate IDs; and invalid required columns produce explicit errors.
+total rows, unique-match/missing/ambiguous counts and unique-match percentage,
+and unevaluable/retained/clumped counts. Ambiguous and unevaluable candidate IDs
+are listed explicitly. Per-domain input, matched, missing, ambiguous,
+unevaluable, retained and clumped counts
+support reconciliation: input = matched + missing + ambiguous, and matched =
+retained + clumped + unevaluable. The logger reports the same core counts. Missing executable,
+reference files or input; malformed records; duplicate Step 7 SNP IDs; and
+invalid required columns produce explicit errors.
 
 Provenance files are kept together in `results/intermediate/step08_ld/`:
-the candidate list, `.vcor` pair report, `.afreq`, `.snplist`, PLINK `.log`,
-captured standard output and a JSON command record. These record which variants,
-LD pairs and command generated the decisions. The pair report is needed only
+the candidate list, `.vcor` pair report, `.acount`, `.snplist`, PLINK `.log`,
+captured standard output and a JSON command record. The JSON manifest includes
+the duplicate-reference policy and every candidate record with an ambiguous ID
+(chromosome, position, REF and ALT). These record which variants,
+LD pairs and command generated the decisions. Unevaluable reference candidates
+and their reasons are also recorded. The pair report is needed only
 when within-window pairs exist in a domain; if no candidates match, there is
 no genotype call. Successful temporary workspaces are removed after publication.
 Failures after workspace creation retain the `run_*` directory with `failure.txt`
@@ -150,7 +172,7 @@ timestamps and environment-specific paths.
 
 ## Current real-data validation
 
-The real Step 8 run is blocked by 12 candidate rsIDs that occur in multiple
+The existing reference-matching audit identifies 12 candidate rsIDs that occur in multiple
 reference records with different alleles. The
 [reference-matching audit](../results/08_reference_matching_audit.tsv) records
 all 269 Step 7 SNPs, their primary domains, reference-record counts and
@@ -158,14 +180,19 @@ allele-specific records. There are 251 present SNPs (93.31%): 239 uniquely
 matched and 12 ambiguous; the other 18 SNPs are absent. Presence therefore
 does not imply an unambiguous match suitable for LD calculation.
 
-The implementation keeps its strict error on ambiguous candidate IDs. No
-additional LD status or automatic choice among allele records has been
-approved. The final `08_domain_ld_clumped_snps.tsv` and
-`08_domain_ld_clumped_snps_report.txt` have not been generated, and retained
-and clumped counts remain undefined. This audit records reference matching,
-not completed LD selection. Producing the real output requires allele
-disambiguation using appropriate source evidence, or an explicitly approved
-policy for handling the unresolved records.
+Step 8 extracts the 239 uniquely matched candidates while preserving
+the 12 duplicates as `ambiguous_reference` and the 18 absent SNPs as
+`missing_reference`. Seven uniquely matched candidates are monomorphic among
+founders and remain `unevaluable_reference`; the remaining 232 enter greedy
+selection. The TSV and QC report record the resulting LD decisions;
+the verified run retained 145 candidates, clumped 87 and audited 1,599
+within-window same-domain pairs. All 269 original rows and evidence fields
+remain in the output.
+
+The matching audit alone does not establish retained or clumped counts.
+Resolving ambiguous SNPs for downstream analysis requires appropriate
+coordinate/allele evidence and a corresponding uniquely identified reference
+record. No automatic choice among allele records is made.
 
 ## Reference provenance and genome-build limitation
 
@@ -185,6 +212,6 @@ Matching uses rsIDs and all physical-window calculations use the reference
 positions; there is no implicit liftover or fabricated build declaration.
 
 Step 9 is out of scope. Before final-panel construction, decide how to handle
-reference-missing variants and cross-domain redundancy, review EUR suitability
+reference-missing/ambiguous/unevaluable variants and cross-domain redundancy, review EUR suitability
 and the reference's provenance/relatedness, and resolve coordinate/build and
 effect-allele metadata needed by the intended downstream analysis.

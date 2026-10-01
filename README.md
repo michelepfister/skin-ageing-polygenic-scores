@@ -25,8 +25,11 @@ Tied scores share competition ranks; best scores and singleton domains receive
 percentile 1.0. Missing scores rank last. Outputs use deterministic SNP ordering.
 See [methodology and output contract](docs/biological_prioritization.md) for the
 formula, missing-score rules, normalization comparison and scientific limitations.
-Step 8 annotates every Step 7 row as `retained`, `clumped` or
-`missing_reference`. It uses PLINK 2 genotype-correlation r² and greedy Python
+Step 8 annotates every Step 7 row as `retained`, `clumped`,
+`missing_reference`, `ambiguous_reference` or `unevaluable_reference`.
+Monomorphic/no-call variants among founders remain unresolved. Duplicate reference IDs remain
+unresolved and are excluded from LD calculation, with their records preserved
+in the command manifest. It uses PLINK 2 genotype-correlation r² and greedy Python
 selection independently within each `PRIMARY_DOMAIN`, keeping the better
 biologically ranked SNP when variants are redundant. Biological scores are
 never converted to GWAS p-values. Defaults are r² ≥ 0.20 within 500 kb

@@ -4,6 +4,7 @@ The fixtures do not use or require the full 1000 Genomes reference panel.
 """
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -283,7 +284,10 @@ def mock_plink(monkeypatch):
             directory = Path(kwargs["cwd"])
             snps = (directory / "candidates.txt").read_text().splitlines()
             (directory / "ld.snplist").write_text("\n".join(snps) + "\n")
-            (directory / "ld.afreq").write_text("Mock allele-frequency provenance\n")
+            (directory / "ld.acount").write_text(
+                "#CHROM\tID\tREF\tALT\tREF_CT\tALT_CTS\tOBS_CT\n"
+                + "".join(f"1\t{snp}\tA\tG\t63\t63\t126\n" for snp in snps)
+            )
             (directory / "ld.log").write_text("Mock PLINK log\n")
             lines = ["#CHROM_A\tPOS_A\tID_A\tCHROM_B\tPOS_B\tID_B\tUNPHASED_R2"]
             for i, a in enumerate(snps):
@@ -339,7 +343,8 @@ def test_runner_batches_ld_preserves_tsv_fields_and_writes_report(tmp_path, smal
     for expected in ("PLINK v2.0.0-test", "GRCh38", "Total input SNPs: 4",
                      "Reference-matched SNPs: 3", "Reference-missing SNPs: 1",
                      "Percentage matched: 75.00%", "Retained SNPs: 2", "Clumped SNPs: 1",
-                     "inflammation\t2\t2\t0\t1\t1", "pigmentation\t2\t1\t1\t1\t0",
+                     "Reference-ambiguous SNPs: 0",
+                     "inflammation\t2\t2\t0\t0\t0\t1\t1", "pigmentation\t2\t1\t1\t0\t0\t1\t0",
                      "Input build compatibility: not established"):
         assert expected in report
     assert (paths["intermediate_dir"] / "ld.vcor").is_file()
@@ -425,18 +430,119 @@ def test_malformed_reference_pvar_is_rejected(tmp_path, contents):
         ld_clumping.read_reference_variants(prefix, {"rs1"})
 
 
-def test_reference_duplicate_candidate_is_ambiguous_but_unrelated_duplicates_are_harmless(tmp_path):
+@pytest.mark.parametrize("duplicate", [
+    "1\t1000\trs1\tA\tT\n",  # Different allele at the same position.
+    "1\t2000\trs1\tA\tG\n",  # Same alleles at a different position.
+    "1\t1000\trs1\tA\tG\n",  # Even identical records need genotype disambiguation.
+])
+def test_reference_duplicate_candidates_are_unresolved_but_unrelated_duplicates_are_harmless(
+    tmp_path, duplicate
+):
     prefix = tmp_path / "tiny"
     pvar = Path(f"{prefix}.pvar")
     header = "#CHROM\tPOS\tID\tREF\tALT\n"
-    pvar.write_text(header + "1\t1000\trs1\tA\tG\n1\t2000\trs1\tA\tG\n")
-    with pytest.raises(ValueError, match="Duplicate SNP identifier.*rs1"):
-        ld_clumping.read_reference_variants(prefix, {"rs1"})
+    pvar.write_text(header + "1\t1000\trs1\tA\tG\n" + duplicate + "2\t3000\trs1\tC\tT\n"
+                    + "1\t4000\trs2\tA\tG\n")
+    matched, metadata = ld_clumping.read_reference_variants(prefix, {"rs1", "rs2"})
+    assert matched == {"rs2": ReferenceVariant("1", 4000, "A", "G")}
+    records = metadata["ambiguous_candidates"]["rs1"]
+    assert len(records) == 3
+    assert records[0] == {"chrom": "1", "position": 1000, "ref": "A", "alt": "G"}
+    assert records[-1] == {"chrom": "2", "position": 3000, "ref": "C", "alt": "T"}
     pvar.write_text(header + "1\t1000\trs1\tA\tG\n1\t2000\t.\tA\tG\n1\t3000\t.\tA\tG\n")
     matched, metadata = ld_clumping.read_reference_variants(prefix, {"rs1", "rsMissing"})
     assert matched == {"rs1": ReferenceVariant("1", 1000, "A", "G")}
     assert metadata["variant_records"] == 3
+    assert metadata["ambiguous_candidates"] == {}
     assert "not independently established" in metadata["build_evidence"]
+
+
+@pytest.mark.parametrize("ids", [("rs1", "rs2", "rs3", "rsMissing"), ("rs1",)])
+def test_runner_preserves_ambiguous_rows_and_excludes_them_from_plink(tmp_path, small_panel, mock_plink, ids):
+    paths = runner_paths(tmp_path, small_panel)
+    with Path(f"{small_panel}.pvar").open("a") as handle:
+        handle.write("1\t1000\trs1\tA\tT\n")
+    source = candidates(ids)
+    source.to_csv(paths["input_path"], sep="\t", index=False)
+    result = ld_clumping.run_ld_clumping(**paths)
+    by_id = result.set_index("SNP")
+    ambiguous = by_id.loc["rs1"]
+    assert ambiguous.LD_STATUS == "ambiguous_reference"
+    assert not ambiguous.LD_REFERENCE_MATCH
+    assert pd.isna(ambiguous.LD_INDEX_SNP)
+    assert pd.isna(ambiguous.LD_R2)
+    assert pd.isna(ambiguous.LD_DISTANCE_BP)
+    assert_frame_equal(result[source.columns], source.astype(str), check_dtype=False)
+    extracted = (paths["intermediate_dir"] / "candidates.txt").read_text().splitlines()
+    assert "rs1" not in extracted
+    manifest = json.loads((paths["intermediate_dir"] / "command.json").read_text())
+    assert len(manifest["ambiguous_reference_candidates"]["rs1"]) == 2
+    report = paths["report_path"].read_text()
+    assert "Reference-ambiguous SNPs: 1" in report
+    assert "Ambiguous reference IDs: rs1" in report
+    counts = ld_clumping._counts(result)
+    assert counts["input"] == counts["matched"] + counts["missing"] + counts["ambiguous"]
+    assert counts["matched"] == counts["retained"] + counts["clumped"] + counts["unevaluable"]
+    if len(ids) == 1:
+        assert not [command for command in mock_plink if "--pfile" in command]
+        assert counts["missing"] == 0
+    else:
+        assert by_id.loc["rs2", "LD_STATUS"] == "retained"
+        assert by_id.loc["rs3", "LD_STATUS"] == "clumped"
+        assert by_id.loc["rsMissing", "LD_STATUS"] == "missing_reference"
+    first_output, first_report = paths["output_path"].read_bytes(), paths["report_path"].read_bytes()
+    ld_clumping.run_ld_clumping(**paths)
+    assert paths["output_path"].read_bytes() == first_output
+    assert paths["report_path"].read_bytes() == first_report
+
+
+@pytest.mark.parametrize("ref,alt,total,reason", [
+    ("126", "0", "126", "monomorphic_in_founders"),
+    ("0", "126", "126", "monomorphic_in_founders"),
+    ("0", "0", "0", "no_observed_founder_alleles"),
+    ("125", "1", "126", None),
+    ("125.999999", "0.000001", "126", None),
+])
+def test_founder_allele_counts_identify_unevaluable_variants_without_frequency_rounding(
+    tmp_path, ref, alt, total, reason
+):
+    path = tmp_path / "ld.acount"
+    path.write_text("#CHROM\tID\tREF\tALT\tREF_CT\tALT_CTS\tOBS_CT\n"
+                    + f"1\trs1\tA\tG\t{ref}\t{alt}\t{total}\n")
+    assert ld_clumping.read_unevaluable_variants(path, reference(("rs1",))) == (
+        {"rs1": reason} if reason else {}
+    )
+
+
+@pytest.mark.parametrize("ref,alt,reason", [
+    ("0", "0,126", "monomorphic_in_founders"),
+    ("0", "63,63", None),
+    ("63", "0,63", None),
+])
+def test_multiallelic_founder_counts_consider_every_allele(tmp_path, ref, alt, reason):
+    path = tmp_path / "ld.acount"
+    path.write_text("#CHROM\tID\tREF\tALT\tREF_CT\tALT_CTS\tOBS_CT\n"
+                    + f"1\trs1\tA\tG,T\t{ref}\t{alt}\t126\n")
+    assert ld_clumping.read_unevaluable_variants(path, {"rs1": ReferenceVariant("1", 1000, "A", "G,T")}) == (
+        {"rs1": reason} if reason else {}
+    )
+
+
+@pytest.mark.parametrize("row", [
+    "1\trs1\tA\tG\tNaN\t0\t126\n",
+    "1\trs1\tA\tG\t-1\t127\t126\n",
+    "1\trs1\tA\tG\t63\t62\t126\n",
+    "1\trs1\tA\tG\t63\t31,32\t126\n",
+    "1\trs1\tA\tT\t63\t63\t126\n",
+    "1\trsOther\tA\tG\t63\t63\t126\n",
+    "1\trs1\tA\tG\t63\t63\t126\n" * 2,
+    "",
+])
+def test_bad_founder_allele_counts_remain_errors(tmp_path, row):
+    path = tmp_path / "ld.acount"
+    path.write_text("#CHROM\tID\tREF\tALT\tREF_CT\tALT_CTS\tOBS_CT\n" + row)
+    with pytest.raises(ValueError, match="(Malformed|disagree)"):
+        ld_clumping.read_unevaluable_variants(path, reference(("rs1",)))
 
 
 @pytest.mark.parametrize("metadata", ["##reference=GRCh37", "##reference=hg19",
@@ -479,15 +585,18 @@ def test_real_plink_on_tiny_reference_preserves_biological_selection(tmp_path):
     Sixty-three synthetic unrelated samples avoid PLINK's small-founder guard.
     rs1/rs2/rs4 have identical genotypes; rs3 has zero correlation with them.
     """
-    ids = ["rs1", "rs2", "rs3", "rs4"]
-    genotype = ["0/0", "0/1", "1/1"]
+    ids = ["rs1", "rs2", "rs3", "rs4", "rsDuplicate", "rsDuplicate",
+           "rsMonomorphic", "rsFixedAlt", "rsNoCalls"]
+    genotype = ["0/0", "0/1", "1/1", "./."]
     dosage_a = [0, 1, 2] * 21
     dosage_b = ([0] * 3 + [1] * 3 + [2] * 3) * 7
     lines = ["##fileformat=VCFv4.2", "##contig=<ID=1,length=248956422>",
              "##reference=GRCh38", '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
              "\t".join(["#CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO", "FORMAT"]
                        + [f"sample{i}" for i in range(63)])]
-    for index, (snp, dosages) in enumerate(zip(ids, [dosage_a, dosage_a, dosage_b, dosage_a])):
+    dosages_by_variant = [dosage_a, dosage_a, dosage_b, dosage_a, dosage_a, dosage_b,
+                          [0] * 63, [2] * 63, [3] * 63]
+    for index, (snp, dosages) in enumerate(zip(ids, dosages_by_variant)):
         lines.append("\t".join(["1", str(1000 + index * 100), snp, "A", "G", ".", "PASS", ".", "GT"]
                                + [genotype[value] for value in dosages]))
     vcf = tmp_path / "tiny.vcf"
@@ -496,9 +605,9 @@ def test_real_plink_on_tiny_reference_preserves_biological_selection(tmp_path):
     executable = shutil.which("plink2")
     subprocess.run([executable, "--vcf", str(vcf), "--make-pgen", "--out", str(prefix)],
                    check=True, capture_output=True, text=True)
-    source = candidates(ids + ["rsMissing"],
-                        domains=["inflammation"] * 3 + ["pigmentation", "pigmentation"],
-                        ranks=[1, 2, 3, 1, 2])
+    source = candidates(ids[:4] + ["rsDuplicate", "rsMissing"] + ids[6:],
+                        domains=["inflammation"] * 3 + ["pigmentation"] * 6,
+                        ranks=[1, 2, 3, 1, 2, 3, 4, 5, 6])
     input_path = tmp_path / "07.tsv"
     output_path = tmp_path / "08.tsv"
     report_path = tmp_path / "08_report.txt"
@@ -510,11 +619,22 @@ def test_real_plink_on_tiny_reference_preserves_biological_selection(tmp_path):
     by_id = result.set_index("SNP")
     assert by_id.LD_STATUS.to_dict() == {
         "rs1": "retained", "rs2": "clumped", "rs3": "retained",
-        "rs4": "retained", "rsMissing": "missing_reference",
+        "rs4": "retained", "rsDuplicate": "ambiguous_reference", "rsMissing": "missing_reference",
+        "rsMonomorphic": "unevaluable_reference", "rsFixedAlt": "unevaluable_reference",
+        "rsNoCalls": "unevaluable_reference",
     }
     assert by_id.loc["rs2", "LD_INDEX_SNP"] == "rs1"
     assert by_id.loc["rs2", "LD_R2"] == pytest.approx(1.0)
     assert by_id.loc["rs2", "LD_DISTANCE_BP"] == 100
+    for snp in ids[6:]:
+        assert by_id.loc[snp, "LD_REFERENCE_MATCH"]
+        assert pd.isna(by_id.loc[snp, "LD_INDEX_SNP"])
+        assert pd.isna(by_id.loc[snp, "LD_R2"])
+    manifest = json.loads((tmp_path / "intermediate" / "command.json").read_text())
+    assert manifest["unevaluable_reference_candidates"] == {
+        "rsMonomorphic": "monomorphic_in_founders", "rsFixedAlt": "monomorphic_in_founders",
+        "rsNoCalls": "no_observed_founder_alleles",
+    }
     assert_frame_equal(result[source.columns].sort_values("SNP").reset_index(drop=True),
                        pd.read_csv(input_path, sep="\t", dtype=str).sort_values("SNP").reset_index(drop=True),
                        check_dtype=False)

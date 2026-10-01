@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import tempfile
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -128,7 +128,8 @@ def validate_reference_files(prefix: Path) -> dict[str, int]:
         if not path.is_file() or path.stat().st_size == 0:
             raise FileNotFoundError(
                 f"Missing or empty LD reference panel file: {path}. "
-                "Run 'European GRCh38 reference panel/prepare_1000G_EUR.sh' or set GWAS_PIPELINE_LD_REFERENCE_PREFIX."
+                "Run 'European GRCh38 reference panel/prepare_1000G_EUR.sh' "
+                "or set GWAS_PIPELINE_LD_REFERENCE_PREFIX."
             )
     with Path(f"{prefix}.psam").open() as handle:
         header = handle.readline().lstrip("#").split()
@@ -156,12 +157,13 @@ def validate_reference_files(prefix: Path) -> dict[str, int]:
 def read_reference_variants(
     prefix: Path, snps: set[str]
 ) -> tuple[dict[str, ReferenceVariant], dict[str, object]]:
-    """Stream the full PVAR once; retain only candidates and reject ambiguous IDs.
+    """Stream the full PVAR once; separate unique matches from ambiguous IDs.
 
     Duplicate unrelated reference IDs (including '.') cannot affect extraction;
-    a duplicate candidate rsID is an error even when its alleles agree.
+    duplicate candidates remain unresolved even when their alleles agree.
     """
     variants: dict[str, ReferenceVariant] = {}
+    ambiguous: dict[str, list[ReferenceVariant]] = {}
     header = None
     references = []
     contigs = {}
@@ -192,11 +194,15 @@ def read_reference_variants(
                 raise ValueError(f"Malformed reference PVAR: invalid variant at line {line_number}")
             count += 1
             if snp in snps:
-                if snp in variants:
-                    raise ValueError(f"Duplicate SNP identifier in reference PVAR is ambiguous: {snp}")
                 if ref == "." or alt == ".":
                     raise ValueError(f"Malformed reference PVAR: missing alleles for {snp}")
-                variants[snp] = ReferenceVariant(chrom.removeprefix("chr"), int(pos), ref, alt)
+                variant = ReferenceVariant(chrom.removeprefix("chr"), int(pos), ref, alt)
+                if snp in ambiguous:
+                    ambiguous[snp].append(variant)
+                elif snp in variants:
+                    ambiguous[snp] = [variants.pop(snp), variant]
+                else:
+                    variants[snp] = variant
     if header is None or not count:
         raise ValueError("Malformed reference PVAR: no variant records/header")
     # Reference metadata can establish its own build, but not the GWAS input build.
@@ -212,6 +218,10 @@ def read_reference_variants(
     )
     return variants, {
         "variant_records": count,
+        "ambiguous_candidates": {
+            snp: [asdict(variant) for variant in records]
+            for snp, records in sorted(ambiguous.items())
+        },
         "build_evidence": "PVAR reference/contig metadata supports GRCh38" if verified else
         "GRCh38 configured; not independently established from PVAR metadata",
     }
@@ -231,6 +241,8 @@ def select_domain_snps(
     pairs: dict[tuple[str, str], float],
     r2_threshold: float = config.LD_R2_THRESHOLD,
     window_kb: float = config.LD_WINDOW_KB,
+    ambiguous_snps: set[str] | None = None,
+    unevaluable_snps: set[str] | None = None,
 ) -> pd.DataFrame:
     """Greedy selection from a validated LD graph; absent edges mean no redundancy.
 
@@ -238,6 +250,12 @@ def select_domain_snps(
     calling this function. A clumped SNP never becomes an index for another SNP.
     """
     _validate_parameters(r2_threshold, window_kb)
+    ambiguous_snps = ambiguous_snps or set()
+    if ambiguous_snps.intersection(reference):
+        raise ValueError("Ambiguous SNPs must not enter the unique reference matches")
+    unevaluable_snps = unevaluable_snps or set()
+    if not unevaluable_snps.issubset(reference):
+        raise ValueError("Unevaluable SNPs must have a unique reference match")
     result = validate_input(frame)
     edges = {}
     for (a, b), r2 in pairs.items():
@@ -249,6 +267,8 @@ def select_domain_snps(
         edges[key] = r2
     result["LD_REFERENCE_MATCH"] = result.SNP.isin(reference)
     result["LD_STATUS"] = "missing_reference"
+    result.loc[result.SNP.isin(ambiguous_snps), "LD_STATUS"] = "ambiguous_reference"
+    result.loc[result.SNP.isin(unevaluable_snps), "LD_STATUS"] = "unevaluable_reference"
     result["LD_INDEX_SNP"] = pd.Series(pd.NA, index=result.index, dtype="string")
     result["LD_R2"] = float("nan")
     result["LD_DISTANCE_BP"] = pd.Series(pd.NA, index=result.index, dtype="Int64")
@@ -256,7 +276,7 @@ def select_domain_snps(
         retained = []
         for row in domain.itertuples():
             snp = row.SNP
-            if snp not in reference:
+            if snp not in reference or snp in unevaluable_snps:
                 continue
             for index_snp in retained:
                 r2 = edges.get(_pair_key(snp, index_snp))
@@ -360,10 +380,56 @@ def read_ld_pairs(path: Path, reference: dict, expected: set) -> dict[tuple[str,
     return pairs
 
 
+def read_unevaluable_variants(path: Path, reference: dict[str, ReferenceVariant]) -> dict[str, str]:
+    """Identify monomorphic/no-call candidates from exact founder allele counts.
+
+    Frequency rounding must not turn a rare polymorphic variant into an
+    unresolved one. Other sources of undefined pairwise LD still cause errors.
+    """
+    if not path.is_file():
+        raise ValueError(f"PLINK did not produce the required allele-count report: {path}")
+    seen = set()
+    unevaluable = {}
+    with path.open() as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        required = {"#CHROM", "ID", "REF", "ALT", "REF_CT", "ALT_CTS", "OBS_CT"}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError("Malformed PLINK allele-count report: missing required columns")
+        for row in reader:
+            snp = row["ID"]
+            if snp not in reference or snp in seen:
+                raise ValueError(f"Malformed PLINK allele-count report: unexpected/duplicate SNP {snp}")
+            seen.add(snp)
+            variant = reference[snp]
+            if (row["#CHROM"].removeprefix("chr"), row["REF"], row["ALT"]) != (
+                variant.chrom, variant.ref, variant.alt
+            ):
+                raise ValueError(f"PLINK/PVAR alleles disagree for {snp}")
+            try:
+                total = Decimal(row["OBS_CT"])
+                counts = [Decimal(row["REF_CT"])] + [Decimal(x) for x in row["ALT_CTS"].split(",")]
+            except (InvalidOperation, TypeError, AttributeError) as exc:
+                raise ValueError(f"Malformed PLINK allele counts for {snp}") from exc
+            if (len(counts) != len(variant.alt.split(",")) + 1
+                    or not total.is_finite() or total < 0
+                    or any(not value.is_finite() or value < 0 for value in counts)
+                    or sum(counts) != total):
+                raise ValueError(f"Malformed PLINK allele counts for {snp}")
+            if total == 0:
+                unevaluable[snp] = "no_observed_founder_alleles"
+            elif max(counts) == total:
+                unevaluable[snp] = "monomorphic_in_founders"
+    if seen != set(reference):
+        raise ValueError("PLINK allele-count candidate set disagrees with PVAR matches")
+    return dict(sorted(unevaluable.items()))
+
+
 def _counts(frame: pd.DataFrame) -> dict[str, int]:
     return {
         "input": len(frame), "matched": int(frame.LD_REFERENCE_MATCH.sum()),
         "missing": int(frame.LD_STATUS.eq("missing_reference").sum()),
+        "ambiguous": int(frame.LD_STATUS.eq("ambiguous_reference").sum()),
+        "unevaluable": int(frame.LD_STATUS.eq("unevaluable_reference").sum()),
         "retained": int(frame.LD_STATUS.eq("retained").sum()),
         "clumped": int(frame.LD_STATUS.eq("clumped").sum()),
     }
@@ -405,9 +471,14 @@ def run_ld_clumping(
     sample_info = validate_reference_files(prefix)
     logger.info("Scanning reference PVAR for %d Step 07 SNPs", len(frame))
     reference, reference_info = read_reference_variants(prefix, set(frame.SNP))
+    ambiguous = reference_info["ambiguous_candidates"]
     percent = 100 * len(reference) / len(frame) if len(frame) else 0.0
-    logger.info("Reference match: %d/%d (%.2f%%); missing: %d",
-                len(reference), len(frame), percent, len(frame) - len(reference))
+    logger.info("Reference match: %d/%d (%.2f%%); missing: %d; ambiguous: %d",
+                len(reference), len(frame), percent, len(frame) - len(reference) - len(ambiguous),
+                len(ambiguous))
+    if ambiguous:
+        logger.warning("Duplicate reference IDs remain unresolved and are excluded from LD: %s",
+                       ", ".join(ambiguous))
     expected = _expected_pairs(frame, reference, window)
     intermediate.mkdir(parents=True, exist_ok=True)
     # A fresh run directory prevents stale .vcor files from influencing a rerun.
@@ -416,8 +487,11 @@ def run_ld_clumping(
     with _plink_workspace(intermediate) as workdir:
         (workdir / "candidates.txt").write_text("".join(f"{snp}\n" for snp in sorted(reference)))
         command = [executable, "--pfile", str(prefix.resolve()), "--extract", "candidates.txt",
-                   "--allow-extra-chr", "--threads", "1", "--freq", "--write-snplist", "--out", "ld"]
+                   "--allow-extra-chr", "--threads", "1", "--freq", "counts",
+                   "cols=chrom,ref,alt,reffreq,altfreq,nobs", "--ac-founders",
+                   "--write-snplist", "--out", "ld"]
         pairs = {}
+        unevaluable = {}
         if expected:
             command += ["--r2-unphased", "cols=chrom,pos,id,maj,nonmaj",
                         "--ld-window", str(len(reference) + 1),
@@ -433,9 +507,15 @@ def run_ld_clumping(
                 raise ValueError(
                     "PLINK candidate set disagrees with PVAR matches; no variants may silently disappear"
                 )
+            unevaluable = read_unevaluable_variants(workdir / "ld.acount", reference)
+            evaluable = {snp: variant for snp, variant in reference.items() if snp not in unevaluable}
+            expected = _expected_pairs(frame, evaluable, window)
+            if unevaluable:
+                logger.warning("Reference candidates with unevaluable founder LD: %s", unevaluable)
             if expected:
                 pairs = read_ld_pairs(workdir / "ld.vcor", reference, expected)
-        result = select_domain_snps(frame, reference, pairs, threshold, window)
+        result = select_domain_snps(frame, reference, pairs, threshold, window,
+                                    set(ambiguous), set(unevaluable))
         manifest_command = command.copy() if reference else []
         if manifest_command:
             manifest_command[0] = plink or config.PLINK2_EXECUTABLE
@@ -447,13 +527,18 @@ def run_ld_clumping(
             ),
             "input_sha256": hashlib.sha256(input_path.read_bytes()).hexdigest(),
             "reference_prefix": _display_path(prefix),
+            "ambiguous_reference_candidates": ambiguous,
+            "unevaluable_reference_candidates": unevaluable,
+            "duplicate_reference_policy": (
+                "Exclude all records for duplicate candidate IDs; preserve unresolved rows"
+            ),
             "reference_file_sizes": {suffix: Path(f"{prefix}{suffix}").stat().st_size
                                      for suffix in (".pgen", ".pvar", ".psam")},
             "r2_threshold": threshold, "window_kb": window, "expected_same_domain_pairs": len(expected),
         }
         (workdir / "command.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         # Remove only this module's known artifacts from previous successful runs.
-        artifacts = ["candidates.txt", "command.json", "ld.log", "ld.afreq", "ld.snplist",
+        artifacts = ["candidates.txt", "command.json", "ld.log", "ld.acount", "ld.afreq", "ld.snplist",
                      "ld.vcor", "plink.stdout.txt"]
         for name in artifacts:
             target = intermediate / name
@@ -480,22 +565,31 @@ def run_ld_clumping(
         f"LD window kb: {window:g} (inclusive, same chromosome)",
         f"Total input SNPs: {counts['input']}", f"Reference-matched SNPs: {counts['matched']}",
         f"Reference-missing SNPs: {counts['missing']}", f"Percentage matched: {percent:.2f}%",
+        f"Reference-ambiguous SNPs: {counts['ambiguous']}",
+        "Ambiguous reference IDs: " + (", ".join(ambiguous) or "none"),
+        "Duplicate reference policy: all records for duplicate candidate IDs are excluded from LD;",
+        "input rows remain ambiguous_reference, with allele records in command.json.",
+        f"Reference LD-unevaluable SNPs: {counts['unevaluable']}",
+        "LD-unevaluable reference IDs: " + (", ".join(unevaluable) or "none"),
+        "Founder allele counts identify monomorphic/no-call variants as unevaluable_reference;",
+        "these remain unresolved and do not enter greedy selection.",
         f"Retained SNPs: {counts['retained']}", f"Clumped SNPs: {counts['clumped']}",
         f"Audited within-window same-domain LD pairs: {len(expected)}",
-        "Missing-reference SNPs remain unresolved for Step 09; no final panel is produced.",
+        "Missing/ambiguous/unevaluable-reference SNPs remain unresolved for Step 09; "
+        "no final panel is produced.",
         "Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, FINAL_SCORE desc,",
         "GWAS_P_VALUE asc, SNP asc; absent optional keys skipped, missing values last.",
         f"Provenance: {_display_path(intermediate)} "
         "(candidate IDs, PLINK log/LD/frequency reports, command manifest)",
         f"Step 07 SHA256: {manifest['input_sha256']}", "",
-        "PRIMARY_DOMAIN\tinput\tmatched\tmissing\tretained\tclumped",
+        "PRIMARY_DOMAIN\tinput\tmatched\tmissing\tambiguous\tunevaluable\tretained\tclumped",
     ]
     logger.info("Overall LD counts: %s", counts)
     for domain, group in result.groupby("PRIMARY_DOMAIN", sort=True):
         domain_counts = _counts(group)
         logger.info("%s: %s", domain, domain_counts)
-        lines.append("\t".join([domain] + [str(domain_counts[key]) for key in
-                                         ("input", "matched", "missing", "retained", "clumped")]))
+        count_keys = ("input", "matched", "missing", "ambiguous", "unevaluable", "retained", "clumped")
+        lines.append("\t".join([domain] + [str(domain_counts[key]) for key in count_keys]))
     ensure_parent_dir(output_path)
     ensure_parent_dir(report_path)
     result.to_csv(output_path, sep="\t", index=False, na_rep="")
