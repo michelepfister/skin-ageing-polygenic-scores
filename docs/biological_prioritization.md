@@ -1,7 +1,7 @@
 # Biological prioritization and domain ranking
 
 Steps 6 and 7 retain every input SNP and prepare a single annotated table for
-future domain-aware selection. They do not perform LD clumping, PRS construction,
+domain-aware selection in Step 8. They do not perform LD clumping, PRS construction,
 or candidate filtering. `FINAL_SCORE` remains the biological score for backward
 compatibility; it is not a probability or an estimated genetic effect.
 
@@ -149,7 +149,15 @@ and upstream database/cache snapshots for thesis reproducibility. Earlier PubMed
 and annotation queries may change over time.
 
 The combined Step 7 table supplies domain memberships, original biological scores
-and within-domain ordering for future LD clumping. Future stages still need
-appropriate LD reference ancestry, genome coordinates/build, allele harmonization
-and an explicit cross-domain overlap policy. Percentile ranking does not identify
-independent loci or produce PRS weights. Steps 8 and 9 are not implemented.
+and within-domain ordering for [Step 8 LD clumping](ld_clumping.md). That stage
+uses rsID matching against the EUR GRCh38 reference and genotype-correlation r²,
+then performs greedy selection independently in each primary domain. It retains
+every row with its LD status, including variants missing from the reference.
+Step 7 biological rank determines selection order; its percentile is never used
+as a GWAS p-value. The current Step 7 snapshot provides no coordinate/build
+metadata, so build compatibility cannot be confirmed from this table alone.
+
+Percentile ranking does not identify independent loci or produce PRS weights.
+Step 9 remains unimplemented; it must resolve missing-reference variants,
+cross-domain overlap and any downstream effect-allele harmonization or panel
+weights. Unphased r² selection itself does not require fabricated effect alleles.

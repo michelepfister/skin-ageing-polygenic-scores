@@ -16,6 +16,7 @@ than defining the model. The pipeline writes a TSV file after every step.
 | 5 | 2.4b Pathway evidence (Reactome) | [`pipeline/pathway_evidence.py`](pipeline/pathway_evidence.py) | `results/05_pathway_evidence.tsv` |
 | 6 | 2.5 Biological prioritization | [`pipeline/final_score.py`](pipeline/final_score.py) | `results/06_biological_prioritization.tsv` |
 | 7 | Within-domain normalization and ranking | [`pipeline/domain_ranking.py`](pipeline/domain_ranking.py) | `results/07_domain_normalized_ranked_snps.tsv` |
+| 8 | Biology-aware LD clumping within domains | [`pipeline/ld_clumping.py`](pipeline/ld_clumping.py) | `results/08_domain_ld_clumped_snps.tsv` |
 
 Steps 6 and 7 retain every SNP and preserve the SNP evidence columns. Step 6
 computes `FINAL_SCORE`; Step 7 retains it and adds `DOMAIN_RANK`,
@@ -24,7 +25,14 @@ Tied scores share competition ranks; best scores and singleton domains receive
 percentile 1.0. Missing scores rank last. Outputs use deterministic SNP ordering.
 See [methodology and output contract](docs/biological_prioritization.md) for the
 formula, missing-score rules, normalization comparison and scientific limitations.
-LD clumping (Step 8) and PRS/panel construction (Step 9) remain future work.
+Step 8 annotates every Step 7 row as `retained`, `clumped` or
+`missing_reference`. It uses PLINK 2 genotype-correlation r² and greedy Python
+selection independently within each `PRIMARY_DOMAIN`, keeping the better
+biologically ranked SNP when variants are redundant. Biological scores are
+never converted to GWAS p-values. Defaults are r² ≥ 0.20 within 500 kb
+(both boundaries included), configurable in `pipeline/config.py`.
+See [Step 8 methodology, output columns and QC](docs/ld_clumping.md).
+PRS/final candidate-panel construction (Step 9) remains future work.
 
 All gene lists, keyword lists, scoring thresholds and the final-score weights
 are defined in one place: [`pipeline/config.py`](pipeline/config.py).
@@ -32,6 +40,9 @@ are defined in one place: [`pipeline/config.py`](pipeline/config.py).
 ## Requirements
 
 * Python 3.10+
+* [PLINK 2](https://www.cog-genomics.org/plink/2.0/) on `PATH` for Step 8
+  (`plink2 --version` must succeed; override its executable using `PLINK2`).
+* The prepared EUR GRCh38 reference files described below for Step 8.
 * The raw input databases (see below) - **not included in this repository**
   because they are far too large and/or subject to third-party redistribution
   terms.
@@ -95,6 +106,29 @@ access. Results are cached under `.cache/` so repeated runs do not
 re-query the same gene twice. An optional `NCBI_API_KEY` environment
 variable raises the PubMed rate limit from 3 to 10 requests/second.
 
+Step 8 expects these local reference files (large genotype files are ignored
+by Git and must be prepared separately on another machine):
+
+```text
+reference/1000G/EUR/1000G_EUR_hg38.pgen
+reference/1000G/EUR/1000G_EUR_hg38.pvar
+reference/1000G/EUR/1000G_EUR_hg38.psam
+```
+
+The prepared panel contains 633 EUR individuals, including 525 pedigree
+founders, selected from the 3,202-sample GRCh38 dataset. The observed source
+metadata is consistent with the high-coverage expansion of 1000 Genomes Phase 3,
+rather than the original 2,504-sample Phase 3 release. Exact historical download
+checksums were not available. See [reference provenance and reproduction](reference/1000G/EUR/README.md)
+before describing this panel in the thesis. Rebuild after obtaining the listed
+raw inputs with:
+
+```bash
+bash reference/1000G/prepare_1000G_EUR.sh
+# Optional reference location override, without the file extension:
+export GWAS_PIPELINE_LD_REFERENCE_PREFIX=/path/to/1000G_EUR_hg38
+```
+
 ## Running the pipeline
 
 Run everything end to end:
@@ -117,6 +151,22 @@ Run Steps 6–7 from the existing evidence snapshots without network access:
 python run_pipeline.py --start-from 6 --stop-after 7
 ```
 
+Run Step 8 alone from the existing Step 7 snapshot (no network access):
+
+```bash
+python run_pipeline.py --start-from 8 --stop-after 8
+python -m pipeline.ld_clumping --help
+```
+
+On successful completion, it also writes
+`results/08_domain_ld_clumped_snps_report.txt` with match rates, parameters and
+per-domain counts. PLINK provenance artifacts are kept together
+under `results/intermediate/step08_ld/` and ignored by Git. Missing-reference
+SNPs remain explicitly unevaluated; their final-panel inclusion is a Step 9
+decision. The current Step 7 snapshot has no declared build or coordinates, so
+its build compatibility cannot be independently established; LD uses rsID
+matches and the reference panel's GRCh38 positions.
+
 Run (or re-run) a subset of steps, e.g. only Step 3:
 
 ```bash
@@ -133,11 +183,23 @@ Runtime note: Step 3 streams the full deCODE pQTL summary statistic files
 (tens of millions of rows each), which can take several minutes depending on
 disk speed and how many protein files are present.
 
+### Current Step 8 validation
+
+The real run is blocked by 12 candidate rsIDs that identify multiple reference
+records with different alleles. The [reference-matching audit](results/08_reference_matching_audit.tsv)
+contains all 269 Step 7 SNPs: 251 are present (93.31%; 239 unique matches and
+12 ambiguous matches), and 18 are absent. The strict error for ambiguous IDs
+remains in place. The final Step 8 TSV and QC report have not been generated;
+retained/clumped counts are undefined. Completing the real run requires allele
+disambiguation or an explicitly approved handling policy. See
+[the validation details](docs/ld_clumping.md#current-real-data-validation).
+
 ## Tests
 
 Unit tests run against small synthetic fixtures in `tests/fixtures/` (not the
 full raw databases), and mock the PubMed/UniProt network calls, so they run
-quickly and without internet access:
+quickly and without internet access. Step 8 tests use tiny reference fixtures
+and mocked PLINK execution rather than the full reference panel:
 
 ```bash
 make test

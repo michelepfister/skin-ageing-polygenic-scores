@@ -10,6 +10,7 @@ Executes, in order, every step described in the Methods section:
     5. pathway_evidence     (2.4b)
     6. final_score          (2.5)
     7. domain_ranking      (within-primary-domain rank / percentile)
+    8. ld_clumping         (biology-aware LD selection within primary domains)
 
 Each step reads the previous step's output (or a raw database file) and
 writes a TSV file to ``results/``. Use ``--start-from`` / ``--stop-after`` to
@@ -31,6 +32,7 @@ from pipeline.domain_ranking import rank_snps_within_domain
 from pipeline.eQTL_pQTL import build_eqtl_pqtl_table
 from pipeline.filter_gwas_catalog import filter_gwas_domains
 from pipeline.final_score import calculate_final_scores
+from pipeline.ld_clumping import run_ld_clumping
 from pipeline.literature_evidence import score_literature_evidence
 from pipeline.pathway_evidence import score_pathway_evidence
 from pipeline.skin_expression import score_skin_expression
@@ -46,6 +48,7 @@ STEPS = {
     5: "Pathway evidence (2.4b)",
     6: "Biological prioritization (2.5)",
     7: "Within-domain ranking and percentiles",
+    8: "Domain-specific LD clumping",
 }
 
 
@@ -57,7 +60,7 @@ def _write(df: pd.DataFrame, path) -> None:
 
 def run(
     start_from: int = 1,
-    stop_after: int = 7,
+    stop_after: int = 8,
     use_cache: bool = True,
     domain_names: list[str] | None = None,
 ) -> None:
@@ -108,6 +111,9 @@ def run(
             result = rank_snps_within_domain(final_scores)
             _write(result, config.STEP7_OUTPUT)
 
+        elif step == 8:
+            run_ld_clumping()
+
         logger.info("Step %d finished in %.1fs", step, time.time() - started)
 
 
@@ -123,10 +129,10 @@ def main() -> None:
         help="Biological domain(s) for Step 1 (default: all longevity domains)",
     )
     parser.add_argument(
-        "--start-from", type=int, default=1, choices=range(1, 8), help="First step to run (1-7)"
+        "--start-from", type=int, default=1, choices=range(1, 9), help="First step to run (1-8)"
     )
     parser.add_argument(
-        "--stop-after", type=int, default=7, choices=range(1, 8), help="Last step to run (1-7)"
+        "--stop-after", type=int, default=8, choices=range(1, 9), help="Last step to run (1-8)"
     )
     parser.add_argument(
         "--no-cache",

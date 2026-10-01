@@ -1,0 +1,27 @@
+Prepared reference audit snapshot (metadata recorded during original preparation)
+PLINK version recorded: PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)
+Reference prefix: reference/1000G/EUR/1000G_EUR_hg38
+Reference build: GRCh38/hg38 (PVAR reference FASTA and chromosome-length metadata)
+Original input samples: 3202
+European individuals: 633
+Pedigree founders: 525
+Variants: 75193455
+Missing variant IDs: 1161074
+Other non-rsIDs: 132788
+Multiallelic records: 264374
+Population	Samples
+CEU	179
+GBR	91
+FIN	99
+IBS	157
+TSI	107
+EUR_TOTAL	633
+INPUT_TOTAL	3202
+Existing PGEN validation audit: passed.
+All input variants retained; INFO annotations omitted; phase and pedigree retained.
+Related individuals are retained. Founders are not guaranteed mutually unrelated.
+Source filenames and sample counts are consistent with the expanded high-coverage GRCh38 collection.
+Exact upstream download version/checksums were not available for independent authentication.
+Current prepared-file checksums: SHA256SUMS.
+Historical machine-specific logs were not copied; the preparation script creates fresh logs on rerun.
+Reproduction: bash reference/1000G/prepare_1000G_EUR.sh

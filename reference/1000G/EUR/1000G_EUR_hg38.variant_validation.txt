@@ -1,0 +1,4 @@
+Variants: 75193455
+Missing variant IDs: 1161074
+Other non-rsIDs: 132788
+Multiallelic records: 264374

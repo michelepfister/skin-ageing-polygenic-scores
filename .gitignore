@@ -10,6 +10,23 @@ env/
 
 # --- Pipeline caches and generated outputs ---
 .cache/
+/results/intermediate/step08_ld/
+
+# --- LD reference genotypes and raw download archives ---
+# Keep preparation scripts, README files, sample lists, counts and checksums.
+/reference/**/*.pgen*
+/reference/**/*.pvar*
+/reference/**/*.psam*
+/reference/**/*.bed
+/reference/**/*.bim
+/reference/**/*.fam
+/reference/**/*.bgen*
+/reference/**/*.vcf*
+/reference/**/*.bcf*
+/reference/**/*.log
+/reference/1000G/raw/*
+!/reference/1000G/raw/README*
+!/reference/1000G/raw/SHA256SUMS
 
 # --- Raw input databases (too large / restricted to commit to GitHub) ---
 /data/gwas-catalog-download-associations-v1.0-full.tsv
