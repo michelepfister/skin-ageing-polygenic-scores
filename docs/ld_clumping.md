@@ -83,7 +83,7 @@ each Step 8 report records the version actually used for that run.
 |---|---|---|
 | `LD_R2_THRESHOLD` | `0.20` | Clump when r² ≥ threshold |
 | `LD_WINDOW_KB` | `500` | Same-chromosome separation ≤ 500,000 bp |
-| `LD_REFERENCE_PREFIX` | `reference/1000G/EUR/1000G_EUR_hg38` | Common prefix of `.pgen`, `.pvar`, `.psam` |
+| `LD_REFERENCE_PREFIX` | `European GRCh38 reference panel/output/1000G_EUR_hg38` | Common prefix of `.pgen`, `.pvar`, `.psam` |
 
 Both boundaries are inclusive. These choices are configurable methodological
 assumptions, not universal biological constants. Ancestry, reference sample
@@ -100,7 +100,7 @@ python -m pipeline.ld_clumping \
   --input results/07_domain_normalized_ranked_snps.tsv \
   --output results/08_domain_ld_clumped_snps.tsv \
   --report results/08_domain_ld_clumped_snps_report.txt \
-  --reference-prefix reference/1000G/EUR/1000G_EUR_hg38 \
+  --reference-prefix "European GRCh38 reference panel/output/1000G_EUR_hg38" \
   --plink plink2 \
   --r2-threshold 0.20 \
   --window-kb 500 \
@@ -172,9 +172,9 @@ policy for handling the unresolved records.
 The expected reference is EUR GRCh38/hg38 from the 1000 Genomes collection
 distributed by PLINK. The prepared sample count (3,202 before EUR selection)
 is consistent with the high-coverage expansion of the Phase 3 sample collection,
-not the historical 2,504-sample release. The [reference README](../reference/1000G/EUR/README.md)
+not the historical 2,504-sample release. The [reference README](../European%20GRCh38%20reference%20panel/output/README.md)
 records the evidence, limitations and reproduction steps using
-`reference/1000G/prepare_1000G_EUR.sh`.
+`European GRCh38 reference panel/prepare_1000G_EUR.sh`.
 
 The prepared PVAR identifies a GRCh38 reference FASTA and has GRCh38 chromosome
 lengths. The existing Step 7 table contains rsIDs without genome coordinates

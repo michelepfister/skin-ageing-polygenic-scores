@@ -128,7 +128,7 @@ def validate_reference_files(prefix: Path) -> dict[str, int]:
         if not path.is_file() or path.stat().st_size == 0:
             raise FileNotFoundError(
                 f"Missing or empty LD reference panel file: {path}. "
-                "Run reference/1000G/prepare_1000G_EUR.sh or set GWAS_PIPELINE_LD_REFERENCE_PREFIX."
+                "Run 'European GRCh38 reference panel/prepare_1000G_EUR.sh' or set GWAS_PIPELINE_LD_REFERENCE_PREFIX."
             )
     with Path(f"{prefix}.psam").open() as handle:
         header = handle.readline().lstrip("#").split()

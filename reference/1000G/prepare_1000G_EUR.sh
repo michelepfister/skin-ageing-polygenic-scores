@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Build the complete EUR subset of the supplied GRCh38 1000 Genomes reference.
-# Provenance and input download choices: EUR/README.md.
+# Provenance and input download choices: output/README.md.
 # Requirements: PLINK 2 on PATH and standard macOS shell utilities.
-# Usage: bash reference/1000G/prepare_1000G_EUR.sh [raw-directory] [output-directory]
+# Usage: bash "European GRCh38 reference panel/prepare_1000G_EUR.sh" [input-directory] [output-directory]
 # Relative directories are resolved from this script's directory.
 set -euo pipefail
 export LC_ALL=C
 
 # Work relative to the script, independent of the caller's current directory.
 cd "$(dirname "$0")"
-data_dir="${1:-raw}"
-output_dir="${2:-EUR}"
+data_dir="${1:-input}"
+output_dir="${2:-output}"
 out="$output_dir/1000G_EUR_hg38"
 keep="$out.keep"
 psam="$data_dir/all_hg38.psam"
@@ -99,7 +99,7 @@ if [[ ! -s "$data_dir/all_hg38.pgen" ]]; then
     echo 'Publish the successfully decompressed, derived PGEN file.'
     run mv -f "$data_dir/all_hg38.pgen.preparing" "$data_dir/all_hg38.pgen"
 else
-    echo 'Reuse the existing decompressed raw/all_hg38.pgen.'
+    echo 'Reuse the existing decompressed input/all_hg38.pgen.'
 fi
 
 # Read the canonical raw fileset; vzs denotes its compressed PVAR.

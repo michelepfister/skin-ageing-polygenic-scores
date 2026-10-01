@@ -1,6 +1,6 @@
 # European GRCh38 reference panel
 
-Step 8 reads the common prefix `reference/1000G/EUR/1000G_EUR_hg38`:
+Step 8 reads the common prefix `European GRCh38 reference panel/output/1000G_EUR_hg38`:
 
 ```text
 1000G_EUR_hg38.pgen
@@ -44,7 +44,7 @@ with `plink2 --version`. The existing preparation was recorded with
 
 From the [PLINK reference resources](https://www.cog-genomics.org/plink/2.0/resources),
 select the GRCh38 high-coverage callset, all chromosomes, rsID PVAR and corrected
-pedigree PSAM. Place these original downloads in `reference/1000G/raw/`:
+pedigree PSAM. Place these original downloads in `European GRCh38 reference panel/input/`:
 
 | Input | Purpose |
 |---|---|
@@ -61,16 +61,16 @@ identity with an unversioned historical download.
 Run from the repository root:
 
 ```bash
-bash reference/1000G/prepare_1000G_EUR.sh
+bash "European GRCh38 reference panel/prepare_1000G_EUR.sh"
 ```
 
 The script resolves paths relative to its own directory and accepts optional
-raw/output directories as its first/second arguments. It uses `PLINK2` when set
+input/output directories as its first/second arguments. It uses `PLINK2` when set
 and otherwise `plink2`. It overwrites derived output on rerun. Canonical raw
 names `all_hg38.pvar.zst` and `all_hg38.psam` are accepted; fresh download names
 are renamed to those names without changing their contents. PGEN is decompressed
 only if no decompressed copy exists; its download archive is preserved. PVAR
-remains compressed on input and is read via `--pfile raw/all_hg38 vzs`.
+remains compressed on input and is read via `--pfile input/all_hg38 vzs`.
 
 The script selects `SuperPop == EUR` and cross-checks the populations CEU, GBR,
 FIN, IBS and TSI. It checks unique sample IDs, validates the resulting PGEN with
@@ -82,7 +82,7 @@ annotations, including all-population frequencies, from the output PVAR.
 After preparation, fingerprint the exact derived files:
 
 ```bash
-cd reference/1000G/EUR
+cd "European GRCh38 reference panel/output"
 shasum -a 256 1000G_EUR_hg38.pgen 1000G_EUR_hg38.pvar 1000G_EUR_hg38.psam > SHA256SUMS
 shasum -a 256 -c SHA256SUMS
 ```

@@ -110,21 +110,21 @@ Step 8 expects these local reference files (large genotype files are ignored
 by Git and must be prepared separately on another machine):
 
 ```text
-reference/1000G/EUR/1000G_EUR_hg38.pgen
-reference/1000G/EUR/1000G_EUR_hg38.pvar
-reference/1000G/EUR/1000G_EUR_hg38.psam
+European GRCh38 reference panel/output/1000G_EUR_hg38.pgen
+European GRCh38 reference panel/output/1000G_EUR_hg38.pvar
+European GRCh38 reference panel/output/1000G_EUR_hg38.psam
 ```
 
 The prepared panel contains 633 EUR individuals, including 525 pedigree
 founders, selected from the 3,202-sample GRCh38 dataset. The observed source
 metadata is consistent with the high-coverage expansion of 1000 Genomes Phase 3,
 rather than the original 2,504-sample Phase 3 release. Exact historical download
-checksums were not available. See [reference provenance and reproduction](reference/1000G/EUR/README.md)
+checksums were not available. See [reference provenance and reproduction](European%20GRCh38%20reference%20panel/output/README.md)
 before describing this panel in the thesis. Rebuild after obtaining the listed
 raw inputs with:
 
 ```bash
-bash reference/1000G/prepare_1000G_EUR.sh
+bash "European GRCh38 reference panel/prepare_1000G_EUR.sh"
 # Optional reference location override, without the file extension:
 export GWAS_PIPELINE_LD_REFERENCE_PREFIX=/path/to/1000G_EUR_hg38
 ```

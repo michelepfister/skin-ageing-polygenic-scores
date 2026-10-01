@@ -79,7 +79,7 @@ LD_R2_THRESHOLD = 0.20
 LD_WINDOW_KB = 500
 LD_REFERENCE_PREFIX = Path(os.environ.get(
     "GWAS_PIPELINE_LD_REFERENCE_PREFIX",
-    REPO_ROOT / "reference" / "1000G" / "EUR" / "1000G_EUR_hg38",
+    REPO_ROOT / "European GRCh38 reference panel" / "output" / "1000G_EUR_hg38",
 ))
 LD_REFERENCE_BUILD = "GRCh38/hg38"
 LD_INTERMEDIATE_DIR = RESULTS_DIR / "intermediate" / "step08_ld"
