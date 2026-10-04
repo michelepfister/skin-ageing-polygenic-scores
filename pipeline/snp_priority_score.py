@@ -1,22 +1,22 @@
-"""Step 6 - Non-filtering biological prioritization of SNPs.
+"""Step 6 - SNP priority score for non-filtering biological prioritization.
 
 For each SNP, evidence scores from Reactome pathway relevance, eQTL support,
 pQTL support, skin RNA expression, and PubMed literature support are
-integrated into a weighted final score:
+integrated into a weighted SNP priority score:
 
-    Final score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
-                + skin expression score + 0.5 x literature score
+    SNP priority score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
+                       + skin expression score + 0.5 x literature score
 
 Gene-level evidence (pathway, skin expression, literature) is looked up per
 gene named in the SNP's GENE(S) field; when a SNP maps to more than one gene,
 the maximum score across those genes is used for each evidence layer (i.e. a
 SNP benefits from the best-supported gene at its locus for each layer).
 
-SNPs are ranked from highest to lowest final score. A simple heuristic then
+SNPs are ranked from highest to lowest SNP priority score. A simple heuristic then
 buckets the ranked list into High / Medium / Low priority tiers (see
 ``pipeline.config.PRIORITY_HIGH_FRACTION`` / ``PRIORITY_MEDIUM_FRACTION``).
 
-Output: one row per SNP, written to ``results/06_biological_prioritization.tsv``.
+Output: one row per SNP, written to ``results/06_snp_priority_score.tsv``.
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ OUTPUT_COLUMNS = [
     "GENE(S)",
     "DOMAIN_TAGS",
     "PRIMARY_DOMAIN",
-    "FINAL_SCORE",
+    "SNP_PRIORITY_SCORE",
     "PATHWAY_SCORE",
     "EQTL_SCORE",
     "PQTL_SCORE",
@@ -89,7 +89,8 @@ def _max_gene_score(genes: list[str], lookup: dict[str, int]) -> int:
 
 def _main_reason(scores: dict[str, int]) -> str:
     weighted = {
-        layer: config.FINAL_SCORE_WEIGHTS[layer] * score for layer, score in scores.items() if score > 0
+        layer: config.SNP_PRIORITY_SCORE_WEIGHTS[layer] * score
+        for layer, score in scores.items() if score > 0
     }
     if len(weighted) == len(scores):
         return "Supported by all five evidence layers"
@@ -110,7 +111,7 @@ def _assign_priority(n_rows: int) -> list[str]:
     return ["High"] * high_count + ["Medium"] * medium_count + ["Low"] * low_count
 
 
-def calculate_final_scores(
+def calculate_snp_priority_scores(
     eqtl_pqtl_evidence: pd.DataFrame,
     skin_expression: pd.DataFrame,
     literature_evidence: pd.DataFrame,
@@ -132,7 +133,9 @@ def calculate_final_scores(
             "skin_expression_score": _max_gene_score(genes, skin_lookup),
             "literature_score": _max_gene_score(genes, literature_lookup),
         }
-        final_score = sum(config.FINAL_SCORE_WEIGHTS[layer] * score for layer, score in scores.items())
+        snp_priority_score = sum(
+            config.SNP_PRIORITY_SCORE_WEIGHTS[layer] * score for layer, score in scores.items()
+        )
 
         rows.append(
             {
@@ -141,7 +144,7 @@ def calculate_final_scores(
                 "GENE(S)": record["GENE(S)"],
                 "DOMAIN_TAGS": record.get("DOMAIN_TAGS", pd.NA),
                 "PRIMARY_DOMAIN": record.get("PRIMARY_DOMAIN", pd.NA),
-                "FINAL_SCORE": final_score,
+                "SNP_PRIORITY_SCORE": snp_priority_score,
                 "PATHWAY_SCORE": scores["pathway_score"],
                 "SKIN_EXPRESSION_SCORE": scores["skin_expression_score"],
                 "LITERATURE_SCORE": scores["literature_score"],
@@ -150,7 +153,9 @@ def calculate_final_scores(
         )
 
     result = pd.DataFrame(rows, columns=list(dict.fromkeys([*eqtl_pqtl_evidence.columns, *OUTPUT_COLUMNS])))
-    result = result.sort_values(["FINAL_SCORE", "SNP"], ascending=[False, True]).reset_index(drop=True)
+    result = result.sort_values(
+        ["SNP_PRIORITY_SCORE", "SNP"], ascending=[False, True]
+    ).reset_index(drop=True)
     result["RANK"] = range(1, len(result) + 1)
     result["PRIORITY"] = _assign_priority(len(result))
     return result
@@ -170,7 +175,7 @@ def main() -> None:
     literature_evidence = pd.read_csv(args.literature_evidence, sep="\t")
     pathway_evidence = pd.read_csv(args.pathway_evidence, sep="\t")
 
-    result = calculate_final_scores(
+    result = calculate_snp_priority_scores(
         eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence
     )
 

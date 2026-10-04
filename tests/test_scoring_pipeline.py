@@ -5,7 +5,7 @@ from pandas.testing import assert_frame_equal
 import run_pipeline as pipeline_runner
 from pipeline import config
 from run_pipeline import run
-from tests.test_final_score import _evidence_tables
+from tests.test_snp_priority_score import _evidence_tables
 
 
 def test_steps_six_seven_write_reproducible_combined_tables(tmp_path, monkeypatch):

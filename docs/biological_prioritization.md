@@ -2,8 +2,8 @@
 
 Steps 6 and 7 retain every input SNP and prepare a single annotated table for
 domain-aware selection in Step 8. They do not perform LD clumping, PRS construction,
-or candidate filtering. `FINAL_SCORE` remains the biological score for backward
-compatibility; it is not a probability or an estimated genetic effect.
+or candidate filtering. `SNP_PRIORITY_SCORE` is the weighted biological evidence
+score; it is not a probability or an estimated genetic effect.
 
 ## Data flow and output contract
 
@@ -15,7 +15,7 @@ domain identifiers) and adds the integrated evidence scores and explanation.
 Gene-level evidence files remain separate provenance artifacts; their rows are
 not joined directly because that would multiply SNP rows.
 
-- Step 6 writes `results/06_biological_prioritization.tsv`.
+- Step 6 writes `results/06_snp_priority_score.tsv`.
 - Step 7 reads that file and writes `results/07_domain_normalized_ranked_snps.tsv`.
 - Both outputs contain exactly the same unique SNP identifiers as Step 3.
 - Invalid, blank or duplicate SNP identifiers cause an error, never deduplication.
@@ -32,11 +32,11 @@ not joined directly because that would multiply SNP rows.
 The retained heuristic is:
 
 ```
-FINAL_SCORE = 2.0 * PATHWAY_SCORE
-            + 1.5 * EQTL_SCORE
-            + 1.5 * PQTL_SCORE
-            + 1.0 * SKIN_EXPRESSION_SCORE
-            + 0.5 * LITERATURE_SCORE
+SNP_PRIORITY_SCORE = 2.0 * PATHWAY_SCORE
+                   + 1.5 * EQTL_SCORE
+                   + 1.5 * PQTL_SCORE
+                   + 1.0 * SKIN_EXPRESSION_SCORE
+                   + 0.5 * LITERATURE_SCORE
 ```
 
 All five upstream scores use bounded 0–3 evidence tiers. The total ranges from
@@ -97,7 +97,7 @@ selection. `MAIN_REASON` is an automatic evidence summary, not causal inference.
 
 This is a design choice for ordinal prioritization, not a claim that percentiles
 remove all biological or ascertainment bias. Small domains have coarse resolution;
-a top SNP with weak absolute evidence still receives 1.0. Retain `FINAL_SCORE`
+a top SNP with weak absolute evidence still receives 1.0. Retain `SNP_PRIORITY_SCORE`
 and `DOMAIN_SIZE` when interpreting the percentile. Normalization does not equalize
 domain representation or establish equivalent biological strength across domains.
 
@@ -123,7 +123,7 @@ reach zero. With scores [10, 10, 5, missing, missing], ranks are [1, 1, 3, 4, 4]
 and percentiles are [1, 1, 0.5, 0, 0]. These are rescaled competition ranks, not
 an empirical CDF or pandas' default percentile-rank convention.
 
-Step 7 preserves every Step 6 column and its values, including `FINAL_SCORE`,
+Step 7 preserves every Step 6 column and its values, including `SNP_PRIORITY_SCORE`,
 and adds (or recomputes on rerun):
 
 | Column | Meaning |
@@ -138,7 +138,7 @@ Run only these stages against existing evidence snapshots:
 
 ```bash
 python run_pipeline.py --start-from 6 --stop-after 7
-python -m pipeline.final_score --help
+python -m pipeline.snp_priority_score --help
 python -m pipeline.domain_ranking --help
 ```
 

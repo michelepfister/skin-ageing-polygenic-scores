@@ -6,10 +6,10 @@ for transparent, deterministic comparisons inside a biological mechanism.
 
 The ranking rules are intentionally simple and explicit:
 
-* domain members are ranked by FINAL_SCORE descending;
+* domain members are ranked by SNP_PRIORITY_SCORE descending;
 * tied scores share the same DOMAIN_RANK (competition ranking);
 * the final tie-breaker is SNP ID ascending for deterministic ordering;
-* missing FINAL_SCORE values are treated as last and assigned a percentile of
+* missing SNP_PRIORITY_SCORE values are treated as last and assigned a percentile of
   0.0 (except singleton domains, which always receive 1.0);
 * DOMAIN_PERCENTILE is scaled to the interval [0.0, 1.0], with the best-scoring
   SNP(s) in a domain receiving 1.0.
@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.final_score import validate_snps
+from pipeline.snp_priority_score import validate_snps
 from pipeline.utils import ensure_parent_dir, get_logger
 
 logger = get_logger(__name__)
@@ -41,17 +41,17 @@ DOMAIN_RANKING_COLUMNS = [
 
 
 def rank_snps_within_domain(
-    final_scores: pd.DataFrame,
+    snp_priority_scores: pd.DataFrame,
     domain_col: str = "PRIMARY_DOMAIN",
-    score_col: str = "FINAL_SCORE",
+    score_col: str = "SNP_PRIORITY_SCORE",
     tie_breaker_col: str = "SNP",
 ) -> pd.DataFrame:
-    """Return a copy of the final-score table with per-domain ranking metrics."""
-    validate_snps(final_scores)
+    """Return a copy of the SNP priority score table with per-domain ranking metrics."""
+    validate_snps(snp_priority_scores)
     for column in (domain_col, score_col, tie_breaker_col):
-        if column not in final_scores:
+        if column not in snp_priority_scores:
             raise ValueError(f"Missing required column: {column}")
-    result = final_scores.copy().reset_index(drop=True)
+    result = snp_priority_scores.copy().reset_index(drop=True)
     if result[domain_col].isna().any() or result[domain_col].astype(str).str.strip().eq("").any():
         raise ValueError("PRIMARY_DOMAIN must be present for every SNP; no domain is inferred")
     scores = pd.to_numeric(result[score_col], errors="raise")
@@ -76,8 +76,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP7_OUTPUT)
     args = parser.parse_args()
 
-    final_scores = pd.read_csv(args.input, sep="\t", dtype={"SNP": str})
-    result = rank_snps_within_domain(final_scores)
+    snp_priority_scores = pd.read_csv(args.input, sep="\t", dtype={"SNP": str})
+    result = rank_snps_within_domain(snp_priority_scores)
 
     ensure_parent_dir(args.output)
     result.to_csv(args.output, sep="\t", index=False)

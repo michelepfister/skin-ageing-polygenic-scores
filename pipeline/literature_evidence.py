@@ -22,7 +22,7 @@ This score is a semi-quantitative indicator of available literature support
 and not proof of direct biological relevance. It is computed **once per
 gene, not per SNP**: a PubMed search targets a gene symbol, not an rsID, so
 every SNP that maps to the same gene(s) is assigned that gene's score (see
-``pipeline.final_score``, which takes the maximum gene-level score across a
+``pipeline.snp_priority_score``, which takes the maximum gene-level score across a
 SNP's mapped genes).
 
 Output: one row per gene, written to ``results/04_literature_evidence.tsv``.

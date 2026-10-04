@@ -26,14 +26,14 @@ Within each domain, reference-matched SNPs are ordered using:
 
 1. `DOMAIN_RANK` ascending (rank 1 has highest priority).
 2. `DOMAIN_PERCENTILE` descending, when present.
-3. `FINAL_SCORE` descending, when present.
+3. `SNP_PRIORITY_SCORE` descending, when present.
 4. `GWAS_P_VALUE` ascending, when present.
 5. `SNP` lexicographically ascending.
 
 Missing optional tie-break values sort last. The same ordering is used for
 the output, preceded by `PRIMARY_DOMAIN` ascending, and includes unmatched
 rows. Input row order and PLINK output order do not determine the result.
-Step 7's `FINAL_SCORE`, `DOMAIN_RANK`, `DOMAIN_PERCENTILE` and `DOMAIN_SIZE`
+Step 7's `SNP_PRIORITY_SCORE`, `DOMAIN_RANK`, `DOMAIN_PERCENTILE` and `DOMAIN_SIZE`
 are preserved. `GWAS_P_VALUE` is only a late tie-breaker, never the main
 selection criterion.
 
