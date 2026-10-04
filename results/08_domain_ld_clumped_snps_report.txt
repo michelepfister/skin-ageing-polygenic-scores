@@ -27,7 +27,7 @@ Retained SNPs: 145
 Clumped SNPs: 87
 Audited within-window same-domain LD pairs: 1599
 Missing/ambiguous/unevaluable-reference SNPs remain unresolved for Step 09; no final panel is produced.
-Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, FINAL_SCORE desc,
+Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, SNP_PRIORITY_SCORE desc,
 GWAS_P_VALUE asc, SNP asc; absent optional keys skipped, missing values last.
 Provenance: results/intermediate/step08_ld (candidate IDs, PLINK log/LD/frequency reports, command manifest)
 Step 07 SHA256: a7fbc8fc0636efa6a0af9c04582410bf695d4afb5216b13257f079b73b39ac88

@@ -23,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.final_score import validate_snps
+from pipeline.snp_priority_score import validate_snps
 from pipeline.utils import ensure_parent_dir, get_logger
 
 logger = get_logger(__name__)
@@ -79,7 +79,7 @@ def validate_input(frame: pd.DataFrame) -> pd.DataFrame:
     if keys.SNP.str.contains(r"\s").any():
         raise ValueError("SNP identifiers must not contain whitespace")
     columns, ascending = ["PRIMARY_DOMAIN", "DOMAIN_RANK"], [True, True]
-    for col in ("DOMAIN_RANK", "DOMAIN_PERCENTILE", "FINAL_SCORE", "GWAS_P_VALUE"):
+    for col in ("DOMAIN_RANK", "DOMAIN_PERCENTILE", "SNP_PRIORITY_SCORE", "GWAS_P_VALUE"):
         if col not in keys:
             continue
         if col == "GWAS_P_VALUE":
@@ -577,7 +577,7 @@ def run_ld_clumping(
         f"Audited within-window same-domain LD pairs: {len(expected)}",
         "Missing/ambiguous/unevaluable-reference SNPs remain unresolved for Step 09; "
         "no final panel is produced.",
-        "Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, FINAL_SCORE desc,",
+        "Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, SNP_PRIORITY_SCORE desc,",
         "GWAS_P_VALUE asc, SNP asc; absent optional keys skipped, missing values last.",
         f"Provenance: {_display_path(intermediate)} "
         "(candidate IDs, PLINK log/LD/frequency reports, command manifest)",

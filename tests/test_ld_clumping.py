@@ -26,7 +26,7 @@ def candidates(ids=("rs1", "rs2"), domains=None, ranks=None):
         "PRIMARY_DOMAIN": domains if domains is not None else ["inflammation"] * size,
         "DOMAIN_RANK": ranks if ranks is not None else list(range(1, size + 1)),
         "DOMAIN_PERCENTILE": [1 - i / max(size - 1, 1) for i in range(size)],
-        "FINAL_SCORE": list(range(size, 0, -1)),
+        "SNP_PRIORITY_SCORE": list(range(size, 0, -1)),
         "GWAS_P_VALUE": [1e-8] * size,
         "DOMAIN_SIZE": [size] * size,
         "ORIGINAL_ANNOTATION": [f"original {snp}" for snp in ids],
@@ -68,7 +68,7 @@ def test_custom_r2_threshold_controls_decision():
 def test_gwas_tie_break_preserves_pvalues_below_float_range():
     source = candidates(("rs1", "rs2"), ranks=[1, 1])
     source["DOMAIN_PERCENTILE"] = 1
-    source["FINAL_SCORE"] = 5
+    source["SNP_PRIORITY_SCORE"] = 5
     source["GWAS_P_VALUE"] = ["1e-400", "1e-500"]
     result = select_domain_snps(source, reference(), {("rs1", "rs2"): 0.9})
     assert result.SNP.tolist() == ["rs2", "rs1"]
@@ -137,12 +137,12 @@ def test_custom_window_controls_decision():
 @pytest.mark.parametrize("criterion,preferred,other", [
     ("DOMAIN_RANK", 1, 2),
     ("DOMAIN_PERCENTILE", 0.8, 0.7),
-    ("FINAL_SCORE", 8.0, 7.0),
+    ("SNP_PRIORITY_SCORE", 8.0, 7.0),
     ("GWAS_P_VALUE", 1e-10, 1e-8),
 ])
 def test_each_tie_breaker_obeys_priority_order(criterion, preferred, other):
     source = candidates(("rsA", "rsB"), ranks=[1, 1])
-    for column, value in [("DOMAIN_PERCENTILE", 1.0), ("FINAL_SCORE", 8.0),
+    for column, value in [("DOMAIN_PERCENTILE", 1.0), ("SNP_PRIORITY_SCORE", 8.0),
                           ("GWAS_P_VALUE", 1e-8)]:
         source[column] = value
     source[criterion] = [other, preferred]
@@ -156,7 +156,7 @@ def test_each_tie_breaker_obeys_priority_order(criterion, preferred, other):
 def test_biological_rank_overrides_other_tie_breakers():
     source = candidates(("rsA", "rsB"), ranks=[2, 1])
     source["DOMAIN_PERCENTILE"] = [1.0, 0.5]
-    source["FINAL_SCORE"] = [100.0, 1.0]
+    source["SNP_PRIORITY_SCORE"] = [100.0, 1.0]
     source["GWAS_P_VALUE"] = [1e-100, 0.01]
     result = select_domain_snps(source, reference(source.SNP), {("rsA", "rsB"): 0.8})
     assert result.SNP.tolist() == ["rsB", "rsA"]
@@ -173,11 +173,11 @@ def test_lexicographic_tie_breaker_without_optional_columns():
 
 
 @pytest.mark.parametrize("column,value", [("DOMAIN_PERCENTILE", 0.0),
-                                         ("FINAL_SCORE", 0.0), ("GWAS_P_VALUE", 1.0)])
+                                         ("SNP_PRIORITY_SCORE", 0.0), ("GWAS_P_VALUE", 1.0)])
 def test_missing_optional_tie_values_sort_last(column, value):
     source = candidates(("rsA", "rsB"), ranks=[1, 1])
     source["DOMAIN_PERCENTILE"] = 0.0
-    source["FINAL_SCORE"] = 0.0
+    source["SNP_PRIORITY_SCORE"] = 0.0
     source["GWAS_P_VALUE"] = 1.0
     source[column] = [None, value]
     result = select_domain_snps(source, reference(source.SNP), {("rsA", "rsB"): 0.9})
@@ -188,7 +188,7 @@ def test_original_columns_values_rows_and_input_are_preserved():
     source = candidates(("rs3", "rs1", "rs2"), ranks=[3, 1, 2])
     source["DOMAIN_RANK"] = source.DOMAIN_RANK.astype(str)
     source["DOMAIN_PERCENTILE"] = [None, "1.0000", "0.5000"]
-    source["FINAL_SCORE"] = [None, "010.0", "2.5"]
+    source["SNP_PRIORITY_SCORE"] = [None, "010.0", "2.5"]
     source["GWAS_P_VALUE"] = [None, "1e-10", "0.00001"]
     before = source.copy(deep=True)
     result = select_domain_snps(source, reference(("rs1", "rs2")), {("rs1", "rs2"): 0.9})
@@ -204,7 +204,7 @@ def test_output_is_deterministic_for_input_and_ld_pair_order():
                         domains=["zeta", "alpha", "alpha", "zeta", "alpha"],
                         ranks=[2, 1, 1, 1, 2])
     source["DOMAIN_PERCENTILE"] = 1.0
-    source["FINAL_SCORE"] = 10.0
+    source["SNP_PRIORITY_SCORE"] = 10.0
     pairs = {("rsC", "rsD"): 0.9, ("rsA", "rsB"): 0.8}
     variants = reference(source.SNP)
     expected = select_domain_snps(source, variants, pairs)
@@ -243,7 +243,7 @@ def test_missing_required_columns_raise_helpful_errors(column):
     ("DOMAIN_RANK", -1), ("DOMAIN_RANK", 1.5), ("DOMAIN_RANK", float("inf")),
     ("DOMAIN_PERCENTILE", "bad"), ("DOMAIN_PERCENTILE", -0.1),
     ("DOMAIN_PERCENTILE", 1.1), ("DOMAIN_PERCENTILE", float("inf")),
-    ("FINAL_SCORE", "bad"), ("FINAL_SCORE", float("inf")),
+    ("SNP_PRIORITY_SCORE", "bad"), ("SNP_PRIORITY_SCORE", float("inf")),
     ("GWAS_P_VALUE", "bad"), ("GWAS_P_VALUE", -0.1),
     ("GWAS_P_VALUE", 1.1), ("GWAS_P_VALUE", float("inf")),
 ])

@@ -14,12 +14,12 @@ than defining the model. The pipeline writes a TSV file after every step.
 | 3 | 2.3 GTEx eQTL / deCODE pQTL evidence | [`pipeline/eQTL_pQTL.py`](pipeline/eQTL_pQTL.py) | `results/03_eqtl_pqtl_evidence.tsv` |
 | 4 | 2.4a Literature evidence (PubMed) | [`pipeline/literature_evidence.py`](pipeline/literature_evidence.py) | `results/04_literature_evidence.tsv` |
 | 5 | 2.4b Pathway evidence (Reactome) | [`pipeline/pathway_evidence.py`](pipeline/pathway_evidence.py) | `results/05_pathway_evidence.tsv` |
-| 6 | 2.5 Biological prioritization | [`pipeline/final_score.py`](pipeline/final_score.py) | `results/06_biological_prioritization.tsv` |
+| 6 | 2.5 SNP priority score | [`pipeline/snp_priority_score.py`](pipeline/snp_priority_score.py) | `results/06_snp_priority_score.tsv` |
 | 7 | Within-domain normalization and ranking | [`pipeline/domain_ranking.py`](pipeline/domain_ranking.py) | `results/07_domain_normalized_ranked_snps.tsv` |
 | 8 | Biology-aware LD clumping within domains | [`pipeline/ld_clumping.py`](pipeline/ld_clumping.py) | `results/08_domain_ld_clumped_snps.tsv` |
 
 Steps 6 and 7 retain every SNP and preserve the SNP evidence columns. Step 6
-computes `FINAL_SCORE`; Step 7 retains it and adds `DOMAIN_RANK`,
+computes `SNP_PRIORITY_SCORE`; Step 7 retains it and adds `DOMAIN_RANK`,
 `DOMAIN_PERCENTILE` and `DOMAIN_SIZE`, grouped by existing `PRIMARY_DOMAIN` values.
 Tied scores share competition ranks; best scores and singleton domains receive
 percentile 1.0. Missing scores rank last. Outputs use deterministic SNP ordering.
@@ -37,7 +37,7 @@ never converted to GWAS p-values. Defaults are r² ≥ 0.20 within 500 kb
 See [Step 8 methodology, output columns and QC](docs/ld_clumping.md).
 PRS/final candidate-panel construction (Step 9) remains future work.
 
-All gene lists, keyword lists, scoring thresholds and the final-score weights
+All gene lists, keyword lists, scoring thresholds and the SNP priority score weights
 are defined in one place: [`pipeline/config.py`](pipeline/config.py).
 
 ## Requirements
@@ -253,7 +253,7 @@ some behind a data-access agreement).
   gene-level, not SNP-specific.** Both PubMed searches and Reactome pathway
   lookups target a gene symbol, not an rsID; a SNP that maps to more than one
   gene is assigned the *maximum* gene-level score across its mapped genes
-  (see `pipeline.final_score`).
+  (see `pipeline.snp_priority_score`).
 * **Pathway evidence (Step 2.4b) is partly keyword-based.** A gene's Reactome
   pathway names are matched (case-insensitive substring) against predefined
   keyword categories — glutathione metabolism, ROS detoxification,

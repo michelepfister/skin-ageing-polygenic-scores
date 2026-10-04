@@ -68,7 +68,7 @@ STEP2_OUTPUT = RESULTS_DIR / "02_skin_expression_scores.tsv"
 STEP3_OUTPUT = RESULTS_DIR / "03_eqtl_pqtl_evidence.tsv"
 STEP4_OUTPUT = RESULTS_DIR / "04_literature_evidence.tsv"
 STEP5_OUTPUT = RESULTS_DIR / "05_pathway_evidence.tsv"
-STEP6_OUTPUT = RESULTS_DIR / "06_biological_prioritization.tsv"
+STEP6_OUTPUT = RESULTS_DIR / "06_snp_priority_score.tsv"
 STEP7_OUTPUT = RESULTS_DIR / "07_domain_normalized_ranked_snps.tsv"
 STEP8_OUTPUT = RESULTS_DIR / "08_domain_ld_clumped_snps.tsv"
 STEP8_REPORT = RESULTS_DIR / "08_domain_ld_clumped_snps_report.txt"
@@ -391,11 +391,11 @@ PATHWAY_CURATED_OVERRIDES = {
 }
 
 # ---------------------------------------------------------------------------
-# Step 2.5 - Final evidence score and ranking
+# Step 2.5 - SNP priority score and ranking
 # ---------------------------------------------------------------------------
-# Final score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
+# SNP priority score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
 #             + skin expression score + 0.5 x literature score
-FINAL_SCORE_WEIGHTS = {
+SNP_PRIORITY_SCORE_WEIGHTS = {
     "pathway_score": 2.0,
     "eqtl_score": 1.5,
     "pqtl_score": 1.5,

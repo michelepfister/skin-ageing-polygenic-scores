@@ -8,7 +8,7 @@ Executes, in order, every step described in the Methods section:
     3. eQTL_pQTL            (2.3)
     4. literature_evidence  (2.4a)
     5. pathway_evidence     (2.4b)
-    6. final_score          (2.5)
+    6. snp_priority_score   (2.5)
     7. domain_ranking      (within-primary-domain rank / percentile)
     8. ld_clumping         (biology-aware LD selection within primary domains)
 
@@ -31,11 +31,11 @@ from pipeline import config
 from pipeline.domain_ranking import rank_snps_within_domain
 from pipeline.eQTL_pQTL import build_eqtl_pqtl_table
 from pipeline.filter_gwas_catalog import filter_gwas_domains
-from pipeline.final_score import calculate_final_scores
 from pipeline.ld_clumping import run_ld_clumping
 from pipeline.literature_evidence import score_literature_evidence
 from pipeline.pathway_evidence import score_pathway_evidence
 from pipeline.skin_expression import score_skin_expression
+from pipeline.snp_priority_score import calculate_snp_priority_scores
 from pipeline.utils import ensure_parent_dir, get_logger
 
 logger = get_logger("run_pipeline")
@@ -46,7 +46,7 @@ STEPS = {
     3: "Combined eQTL/pQTL evidence (2.3)",
     4: "Literature evidence (2.4a)",
     5: "Pathway evidence (2.4b)",
-    6: "Biological prioritization (2.5)",
+    6: "SNP priority score (2.5)",
     7: "Within-domain ranking and percentiles",
     8: "Domain-specific LD clumping",
 }
@@ -101,14 +101,14 @@ def run(
             skin_expression = pd.read_csv(config.STEP2_OUTPUT, sep="\t")
             literature_evidence = pd.read_csv(config.STEP4_OUTPUT, sep="\t")
             pathway_evidence = pd.read_csv(config.STEP5_OUTPUT, sep="\t")
-            result = calculate_final_scores(
+            result = calculate_snp_priority_scores(
                 eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence
             )
             _write(result, config.STEP6_OUTPUT)
 
         elif step == 7:
-            final_scores = pd.read_csv(config.STEP6_OUTPUT, sep="\t", dtype={"SNP": str})
-            result = rank_snps_within_domain(final_scores)
+            snp_priority_scores = pd.read_csv(config.STEP6_OUTPUT, sep="\t", dtype={"SNP": str})
+            result = rank_snps_within_domain(snp_priority_scores)
             _write(result, config.STEP7_OUTPUT)
 
         elif step == 8:

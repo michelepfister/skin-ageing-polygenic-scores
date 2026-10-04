@@ -9,7 +9,7 @@ def sample():
     return pd.DataFrame({
         "SNP": ["rs3", "rs2", "rs1", "rs4", "rs5", "rs6", "rs7", "rs8", "rs9"],
         "PRIMARY_DOMAIN": ["inflammation"] * 5 + ["oxidative_stress"] * 2 + ["genomic_stability", "other"],
-        "FINAL_SCORE": [5, 10, 10, None, None, 4, 2, 0, None],
+        "SNP_PRIORITY_SCORE": [5, 10, 10, None, None, 4, 2, 0, None],
         "CUSTOM": list(range(9)),
     })
 
@@ -37,7 +37,7 @@ def test_ranks_percentiles_sizes_and_preservation():
 ])
 def test_edge_distributions(scores, ranks, percentiles):
     frame = pd.DataFrame({"SNP": [f"rs{i}" for i in range(len(scores))],
-                          "PRIMARY_DOMAIN": "inflammation", "FINAL_SCORE": scores})
+                          "PRIMARY_DOMAIN": "inflammation", "SNP_PRIORITY_SCORE": scores})
     result = rank_snps_within_domain(frame)
     assert result.DOMAIN_RANK.tolist() == ranks
     assert result.DOMAIN_PERCENTILE.tolist() == percentiles
@@ -45,7 +45,8 @@ def test_edge_distributions(scores, ranks, percentiles):
 
 @pytest.mark.parametrize("column,value", [("SNP", "rs1"), ("SNP", None),
                                            ("PRIMARY_DOMAIN", None), ("PRIMARY_DOMAIN", ""),
-                                           ("FINAL_SCORE", float("inf")), ("FINAL_SCORE", "bad")])
+                                           ("SNP_PRIORITY_SCORE", float("inf")),
+                                           ("SNP_PRIORITY_SCORE", "bad")])
 def test_invalid_inputs(column, value):
     frame = sample()
     frame[column] = value

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from pipeline.final_score import calculate_final_scores
+from pipeline.snp_priority_score import calculate_snp_priority_scores
 
 
 def _evidence_tables():
@@ -35,17 +35,17 @@ def _evidence_tables():
     return eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence
 
 
-def test_final_score_matches_reported_example():
+def test_snp_priority_score_matches_reported_example():
     eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence = _evidence_tables()
 
-    result = calculate_final_scores(
+    result = calculate_snp_priority_scores(
         eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence
     )
     top = result[result["SNP"] == "rs3754446"].iloc[0]
 
     # 2*3 (max pathway: GSTM2=3, GSTM5=0) + 1.5*2 (eQTL) + 1.5*3 (pQTL)
     # + 1*2 (max skin expression) + 0.5*2 (max literature) = 16.5
-    assert top["FINAL_SCORE"] == 16.5
+    assert top["SNP_PRIORITY_SCORE"] == 16.5
     assert top["PATHWAY_SCORE"] == 3
     assert top["SKIN_EXPRESSION_SCORE"] == 2
     assert top["LITERATURE_SCORE"] == 2
@@ -54,15 +54,15 @@ def test_final_score_matches_reported_example():
     assert top["PRIORITY"] == "High"
 
 
-def test_final_score_ranking_and_priority_tiers():
+def test_snp_priority_score_ranking_and_priority_tiers():
     eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence = _evidence_tables()
 
-    result = calculate_final_scores(
+    result = calculate_snp_priority_scores(
         eqtl_pqtl_evidence, skin_expression, literature_evidence, pathway_evidence
     )
 
     # Scores should be sorted descending, and RANK should follow that order.
-    assert list(result["FINAL_SCORE"]) == sorted(result["FINAL_SCORE"], reverse=True)
+    assert list(result["SNP_PRIORITY_SCORE"]) == sorted(result["SNP_PRIORITY_SCORE"], reverse=True)
     assert list(result["RANK"]) == list(range(1, len(result) + 1))
 
     # 5 rows -> 2 High, 2 Medium, 1 Low (ceil(5*0.4)=2, ceil(5*0.35)=2).
@@ -70,16 +70,16 @@ def test_final_score_ranking_and_priority_tiers():
 
     # rs_e has no evidence in any layer.
     bottom = result[result["SNP"] == "rs_e"].iloc[0]
-    assert bottom["FINAL_SCORE"] == 0
+    assert bottom["SNP_PRIORITY_SCORE"] == 0
     assert bottom["MAIN_REASON"] == "No supporting evidence found"
 
 
-def test_final_score_preserves_domain_columns():
+def test_snp_priority_score_preserves_domain_columns():
     tables = list(_evidence_tables())
     tables[0]["DOMAIN_TAGS"] = "oxidative_stress; inflammation"
     tables[0]["PRIMARY_DOMAIN"] = "oxidative_stress"
 
-    result = calculate_final_scores(*tables)
+    result = calculate_snp_priority_scores(*tables)
 
     assert set(result["DOMAIN_TAGS"]) == {"oxidative_stress; inflammation"}
     assert set(result["PRIMARY_DOMAIN"]) == {"oxidative_stress"}
@@ -93,29 +93,29 @@ def test_preservation_missing_evidence_and_determinism():
     tables[0]["CUSTOM_ANNOTATION"] = range(5)
     tables[0].loc[0, "EQTL_SCORE"] = float("nan")
     source = tables[0].copy()
-    result = calculate_final_scores(*tables)
+    result = calculate_snp_priority_scores(*tables)
     assert len(result) == len(source) == result.SNP.nunique()
     assert_frame_equal(result[source.columns].sort_values("SNP").reset_index(drop=True),
                        source.sort_values("SNP").reset_index(drop=True))
-    assert result.set_index("SNP").loc["rs3754446", "FINAL_SCORE"] == 13.5
+    assert result.set_index("SNP").loc["rs3754446", "SNP_PRIORITY_SCORE"] == 13.5
     shuffled = [table.sample(frac=1, random_state=17) for table in tables]
-    assert_frame_equal(result, calculate_final_scores(*shuffled))
+    assert_frame_equal(result, calculate_snp_priority_scores(*shuffled))
 
 
 def test_duplicate_snps_rejected_and_empty_preserved():
     import pytest
 
     tables = list(_evidence_tables())
-    empty = calculate_final_scores(tables[0].iloc[:0], *tables[1:])
+    empty = calculate_snp_priority_scores(tables[0].iloc[:0], *tables[1:])
     assert empty.empty
     assert set(tables[0].columns) <= set(empty.columns)
     tables[0] = pd.concat([tables[0], tables[0].iloc[:1]])
     with pytest.raises(ValueError, match="unique"):
-        calculate_final_scores(*tables)
+        calculate_snp_priority_scores(*tables)
 
 
 def test_duplicate_gene_rows_use_maximum():
     tables = list(_evidence_tables())
     tables[1] = pd.concat([tables[1], pd.DataFrame({"GENE": ["GSTM2"], "SKIN_EXPRESSION_SCORE": [0]})])
-    result = calculate_final_scores(*tables)
+    result = calculate_snp_priority_scores(*tables)
     assert result.set_index("SNP").loc["rs3754446", "SKIN_EXPRESSION_SCORE"] == 2
