@@ -27,10 +27,16 @@ def test_steps_six_seven_write_reproducible_combined_tables(tmp_path, monkeypatc
     assert first == [config.STEP6_OUTPUT.read_bytes(), config.STEP7_OUTPUT.read_bytes()]
 
 
-@pytest.mark.parametrize("kwargs", [{"start_from": 8, "stop_after": 8}, {"start_from": 8}])
-def test_step_eight_is_integrated_and_is_default_final_step(monkeypatch, kwargs):
+@pytest.mark.parametrize("kwargs,expected", [
+    ({"start_from": 8, "stop_after": 8}, ["ld"]),
+    ({"start_from": 8}, ["ld", "panel"]),
+    ({"start_from": 9}, ["panel"]),
+    ({"start_from": 9, "stop_after": 9}, ["panel"]),
+])
+def test_final_steps_are_integrated_and_step_nine_is_default_final_step(monkeypatch, kwargs, expected):
     calls = []
     monkeypatch.setattr(pipeline_runner, "run_ld_clumping", lambda: calls.append("ld"))
+    monkeypatch.setattr(pipeline_runner, "run_final_candidate_panel", lambda: calls.append("panel"))
     pipeline_runner.run(**kwargs)
-    assert calls == ["ld"]
-    assert max(pipeline_runner.STEPS) == 8
+    assert calls == expected
+    assert max(pipeline_runner.STEPS) == 9

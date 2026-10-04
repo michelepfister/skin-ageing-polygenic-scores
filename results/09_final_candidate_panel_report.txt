@@ -1,0 +1,40 @@
+Step 09: final candidate-panel assembly and QC after domain-specific LD clumping
+Input file: results/08_domain_ld_clumped_snps.tsv
+Input SHA256: 43430ab6046d3e56f598541993f4231f902e6605004b303e8098f9faa231702c
+Total Step 08 SNPs: 269
+Included SNPs: 145
+LD-redundant excluded SNPs: 87
+Missing-reference unresolved SNPs: 18
+Ambiguous-reference unresolved SNPs: 12
+Unevaluable-reference unresolved SNPs: 7
+Total unresolved SNPs: 37
+Output panel size: 145
+Audit rows: 269
+Row-count invariants: passed (audit = input; included + LD excluded + unresolved = input)
+Panel output: results/09_final_candidate_panel.tsv
+Audit output: results/09_final_candidate_panel_audit.tsv
+Report output: results/09_final_candidate_panel_report.txt
+Inclusion policy: Only Step 08 LD-retained SNPs are included in the high-confidence final candidate panel. Missing, ambiguous, and LD-unevaluable reference variants remain unresolved and are not interpreted as biologically invalid.
+No additional per-domain quota, score, percentile or GWAS p-value cutoff is applied.
+Original evidence and Step 07/08 ranking fields are unchanged.
+FINAL_DOMAIN_RANK is a sequential post-LD position (1..N), even for tied biological scores;
+FINAL_DOMAIN_SIZE counts included SNPs only. Both fields are blank for excluded/unresolved rows.
+Audit ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc,
+SNP_PRIORITY_SCORE desc, GWAS_P_VALUE asc, SNP asc; optional keys skipped if absent, missing last.
+Panel ordering: PRIMARY_DOMAIN asc, FINAL_DOMAIN_RANK asc, SNP asc.
+LD consistency checks: r2 >= 0.2, distance <= 500 kb
+(current Step 08 configuration; reference LD is not recalculated).
+SNP_PRIORITY_SCORE is a biological prioritization score and is not a PRS effect-size weight.
+This candidate panel is not a finished PRS. No effect alleles, betas or genotype weights are inferred.
+LD was resolved within primary domains only; cross-domain independence is not established.
+Reference ancestry/provenance and input genome-build compatibility inherit Step 08 limitations.
+Unresolved SNPs need additional reference/coordinate/allele or evaluable genotype evidence;
+downstream PRS development requires effect-allele and effect-size harmonization from appropriate GWAS.
+
+PRIMARY_DOMAIN	input	included	excluded_ld_redundant	unresolved_missing_reference	unresolved_ambiguous_reference	unresolved_unevaluable_reference	unresolved
+extracellular_matrix	4	3	0	0	0	1	1
+genomic_stability	101	52	37	5	4	3	12
+inflammation	28	16	11	0	0	1	1
+mitochondrial_function	15	10	4	0	1	0	1
+oxidative_stress	39	20	11	7	0	1	8
+pigmentation	82	44	24	6	7	1	14

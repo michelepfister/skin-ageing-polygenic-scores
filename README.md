@@ -17,6 +17,7 @@ than defining the model. The pipeline writes a TSV file after every step.
 | 6 | 2.5 SNP priority score | [`pipeline/snp_priority_score.py`](pipeline/snp_priority_score.py) | `results/06_snp_priority_score.tsv` |
 | 7 | Within-domain normalization and ranking | [`pipeline/domain_ranking.py`](pipeline/domain_ranking.py) | `results/07_domain_normalized_ranked_snps.tsv` |
 | 8 | Biology-aware LD clumping within domains | [`pipeline/ld_clumping.py`](pipeline/ld_clumping.py) | `results/08_domain_ld_clumped_snps.tsv` |
+| 9 | Final candidate-panel assembly and QC | [`pipeline/final_candidate_panel.py`](pipeline/final_candidate_panel.py) | `results/09_final_candidate_panel.tsv` |
 
 Steps 6 and 7 retain every SNP and preserve the SNP evidence columns. Step 6
 computes `SNP_PRIORITY_SCORE`; Step 7 retains it and adds `DOMAIN_RANK`,
@@ -35,7 +36,14 @@ biologically ranked SNP when variants are redundant. Biological scores are
 never converted to GWAS p-values. Defaults are r² ≥ 0.20 within 500 kb
 (both boundaries included), configurable in `pipeline/config.py`.
 See [Step 8 methodology, output columns and QC](docs/ld_clumping.md).
-PRS/final candidate-panel construction (Step 9) remains future work.
+Step 9 includes only Step 8 LD-retained SNPs in the high-confidence candidate panel,
+excludes clumped SNPs as redundant and documents missing/ambiguous/unevaluable SNPs
+as unresolved in a full audit. Every input SNP and its original evidence/ranks remain
+traceable. New `FINAL_DOMAIN_RANK` and `FINAL_DOMAIN_SIZE` describe included SNPs
+after LD filtering. No additional biological cutoff or per-domain quota is applied.
+See [Step 9 policy, validation and outputs](docs/final_candidate_panel.md).
+This candidate panel supports downstream PRS development; it is not a finished PRS.
+`SNP_PRIORITY_SCORE` is not a PRS effect-size weight.
 
 All gene lists, keyword lists, scoring thresholds and the SNP priority score weights
 are defined in one place: [`pipeline/config.py`](pipeline/config.py).
@@ -161,12 +169,26 @@ python run_pipeline.py --start-from 8 --stop-after 8
 python -m pipeline.ld_clumping --help
 ```
 
+Run Step 9 alone from the existing Step 8 snapshot (no PLINK or network access):
+
+```bash
+python run_pipeline.py --start-from 9 --stop-after 9
+python -m pipeline.final_candidate_panel --help
+```
+
+Step 9 also writes `results/09_final_candidate_panel_audit.tsv` and
+`results/09_final_candidate_panel_report.txt`, with all input SNPs, final decisions,
+per-domain counts and the input SHA256. Defaults are configured in `pipeline/config.py`;
+the standalone CLI supports `--input`, `--output`, `--audit` and `--report` overrides.
+The current snapshot yields 145 included SNPs, 87 LD exclusions and 37 unresolved
+SNPs, with all 269 SNPs preserved in the audit.
+
 On successful completion, it also writes
 `results/08_domain_ld_clumped_snps_report.txt` with match rates, parameters and
 per-domain counts. PLINK provenance artifacts are kept together
 under `results/intermediate/step08_ld/` and ignored by Git. Missing-reference
-SNPs remain explicitly unevaluated; their final-panel inclusion is a Step 9
-decision. The current Step 7 snapshot has no declared build or coordinates, so
+SNPs remain explicitly unevaluated and Step 9 keeps them unresolved outside the
+high-confidence panel. The current Step 7 snapshot has no declared build or coordinates, so
 its build compatibility cannot be independently established; LD uses rsID
 matches and the reference panel's GRCh38 positions.
 

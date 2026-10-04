@@ -158,6 +158,8 @@ as a GWAS p-value. The current Step 7 snapshot provides no coordinate/build
 metadata, so build compatibility cannot be confirmed from this table alone.
 
 Percentile ranking does not identify independent loci or produce PRS weights.
-Step 9 remains unimplemented; it must resolve missing-reference variants,
-cross-domain overlap and any downstream effect-allele harmonization or panel
-weights. Unphased r² selection itself does not require fabricated effect alleles.
+[Step 9](final_candidate_panel.md) assembles only Step 8 LD-retained SNPs into the
+high-confidence candidate panel and keeps every excluded or unresolved SNP in a
+full audit. Reference resolution, cross-domain LD redundancy and effect-allele /
+effect-size harmonization remain downstream scientific work. Unphased r² selection
+itself does not require fabricated effect alleles.
