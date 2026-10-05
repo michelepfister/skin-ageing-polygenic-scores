@@ -72,6 +72,9 @@ STEP6_OUTPUT = RESULTS_DIR / "06_snp_priority_score.tsv"
 STEP7_OUTPUT = RESULTS_DIR / "07_domain_normalized_ranked_snps.tsv"
 STEP8_OUTPUT = RESULTS_DIR / "08_domain_ld_clumped_snps.tsv"
 STEP8_REPORT = RESULTS_DIR / "08_domain_ld_clumped_snps_report.txt"
+STEP9_OUTPUT = RESULTS_DIR / "09_final_candidate_panel.tsv"
+STEP9_AUDIT = RESULTS_DIR / "09_final_candidate_panel_audit.tsv"
+STEP9_REPORT = RESULTS_DIR / "09_final_candidate_panel_report.txt"
 
 # Step 08 methodological parameters: genotype-correlation r² and physical
 # distance are inclusive cutoffs. Biological priority always comes from Step 07.

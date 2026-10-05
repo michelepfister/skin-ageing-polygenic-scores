@@ -11,7 +11,7 @@ while preserving the biological priorities established in Steps 6–7.
 Selection is independent within each `PRIMARY_DOMAIN`. `DOMAIN_TAGS` does not
 replicate a SNP into multiple selection groups. A SNP in one domain cannot
 clump a SNP in another domain, even if their r² is 1. Cross-domain overlap is
-left for explicit consideration in Step 9.
+left for downstream scientific review; Step 9 preserves this within-domain selection policy.
 
 Required input columns are `SNP`, `PRIMARY_DOMAIN` and `DOMAIN_RANK`. Step 8
 matches `SNP` identifiers to the PVAR ID column. Duplicate SNP IDs in Step 7
@@ -211,7 +211,9 @@ Step 7 snapshot cannot be independently established from available metadata.
 Matching uses rsIDs and all physical-window calculations use the reference
 positions; there is no implicit liftover or fabricated build declaration.
 
-Step 9 is out of scope. Before final-panel construction, decide how to handle
-reference-missing/ambiguous/unevaluable variants and cross-domain redundancy, review EUR suitability
-and the reference's provenance/relatedness, and resolve coordinate/build and
-effect-allele metadata needed by the intended downstream analysis.
+[Step 9](final_candidate_panel.md) assembles retained SNPs into the high-confidence
+candidate panel and keeps missing/ambiguous/unevaluable variants unresolved in the
+full audit. It adds no new clumping or biological cutoff. Downstream scientific
+review must still consider cross-domain redundancy, EUR suitability and reference
+provenance/relatedness, and resolve coordinate/build and effect-allele/effect-size
+metadata needed by the intended analysis.

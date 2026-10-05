@@ -11,6 +11,7 @@ Executes, in order, every step described in the Methods section:
     6. snp_priority_score   (2.5)
     7. domain_ranking      (within-primary-domain rank / percentile)
     8. ld_clumping         (biology-aware LD selection within primary domains)
+    9. final_candidate_panel (final candidate-panel assembly and QC)
 
 Each step reads the previous step's output (or a raw database file) and
 writes a TSV file to ``results/``. Use ``--start-from`` / ``--stop-after`` to
@@ -31,6 +32,7 @@ from pipeline import config
 from pipeline.domain_ranking import rank_snps_within_domain
 from pipeline.eQTL_pQTL import build_eqtl_pqtl_table
 from pipeline.filter_gwas_catalog import filter_gwas_domains
+from pipeline.final_candidate_panel import run_final_candidate_panel
 from pipeline.ld_clumping import run_ld_clumping
 from pipeline.literature_evidence import score_literature_evidence
 from pipeline.pathway_evidence import score_pathway_evidence
@@ -49,6 +51,7 @@ STEPS = {
     6: "SNP priority score (2.5)",
     7: "Within-domain ranking and percentiles",
     8: "Domain-specific LD clumping",
+    9: "Final candidate-panel assembly and QC",
 }
 
 
@@ -60,7 +63,7 @@ def _write(df: pd.DataFrame, path) -> None:
 
 def run(
     start_from: int = 1,
-    stop_after: int = 8,
+    stop_after: int = 9,
     use_cache: bool = True,
     domain_names: list[str] | None = None,
 ) -> None:
@@ -114,6 +117,9 @@ def run(
         elif step == 8:
             run_ld_clumping()
 
+        elif step == 9:
+            run_final_candidate_panel()
+
         logger.info("Step %d finished in %.1fs", step, time.time() - started)
 
 
@@ -129,10 +135,10 @@ def main() -> None:
         help="Biological domain(s) for Step 1 (default: all longevity domains)",
     )
     parser.add_argument(
-        "--start-from", type=int, default=1, choices=range(1, 9), help="First step to run (1-8)"
+        "--start-from", type=int, default=1, choices=range(1, 10), help="First step to run (1-9)"
     )
     parser.add_argument(
-        "--stop-after", type=int, default=8, choices=range(1, 9), help="Last step to run (1-8)"
+        "--stop-after", type=int, default=9, choices=range(1, 10), help="Last step to run (1-9)"
     )
     parser.add_argument(
         "--no-cache",
