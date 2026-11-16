@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.final_score import OUTPUT_COLUMNS
+from pipeline.snp_priority_score import validate_snps
 from pipeline.utils import ensure_parent_dir, get_logger
 
 logger = get_logger(__name__)
@@ -53,6 +53,19 @@ def rank_snps_within_domain(
     tie_breaker_col: str = "SNP",
 ) -> pd.DataFrame:
     """Return a copy of the final-score table with per-domain ranking metrics."""
+    if score_col not in final_scores and score_col == "FINAL_SCORE" and "SNP_PRIORITY_SCORE" in final_scores:
+        score_col = "SNP_PRIORITY_SCORE"
+    validate_snps(final_scores)
+    for column in (domain_col, score_col, tie_breaker_col):
+        if column not in final_scores:
+            raise ValueError(f"Missing required column: {column}")
+    if final_scores[domain_col].isna().any() or final_scores[domain_col].astype(str).str.strip().eq("").any():
+        raise ValueError("PRIMARY_DOMAIN must be present for every SNP; no domain is inferred")
+    scores = pd.to_numeric(final_scores[score_col], errors="coerce")
+    if scores.isin([float("inf"), -float("inf")]).any() or (
+        scores.isna() & final_scores[score_col].notna()
+    ).any():
+        raise ValueError("Biological scores must be finite or missing")
     if final_scores.empty:
         result = final_scores.copy()
         for column in DOMAIN_RANKING_COLUMNS:
@@ -60,10 +73,11 @@ def rank_snps_within_domain(
         return result
 
     result = final_scores.copy().reset_index(drop=True)
+    result[score_col] = scores.to_numpy()
     result["__row_order__"] = range(len(result))
     ranked_frames: list[pd.DataFrame] = []
 
-    for _, group in result.groupby(domain_col, dropna=False, sort=False):
+    for _, group in result.groupby(domain_col, dropna=False, sort=True):
         ordered = group.sort_values(
             [score_col, tie_breaker_col],
             ascending=[False, True],
@@ -71,6 +85,7 @@ def rank_snps_within_domain(
             kind="mergesort",
         ).copy()
         domain_size = len(ordered)
+        missing_rank = max(1, int(ordered[score_col].notna().sum()) + 1)
         ranks: list[int] = []
         percentiles: list[float] = []
         prev_score = None
@@ -78,8 +93,8 @@ def rank_snps_within_domain(
 
         for score in ordered[score_col].tolist():
             if pd.isna(score):
-                ranks.append(domain_size)
-                percentiles.append(0.0)
+                ranks.append(missing_rank)
+                percentiles.append(1.0 if domain_size == 1 else 0.0)
                 continue
 
             if prev_score is None or score != prev_score:
@@ -95,8 +110,9 @@ def rank_snps_within_domain(
         ranked_frames.append(ordered)
 
     ranked = pd.concat(ranked_frames, ignore_index=True)
-    ranked = ranked.sort_values("__row_order__", kind="mergesort").reset_index(drop=True)
-    return ranked.drop(columns="__row_order__").reindex(columns=OUTPUT_COLUMNS + DOMAIN_RANKING_COLUMNS)
+    return ranked.sort_values(
+        [domain_col, "DOMAIN_RANK", tie_breaker_col], kind="mergesort"
+    ).drop(columns="__row_order__").reset_index(drop=True)
 
 
 def main() -> None:

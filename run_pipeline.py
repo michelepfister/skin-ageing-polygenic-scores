@@ -30,7 +30,9 @@ from pipeline import config
 from pipeline.domain_ranking import rank_snps_within_domain
 from pipeline.eQTL_pQTL import build_eqtl_pqtl_table
 from pipeline.filter_gwas_catalog import filter_gwas_domains
+from pipeline.final_candidate_panel import run_final_candidate_panel
 from pipeline.final_score import calculate_final_scores
+from pipeline.ld_clumping import run_ld_clumping
 from pipeline.literature_evidence import score_literature_evidence
 from pipeline.pathway_evidence import score_pathway_evidence
 from pipeline.skin_expression import score_skin_expression
@@ -46,6 +48,8 @@ STEPS = {
     5: "Pathway evidence (2.4b)",
     6: "Final score and ranking (2.5)",
     7: "Within-domain ranking and percentiles",
+    8: "Domain-specific LD clumping",
+    9: "Final candidate-panel assembly and QC",
 }
 
 
@@ -57,7 +61,7 @@ def _write(df: pd.DataFrame, path) -> None:
 
 def run(
     start_from: int = 1,
-    stop_after: int = 7,
+    stop_after: int = 9,
     use_cache: bool = True,
     domain_names: list[str] | None = None,
 ) -> None:
@@ -108,6 +112,12 @@ def run(
             result = rank_snps_within_domain(final_scores)
             _write(result, config.STEP7_OUTPUT)
 
+        elif step == 8:
+            run_ld_clumping()
+
+        elif step == 9:
+            run_final_candidate_panel()
+
         logger.info("Step %d finished in %.1fs", step, time.time() - started)
 
 
@@ -123,10 +133,10 @@ def main() -> None:
         help="Biological domain(s) for Step 1 (default: all longevity domains)",
     )
     parser.add_argument(
-        "--start-from", type=int, default=1, choices=range(1, 8), help="First step to run (1-7)"
+        "--start-from", type=int, default=1, choices=range(1, 10), help="First step to run (1-9)"
     )
     parser.add_argument(
-        "--stop-after", type=int, default=7, choices=range(1, 8), help="Last step to run (1-7)"
+        "--stop-after", type=int, default=9, choices=range(1, 10), help="Last step to run (1-9)"
     )
     parser.add_argument(
         "--no-cache",
