@@ -68,25 +68,8 @@ STEP2_OUTPUT = RESULTS_DIR / "02_skin_expression_scores.tsv"
 STEP3_OUTPUT = RESULTS_DIR / "03_eqtl_pqtl_evidence.tsv"
 STEP4_OUTPUT = RESULTS_DIR / "04_literature_evidence.tsv"
 STEP5_OUTPUT = RESULTS_DIR / "05_pathway_evidence.tsv"
-STEP6_OUTPUT = RESULTS_DIR / "06_snp_priority_score.tsv"
-STEP7_OUTPUT = RESULTS_DIR / "07_domain_normalized_ranked_snps.tsv"
-STEP8_OUTPUT = RESULTS_DIR / "08_domain_ld_clumped_snps.tsv"
-STEP8_REPORT = RESULTS_DIR / "08_domain_ld_clumped_snps_report.txt"
-STEP9_OUTPUT = RESULTS_DIR / "09_final_candidate_panel.tsv"
-STEP9_AUDIT = RESULTS_DIR / "09_final_candidate_panel_audit.tsv"
-STEP9_REPORT = RESULTS_DIR / "09_final_candidate_panel_report.txt"
-
-# Step 08 methodological parameters: genotype-correlation r² and physical
-# distance are inclusive cutoffs. Biological priority always comes from Step 07.
-LD_R2_THRESHOLD = 0.20
-LD_WINDOW_KB = 500
-LD_REFERENCE_PREFIX = Path(os.environ.get(
-    "GWAS_PIPELINE_LD_REFERENCE_PREFIX",
-    REPO_ROOT / "European GRCh38 reference panel" / "output" / "1000G_EUR_hg38",
-))
-LD_REFERENCE_BUILD = "GRCh38/hg38"
-LD_INTERMEDIATE_DIR = RESULTS_DIR / "intermediate" / "step08_ld"
-PLINK2_EXECUTABLE = os.environ.get("PLINK2", "plink2")
+STEP6_OUTPUT = RESULTS_DIR / "06_final_ranked_snps.tsv"
+STEP7_OUTPUT = RESULTS_DIR / "07_domain_ranked_snps.tsv"
 
 UNIPROT_CACHE_FILE = CACHE_DIR / "gene_to_uniprot.json"
 PUBMED_CACHE_FILE = CACHE_DIR / "pubmed_hit_counts.json"
@@ -394,11 +377,11 @@ PATHWAY_CURATED_OVERRIDES = {
 }
 
 # ---------------------------------------------------------------------------
-# Step 2.5 - SNP priority score and ranking
+# Step 2.5 - Final evidence score and ranking
 # ---------------------------------------------------------------------------
-# SNP priority score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
+# Final score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
 #             + skin expression score + 0.5 x literature score
-SNP_PRIORITY_SCORE_WEIGHTS = {
+FINAL_SCORE_WEIGHTS = {
     "pathway_score": 2.0,
     "eqtl_score": 1.5,
     "pqtl_score": 1.5,
