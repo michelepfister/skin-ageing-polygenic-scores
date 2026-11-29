@@ -1,105 +1,105 @@
-GENE	UNIPROT_ID	RELEVANT_REACTOME_PATHWAYS	PATHWAY_SCORE	PATHWAY_REASON
-AKR1A1	P14550	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GPX1	P07203	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway
-GSR	P00390	Glutathione recycling (curated)	3	Manually curated (biological correction): automatic Reactome/UniProt mapping did not return a sufficient human pathway annotation for GSR, which has a direct, well-established role in glutathione recycling.
-GSS	P48637	Glutathione conjugation; Glutathione synthesis and recycling	3	Direct oxidative stress/glutathione/ROS pathway
-GSTA1	P08263	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTA2	P09210	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTM1	P09488	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTM2	P28161	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTM4	Q03013	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTM5	P46439	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTO1	P78417	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTP1	P09211	Detoxification of Reactive Oxygen Species; Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-GSTT2B	P0CG30	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway
-NOX4	Q9NPH5	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway
-PRDX1	Q06830	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway
-PRDX3	P30048	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway
-SOD3	P08294	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway
-APOC1	P02654	Plasma lipoprotein assembly; Plasma lipoprotein assembly, remodeling, and clearance; Plasma lipoprotein clearance	2	Related detoxification or skin-aging pathway
-APOE	P02649	Plasma lipoprotein assembly; Plasma lipoprotein assembly, remodeling, and clearance; Plasma lipoprotein clearance; Plasma lipoprotein remodeling	2	Related detoxification or skin-aging pathway
-ATM	Q13315	Cellular Senescence; DNA Damage/Telomere Stress Induced Senescence	2	Related detoxification or skin-aging pathway
-BRCA1	P38398	Regulation of MITF-M-dependent genes involved in DNA replication, damage repair and senescence	2	Related detoxification or skin-aging pathway
-CASP1	P29466	Cell recruitment (pro-inflammatory response); Inflammasomes; The AIM2 inflammasome; The IPAF inflammasome; The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway
-CASP5	P51878	CASP5 inflammasome assembly; Non-canonical inflammasome activation	2	Related detoxification or skin-aging pathway
-COL7A1	Q02388	Assembly of collagen fibrils and other multimeric structures; Collagen biosynthesis and modifying enzymes; Collagen chain trimerization; Collagen degradation; Collagen formation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway
-IL10	P22301	Anti-inflammatory response favouring Leishmania parasite infection; CD163 mediating an anti-inflammatory response	2	Related detoxification or skin-aging pathway
-IL1A	P01583	Cell recruitment (pro-inflammatory response); Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway
-IL6	P05231	ADORA2B mediated anti-inflammatory cytokines production; Anti-inflammatory response favouring Leishmania parasite infection; CD163 mediating an anti-inflammatory response; Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway
-MMP1	P03956	Collagen degradation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway
-MMP2	P08253	Collagen degradation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway
-NFKB1	P19838	CLEC7A/inflammasome pathway; Cell recruitment (pro-inflammatory response); Cellular Senescence; DEx/H-box helicases activate type I IFN and inflammatory cytokines production ; Inflammasomes; Senescence-Associated Secretory Phenotype (SASP); The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway
-POT1	Q9NUX5	Cellular Senescence; DNA Damage/Telomere Stress Induced Senescence; Packaging Of Telomere Ends	2	Related detoxification or skin-aging pathway
-RELA	Q04206	CLEC7A/inflammasome pathway; Cell recruitment (pro-inflammatory response); Cellular Senescence; DEx/H-box helicases activate type I IFN and inflammatory cytokines production ; Inflammasomes; Senescence-Associated Secretory Phenotype (SASP); The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway
-STAT3	P40763	Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway
-TERT	O14746	Regulation of MITF-M-dependent genes involved in DNA replication, damage repair and senescence	2	Related detoxification or skin-aging pathway
-UBE2D1	P51668	Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway
-CABP2	Q9NPB3		1	Indirect supporting pathway relevance
-CRP	P02741		1	Indirect supporting pathway relevance
-DCT	P40126		1	Indirect supporting pathway relevance
-EIF2S2	P20042		1	Indirect supporting pathway relevance
-ERCC2	P18074		1	Indirect supporting pathway relevance
-FANCI	Q9NVI1		1	Indirect supporting pathway relevance
-GABRG3	Q99928		1	Indirect supporting pathway relevance
-GRK5	P34947		1	Indirect supporting pathway relevance
-GRM5	P41594		1	Indirect supporting pathway relevance
-HERC2	O95714		1	Indirect supporting pathway relevance
-HLA-DQA1	P01909		1	Indirect supporting pathway relevance
-MC1R	Q01726		1	Indirect supporting pathway relevance
-MFN1	Q8IWA4		1	Indirect supporting pathway relevance
-MFN2	O95140		1	Indirect supporting pathway relevance
-OCA2	Q04671		1	Indirect supporting pathway relevance
-POLG	P54098		1	Indirect supporting pathway relevance
-PRKN	O60260		1	Indirect supporting pathway relevance
-RTEL1	Q9NZ71		1	Indirect supporting pathway relevance
-RXFP3	Q9NSD7		1	Indirect supporting pathway relevance
-SLC24A5	Q71RS6		1	Indirect supporting pathway relevance
-SLC45A2	Q9UMX9		1	Indirect supporting pathway relevance
-TFAM	Q00059		1	Indirect supporting pathway relevance
-TLR2	O60603		1	Indirect supporting pathway relevance
-TLR4	O00206		1	Indirect supporting pathway relevance
-TNF	P01375		1	Indirect supporting pathway relevance
-TNFRSF6B	O95407		1	Indirect supporting pathway relevance
-TWNK	Q96RR1		1	Indirect supporting pathway relevance
-TYR	P14679		1	Indirect supporting pathway relevance
-TYRP1	P17643		1	Indirect supporting pathway relevance
-USP4	Q13107		1	Indirect supporting pathway relevance
-BANK1	Q8NDB2		0	No Reactome pathway annotation found
-BICC1	Q9H694		0	No Reactome pathway annotation found
-C11orf65	Q8NCR3		0	No Reactome pathway annotation found
-CCDC85B	Q15834		0	No Reactome pathway annotation found
-CKAP2L	Q8IYA6		0	No Reactome pathway annotation found
-DEF8	Q6ZN54		0	No Reactome pathway annotation found
-DUSP23	Q9BVJ7		0	No Reactome pathway annotation found
-FIBP	O43427		0	No Reactome pathway annotation found
-HNRNPA1P65			0	Gene was not mapped to a UniProt ID
-KITLG	P21583		0	No Reactome pathway annotation found
-KLHL5P1			0	Gene was not mapped to a UniProt ID
-LINC01491			0	Gene was not mapped to a UniProt ID
-LINC02458			0	Gene was not mapped to a UniProt ID
-LINC02830			0	Gene was not mapped to a UniProt ID
-LINC03043	A4D0Y5		0	No Reactome pathway annotation found
-LRRC34	Q8IZ02		0	No Reactome pathway annotation found
-LURAP1L-AS1			0	Gene was not mapped to a UniProt ID
-MHENCR			0	Gene was not mapped to a UniProt ID
-MIR4457			0	Gene was not mapped to a UniProt ID
-MYEF2	Q9P2K5		0	No Reactome pathway annotation found
-MYNN	Q9NPC7		0	No Reactome pathway annotation found
-NBR2			0	Gene was not mapped to a UniProt ID
-NFKB1-AS1			0	Gene was not mapped to a UniProt ID
-POT1-AS1			0	Gene was not mapped to a UniProt ID
-RALY	Q9UKM9		0	No Reactome pathway annotation found
-RNU1-117P			0	Gene was not mapped to a UniProt ID
-RNU6-637P			0	Gene was not mapped to a UniProt ID
-RPS2P1			0	Gene was not mapped to a UniProt ID
-RTEL1-TNFRSF6B			0	Gene was not mapped to a UniProt ID
-SLC6A18	Q96N87		0	No Reactome pathway annotation found
-SPATA33	Q96N06		0	No Reactome pathway annotation found
-SPIRE2	Q8WWL2		0	No Reactome pathway annotation found
-STMN3	Q9NZ72		0	No Reactome pathway annotation found
-TERC			0	Gene was not mapped to a UniProt ID
-TGDS	O95455		0	No Reactome pathway annotation found
-TPT1P9			0	Gene was not mapped to a UniProt ID
-WTAPP1			0	Gene was not mapped to a UniProt ID
-Y_RNA			0	Gene was not mapped to a UniProt ID
-ZBTB46	Q86UZ6		0	No Reactome pathway annotation found
+GENE	UNIPROT_ID	RELEVANT_REACTOME_PATHWAYS	PATHWAY_SCORE	PATHWAY_REASON	UNIPROT_LOOKUP_STATUS
+AKR1A1	P14550	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GPX1	P07203	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSR	P00390	Glutathione recycling (curated)	3	Manually curated (biological correction): automatic Reactome/UniProt mapping did not return a sufficient human pathway annotation for GSR, which has a direct, well-established role in glutathione recycling.	found
+GSS	P48637	Glutathione conjugation; Glutathione synthesis and recycling	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTA1	P08263	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTA2	P09210	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTM1	P09488	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTM2	P28161	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTM4	Q03013	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTM5	P46439	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTO1	P78417	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTP1	P09211	Detoxification of Reactive Oxygen Species; Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+GSTT2B	P0CG30	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
+NOX4	Q9NPH5	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
+PRDX1	Q06830	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
+PRDX3	P30048	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
+SOD3	P08294	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
+APOC1	P02654	Plasma lipoprotein assembly; Plasma lipoprotein assembly, remodeling, and clearance; Plasma lipoprotein clearance	2	Related detoxification or skin-aging pathway	found
+APOE	P02649	Plasma lipoprotein assembly; Plasma lipoprotein assembly, remodeling, and clearance; Plasma lipoprotein clearance; Plasma lipoprotein remodeling	2	Related detoxification or skin-aging pathway	found
+ATM	Q13315	Cellular Senescence; DNA Damage/Telomere Stress Induced Senescence	2	Related detoxification or skin-aging pathway	found
+BRCA1	P38398	Regulation of MITF-M-dependent genes involved in DNA replication, damage repair and senescence	2	Related detoxification or skin-aging pathway	found
+CASP1	P29466	Cell recruitment (pro-inflammatory response); Inflammasomes; The AIM2 inflammasome; The IPAF inflammasome; The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway	found
+CASP5	P51878	CASP5 inflammasome assembly; Non-canonical inflammasome activation	2	Related detoxification or skin-aging pathway	found
+COL7A1	Q02388	Assembly of collagen fibrils and other multimeric structures; Collagen biosynthesis and modifying enzymes; Collagen chain trimerization; Collagen degradation; Collagen formation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway	found
+IL10	P22301	Anti-inflammatory response favouring Leishmania parasite infection; CD163 mediating an anti-inflammatory response	2	Related detoxification or skin-aging pathway	found
+IL1A	P01583	Cell recruitment (pro-inflammatory response); Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
+IL6	P05231	ADORA2B mediated anti-inflammatory cytokines production; Anti-inflammatory response favouring Leishmania parasite infection; CD163 mediating an anti-inflammatory response; Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
+MMP1	P03956	Collagen degradation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway	found
+MMP2	P08253	Collagen degradation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway	found
+NFKB1	P19838	CLEC7A/inflammasome pathway; Cell recruitment (pro-inflammatory response); Cellular Senescence; DEx/H-box helicases activate type I IFN and inflammatory cytokines production ; Inflammasomes; Senescence-Associated Secretory Phenotype (SASP); The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway	found
+POT1	Q9NUX5	Cellular Senescence; DNA Damage/Telomere Stress Induced Senescence; Packaging Of Telomere Ends	2	Related detoxification or skin-aging pathway	found
+RELA	Q04206	CLEC7A/inflammasome pathway; Cell recruitment (pro-inflammatory response); Cellular Senescence; DEx/H-box helicases activate type I IFN and inflammatory cytokines production ; Inflammasomes; Senescence-Associated Secretory Phenotype (SASP); The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway	found
+STAT3	P40763	Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
+TERT	O14746	Regulation of MITF-M-dependent genes involved in DNA replication, damage repair and senescence	2	Related detoxification or skin-aging pathway	found
+UBE2D1	P51668	Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
+CABP2	Q9NPB3		1	Indirect supporting pathway relevance	found
+CRP	P02741		1	Indirect supporting pathway relevance	found
+DCT	P40126		1	Indirect supporting pathway relevance	found
+EIF2S2	P20042		1	Indirect supporting pathway relevance	found
+ERCC2	P18074		1	Indirect supporting pathway relevance	found
+FANCI	Q9NVI1		1	Indirect supporting pathway relevance	found
+GABRG3	Q99928		1	Indirect supporting pathway relevance	found
+GRK5	P34947		1	Indirect supporting pathway relevance	found
+GRM5	P41594		1	Indirect supporting pathway relevance	found
+HERC2	O95714		1	Indirect supporting pathway relevance	found
+HLA-DQA1	P01909		1	Indirect supporting pathway relevance	found
+MC1R	Q01726		1	Indirect supporting pathway relevance	found
+MFN1	Q8IWA4		1	Indirect supporting pathway relevance	found
+MFN2	O95140		1	Indirect supporting pathway relevance	found
+OCA2	Q04671		1	Indirect supporting pathway relevance	found
+POLG	P54098		1	Indirect supporting pathway relevance	found
+PRKN	O60260		1	Indirect supporting pathway relevance	found
+RTEL1	Q9NZ71		1	Indirect supporting pathway relevance	found
+RXFP3	Q9NSD7		1	Indirect supporting pathway relevance	found
+SLC24A5	Q71RS6		1	Indirect supporting pathway relevance	found
+SLC45A2	Q9UMX9		1	Indirect supporting pathway relevance	found
+TFAM	Q00059		1	Indirect supporting pathway relevance	found
+TLR2	O60603		1	Indirect supporting pathway relevance	found
+TLR4	O00206		1	Indirect supporting pathway relevance	found
+TNF	P01375		1	Indirect supporting pathway relevance	found
+TNFRSF6B	O95407		1	Indirect supporting pathway relevance	found
+TWNK	Q96RR1		1	Indirect supporting pathway relevance	found
+TYR	P14679		1	Indirect supporting pathway relevance	found
+TYRP1	P17643		1	Indirect supporting pathway relevance	found
+USP4	Q13107		1	Indirect supporting pathway relevance	found
+BANK1	Q8NDB2		0	No Reactome pathway annotation found	found
+BICC1	Q9H694		0	No Reactome pathway annotation found	found
+C11orf65	Q8NCR3		0	No Reactome pathway annotation found	found
+CCDC85B	Q15834		0	No Reactome pathway annotation found	found
+CKAP2L	Q8IYA6		0	No Reactome pathway annotation found	found
+DEF8	Q6ZN54		0	No Reactome pathway annotation found	found
+DUSP23	Q9BVJ7		0	No Reactome pathway annotation found	found
+FIBP	O43427		0	No Reactome pathway annotation found	found
+HNRNPA1P65			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KITLG	P21583		0	No Reactome pathway annotation found	found
+KLHL5P1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	A4D0Y5		0	No Reactome pathway annotation found	found
+LRRC34	Q8IZ02		0	No Reactome pathway annotation found	found
+LURAP1L-AS1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	Q9P2K5		0	No Reactome pathway annotation found	found
+MYNN	Q9NPC7		0	No Reactome pathway annotation found	found
+NBR2			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	Q9UKM9		0	No Reactome pathway annotation found	found
+RNU1-117P			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	Q96N87		0	No Reactome pathway annotation found	found
+SPATA33	Q96N06		0	No Reactome pathway annotation found	found
+SPIRE2	Q8WWL2		0	No Reactome pathway annotation found	found
+STMN3	Q9NZ72		0	No Reactome pathway annotation found	found
+TERC			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	O95455		0	No Reactome pathway annotation found	found
+TPT1P9			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	Q86UZ6		0	No Reactome pathway annotation found	found

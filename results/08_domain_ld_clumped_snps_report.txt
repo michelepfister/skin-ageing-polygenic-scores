@@ -3,10 +3,11 @@ PLINK version: PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)
 Reference panel: European GRCh38 reference panel/output/1000G_EUR_hg38
 Reference genome build: GRCh38/hg38
 Reference build evidence: PVAR reference/contig metadata supports GRCh38
-Input build compatibility: not established. Step 07 has no genome-build/coordinate/allele metadata;
+Input build compatibility: not established.
+GWAS annotations may contain coordinates and alleles.
 GTEx GRCh38 rsID annotations do not establish the build of every GWAS input. Matching is by exact SNP ID.
 Reference samples: 633; pedigree founders: 525
-LD sample policy: PLINK default founders only; pedigree founders are not guaranteed mutually unrelated.
+LD sample policy: explicit pedigree founder list; pedigree founders are not guaranteed mutually unrelated.
 Reference variant records: 75193455
 LD statistic: squared correlation of unphased genotype/dosage vectors (PLINK --r2-unphased)
 LD r2 threshold: 0.2 (inclusive)
@@ -23,18 +24,18 @@ Reference LD-unevaluable SNPs: 7
 LD-unevaluable reference IDs: rs142375394, rs1800414, rs192999400, rs527897586, rs634013, rs7224339, rs79314063
 Founder allele counts identify monomorphic/no-call variants as unevaluable_reference;
 these remain unresolved and do not enter greedy selection.
-Retained SNPs: 146
-Clumped SNPs: 86
+Retained SNPs: 145
+Clumped SNPs: 87
 Audited within-window same-domain LD pairs: 1599
 Missing/ambiguous/unevaluable-reference SNPs remain unresolved for Step 09; no final panel is produced.
 Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, SNP_PRIORITY_SCORE desc,
 GWAS_P_VALUE asc, SNP asc; absent optional keys skipped, missing values last.
 Provenance: results/intermediate/step08_ld (candidate IDs, PLINK log/LD/frequency reports, command manifest)
-Step 07 SHA256: 07d53160973bc72ca5b7f5385712b3a81301cca39fa43d062f481bea0d02e302
+Step 07 SHA256: 080c2683a68206996b358f07ff453e325dd9c34a80c1efc265da9be406c508e7
 
 PRIMARY_DOMAIN	input	matched	missing	ambiguous	unevaluable	retained	clumped
 extracellular_matrix	4	4	0	0	1	3	0
-genomic_stability	101	92	5	4	3	53	36
+genomic_stability	101	92	5	4	3	52	37
 inflammation	28	28	0	0	1	16	11
 mitochondrial_function	15	14	0	1	0	10	4
 oxidative_stress	39	32	7	0	1	20	11
