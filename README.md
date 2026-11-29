@@ -190,7 +190,7 @@ Step 9 also writes `results/09_final_candidate_panel_audit.tsv` and
 per-domain counts and the input SHA256. Defaults are configured in `pipeline/config.py`;
 the standalone CLI supports `--input`, `--manifest`, `--output`, `--audit` and
 `--report` overrides.
-The current snapshot yields 146 included SNPs, 86 LD exclusions and 37 unresolved
+The current snapshot yields 145 included SNPs, 87 LD exclusions and 37 unresolved
 SNPs, with all 269 SNPs preserved in the audit.
 
 On successful completion, it also writes
@@ -233,7 +233,7 @@ The completed run preserves all 269 Step 7 SNPs. Of these, 239 have unique
 reference matches, 18 are absent, 12 have ambiguous duplicate reference IDs and
 7 matched variants are unevaluable among the reference founders. Ambiguous and
 unevaluable variants remain explicitly unresolved and do not enter LD selection.
-The run retained 146 SNPs and marked 86 as within-domain LD-redundant. See the
+The run retained 145 SNPs and marked 87 as within-domain LD-redundant. See the
 [Step 8 report](results/08_domain_ld_clumped_snps_report.txt) and
 [validation details](docs/ld_clumping.md#current-real-data-validation).
 
