@@ -34,7 +34,7 @@ def test_apply_curated_override_only_kicks_in_as_a_fallback():
     assert (score, reason, pathways) == (1, config.PATHWAY_REASON_INDIRECT, [])
 
 
-def _fake_uniprot_mapping(genes):
+def _fake_uniprot_mapping(genes, use_cache=True, statuses=None):
     mapping = {
         "GSTP1": "UNIPROT_GSTP1",
         "GSTM2": "UNIPROT_GSTM2",

@@ -21,13 +21,17 @@ Output: one row per unique SNP that passed the filter, written to
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+import os
 import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pandas as pd
 
 from pipeline import config
-from pipeline.utils import ensure_parent_dir, extract_rsids, get_logger
+from pipeline.utils import ensure_parent_dir, extract_rsids, file_identity, get_logger, sha256_file
 
 logger = get_logger(__name__)
 
@@ -57,6 +61,8 @@ OUTPUT_COLUMNS = [
     "PUBMEDID",
     "STUDY",
     "MATCH_REASON",
+    "GWAS_P_VALUE_RAW",
+    "GWAS_ASSOCIATION_ID",
 ]
 
 
@@ -70,48 +76,128 @@ def _compile_keyword_pattern(keywords: list[str]) -> re.Pattern:
     return re.compile("|".join(escaped), re.IGNORECASE)
 
 
-def _parse_pvalue(value: str) -> float:
-    """Parse a GWAS Catalog P-VALUE string to float, treating missing/invalid
-    values as +inf so that rows with an unparseable p-value are never
-    preferred over one with an actual reported p-value.
-    """
+def _parse_pvalue(value: str) -> Decimal:
+    """Rank invalid or missing p-values after all valid p-values."""
     try:
-        return float(value)
-    except (TypeError, ValueError):
-        return float("inf")
+        number = Decimal(str(value))
+    except InvalidOperation:
+        return Decimal("Infinity")
+    return number if number.is_finite() and 0 <= number <= 1 else Decimal("Infinity")
+
+
+def _domain_key(name: str) -> tuple[int, str]:
+    priority = config.DOMAIN_PRIORITY
+    return (priority.index(name) if name in priority else len(priority), name)
+
+
+def _join_tags(tags) -> str:
+    return "; ".join(sorted(set(tags), key=_domain_key))
 
 
 def deduplicate_by_min_pvalue(matched_snps: pd.DataFrame) -> pd.DataFrame:
-    """Resolve duplicate SNPs by keeping the association with the lowest p-value.
-
-    The same rsID can be retained from more than one GWAS Catalog entry (e.g.
-    reported in multiple studies). To give every downstream step exactly one
-    row per unique SNP, only the association with the lowest ``GWAS_P_VALUE``
-    is kept for each SNP.
-    """
+    """Choose a reproducible association and collect all matching domains per SNP."""
     if matched_snps.empty:
         return matched_snps
+    source_columns = {"DOMAIN_TAGS", "PRIMARY_DOMAIN", "GWAS_ASSOCIATION_ID", "SOURCE_RECORD_NUMBER"}
+    preferred = ["DISEASE_TRAIT", "PUBMEDID", "STUDY", "STRONGEST_SNP_RISK_ALLELE"]
+    semantic_columns = [column for column in preferred if column in matched_snps]
+    semantic_columns += sorted(set(matched_snps.columns) - source_columns - set(preferred))
+    working = matched_snps.assign(
+        _pvalue=matched_snps["GWAS_P_VALUE"].map(_parse_pvalue),
+        _semantic=list(
+            matched_snps[semantic_columns].fillna("").astype(str).itertuples(index=False, name=None)
+        ),
+    )
+    working["_domain"] = working.get("PRIMARY_DOMAIN", pd.Series("", index=working.index)).map(_domain_key)
+    working = working.sort_values(["SNP", "_pvalue", "_semantic", "_domain"])
+    selected = working.drop_duplicates("SNP").loc[:, matched_snps.columns].copy()
+    if "DOMAIN_TAGS" in working:
+        selected["DOMAIN_TAGS"] = selected["SNP"].map({
+            snp: _join_tags(tag.strip() for value in group["DOMAIN_TAGS"].fillna("")
+                            for tag in value.split(";") if tag.strip())
+            for snp, group in working.groupby("SNP", sort=False)
+        })
+    return selected.reset_index(drop=True)
 
-    working = matched_snps.copy()
-    # Preserve every domain that selected a SNP while taking association
-    # details (and PRIMARY_DOMAIN) from its strongest GWAS association.
-    domain_tags: dict[str, str] = {}
-    if "DOMAIN_TAGS" in working.columns:
-        for snp, group in working.groupby("SNP", sort=False):
-            tags = []
-            for value in group["DOMAIN_TAGS"].fillna(""):
-                for tag in str(value).split(";"):
-                    tag = tag.strip()
-                    if tag and tag not in tags:
-                        tags.append(tag)
-            domain_tags[snp] = "; ".join(tags)
-    working["_pvalue_sort_key"] = working["GWAS_P_VALUE"].map(_parse_pvalue)
-    working = working.sort_values("_pvalue_sort_key", ascending=True)
-    deduplicated = working.drop_duplicates(subset="SNP", keep="first")
-    deduplicated = deduplicated.drop(columns="_pvalue_sort_key")
-    if domain_tags:
-        deduplicated["DOMAIN_TAGS"] = deduplicated["SNP"].map(domain_tags)
-    return deduplicated.sort_index().reset_index(drop=True)
+
+def _scan_catalog(
+    path: Path, domains: dict[str, tuple[list[str], list[str]]], chunksize: int,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    patterns = {}
+    for name, (genes, keywords) in domains.items():
+        if not genes or not keywords:
+            raise ValueError("genes and keywords must both contain at least one value")
+        patterns[name] = (_compile_gene_pattern(genes), _compile_keyword_pattern(keywords))
+
+    candidates, associations = [], []
+    with path.open("rb") as handle:
+        identity = file_identity(os.fstat(handle.fileno()))
+        source_hash = sha256_file(handle)
+        handle.seek(0)
+        header = pd.read_csv(handle, sep="\t", nrows=0).columns.tolist()
+        missing = set(USE_COLUMNS) - set(header)
+        if missing:
+            raise ValueError(f"Missing GWAS Catalog columns: {', '.join(sorted(missing))}")
+        handle.seek(0)
+        scanned = 0
+        with pd.read_csv(handle, sep="\t", dtype=str, keep_default_na=False, chunksize=chunksize) as reader:
+            for chunk in reader:
+                matched_domains: dict[int, list[str]] = {}
+                for name, (gene_pattern, keyword_pattern) in patterns.items():
+                    gene_hit = chunk["MAPPED_GENE"].str.contains(gene_pattern) | chunk[
+                        "REPORTED GENE(S)"
+                    ].str.contains(gene_pattern)
+                    trait_hit = chunk["DISEASE/TRAIT"].str.contains(keyword_pattern)
+                    for index in chunk.index[gene_hit & trait_hit]:
+                        matched_domains.setdefault(index, []).append(name)
+                records = chunk.loc[list(matched_domains)].to_dict("records")
+                for index, record in zip(matched_domains, records):
+                    domains_for_record = sorted(matched_domains[index], key=_domain_key)
+                    rsids = extract_rsids(record["SNPS"])
+                    content = json.dumps(record, sort_keys=True, ensure_ascii=False)
+                    record_number = index + 1
+                    identity_text = f"{source_hash}:{record_number}:{content}"
+                    association_id = hashlib.sha256(identity_text.encode()).hexdigest()
+                    associations.append({
+                        "GWAS_ASSOCIATION_ID": association_id,
+                        "SOURCE_SHA256": source_hash,
+                        "SOURCE_RECORD_NUMBER": record_number,
+                        "MATCHED_DOMAIN_TAGS": _join_tags(domains_for_record),
+                        "MATCHED_RSIDS": "; ".join(rsids),
+                        **record,
+                    })
+                    raw_pvalue = record["P-VALUE"]
+                    pvalue = raw_pvalue if _parse_pvalue(raw_pvalue).is_finite() else ""
+                    for rsid in rsids:
+                        candidates.append({
+                            "SNP": rsid,
+                            "GENE(S)": record["MAPPED_GENE"] or record["REPORTED GENE(S)"],
+                            "DOMAIN_TAGS": _join_tags(domains_for_record),
+                            "PRIMARY_DOMAIN": domains_for_record[0],
+                            "DISEASE_TRAIT": record["DISEASE/TRAIT"],
+                            "GWAS_P_VALUE": pvalue,
+                            "CHR_ID": record["CHR_ID"],
+                            "CHR_POS": record["CHR_POS"],
+                            "STRONGEST_SNP_RISK_ALLELE": record["STRONGEST SNP-RISK ALLELE"],
+                            "PUBMEDID": record["PUBMEDID"],
+                            "STUDY": record["STUDY"],
+                            "MATCH_REASON": "gene match, keyword match",
+                            "GWAS_P_VALUE_RAW": raw_pvalue,
+                            "GWAS_ASSOCIATION_ID": association_id,
+                            "_association_content": content,
+                        })
+                scanned += len(chunk)
+        if file_identity(os.fstat(handle.fileno())) != identity:
+            raise RuntimeError(f"GWAS Catalog changed while being read: {path}")
+
+    ledger_columns = ["GWAS_ASSOCIATION_ID", "SOURCE_SHA256", "SOURCE_RECORD_NUMBER",
+                      "MATCHED_DOMAIN_TAGS", "MATCHED_RSIDS", *header]
+    ledger = pd.DataFrame(associations, columns=ledger_columns).sort_values("SOURCE_RECORD_NUMBER")
+    matched = pd.DataFrame(candidates, columns=[*OUTPUT_COLUMNS, "_association_content"])
+    selected = deduplicate_by_min_pvalue(matched).loc[:, OUTPUT_COLUMNS]
+    logger.info("Scanned %d GWAS records, matched %d associations and retained %d SNPs",
+                scanned, len(ledger), len(selected))
+    return selected, ledger
 
 
 def filter_gwas_catalog(
@@ -121,124 +207,40 @@ def filter_gwas_catalog(
     keywords: list[str] | None = None,
     chunksize: int = 200_000,
 ) -> pd.DataFrame:
-    """Filter the GWAS Catalog and return one row per matched (study, rsID).
-
-    A row is retained only if it matches a seed gene (in ``MAPPED_GENE`` or
-    ``REPORTED GENE(S)``) *and* a keyword (in ``DISEASE/TRAIT``).
-    """
+    """Apply one domain's gene and trait filters and return one row per SNP."""
     if genes is None or keywords is None:
-        try:
-            domain = config.BIOLOGICAL_DOMAINS[domain_name]
-        except KeyError as exc:
-            available = ", ".join(config.BIOLOGICAL_DOMAINS)
-            raise ValueError(f"Unknown domain {domain_name!r}; available domains: {available}") from exc
+        if domain_name not in config.BIOLOGICAL_DOMAINS:
+            raise ValueError(f"Unknown domain {domain_name!r}")
+        domain = config.BIOLOGICAL_DOMAINS[domain_name]
         genes = genes if genes is not None else domain["genes"]
         keywords = keywords if keywords is not None else domain["keywords"]
-    if not genes or not keywords:
-        raise ValueError("genes and keywords must both contain at least one value")
-
-    gene_pattern = _compile_gene_pattern(genes)
-    keyword_pattern = _compile_keyword_pattern(keywords)
-
-    matched_rows: list[dict] = []
-    total_rows = 0
-
-    reader = pd.read_csv(
-        gwas_catalog_file,
-        sep="\t",
-        usecols=lambda c: c in USE_COLUMNS,
-        dtype=str,
-        chunksize=chunksize,
-        low_memory=False,
-        on_bad_lines="skip",
-    )
-
-    for chunk in reader:
-        total_rows += len(chunk)
-        for col in USE_COLUMNS:
-            if col not in chunk.columns:
-                chunk[col] = ""
-        chunk = chunk.fillna("")
-
-        gene_hit = chunk["MAPPED_GENE"].str.contains(gene_pattern, regex=True) | chunk[
-            "REPORTED GENE(S)"
-        ].str.contains(gene_pattern, regex=True)
-        keyword_hit = chunk["DISEASE/TRAIT"].str.contains(keyword_pattern, regex=True)
-        mask = gene_hit & keyword_hit
-        if not mask.any():
-            continue
-
-        filtered = chunk[mask].copy()
-
-        for record in filtered.to_dict("records"):
-            gene_field = record["MAPPED_GENE"] or record["REPORTED GENE(S)"]
-            rsids = extract_rsids(record["SNPS"])
-            if not rsids:
-                continue
-
-            reasons = "gene match, keyword match"
-
-            for rsid in rsids:
-                matched_rows.append(
-                    {
-                        "SNP": rsid,
-                        "GENE(S)": gene_field,
-                        "DOMAIN_TAGS": domain_name,
-                        "PRIMARY_DOMAIN": domain_name,
-                        "DISEASE_TRAIT": record["DISEASE/TRAIT"],
-                        "GWAS_P_VALUE": record["P-VALUE"],
-                        "CHR_ID": record["CHR_ID"],
-                        "CHR_POS": record["CHR_POS"],
-                        "STRONGEST_SNP_RISK_ALLELE": record["STRONGEST SNP-RISK ALLELE"],
-                        "PUBMEDID": record["PUBMEDID"],
-                        "STUDY": record["STUDY"],
-                        "MATCH_REASON": reasons,
-                    }
-                )
-
-        logger.info("Scanned %d rows so far, %d matches retained", total_rows, len(matched_rows))
-
-    result = pd.DataFrame(matched_rows, columns=OUTPUT_COLUMNS)
-    logger.info(
-        "Finished scanning %d GWAS Catalog rows, retained %d SNP associations",
-        total_rows,
-        len(result),
-    )
-
-    deduplicated = deduplicate_by_min_pvalue(result)
-    n_duplicates_dropped = len(result) - len(deduplicated)
-    if n_duplicates_dropped:
-        logger.info(
-            "Resolved %d duplicate SNP association(s) by keeping the lowest p-value; "
-            "%d unique SNPs remain",
-            n_duplicates_dropped,
-            len(deduplicated),
-        )
-    return deduplicated
+    selected, _ = _scan_catalog(Path(gwas_catalog_file), {domain_name: (genes, keywords)}, chunksize)
+    return selected
 
 
 def filter_gwas_domains(
     gwas_catalog_file: Path = config.GWAS_CATALOG_FILE,
     domain_names: list[str] | tuple[str, ...] | None = None,
     chunksize: int = 200_000,
+    ledger_path: Path | None = None,
 ) -> pd.DataFrame:
-    """Filter selected domains, merge their hits, and return one row per SNP.
-
-    ``DOMAIN_TAGS`` contains all matching domains. ``PRIMARY_DOMAIN`` is the
-    domain attached to the lowest-p-value association retained for the SNP.
-    """
-    names = list(domain_names) if domain_names is not None else list(config.DEFAULT_DOMAIN_NAMES)
-    if not names:
+    """Filter domains in one scan and optionally retain their pre-deduplication associations."""
+    names = config.DEFAULT_DOMAIN_NAMES if domain_names is None else domain_names
+    domains = {}
+    for name in sorted(set(names), key=_domain_key):
+        if name not in config.BIOLOGICAL_DOMAINS:
+            raise ValueError(f"Unknown domain {name!r}")
+        domain = config.BIOLOGICAL_DOMAINS[name]
+        domains[name] = (domain["genes"], domain["keywords"])
+    if not domains and ledger_path is None:
         return pd.DataFrame(columns=OUTPUT_COLUMNS)
-    frames = [
-        filter_gwas_catalog(
-            gwas_catalog_file=gwas_catalog_file,
-            domain_name=name,
-            chunksize=chunksize,
-        )
-        for name in names
-    ]
-    return deduplicate_by_min_pvalue(pd.concat(frames, ignore_index=True))
+    if ledger_path is not None and ledger_path.resolve() == Path(gwas_catalog_file).resolve():
+        raise ValueError("GWAS Catalog and association ledger paths must be distinct")
+    selected, ledger = _scan_catalog(Path(gwas_catalog_file), domains, chunksize)
+    if ledger_path is not None:
+        ensure_parent_dir(ledger_path)
+        ledger.to_csv(ledger_path, sep="\t", index=False)
+    return selected
 
 
 def main() -> None:
@@ -262,10 +264,13 @@ def main() -> None:
         default=config.STEP1_OUTPUT,
         help="Path to the output TSV file",
     )
+    parser.add_argument("--ledger", type=Path, default=config.STEP1_ASSOCIATIONS)
     args = parser.parse_args()
+    if len({path.resolve() for path in (args.gwas_catalog_file, args.output, args.ledger)}) != 3:
+        parser.error("GWAS Catalog, SNP table and association ledger paths must be distinct")
 
     result = filter_gwas_domains(
-        gwas_catalog_file=args.gwas_catalog_file, domain_names=args.domains
+        gwas_catalog_file=args.gwas_catalog_file, domain_names=args.domains, ledger_path=args.ledger
     )
     ensure_parent_dir(args.output)
     result.to_csv(args.output, sep="\t", index=False)

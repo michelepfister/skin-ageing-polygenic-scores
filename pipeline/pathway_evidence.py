@@ -36,11 +36,12 @@ import pandas as pd
 
 from pipeline import config
 from pipeline.uniprot_mapping import map_genes_to_uniprot
-from pipeline.utils import ensure_parent_dir, get_logger, split_genes
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table, split_genes
 
 logger = get_logger(__name__)
 
-OUTPUT_COLUMNS = ["GENE", "UNIPROT_ID", "RELEVANT_REACTOME_PATHWAYS", "PATHWAY_SCORE", "PATHWAY_REASON"]
+OUTPUT_COLUMNS = ["GENE", "UNIPROT_ID", "RELEVANT_REACTOME_PATHWAYS", "PATHWAY_SCORE", "PATHWAY_REASON",
+                  "UNIPROT_LOOKUP_STATUS"]
 
 
 def collect_genes_of_interest(filtered_snps: pd.DataFrame) -> list[str]:
@@ -120,11 +121,13 @@ def load_reactome_pathways_for_uniprot_ids(
 def score_pathway_evidence(
     filtered_snps: pd.DataFrame,
     reactome_file: Path = config.REACTOME_FILE,
+    use_cache: bool = True,
 ) -> pd.DataFrame:
     genes = collect_genes_of_interest(filtered_snps)
     logger.info("Scoring Reactome pathway evidence for %d genes", len(genes))
 
-    gene_to_uniprot = map_genes_to_uniprot(genes)
+    statuses: dict[str, str] = {}
+    gene_to_uniprot = map_genes_to_uniprot(genes, use_cache=use_cache, statuses=statuses)
     mapped_uniprot_ids = {uid for uid in gene_to_uniprot.values() if uid}
     pathways_by_uniprot = load_reactome_pathways_for_uniprot_ids(
         mapped_uniprot_ids, reactome_file=reactome_file
@@ -147,6 +150,7 @@ def score_pathway_evidence(
                 "RELEVANT_REACTOME_PATHWAYS": "; ".join(relevant_pathways),
                 "PATHWAY_SCORE": score,
                 "PATHWAY_REASON": reason,
+                "UNIPROT_LOOKUP_STATUS": statuses.get(gene, "unknown"),
             }
         )
 
@@ -160,10 +164,13 @@ def main() -> None:
     parser.add_argument("--filtered-snps", type=Path, default=config.STEP1_OUTPUT)
     parser.add_argument("--reactome-file", type=Path, default=config.REACTOME_FILE)
     parser.add_argument("--output", type=Path, default=config.STEP5_OUTPUT)
+    parser.add_argument("--no-cache", action="store_true", help="Disable the UniProt mapping cache")
     args = parser.parse_args()
 
-    filtered_snps = pd.read_csv(args.filtered_snps, sep="\t", dtype=str)
-    result = score_pathway_evidence(filtered_snps, reactome_file=args.reactome_file)
+    filtered_snps = read_snp_table(args.filtered_snps)
+    result = score_pathway_evidence(
+        filtered_snps, reactome_file=args.reactome_file, use_cache=not args.no_cache,
+    )
 
     ensure_parent_dir(args.output)
     result.to_csv(args.output, sep="\t", index=False)

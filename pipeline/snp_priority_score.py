@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.utils import ensure_parent_dir, get_logger, split_genes
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table, split_genes
 
 logger = get_logger(__name__)
 
@@ -67,7 +67,7 @@ def validate_snps(frame: pd.DataFrame) -> None:
 
 def _evidence_score(value) -> float:
     # Missing support contributes zero, without changing the original evidence.
-    if pd.isna(value):
+    if pd.isna(value) or value == "":
         return 0.0
     score = float(value)
     if not math.isfinite(score) or not 0 <= score <= 3:
@@ -170,7 +170,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP6_OUTPUT)
     args = parser.parse_args()
 
-    eqtl_pqtl_evidence = pd.read_csv(args.eqtl_pqtl_evidence, sep="\t", dtype={"SNP": str, "GENE(S)": str})
+    eqtl_pqtl_evidence = read_snp_table(args.eqtl_pqtl_evidence)
     skin_expression = pd.read_csv(args.skin_expression, sep="\t")
     literature_evidence = pd.read_csv(args.literature_evidence, sep="\t")
     pathway_evidence = pd.read_csv(args.pathway_evidence, sep="\t")

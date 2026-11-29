@@ -6,11 +6,11 @@ for transparent, deterministic comparisons inside a biological mechanism.
 
 The ranking rules are intentionally simple and explicit:
 
-* domain members are ranked by FINAL_SCORE descending;
+* domain members are ranked by SNP_PRIORITY_SCORE descending;
 * tied scores share the same DOMAIN_RANK (competition ranking);
 * the final tie-breaker is SNP ID ascending for deterministic ordering;
-* missing FINAL_SCORE values are treated as last and assigned a percentile of
-  0.0 so they do not inflate the domain percentile distribution;
+* missing SNP_PRIORITY_SCORE values are treated as last and assigned a percentile of
+  0.0 in multi-SNP domains. A singleton has rank 1 and percentile 1.0;
 * DOMAIN_PERCENTILE is scaled to the interval [0.0, 1.0], with the best-scoring
   SNP(s) in a domain receiving 1.0.
 
@@ -28,8 +28,8 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.final_score import OUTPUT_COLUMNS
-from pipeline.utils import ensure_parent_dir, get_logger
+from pipeline.snp_priority_score import validate_snps
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table
 
 logger = get_logger(__name__)
 
@@ -40,63 +40,43 @@ DOMAIN_RANKING_COLUMNS = [
 ]
 
 
-def _score_percentile(domain_rank: int, domain_size: int) -> float:
-    if domain_size <= 1:
-        return 1.0
-    return 1.0 - ((domain_rank - 1) / (domain_size - 1))
-
-
 def rank_snps_within_domain(
     final_scores: pd.DataFrame,
     domain_col: str = "PRIMARY_DOMAIN",
-    score_col: str = "FINAL_SCORE",
+    score_col: str = "SNP_PRIORITY_SCORE",
     tie_breaker_col: str = "SNP",
 ) -> pd.DataFrame:
     """Return a copy of the final-score table with per-domain ranking metrics."""
-    if final_scores.empty:
-        result = final_scores.copy()
-        for column in DOMAIN_RANKING_COLUMNS:
-            result[column] = pd.Series(dtype="float64" if "PERCENTILE" in column else "int64")
-        return result
+    if not final_scores.columns.is_unique:
+        raise ValueError("Ranking input column names must be unique")
+    validate_snps(final_scores)
+    for column in (domain_col, tie_breaker_col):
+        values = final_scores[column]
+        if values.isna().any() or values.astype(str).str.strip().eq("").any():
+            raise ValueError(f"{column} must contain nonempty identifiers")
 
-    result = final_scores.copy().reset_index(drop=True)
-    result["__row_order__"] = range(len(result))
-    ranked_frames: list[pd.DataFrame] = []
+    numeric = pd.to_numeric(final_scores[score_col].replace("", None), errors="raise")
+    if numeric.isin([float("inf"), -float("inf")]).any():
+        raise ValueError(f"{score_col} must be finite or missing")
 
-    for _, group in result.groupby(domain_col, dropna=False, sort=False):
-        ordered = group.sort_values(
-            [score_col, tie_breaker_col],
-            ascending=[False, True],
-            na_position="last",
-            kind="mergesort",
-        ).copy()
-        domain_size = len(ordered)
-        ranks: list[int] = []
-        percentiles: list[float] = []
-        prev_score = None
-        current_rank = 0
+    keys = pd.DataFrame({
+        "domain": final_scores[domain_col].astype(str).to_numpy(),
+        "score": numeric.to_numpy(),
+        "tie": final_scores[tie_breaker_col].astype(str).to_numpy(),
+        "snp": final_scores["SNP"].astype(str).to_numpy(),
+    })
+    keys = keys.sort_values(["domain", "score", "tie", "snp"], ascending=[True, False, True, True])
+    groups = keys.groupby("domain", sort=False)["score"]
+    rank = groups.rank(method="min", na_option="bottom", ascending=False).astype(int)
+    size = groups.transform("size")
+    percentile = 1 - (rank - 1) / (size - 1).clip(lower=1)
+    percentile = percentile.mask(keys["score"].isna() & size.gt(1), 0.0)
 
-        for score in ordered[score_col].tolist():
-            if pd.isna(score):
-                ranks.append(domain_size)
-                percentiles.append(0.0)
-                continue
-
-            if prev_score is None or score != prev_score:
-                current_rank = len(ranks) + 1
-                prev_score = score
-
-            ranks.append(current_rank)
-            percentiles.append(_score_percentile(current_rank, domain_size))
-
-        ordered["DOMAIN_RANK"] = ranks
-        ordered["DOMAIN_PERCENTILE"] = percentiles
-        ordered["DOMAIN_SIZE"] = domain_size
-        ranked_frames.append(ordered)
-
-    ranked = pd.concat(ranked_frames, ignore_index=True)
-    ranked = ranked.sort_values("__row_order__", kind="mergesort").reset_index(drop=True)
-    return ranked.drop(columns="__row_order__").reindex(columns=OUTPUT_COLUMNS + DOMAIN_RANKING_COLUMNS)
+    result = final_scores.iloc[keys.index].copy()
+    result["DOMAIN_RANK"] = rank.to_numpy()
+    result["DOMAIN_PERCENTILE"] = percentile.to_numpy()
+    result["DOMAIN_SIZE"] = size.to_numpy()
+    return result.reset_index(drop=True)
 
 
 def main() -> None:
@@ -105,7 +85,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP7_OUTPUT)
     args = parser.parse_args()
 
-    final_scores = pd.read_csv(args.input, sep="\t", dtype={"SNP": str})
+    final_scores = read_snp_table(args.input)
     result = rank_snps_within_domain(final_scores)
 
     ensure_parent_dir(args.output)

@@ -17,16 +17,14 @@ import bz2
 import csv
 import gzip
 import hashlib
-import json
 import math
 import os
-from pathlib import Path
 import re
 import runpy
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-
+from pathlib import Path
 
 RS = re.compile(r"\brs\d+\b", re.I)
 DNA = re.compile(r"[ACGT]+", re.I)
@@ -200,7 +198,9 @@ def scan_parquet(source, panel):
     parquet = pq.ParquetFile(source.path)
     source.columns = parquet.schema_arrow.names
     source.mapping = fields(source.columns)
-    wanted = sorted({c for cols in source.mapping.values() for c in cols} | {c for c in source.columns if c == "gene_id"})
+    wanted = sorted(
+        {c for cols in source.mapping.values() for c in cols} | {c for c in source.columns if c == "gene_id"}
+    )
     if not wanted:
         source.status = "schema only; no relevant fields"
         return
@@ -227,7 +227,23 @@ def inspect(path, panel, molecular_limit, role=None):
             source.status = "UNSUPPORTED; fields/coverage UNKNOWN"
         elif path.suffix in {".json", ".log", ".md"} or path.name.endswith("_report.txt"):
             source.status = "metadata/provenance; not association or sample dosage table"
-        elif path.suffix in {".txt", ".tsv", ".csv", ".gz", ".bz2", ".vcf", ".pvar", ".psam", ".bim", ".fam", ".vcor", ".acount", ".afreq", ".keep", ".snplist"}:
+        elif path.suffix in {
+            ".txt",
+            ".tsv",
+            ".csv",
+            ".gz",
+            ".bz2",
+            ".vcf",
+            ".pvar",
+            ".psam",
+            ".bim",
+            ".fam",
+            ".vcor",
+            ".acount",
+            ".afreq",
+            ".keep",
+            ".snplist",
+        }:
             if path.suffix in {".bim", ".fam"}:
                 source.status = "headerless PLINK metadata present; binary calls require reader"
             else:
@@ -321,18 +337,27 @@ def configure():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--panel", type=Path)
     parser.add_argument("--trait", help="Exact GWAS phenotype to assess; does not merge studies/scales")
     parser.add_argument("--show-associations", action="store_true", help="Print every matched association")
     limits = parser.add_mutually_exclusive_group()
     limits.add_argument("--full-molecular", action="store_true", help="Stream complete large molecular files")
-    limits.add_argument("--molecular-row-limit", type=int, default=0, help="Large molecular rows to scan (default: header only)")
+    limits.add_argument(
+        "--molecular-row-limit",
+        type=int,
+        default=0,
+        help="Large molecular rows to scan (default: header only)",
+    )
     args = parser.parse_args()
     if args.molecular_row_limit < 0:
         parser.error("--molecular-row-limit must be nonnegative")
     repo, cfg = configure()
-    panel_path = (args.panel or cfg.get("STEP9_OUTPUT", Path(cfg["RESULTS_DIR"]) / "09_final_candidate_panel.tsv")).resolve()
+    panel_path = (
+        args.panel or cfg.get("STEP9_OUTPUT", Path(cfg["RESULTS_DIR"]) / "09_final_candidate_panel.tsv")
+    ).resolve()
     print("PRS INPUT AUDIT — read-only; no score computation, downloads, or output files")
     print(f"Repository: {repo}\nReference candidate panel: {panel_path}")
     print(f"Phenotype restriction: {args.trait or 'none; no target PRS phenotype specified'}")
@@ -343,7 +368,10 @@ def main():
     if not any(k.startswith("GWAS_PIPELINE_") or k == "PLINK2" for k in os.environ):
         print("  none")
     if not panel_path.is_file():
-        print("\nF. Final recommendation\nNOT READY: final candidate panel missing; coverage cannot be assessed.")
+        print(
+            "\nF. Final recommendation\nNOT READY: final candidate panel missing; coverage cannot be "
+            "assessed."
+        )
         return 1
     panel_source = inspect(panel_path, set(), 0)
     if not panel_source.mapping.get("rsID"):
@@ -379,9 +407,14 @@ def main():
                     paths.add(p.resolve())
         elif not root.exists():
             print(f"Missing configured directory: {root}")
-    paths.update(v.resolve() for k, v in cfg.items() if isinstance(v, Path) and k.endswith("_FILE")
-                 and not k.endswith("CACHE_FILE"))
-    prefix = Path(cfg.get("LD_REFERENCE_PREFIX", repo / "European GRCh38 reference panel/output/1000G_EUR_hg38"))
+    paths.update(
+        v.resolve()
+        for k, v in cfg.items()
+        if isinstance(v, Path) and k.endswith("_FILE") and not k.endswith("CACHE_FILE")
+    )
+    prefix = Path(
+        cfg.get("LD_REFERENCE_PREFIX", repo / "European GRCh38 reference panel/output/1000G_EUR_hg38")
+    )
     paths.update(Path(str(prefix) + ext).resolve() for ext in (".pgen", ".pvar", ".psam"))
     sources = []
     limit = None if args.full_molecular else args.molecular_row_limit
@@ -421,7 +454,9 @@ def main():
     candidate_pairs = {s for s, aa in gwas.items() if any(a["candidate_ea"] and a["numeric"]
                        and a["trait"] and a["study"] and not a["multi"] for a in aa)}
     explicit_ea = {s for s, aa in gwas.items() if any(a["ea"] for a in aa)}
-    beta_candidates = {s for s, aa in gwas.items() if any(a["numeric"] and a["scale"].startswith("BETA") for a in aa)}
+    beta_candidates = {
+        s for s, aa in gwas.items() if any(a["numeric"] and a["scale"].startswith("BETA") for a in aa)
+    }
     phenotype = {s for s, aa in gwas.items() if any(a["trait"] and a["study"] for a in aa)}
     reference_covered = {s for s, rows in reference.items() if len(rows) == 1}
     pgen = next((s for s in sources if s.path == Path(str(prefix) + ".pgen").resolve()), None)
@@ -429,43 +464,108 @@ def main():
     stored_genotypes = reference_covered if pgen and pgen.path.is_file() and psam and psam.scanned else set()
 
     print("\nA. Available data sources")
-    table(["Dataset/location", "Detected attributes -> exact columns", "Panel ID hits", "Inspection/interpretation"],
-          [(s.path, "; ".join(k + "=" + ",".join(v) for k, v in s.mapping.items()) or "none detected/unknown",
-            len(s.hits) if s.scanned else "unknown/not scanned", s.status + f"; rows read={s.scanned}") for s in sources])
-    print("REF/ALT, A1/A2 and risk alleles do not establish GWAS EA/OA. ImpMAF and ALT frequencies are not EAF.")
+    table(
+        [
+            "Dataset/location",
+            "Detected attributes -> exact columns",
+            "Panel ID hits",
+            "Inspection/interpretation",
+        ],
+        [
+            (
+                s.path,
+                "; ".join(k + "=" + ",".join(v) for k, v in s.mapping.items()) or "none detected/unknown",
+                len(s.hits) if s.scanned else "unknown/not scanned",
+                s.status + f"; rows read={s.scanned}",
+            )
+            for s in sources
+        ],
+    )
+    print(
+        "REF/ALT, A1/A2 and risk alleles do not establish GWAS EA/OA. ImpMAF and ALT frequencies are not EAF."
+    )
     print("GTEx beta_shape1/beta_shape2 fit a distribution; pval_beta is a P-value. Neither is a PRS BETA.")
-    print("GTEx slope/af and variant_id/ref/alt are molecular effect/variant metadata; ALT orientation needs verification.")
+    print(
+        "GTEx slope/af and variant_id/ref/alt are molecular effect/variant metadata; ALT orientation "
+        "needs verification."
+    )
     print("deCODE Beta/effectAllele/otherAllele describe protein abundance, not a skin-aging phenotype.")
-    print("\nMatched-record validity (unique panel SNPs; molecular effects assessed only as molecular effects):")
+    print(
+        "\nMatched-record validity (unique panel SNPs; molecular effects assessed only as molecular effects):"
+    )
     validity_rows = []
     for source in sources:
-        if not (source.mapping.get("effect") or source.mapping.get("risk allele") or source.mapping.get("dosage")):
+        if not (
+            source.mapping.get("effect") or source.mapping.get("risk allele") or source.mapping.get("dosage")
+        ):
             continue
         aa = [association(source, snp, row) for snp, rows in source.hits.items() for row in rows]
         known = source.status.startswith("complete scan") or source.status.startswith("complete projected")
         suffix = "" if known else " confirmed; remainder unknown"
-        validity_rows.append([source.path, str(len({a['snp'] for a in aa if a['ea']})) + suffix,
-                              str(len({a['snp'] for a in aa if a['candidate_ea']})) + suffix,
-                              str(len({a['snp'] for a in aa if a['numeric']})) + suffix,
-                              "molecular phenotype; not skin-aging weights" if source.kind.startswith("molecular") else source.kind])
+        validity_rows.append(
+            [
+                source.path,
+                str(len({a["snp"] for a in aa if a["ea"]})) + suffix,
+                str(len({a["snp"] for a in aa if a["candidate_ea"]})) + suffix,
+                str(len({a["snp"] for a in aa if a["numeric"]})) + suffix,
+                "molecular phenotype; not skin-aging weights"
+                if source.kind.startswith("molecular")
+                else source.kind,
+            ]
+        )
     table(["Source", "Explicit DNA EA", "DNA EA/risk candidates", "Finite effects", "Scope"], validity_rows)
 
     print("\nB. Essential attribute availability")
     def locations(key):
-        return "; ".join(str(s.path) + ": " + ",".join(s.mapping[key]) for s in sources if key in s.mapping) or "none detected"
-    table(["Attribute", "Available?", "Source file and column", "Notes"], [
-        ["rsID", "Yes", str(panel_path) + ": " + ",".join(panel_source.mapping["rsID"]), "Stable ID; allele/build identity still needs checks"],
-        ["Effect allele", "Partial", locations("EA") + "; candidates: " + locations("risk allele"), "Molecular EA available; Catalog risk allele is unverified for signed GWAS weight"],
-        ["BETA", "Partial", locations("effect"), "Catalog OR or BETA is mixed/untyped; molecular effects unsuitable as skin-aging weights"],
-        ["Individual dosage", "Partial" if stored_genotypes or genotypes else "Unknown/No confirmed calls", str(prefix) + ".pgen/.pvar/.psam; " + locations("dosage"), "Reference sample genotypes stored; calls not decoded. No target cohort established."],
-    ])
+        return (
+            "; ".join(str(s.path) + ": " + ",".join(s.mapping[key]) for s in sources if key in s.mapping)
+            or "none detected"
+        )
+
+    table(
+        ["Attribute", "Available?", "Source file and column", "Notes"],
+        [
+            [
+                "rsID",
+                "Yes",
+                str(panel_path) + ": " + ",".join(panel_source.mapping["rsID"]),
+                "Stable ID; allele/build identity still needs checks",
+            ],
+            [
+                "Effect allele",
+                "Partial",
+                locations("EA") + "; candidates: " + locations("risk allele"),
+                "Molecular EA available; Catalog risk allele is unverified for signed GWAS weight",
+            ],
+            [
+                "BETA",
+                "Partial",
+                locations("effect"),
+                "Catalog OR or BETA is mixed/untyped; molecular effects unsuitable as skin-aging weights",
+            ],
+            [
+                "Individual dosage",
+                "Partial" if stored_genotypes or genotypes else "Unknown/No confirmed calls",
+                str(prefix) + ".pgen/.pvar/.psam; " + locations("dosage"),
+                "Reference sample genotypes stored; calls not decoded. No target cohort established.",
+            ],
+        ],
+    )
     print("Contribution and total PRS are calculated quantities, not missing input columns.")
 
     print("\nC. Final SNP panel coverage")
     n = len(panel)
-    print(f"Panel rows={len(panel_rows)}; unique valid rsIDs={n}; invalid identifier rows={invalid}; duplicate ID rows={len(panel_rows)-invalid-n}")
+    print(
+        f"Panel rows={len(panel_rows)}; unique valid rsIDs={n}; invalid identifier rows={invalid}; "
+        f"duplicate ID rows={len(panel_rows) - invalid - n}"
+    )
+
     def count(label, covered):
-        print(f"{label}: {len(covered)}/{n} ({100*len(covered)/n:.1f}%); without confirmed information={n-len(covered)}")
+        print(
+            f"{label}: {len(covered)}/{n} ({100 * len(covered) / n:.1f}%); without confirmed "
+            f"information={n - len(covered)}"
+        )
+
     count("Identifiable Catalog risk/effect-allele candidates (unverified)", candidate_ea)
     count("Explicit GWAS effect alleles (not risk-label inference)", explicit_ea)
     count("Numeric GWAS estimates (any scale/phenotype)", numeric)
@@ -478,26 +578,83 @@ def main():
     count("Confirmed nonmissing sample GT/DS/dosage records", genotypes)
     print("Not decoded/unsupported is UNKNOWN, not proof that genotypes or effects are absent.")
     print("Target-cohort effect-allele dosage: UNRESOLVED (no target cohort identified).")
-    print("Scientifically validated signed BETA and EA for one specified skin-aging PRS: UNRESOLVED; none certified.")
-    print("Potentially READY after harmonization alone: none certified; phenotype/scale verification and sample calls remain required.")
-    table(["rsID", "Domain", "GWAS records", "Distinct traits/studies", "Allele candidates", "Numeric effects", "same-association candidates", "reference", "confirmed calls"],
-          [(s, domains[s], len(gwas.get(s, [])),
-            str(len({a['trait'] for a in gwas.get(s, [])})) + "/" + str(len({(a['pubmed'], a['study']) for a in gwas.get(s, [])})),
-            int(s in candidate_ea), int(s in numeric), int(s in candidate_pairs),
-            "unique" if s in reference_covered else "missing/ambiguous", int(s in genotypes)) for s in sorted(panel)])
+    print(
+        "Scientifically validated signed BETA and EA for one specified skin-aging PRS: UNRESOLVED; none "
+        "certified."
+    )
+    print(
+        "Potentially READY after harmonization alone: none certified; phenotype/scale verification and "
+        "sample calls remain required."
+    )
+    table(
+        [
+            "rsID",
+            "Domain",
+            "GWAS records",
+            "Distinct traits/studies",
+            "Allele candidates",
+            "Numeric effects",
+            "same-association candidates",
+            "reference",
+            "confirmed calls",
+        ],
+        [
+            (
+                s,
+                domains[s],
+                len(gwas.get(s, [])),
+                str(len({a["trait"] for a in gwas.get(s, [])}))
+                + "/"
+                + str(len({(a["pubmed"], a["study"]) for a in gwas.get(s, [])})),
+                int(s in candidate_ea),
+                int(s in numeric),
+                int(s in candidate_pairs),
+                "unique" if s in reference_covered else "missing/ambiguous",
+                int(s in genotypes),
+            )
+            for s in sorted(panel)
+        ],
+    )
 
     print("\nD. Scientific compatibility")
-    print("A shared biological domain does not define one statistical phenotype. Do not sum weights across traits.")
-    print("Studies of the same named phenotype also require compatible phenotype coding, units, ancestry and models.")
-    print("Positive Catalog values with 'decrease' text are magnitudes: signed effects require verification; none inferred here.")
-    print("OR must be explicitly identified and positive before ln(OR) conversion; unlabelled CI brackets do not prove OR.")
-    print("P-values, SNP_PRIORITY_SCORE, QTL scores, sample counts and population frequencies are not PRS weights/dosages.")
-    print(f"Reference sample count from PSAM: {psam.scanned if psam else 'unknown'}; reference individuals differ from a target cohort.")
-    print("Genome build: GTEx rs_id_dbSNP155_GRCh38p13 / variant_id b38 are build clues; Catalog build is undeclared.")
+    print(
+        "A shared biological domain does not define one statistical phenotype. Do not sum weights across "
+        "traits."
+    )
+    print(
+        "Studies of the same named phenotype also require compatible phenotype coding, units, ancestry "
+        "and models."
+    )
+    print(
+        "Positive Catalog values with 'decrease' text are magnitudes: signed effects require "
+        "verification; none inferred here."
+    )
+    print(
+        "OR must be explicitly identified and positive before ln(OR) conversion; unlabelled CI brackets "
+        "do not prove OR."
+    )
+    print(
+        "P-values, SNP_PRIORITY_SCORE, QTL scores, sample counts and population frequencies are not PRS "
+        "weights/dosages."
+    )
+    print(
+        f"Reference sample count from PSAM: {psam.scanned if psam else 'unknown'}; reference individuals "
+        f"differ from a target cohort."
+    )
+    print(
+        "Genome build: GTEx rs_id_dbSNP155_GRCh38p13 / variant_id b38 are build clues; Catalog build is "
+        "undeclared."
+    )
     print("GRCh38 reference contig evidence:")
     for source in sources:
         if source.path == Path(str(prefix) + ".pvar").resolve():
-            print("  " + next((x for x in source.metadata if "248956422" in x or "GRCh38" in x), "No decisive GRCh38 header clue; configured build alone not proof"))
+            print(
+                "  "
+                + next(
+                    (x for x in source.metadata if "248956422" in x or "GRCh38" in x),
+                    "No decisive GRCh38 header clue; configured build alone not proof",
+                )
+            )
     coord_equal = set()
     coord_different = set()
     allele_matches = set()
@@ -508,14 +665,27 @@ def main():
         for a in aa:
             row = a["row"]
             if present(row.get("CHR_ID", "")) and number(row.get("CHR_POS")) is not None:
-                same = str(row["CHR_ID"]).removeprefix("chr") == str(r.get("CHROM", "")).removeprefix("chr") and number(row["CHR_POS"]) == number(r.get("POS"))
+                same = str(row["CHR_ID"]).removeprefix("chr") == str(r.get("CHROM", "")).removeprefix(
+                    "chr"
+                ) and number(row["CHR_POS"]) == number(r.get("POS"))
                 (coord_equal if same else coord_different).add(s)
             if a["candidate_ea"] and a["candidate_ea"] in {r.get("REF"), *r.get("ALT", "").split(",")}:
                 allele_matches.add(s)
-    print(f"Catalog/reference coordinate equality for at least one record: {len(coord_equal)} SNPs; differing coordinates: {len(coord_different)} SNPs (sets may overlap).")
-    print(f"Catalog allele candidate present literally in reference REF/ALT: {len(allele_matches)} SNPs; this does not establish orientation/build compatibility.")
-    print("Coordinate mismatches require build/variant reconciliation; palindromic alleles need strand and frequency evidence.")
-    selected_path = Path(cfg.get("STEP1_OUTPUT", Path(cfg["RESULTS_DIR"]) / "01_filtered_gwas_snps.tsv")).resolve()
+    print(
+        f"Catalog/reference coordinate equality for at least one record: {len(coord_equal)} SNPs; "
+        f"differing coordinates: {len(coord_different)} SNPs (sets may overlap)."
+    )
+    print(
+        f"Catalog allele candidate present literally in reference REF/ALT: {len(allele_matches)} SNPs; "
+        f"this does not establish orientation/build compatibility."
+    )
+    print(
+        "Coordinate mismatches require build/variant reconciliation; palindromic alleles need strand and "
+        "frequency evidence."
+    )
+    selected_path = Path(
+        cfg.get("STEP1_OUTPUT", Path(cfg["RESULTS_DIR"]) / "01_filtered_gwas_snps.tsv")
+    ).resolve()
     selected_source = next((s for s in sources if s.path == selected_path), None)
     print("\nPipeline-selected associations (Step 01; no alternative effect substituted):")
     selected_numeric = set()
@@ -531,29 +701,83 @@ def main():
                     continue
                 selected_traits[trait] += 1
                 selected_studies.add((row.get("PUBMEDID", ""), row.get("STUDY", "")))
-                matches = [a for a in gwas.get(s, []) if a["trait"] == trait and a["pubmed"] == row.get("PUBMEDID", "")
-                           and a["study"] == row.get("STUDY", "")
-                           and a["row"].get("STRONGEST SNP-RISK ALLELE", "") == row.get("STRONGEST_SNP_RISK_ALLELE", "")
-                           and number(a["row"].get("P-VALUE")) is not None
-                           and number(row.get("GWAS_P_VALUE")) is not None
-                           and math.isclose(number(a["row"].get("P-VALUE")), number(row.get("GWAS_P_VALUE")), rel_tol=1e-10, abs_tol=0)]
+                matches = [
+                    a
+                    for a in gwas.get(s, [])
+                    if a["trait"] == trait
+                    and a["pubmed"] == row.get("PUBMEDID", "")
+                    and a["study"] == row.get("STUDY", "")
+                    and a["row"].get("STRONGEST SNP-RISK ALLELE", "")
+                    == row.get("STRONGEST_SNP_RISK_ALLELE", "")
+                    and number(a["row"].get("P-VALUE")) is not None
+                    and number(row.get("GWAS_P_VALUE")) is not None
+                    and math.isclose(
+                        number(a["row"].get("P-VALUE")),
+                        number(row.get("GWAS_P_VALUE")),
+                        rel_tol=1e-10,
+                        abs_tol=0,
+                    )
+                ]
                 if any(a["numeric"] for a in matches):
                     selected_numeric.add(s)
                 if any(a["candidate_ea"] and a["numeric"] and not a["multi"] for a in matches):
                     selected_candidates.add(s)
-                selection_rows.append([s, trait, row.get("PUBMEDID", ""), row.get("STRONGEST_SNP_RISK_ALLELE", ""),
-                                       "; ".join(f"line {a['line']}: {a['effect'] or 'missing'} [{a['scale']}] {a['ci']}" for a in matches) or "No exact Catalog association match"])
-    table(["SNP", "selected trait", "PUBMEDID", "risk allele", "original effect records (all exact matches)"], selection_rows)
+                selection_rows.append(
+                    [
+                        s,
+                        trait,
+                        row.get("PUBMEDID", ""),
+                        row.get("STRONGEST_SNP_RISK_ALLELE", ""),
+                        "; ".join(
+                            f"line {a['line']}: {a['effect'] or 'missing'} [{a['scale']}] {a['ci']}"
+                            for a in matches
+                        )
+                        or "No exact Catalog association match",
+                    ]
+                )
+    table(
+        ["SNP", "selected trait", "PUBMEDID", "risk allele", "original effect records (all exact matches)"],
+        selection_rows,
+    )
     count("Numeric effects recovered for exact Step 01 selected associations", selected_numeric)
     count("Same selected association has allele candidate and numeric effect", selected_candidates)
-    print(f"Selected distinct phenotype labels={len(selected_traits)}; study identities={len(selected_studies)}")
+    print(
+        f"Selected distinct phenotype labels={len(selected_traits)}; study identities={len(selected_studies)}"
+    )
     table(["Selected phenotype", "Panel associations"], sorted(selected_traits.items()))
     print("All matched Catalog effects remain distinct by source line, SNP, trait, PUBMEDID and STUDY.")
     print("Use --show-associations for the full ledger; no minimum-P-value choice is made by this audit.")
     if args.show_associations:
-        table(["SNP", "source line", "trait", "PUBMEDID", "study", "EA candidate", "raw effect", "scale", "direction/CI", "multi-SNP record"],
-              [(s, a["line"], a["trait"], a["pubmed"], a["study"], a["candidate_ea"] or "missing",
-                a["effect"] or "missing", a["scale"], a["ci"], a["multi"]) for s in sorted(panel) for a in gwas.get(s, [])])
+        table(
+            [
+                "SNP",
+                "source line",
+                "trait",
+                "PUBMEDID",
+                "study",
+                "EA candidate",
+                "raw effect",
+                "scale",
+                "direction/CI",
+                "multi-SNP record",
+            ],
+            [
+                (
+                    s,
+                    a["line"],
+                    a["trait"],
+                    a["pubmed"],
+                    a["study"],
+                    a["candidate_ea"] or "missing",
+                    a["effect"] or "missing",
+                    a["scale"],
+                    a["ci"],
+                    a["multi"],
+                )
+                for s in sorted(panel)
+                for a in gwas.get(s, [])
+            ],
+        )
 
     print("\nCross-domain LD evidence (existing reports only; no LD recalculation):")
     pairs = {}
@@ -565,30 +789,78 @@ def main():
                 for row in csv.DictReader(handle, delimiter="\t"):
                     a, b = row.get("ID_A", ""), row.get("ID_B", "")
                     r2 = number(row.get("UNPHASED_R2"))
-                    if a in panel and b in panel and domains[a] != domains[b] and r2 is not None and r2 >= cfg.get("LD_R2_THRESHOLD", .2):
+                    if (
+                        a in panel
+                        and b in panel
+                        and domains[a] != domains[b]
+                        and r2 is not None
+                        and r2 >= cfg.get("LD_R2_THRESHOLD", 0.2)
+                    ):
                         pairs.setdefault(tuple(sorted((a, b))), (r2, source.path))
         except (OSError, csv.Error) as exc:
             print(f"Incomplete LD inspection: {source.path}: {exc}")
-    table(["SNP A", "SNP B", "r2", "Existing report"], [(a, b, r2, p) for (a, b), (r2, p) in sorted(pairs.items())])
-    print(f"Observed cross-domain pairs above threshold: {len(pairs)}; pairwise report scope does not establish genome-wide independence.")
+    table(
+        ["SNP A", "SNP B", "r2", "Existing report"],
+        [(a, b, r2, p) for (a, b), (r2, p) in sorted(pairs.items())],
+    )
+    print(
+        f"Observed cross-domain pairs above threshold: {len(pairs)}; pairwise report scope does not "
+        f"establish genome-wide independence."
+    )
 
     print("\nE. Missing information")
-    print(f"No numeric Catalog effect found for {n-len(numeric)} panel SNPs in the inspected associations; exact selected-association gap={n-len(selected_numeric)}.")
-    print("Recoverable locally: original Catalog OR or BETA, risk-allele candidates, 95% CI (TEXT), phenotype, PUBMEDID/STUDY, coordinates and frequency.")
-    print("Still required: one target phenotype; confirmed effect type, signed direction, EA/OA and units; GWAS build/strand; ancestry and study compatibility.")
-    print("Reference PGEN contains individual-level genotypes, but extraction/call validation and effect-allele alignment are unresolved; target-cohort data are not established.")
-    print("Unsupported Parquet and header-only molecular files have UNKNOWN panel coverage, not zero coverage.")
-    print("Raw QTL effects can support molecular-trait assessments; they cannot replace skin-aging GWAS weights.")
-    print("Use --full-molecular to stream large pQTL tables, or --molecular-row-limit N for explicit bounded scans.")
-    print("No external data were queried; whether absent metadata are recoverable from original studies remains unresolved.")
+    print(
+        f"No numeric Catalog effect found for {n - len(numeric)} panel SNPs in the inspected "
+        f"associations; exact selected-association gap={n - len(selected_numeric)}."
+    )
+    print(
+        "Recoverable locally: original Catalog OR or BETA, risk-allele candidates, 95% CI (TEXT), "
+        "phenotype, PUBMEDID/STUDY, coordinates and frequency."
+    )
+    print(
+        "Still required: one target phenotype; confirmed effect type, signed direction, EA/OA and units; "
+        "GWAS build/strand; ancestry and study compatibility."
+    )
+    print(
+        "Reference PGEN contains individual-level genotypes, but extraction/call validation and "
+        "effect-allele alignment are unresolved; target-cohort data are not established."
+    )
+    print(
+        "Unsupported Parquet and header-only molecular files have UNKNOWN panel coverage, not zero coverage."
+    )
+    print(
+        "Raw QTL effects can support molecular-trait assessments; they cannot replace skin-aging GWAS "
+        "weights."
+    )
+    print(
+        "Use --full-molecular to stream large pQTL tables, or --molecular-row-limit N for explicit "
+        "bounded scans."
+    )
+    print(
+        "No external data were queried; whether absent metadata are recoverable from original studies "
+        "remains unresolved."
+    )
     print("\nF. Final recommendation")
-    assessment = "PARTIALLY READY" if numeric or any(s.mapping.get("effect") for s in sources) or stored_genotypes or genotypes else "NOT READY"
+    assessment = (
+        "PARTIALLY READY"
+        if numeric or any(s.mapping.get("effect") for s in sources) or stored_genotypes or genotypes
+        else "NOT READY"
+    )
     print(f"{assessment}: inspect the confirmed attributes and unknown coverage above;")
     print("the existing multi-domain panel is NOT READY for a scientifically coherent skin-aging PRS.")
-    print("Next-stage inputs: final panel SNP; Step 01 phenotype/PUBMEDID/STUDY for provenance; raw Catalog SNPS,")
-    print("STRONGEST SNP-RISK ALLELE, OR or BETA, 95% CI (TEXT), CHR_ID/CHR_POS and RISK ALLELE FREQUENCY as candidates;")
+    print(
+        "Next-stage inputs: final panel SNP; Step 01 phenotype/PUBMEDID/STUDY for provenance; raw "
+        "Catalog SNPS,"
+    )
+    print(
+        "STRONGEST SNP-RISK ALLELE, OR or BETA, 95% CI (TEXT), CHR_ID/CHR_POS and RISK ALLELE FREQUENCY "
+        "as candidates;"
+    )
     print("reference PVAR ID/REF/ALT/CHROM/POS with PSAM samples and PGEN calls for harmonization/LD.")
-    print("Phenotype-specific signed summary statistics and target genotypes may still need to be obtained if current inputs cannot establish them.")
+    print(
+        "Phenotype-specific signed summary statistics and target genotypes may still need to be obtained "
+        "if current inputs cannot establish them."
+    )
     return 0
 
 
@@ -598,5 +870,9 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (OSError, ValueError, csv.Error) as exc:
-        print(f"Audit could not complete: {type(exc).__name__}: {exc}\nNOT READY: availability remains unresolved.", file=sys.stderr)
+        print(
+            f"Audit could not complete: {type(exc).__name__}: {exc}\nNOT READY: availability remains "
+            f"unresolved.",
+            file=sys.stderr,
+        )
         raise SystemExit(1)

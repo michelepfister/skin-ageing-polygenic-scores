@@ -10,8 +10,9 @@ Step 8 reads the common prefix `European GRCh38 reference panel/output/1000G_EUR
 
 These large genotype files are ignored by Git. They must be present locally
 or the `GWAS_PIPELINE_LD_REFERENCE_PREFIX` environment variable must identify
-another prepared prefix. The current local files were copied from the existing
-prepared reference without modifying genotypes; no absolute symlink is required.
+another prepared prefix. The current local output paths use relative symlinks
+to the prepared genotype files in the sibling `input/` directory. Step 8 hashes
+the resolved files and records their paths in its manifest.
 
 ## Provenance and precise dataset naming
 

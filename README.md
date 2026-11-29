@@ -45,6 +45,12 @@ See [Step 9 policy, validation and outputs](docs/final_candidate_panel.md).
 This candidate panel supports downstream PRS development; it is not a finished PRS.
 `SNP_PRIORITY_SCORE` is not a PRS effect-size weight.
 
+See the [paired genetic-score implementation plan](docs/paired_genetic_scores_plan.md)
+for the pipeline review, prerequisite repairs, phenotype/effect harmonization,
+shared SNP/sample selection, and separate reference standardization needed to
+compare weighted and direction-preserving equal-weight scores. This is a plan;
+the genetic-score stages are not implemented.
+
 All gene lists, keyword lists, scoring thresholds and the SNP priority score weights
 are defined in one place: [`pipeline/config.py`](pipeline/config.py).
 
@@ -170,9 +176,11 @@ python run_pipeline.py --start-from 8 --stop-after 8
 python -m pipeline.ld_clumping --help
 ```
 
-Run Step 9 alone from the existing Step 8 snapshot (no PLINK or network access):
+Run Step 9 alone when you have a Step 8 table and its matching manifest.
+For the historical checked-in table, regenerate Steps 8–9 first.
 
 ```bash
+python run_pipeline.py --start-from 8
 python run_pipeline.py --start-from 9 --stop-after 9
 python -m pipeline.final_candidate_panel --help
 ```
@@ -180,18 +188,21 @@ python -m pipeline.final_candidate_panel --help
 Step 9 also writes `results/09_final_candidate_panel_audit.tsv` and
 `results/09_final_candidate_panel_report.txt`, with all input SNPs, final decisions,
 per-domain counts and the input SHA256. Defaults are configured in `pipeline/config.py`;
-the standalone CLI supports `--input`, `--output`, `--audit` and `--report` overrides.
+the standalone CLI supports `--input`, `--manifest`, `--output`, `--audit` and
+`--report` overrides.
 The current snapshot yields 146 included SNPs, 86 LD exclusions and 37 unresolved
 SNPs, with all 269 SNPs preserved in the audit.
 
 On successful completion, it also writes
 `results/08_domain_ld_clumped_snps_report.txt` with match rates, parameters and
-per-domain counts. PLINK provenance artifacts are kept together
+per-domain counts. The `08_domain_ld_clumped_snps.manifest.json` sidecar binds the
+clumped table to the Step 7 snapshot, LD settings, exact founder IDs and
+reference checksums. PLINK provenance artifacts are kept together
 under `results/intermediate/step08_ld/` and ignored by Git. Missing-reference
 SNPs remain explicitly unevaluated and Step 9 keeps them unresolved outside the
-high-confidence panel. The current Step 7 snapshot has no declared build or coordinates, so
-its build compatibility cannot be independently established; LD uses rsID
-matches and the reference panel's GRCh38 positions.
+high-confidence panel. LD uses exact rsID matches and the reference panel's
+GRCh38 positions. Build compatibility for the GWAS records requires independent
+source verification.
 
 Run (or re-run) a subset of steps, e.g. only Step 3:
 
@@ -202,8 +213,15 @@ python run_pipeline.py --start-from 3 --stop-after 3
 Each script can also be run standalone with its own CLI flags, e.g.:
 
 ```bash
-python -m pipeline.filter_gwas_catalog --output results/01_filtered_gwas_snps.tsv
+python -m pipeline.filter_gwas_catalog --output results/01_filtered_gwas_snps.tsv \
+  --ledger results/01_gwas_associations.tsv
 ```
+
+Step 1 records every matching Catalog association in the ledger before selecting
+one per SNP. It ranks exact decimal p-values first and keeps the original fields
+for tracing each selection. The runner's `--no-cache` option refreshes the
+PubMed and UniProt lookups. The evidence tables flag failed lookups separately
+from successful searches with no results.
 
 Runtime note: Step 3 streams the full deCODE pQTL summary statistic files
 (tens of millions of rows each), which can take several minutes depending on

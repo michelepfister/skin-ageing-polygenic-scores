@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import pandas as pd
+from pandas.testing import assert_frame_equal
+
+from pipeline import config
 from pipeline.filter_gwas_catalog import (
     deduplicate_by_min_pvalue,
     filter_gwas_catalog,
@@ -136,3 +140,36 @@ def test_default_multi_domain_filter_includes_oxidative_hits(gwas_catalog_sample
     assert result.loc[result["SNP"] == "rs1695", "PRIMARY_DOMAIN"].iloc[0] == (
         "oxidative_stress"
     )
+
+
+def test_exact_pvalues_and_pre_deduplication_ledger(tmp_path, monkeypatch, gwas_catalog_sample):
+    source = pd.read_csv(gwas_catalog_sample, sep="\t", dtype=str, keep_default_na=False)
+    seed = source.loc[source["STUDY"].eq("Test study A")].iloc[0].to_dict()
+    records = [
+        {**seed, "STUDY": study, "P-VALUE": pvalue, "OR or BETA": effect}
+        for study, pvalue, effect in [
+            ("Weaker", "1e-350", "0.1"), ("Tied B", "1e-450", "-0.2"),
+            ("Tied A", "1e-450", "-0.3"), ("Invalid", "bad", ""), ("Missing", "", "NA"),
+        ]
+    ]
+    domain = {"genes": ["GSTP1"], "keywords": ["oxidative stress"]}
+    monkeypatch.setattr(config, "BIOLOGICAL_DOMAINS", {"a": domain, "b": domain})
+    monkeypatch.setattr(config, "DOMAIN_PRIORITY", ("b", "a"))
+    raw, ledger_path = tmp_path / "source.tsv", tmp_path / "ledger.tsv"
+    pd.DataFrame(records).to_csv(raw, index=False, sep="\t")
+    first = filter_gwas_domains(raw, ["a", "b"], chunksize=2, ledger_path=ledger_path)
+    ledger = pd.read_csv(ledger_path, sep="\t", dtype=str, keep_default_na=False)
+    assert len(ledger) == ledger.GWAS_ASSOCIATION_ID.nunique() == 5
+    assert set(ledger.MATCHED_DOMAIN_TAGS) == {"b; a"}
+    assert ledger["OR or BETA"].tolist() == ["0.1", "-0.2", "-0.3", "", "NA"]
+    assert first.loc[0, "STUDY"] == "Tied A"
+    assert first.loc[0, "PRIMARY_DOMAIN"] == "b"
+    assert first.loc[0, "GWAS_ASSOCIATION_ID"] == ledger.loc[2, "GWAS_ASSOCIATION_ID"]
+    pd.DataFrame(records[::-1]).to_csv(raw, index=False, sep="\t")
+    second = filter_gwas_domains(raw, ["b", "a"], chunksize=3)
+    assert_frame_equal(first.drop(columns="GWAS_ASSOCIATION_ID"), second.drop(columns="GWAS_ASSOCIATION_ID"))
+
+
+def test_bad_pvalues_sort_after_valid_and_remain_auditable():
+    source = pd.DataFrame({"SNP": ["rs1"] * 6, "GWAS_P_VALUE": ["-1", "Inf", "NaN", "bad", "", "1"]})
+    assert deduplicate_by_min_pvalue(source).loc[0, "GWAS_P_VALUE"] == "1"

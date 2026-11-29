@@ -10,13 +10,15 @@ import argparse
 import csv
 import hashlib
 import io
+import json
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
 
 from pipeline import config
-from pipeline.ld_clumping import LD_COLUMNS
+from pipeline.ld_clumping import LD_COLUMNS, ld_manifest_path, validate_ld_parameters
 from pipeline.ld_clumping import validate_input as order_biological_evidence
 from pipeline.utils import ensure_parent_dir, get_logger
 
@@ -75,8 +77,11 @@ def _numeric(values: pd.Series, column: str, frame: pd.DataFrame) -> pd.Series:
     return result
 
 
-def validate_input(frame: pd.DataFrame) -> pd.DataFrame:
+def validate_input(
+    frame: pd.DataFrame, *, r2_threshold: float, window_kb: float,
+) -> pd.DataFrame:
     """Validate the Step 08 contract and reuse its ordering without changing values."""
+    validate_ld_parameters(r2_threshold, window_kb)
     if not frame.columns.is_unique:
         raise ValueError("Step 08 column names must be unique")
     required = ["SNP", "PRIMARY_DOMAIN", "DOMAIN_RANK", *LD_COLUMNS]
@@ -113,10 +118,10 @@ def validate_input(frame: pd.DataFrame) -> pd.DataFrame:
     clumped = ordered.loc[ordered.LD_STATUS.eq("clumped")]
     _require(~_blank(clumped.LD_INDEX_SNP), "Clumped LD_INDEX_SNP must be present", clumped)
     r2 = _numeric(clumped.LD_R2, "LD_R2", clumped)
-    _require(r2.between(config.LD_R2_THRESHOLD, 1),
-             f"Clumped LD_R2 must be in [{config.LD_R2_THRESHOLD:g}, 1]", clumped)
+    _require(r2.between(r2_threshold, 1),
+             f"Clumped LD_R2 must be in [{r2_threshold:g}, 1]", clumped)
     distance = _numeric(clumped.LD_DISTANCE_BP, "LD_DISTANCE_BP", clumped)
-    _require(distance.between(0, config.LD_WINDOW_KB * 1000) & distance.mod(1).eq(0),
+    _require(distance.between(0, window_kb * 1000) & distance.mod(1).eq(0),
              "Clumped LD_DISTANCE_BP must be a nonnegative integer within the configured LD window", clumped)
     retained_domains = retained.set_index("SNP").PRIMARY_DOMAIN
     _require(clumped.LD_INDEX_SNP.map(retained_domains).eq(clumped.PRIMARY_DOMAIN),
@@ -146,9 +151,15 @@ def _check_invariants(source: pd.DataFrame, panel: pd.DataFrame, audit: pd.DataF
         raise RuntimeError("Step 09 panel invariant failed: include exactly the Step 08 retained SNPs")
 
 
-def build_final_candidate_panel(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def build_final_candidate_panel(
+    frame: pd.DataFrame, *, r2_threshold: float | None = None,
+    window_kb: float | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return the clean panel and full audit; original rankings remain unchanged."""
-    audit = validate_input(frame)
+    audit = validate_input(
+        frame, r2_threshold=config.LD_R2_THRESHOLD if r2_threshold is None else r2_threshold,
+        window_kb=config.LD_WINDOW_KB if window_kb is None else window_kb,
+    )
     audit["FINAL_PANEL_STATUS"] = audit.LD_STATUS.map(STATUS_MAP)
     audit["FINAL_PANEL_REASON"] = audit.LD_STATUS.map(_REASONS)
     clumped = audit.LD_STATUS.eq("clumped")
@@ -174,9 +185,10 @@ def _display_path(path: Path) -> str:
 
 def _report(
     input_path: Path, input_sha256: str, panel: pd.DataFrame, audit: pd.DataFrame,
-    output_path: Path, audit_path: Path, report_path: Path,
+    output_path: Path, audit_path: Path, report_path: Path, manifest_path: Path, manifest: dict,
 ) -> str:
     counts = _counts(audit)
+    r2_threshold, window_kb = manifest["r2_threshold"], manifest["window_kb"]
     lines = [
         "Step 09: final candidate-panel assembly and QC after domain-specific LD clumping",
         f"Input file: {_display_path(input_path)}",
@@ -202,8 +214,13 @@ def _report(
         "Audit ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc,",
         "SNP_PRIORITY_SCORE desc, GWAS_P_VALUE asc, SNP asc; optional keys skipped if absent, missing last.",
         "Panel ordering: PRIMARY_DOMAIN asc, FINAL_DOMAIN_RANK asc, SNP asc.",
-        f"LD consistency checks: r2 >= {config.LD_R2_THRESHOLD:g}, distance <= {config.LD_WINDOW_KB:g} kb",
-        "(current Step 08 configuration; reference LD is not recalculated).",
+        f"LD consistency checks: r2 >= {r2_threshold:g}, distance <= {window_kb:g} kb",
+        f"Verified Step 08 manifest: {_display_path(manifest_path)}",
+        f"LD reference build declared: {manifest['reference_build_declared']}",
+        f"LD reference build evidence: {manifest['reference_build_evidence']}",
+        f"LD reference samples: {len(manifest['ld_sample_ids'])} pedigree founders",
+        *(f"LD reference {suffix} SHA256: {record['sha256']} ({record['target']})"
+          for suffix, record in sorted(manifest["reference_files"].items())),
         PRS_NOTE,
         "This candidate panel is not a finished PRS. "
         "No effect alleles, betas or genotype weights are inferred.",
@@ -223,18 +240,55 @@ def _report(
     return "\n".join(lines) + "\n"
 
 
+def _read_ld_manifest(path: Path, input_sha256: str) -> dict:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing Step 08 manifest: {path}. Rerun Step 08 to establish provenance.")
+    try:
+        manifest = json.loads(path.read_bytes())
+        if manifest["schema_version"] != 1:
+            raise ValueError("unsupported schema version")
+        if manifest["output_sha256"] != input_sha256:
+            raise ValueError("output SHA256 does not match the Step 08 input table")
+        if not re.fullmatch(r"[a-f0-9]{64}", manifest["input_sha256"]):
+            raise ValueError("missing or invalid Step 07 input SHA256")
+        validate_ld_parameters(manifest["r2_threshold"], manifest["window_kb"])
+        for key in ("reference_build_declared", "reference_build_evidence"):
+            if not isinstance(manifest[key], str) or not manifest[key]:
+                raise ValueError(f"invalid {key}")
+        files = manifest["reference_files"]
+        if set(files) != {".pgen", ".pvar", ".psam"} or any(
+            not re.fullmatch(r"[a-f0-9]{64}", row["sha256"])
+            or not isinstance(row["target"], str) or not row["target"]
+            or not isinstance(row["size"], int) or row["size"] <= 0
+            for row in files.values()
+        ):
+            raise ValueError("invalid reference fingerprints")
+        ids = manifest["ld_sample_ids"]
+        if not isinstance(ids, list) or not ids or any(
+            not isinstance(sample, list) or len(sample) != 2
+            or any(not isinstance(value, str) or not value.strip() for value in sample)
+            for sample in ids
+        ) or len({tuple(sample) for sample in ids}) != len(ids):
+            raise ValueError("invalid LD sample list")
+    except (TypeError, ValueError, KeyError, AttributeError) as exc:
+        raise ValueError(f"Invalid Step 08 manifest {path}: {exc}") from exc
+    return manifest
+
+
 def run_final_candidate_panel(
     input_path: Path | None = None,
     output_path: Path | None = None,
     audit_path: Path | None = None,
     report_path: Path | None = None,
+    manifest_path: Path | None = None,
 ) -> pd.DataFrame:
     """Read Step 08 as text, validate, then write the panel, audit and deterministic QC."""
     input_path = Path(input_path if input_path is not None else config.STEP8_OUTPUT)
     output_path = Path(output_path if output_path is not None else config.STEP9_OUTPUT)
     audit_path = Path(audit_path if audit_path is not None else config.STEP9_AUDIT)
     report_path = Path(report_path if report_path is not None else config.STEP9_REPORT)
-    paths = [input_path, output_path, audit_path, report_path]
+    manifest_path = Path(manifest_path) if manifest_path is not None else ld_manifest_path(input_path)
+    paths = [input_path, output_path, audit_path, report_path, manifest_path]
     if len({path.resolve() for path in paths}) != len(paths):
         raise ValueError("Step 09 input, panel, audit and report paths must be distinct")
     if not input_path.is_file():
@@ -248,9 +302,13 @@ def run_final_candidate_panel(
         raise ValueError("Step 08 column names must be unique")
     # Preserve even tiny p-values, blank cells and literal NA annotations.
     source = pd.read_csv(io.StringIO(source_text), sep="\t", dtype=str, keep_default_na=False)
-    panel, audit = build_final_candidate_panel(source)
     input_sha256 = hashlib.sha256(input_bytes).hexdigest()
-    report = _report(input_path, input_sha256, panel, audit, output_path, audit_path, report_path)
+    manifest = _read_ld_manifest(manifest_path, input_sha256)
+    panel, audit = build_final_candidate_panel(
+        source, r2_threshold=manifest["r2_threshold"], window_kb=manifest["window_kb"],
+    )
+    report = _report(input_path, input_sha256, panel, audit, output_path, audit_path, report_path,
+                     manifest_path, manifest)
     for path in (output_path, audit_path, report_path):
         ensure_parent_dir(path)
     panel.to_csv(output_path, sep="\t", index=False, na_rep="")
@@ -268,9 +326,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP9_OUTPUT)
     parser.add_argument("--audit", type=Path, default=config.STEP9_AUDIT)
     parser.add_argument("--report", type=Path, default=config.STEP9_REPORT)
+    parser.add_argument("--manifest", type=Path, help="Step 08 manifest (default: alongside its table)")
     args = parser.parse_args()
     try:
-        run_final_candidate_panel(args.input, args.output, args.audit, args.report)
+        run_final_candidate_panel(args.input, args.output, args.audit, args.report, args.manifest)
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(1, f"Step 09 error: {exc}\n")
 

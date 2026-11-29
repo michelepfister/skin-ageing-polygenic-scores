@@ -55,6 +55,8 @@ def pubmed_hit_count(
     extra_keywords: list[str] | None = None,
     top_n: int = config.PUBMED_TOP_HITS,
     api_key: str | None = None,
+    *,
+    raise_on_error: bool = False,
 ) -> tuple[int, list[str]]:
     """Query PubMed esearch for ``gene`` and return (hit_count, top_pubmed_ids).
 
@@ -84,8 +86,12 @@ def pubmed_hit_count(
         result = data["esearchresult"]
         count = int(result["count"])
         top_ids = result.get("idlist", [])[:top_n]
-    except (requests.RequestException, KeyError, ValueError) as exc:
-        logger.warning("PubMed lookup failed for gene %s: %s", gene, exc)
+        if count < 0 or not isinstance(top_ids, list) or not all(isinstance(x, str) for x in top_ids):
+            raise ValueError("Malformed PubMed search results")
+    except (requests.RequestException, KeyError, ValueError, TypeError) as exc:
+        logger.warning("PubMed lookup failed for gene %s (%s)", gene, type(exc).__name__)
+        if raise_on_error:
+            raise
         return 0, []
     finally:
         time.sleep(DELAY_WITH_KEY if api_key else DELAY_WITHOUT_KEY)
@@ -97,6 +103,7 @@ def get_literature_evidence(
     genes: list[str],
     cache_file: Path = config.PUBMED_CACHE_FILE,
     use_cache: bool = True,
+    statuses: dict[str, str] | None = None,
 ) -> dict[str, tuple[int, list[str]]]:
     """Return ``gene -> (hit_count, top_pubmed_ids)`` for each gene, using a local cache."""
     cache = _load_cache(cache_file) if use_cache else {}
@@ -106,15 +113,26 @@ def get_literature_evidence(
     keywords = config.PUBMED_CONTEXT_KEYWORDS
     for gene in genes:
         cache_key = _cache_key(gene, keywords)
-        if cache_key in cache:
-            count, top_ids = cache[cache_key]
-            result[gene] = (count, top_ids)
-            continue
-        count, top_ids = pubmed_hit_count(gene, extra_keywords=keywords)
+        cached = cache.get(cache_key)
+        if isinstance(cached, dict):
+            count, top_ids = cached["count"], cached["ids"]
+        elif cached and cached[0] > 0:
+            count, top_ids = cached
+        else:
+            # Legacy zeroes may represent failed requests. Verify them again.
+            try:
+                count, top_ids = pubmed_hit_count(gene, extra_keywords=keywords, raise_on_error=True)
+            except (requests.RequestException, KeyError, ValueError, TypeError):
+                result[gene] = (0, [])
+                if statuses is not None:
+                    statuses[gene] = "request_failed"
+                continue
+            cache[cache_key] = {"count": count, "ids": top_ids}
+            updated = True
+            logger.info("PubMed: %s -> %d hits", gene, count)
         result[gene] = (count, top_ids)
-        cache[cache_key] = [count, top_ids]
-        updated = True
-        logger.info("PubMed: %s -> %d hits", gene, count)
+        if statuses is not None:
+            statuses[gene] = "found" if count else "confirmed_zero_hits"
 
     if use_cache and updated:
         _save_cache(cache_file, cache)

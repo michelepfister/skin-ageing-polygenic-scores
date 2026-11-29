@@ -64,12 +64,38 @@ GTEX_EQTL_EGENE_FILES = {
 # Output files, one per Methods step, mirroring the structure of the report's
 # supplement tables.
 STEP1_OUTPUT = RESULTS_DIR / "01_filtered_gwas_snps.tsv"
+STEP1_ASSOCIATIONS = Path(os.environ.get("GWAS_PIPELINE_STEP1_ASSOCIATIONS",
+                                        RESULTS_DIR / "01_gwas_associations.tsv"))
 STEP2_OUTPUT = RESULTS_DIR / "02_skin_expression_scores.tsv"
 STEP3_OUTPUT = RESULTS_DIR / "03_eqtl_pqtl_evidence.tsv"
 STEP4_OUTPUT = RESULTS_DIR / "04_literature_evidence.tsv"
 STEP5_OUTPUT = RESULTS_DIR / "05_pathway_evidence.tsv"
-STEP6_OUTPUT = RESULTS_DIR / "06_final_ranked_snps.tsv"
-STEP7_OUTPUT = RESULTS_DIR / "07_domain_ranked_snps.tsv"
+STEP6_OUTPUT = RESULTS_DIR / "06_snp_priority_score.tsv"
+STEP7_OUTPUT = RESULTS_DIR / "07_domain_normalized_ranked_snps.tsv"
+
+STEP8_OUTPUT = Path(os.environ.get(
+    "GWAS_PIPELINE_STEP8_OUTPUT", RESULTS_DIR / "08_domain_ld_clumped_snps.tsv",
+))
+STEP8_REPORT = Path(os.environ.get("GWAS_PIPELINE_STEP8_REPORT",
+                                  RESULTS_DIR / "08_domain_ld_clumped_snps_report.txt"))
+STEP9_OUTPUT = Path(os.environ.get(
+    "GWAS_PIPELINE_STEP9_OUTPUT", RESULTS_DIR / "09_final_candidate_panel.tsv",
+))
+STEP9_AUDIT = Path(os.environ.get("GWAS_PIPELINE_STEP9_AUDIT",
+                                 RESULTS_DIR / "09_final_candidate_panel_audit.tsv"))
+STEP9_REPORT = Path(os.environ.get("GWAS_PIPELINE_STEP9_REPORT",
+                                  RESULTS_DIR / "09_final_candidate_panel_report.txt"))
+
+PLINK2_EXECUTABLE = os.environ.get("GWAS_PIPELINE_PLINK2", os.environ.get("PLINK2", "plink2"))
+LD_REFERENCE_PREFIX = Path(os.environ.get(
+    "GWAS_PIPELINE_LD_REFERENCE_PREFIX",
+    REPO_ROOT / "European GRCh38 reference panel" / "output" / "1000G_EUR_hg38",
+))
+LD_REFERENCE_BUILD = os.environ.get("GWAS_PIPELINE_LD_REFERENCE_BUILD", "GRCh38/hg38")
+LD_R2_THRESHOLD = float(os.environ.get("GWAS_PIPELINE_LD_R2_THRESHOLD", "0.2"))
+LD_WINDOW_KB = float(os.environ.get("GWAS_PIPELINE_LD_WINDOW_KB", "500"))
+LD_INTERMEDIATE_DIR = Path(os.environ.get("GWAS_PIPELINE_LD_INTERMEDIATE_DIR",
+                                         RESULTS_DIR / "intermediate" / "step08_ld"))
 
 UNIPROT_CACHE_FILE = CACHE_DIR / "gene_to_uniprot.json"
 PUBMED_CACHE_FILE = CACHE_DIR / "pubmed_hit_counts.json"
@@ -216,7 +242,8 @@ BIOLOGICAL_DOMAINS = {
 # A normal pipeline run covers the complete, balanced longevity framework.
 # DEFAULT_DOMAIN_NAME remains for the single-domain filter API; it is no
 # longer oxidative stress and does not control the full-pipeline default.
-DEFAULT_DOMAIN_NAMES = tuple(BIOLOGICAL_DOMAINS)
+DOMAIN_PRIORITY = tuple(BIOLOGICAL_DOMAINS)
+DEFAULT_DOMAIN_NAMES = DOMAIN_PRIORITY
 DEFAULT_DOMAIN_NAME = DEFAULT_DOMAIN_NAMES[0]
 
 # ---------------------------------------------------------------------------
@@ -247,6 +274,8 @@ QTL_PVALUE_TIERS = [
 # Bonus added to the eQTL score when a SNP has significant eQTL evidence in
 # more than one relevant tissue/cell type ("eQTL scoring additionally
 # considering evidence across multiple relevant tissues"), capped at 3.
+EQTL_MULTI_TISSUE_METHOD = "nominal-p-lt-0.05-v1"
+EQTL_MULTI_TISSUE_PVALUE = 0.05
 EQTL_MULTI_TISSUE_BONUS = 1
 EQTL_MULTI_TISSUE_MIN_COUNT = 2
 MAX_QTL_SCORE = 3
@@ -381,7 +410,7 @@ PATHWAY_CURATED_OVERRIDES = {
 # ---------------------------------------------------------------------------
 # Final score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
 #             + skin expression score + 0.5 x literature score
-FINAL_SCORE_WEIGHTS = {
+SNP_PRIORITY_SCORE_WEIGHTS = {
     "pathway_score": 2.0,
     "eqtl_score": 1.5,
     "pqtl_score": 1.5,

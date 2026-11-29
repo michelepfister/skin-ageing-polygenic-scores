@@ -78,8 +78,9 @@ Required pairs are computed among the remaining candidates. Any other missing
 or undefined LD for a relevant within-domain pair remains an error; no missing
 pair is treated as evidence of independence.
 
-The supplied panel retains pedigrees. PLINK's LD statistics use pedigree
-founders by default: 525 of the 633 EUR samples in this prepared panel.
+The supplied panel retains pedigrees. Step 8 derives an explicit keep list
+of pedigree founders from the PSAM for PLINK: 525 of the 633 EUR samples in
+this prepared panel.
 Founder status does not guarantee mutual unrelatedness. The local version
 used for initial preparation was `PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)`;
 each Step 8 report records the version actually used for that run.
@@ -153,9 +154,15 @@ retained + clumped + unevaluable. The logger reports the same core counts. Missi
 reference files or input; malformed records; duplicate Step 7 SNP IDs; and
 invalid required columns produce explicit errors.
 
-Provenance files are kept together in `results/intermediate/step08_ld/`:
-the candidate list, `.vcor` pair report, `.acount`, `.snplist`, PLINK `.log`,
-captured standard output and a JSON command record. The JSON manifest includes
+Step 8 saves `08_domain_ld_clumped_snps.manifest.json` beside the clumped table.
+It records the checksums of the parsed Step 7 input and published Step 8 table,
+the actual LD settings, founder IDs, and SHA256 fingerprints of the resolved
+PGEN, PVAR and PSAM files. Keep the manifest and table together for Step 9.
+
+Provenance files are kept together in `results/intermediate/step08_ld/`.
+They include the founder and candidate lists, `.vcor` pair report, `.acount`,
+`.snplist`, PLINK `.log`, captured output and a copy of the manifest.
+The manifest includes
 the duplicate-reference policy and every candidate record with an ambiguous ID
 (chromosome, position, REF and ALT). These record which variants,
 LD pairs and command generated the decisions. Unevaluable reference candidates

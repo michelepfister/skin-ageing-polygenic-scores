@@ -33,7 +33,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.utils import ensure_parent_dir, get_logger
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table
 
 logger = get_logger(__name__)
 
@@ -49,12 +49,15 @@ OUTPUT_COLUMNS = [
     "EQTL_NUM_HITS",
     "EQTL_SCORE",
     "EQTL_REASON",
+    "EQTL_SOURCE_STATUS",
+    "EQTL_MULTI_TISSUE_METHOD",
     "PQTL",
     "PQTL_MATCHED_FILES",
     "PQTL_MIN_PVALUE",
     "PQTL_NUM_HITS",
     "PQTL_SCORE",
     "PQTL_REASON",
+    "PQTL_SOURCE_STATUS",
 ]
 
 
@@ -115,6 +118,8 @@ def match_eqtl_evidence(
             entry["genes"].append(record["gene_name"])
             entry["num_hits"] += 1
             pval = record["pval_nominal"]
+            if 0 <= pval < config.EQTL_MULTI_TISSUE_PVALUE:
+                entry.setdefault("significant_tissues", set()).add(tissue_label)
             if entry["min_pvalue"] is None or pval < entry["min_pvalue"]:
                 entry["min_pvalue"] = pval
 
@@ -173,6 +178,12 @@ def build_eqtl_pqtl_table(
     target_rsids = collect_target_rsids(filtered_snps)
     logger.info("Matching %d unique SNPs against eQTL/pQTL databases", len(target_rsids))
 
+    missing = [filename for filename in config.GTEX_EQTL_EGENE_FILES.values()
+               if not (gtex_eqtl_dir / filename).is_file()]
+    eqtl_status = "missing files: " + "; ".join(missing) if missing else "all configured files scanned"
+    pqtl_files = sorted(path.name for path in pqtl_dir.glob("*.txt.gz") if path.is_file())
+    pqtl_status = "scanned available files: " + "; ".join(pqtl_files) if pqtl_files else "no source files"
+    logger.info("QTL source coverage: GTEx %s; pQTL %s", eqtl_status, pqtl_status)
     eqtl_evidence = match_eqtl_evidence(target_rsids, gtex_eqtl_dir=gtex_eqtl_dir)
     pqtl_evidence = match_pqtl_evidence(target_rsids, pqtl_dir=pqtl_dir)
 
@@ -184,7 +195,7 @@ def build_eqtl_pqtl_table(
 
         if eqtl:
             eqtl_score, eqtl_label = _qtl_tier(eqtl["min_pvalue"])
-            multi_tissue = len(set(eqtl["tissues"])) >= config.EQTL_MULTI_TISSUE_MIN_COUNT
+            multi_tissue = len(eqtl.get("significant_tissues", set())) >= config.EQTL_MULTI_TISSUE_MIN_COUNT
             if multi_tissue:
                 eqtl_score += config.EQTL_MULTI_TISSUE_BONUS
             eqtl_score = min(eqtl_score, config.MAX_QTL_SCORE)
@@ -214,6 +225,7 @@ def build_eqtl_pqtl_table(
 
         rows.append(
             {
+                **record.to_dict(),
                 "SNP": rsid,
                 "GENE(S)": record["GENE(S)"],
                 "DOMAIN_TAGS": record.get("DOMAIN_TAGS", config.DEFAULT_DOMAIN_NAME),
@@ -225,16 +237,19 @@ def build_eqtl_pqtl_table(
                 "EQTL_NUM_HITS": eqtl_num_hits,
                 "EQTL_SCORE": eqtl_score,
                 "EQTL_REASON": eqtl_reason,
+                "EQTL_SOURCE_STATUS": eqtl_status,
+                "EQTL_MULTI_TISSUE_METHOD": config.EQTL_MULTI_TISSUE_METHOD,
                 "PQTL": pqtl_flag,
                 "PQTL_MATCHED_FILES": pqtl_matched_files,
                 "PQTL_MIN_PVALUE": pqtl_min_pvalue,
                 "PQTL_NUM_HITS": pqtl_num_hits,
                 "PQTL_SCORE": pqtl_score,
                 "PQTL_REASON": pqtl_reason,
+                "PQTL_SOURCE_STATUS": pqtl_status,
             }
         )
 
-    return pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
+    return pd.DataFrame(rows, columns=list(dict.fromkeys([*filtered_snps.columns, *OUTPUT_COLUMNS])))
 
 
 def main() -> None:
@@ -245,7 +260,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP3_OUTPUT)
     args = parser.parse_args()
 
-    filtered_snps = pd.read_csv(args.filtered_snps, sep="\t", dtype=str)
+    filtered_snps = read_snp_table(args.filtered_snps)
     result = build_eqtl_pqtl_table(
         filtered_snps, gtex_eqtl_dir=args.gtex_eqtl_dir, pqtl_dir=args.pqtl_dir
     )

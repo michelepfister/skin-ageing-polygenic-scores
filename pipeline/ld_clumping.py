@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 import os
@@ -24,7 +25,7 @@ import pandas as pd
 
 from pipeline import config
 from pipeline.snp_priority_score import validate_snps
-from pipeline.utils import ensure_parent_dir, get_logger
+from pipeline.utils import ensure_parent_dir, file_identity, get_logger, read_snp_table, sha256_file
 
 logger = get_logger(__name__)
 LD_COLUMNS = ["LD_REFERENCE_MATCH", "LD_STATUS", "LD_INDEX_SNP", "LD_R2", "LD_DISTANCE_BP"]
@@ -52,7 +53,7 @@ class ReferenceVariant:
     alt: str
 
 
-def _validate_parameters(r2_threshold: float, window_kb: float) -> None:
+def validate_ld_parameters(r2_threshold: float, window_kb: float) -> None:
     if not math.isfinite(r2_threshold) or not 0 <= r2_threshold <= 1:
         raise ValueError("LD r² threshold must be finite and in [0, 1]")
     if not math.isfinite(window_kb) or window_kb <= 0:
@@ -121,7 +122,7 @@ def validate_input(frame: pd.DataFrame) -> pd.DataFrame:
     return frame.iloc[order].copy().reset_index(drop=True)
 
 
-def validate_reference_files(prefix: Path) -> dict[str, int]:
+def validate_reference_files(prefix: Path) -> dict[str, int | list[tuple[str, str]]]:
     """Check file presence and PSAM structure; PLINK checks genotype readability."""
     for suffix in (".pgen", ".pvar", ".psam"):
         path = Path(f"{prefix}{suffix}")
@@ -138,7 +139,7 @@ def validate_reference_files(prefix: Path) -> dict[str, int]:
         if ("PAT" in header) != ("MAT" in header):
             raise ValueError("Malformed reference PSAM: PAT and MAT must be provided together")
         samples = set()
-        founders = 0
+        founders = []
         for line_number, line in enumerate(handle, 2):
             fields = line.split()
             if len(fields) != len(header):
@@ -148,10 +149,11 @@ def validate_reference_files(prefix: Path) -> dict[str, int]:
             if row["IID"] in ("0", ".") or sample in samples:
                 raise ValueError(f"Malformed reference PSAM: invalid/duplicate sample at line {line_number}")
             samples.add(sample)
-            founders += row.get("PAT", "0") == row.get("MAT", "0") == "0"
+            if row.get("PAT", "0") == row.get("MAT", "0") == "0":
+                founders.append(sample)
     if not samples:
         raise ValueError("Malformed reference PSAM: no samples")
-    return {"samples": len(samples), "pedigree_founders": founders}
+    return {"samples": len(samples), "pedigree_founders": len(founders), "founder_ids": founders}
 
 
 def read_reference_variants(
@@ -249,7 +251,7 @@ def select_domain_snps(
     The PLINK reader checks completeness of all eligible same-domain pairs before
     calling this function. A clumped SNP never becomes an index for another SNP.
     """
-    _validate_parameters(r2_threshold, window_kb)
+    validate_ld_parameters(r2_threshold, window_kb)
     ambiguous_snps = ambiguous_snps or set()
     if ambiguous_snps.intersection(reference):
         raise ValueError("Ambiguous SNPs must not enter the unique reference matches")
@@ -439,6 +441,32 @@ def _display_path(path: Path) -> str:
     return os.path.relpath(path.resolve(), config.REPO_ROOT)
 
 
+def ld_manifest_path(table_path: Path) -> Path:
+    """Locate the provenance file that travels with a Step 8 table."""
+    return table_path.with_suffix(".manifest.json")
+
+
+def _fingerprint_reference(prefix: Path) -> tuple[dict, dict]:
+    fingerprints, identities = {}, {}
+    for suffix in (".pgen", ".pvar", ".psam"):
+        path = Path(f"{prefix}{suffix}")
+        target = path.resolve(strict=True)
+        with target.open("rb") as handle:
+            identity = file_identity(os.fstat(handle.fileno()))
+            sha256 = sha256_file(handle)
+            if file_identity(os.fstat(handle.fileno())) != identity:
+                raise RuntimeError(f"LD reference changed while hashing: {path}")
+        fingerprints[suffix] = {"target": _display_path(target), "sha256": sha256, "size": identity[2]}
+        identities[path] = (target, identity)
+    return fingerprints, identities
+
+
+def _check_reference_identity(identities: dict) -> None:
+    for path, (target, identity) in identities.items():
+        if path.resolve(strict=True) != target or file_identity(path.stat()) != identity:
+            raise RuntimeError(f"LD reference changed during Step 08: {path}")
+
+
 def run_ld_clumping(
     input_path: Path | None = None,
     output_path: Path | None = None,
@@ -457,18 +485,29 @@ def run_ld_clumping(
     intermediate = Path(intermediate_dir if intermediate_dir is not None else config.LD_INTERMEDIATE_DIR)
     threshold = config.LD_R2_THRESHOLD if r2_threshold is None else r2_threshold
     window = config.LD_WINDOW_KB if window_kb is None else window_kb
-    _validate_parameters(threshold, window)
+    validate_ld_parameters(threshold, window)
+    paths = [input_path, output_path, report_path, ld_manifest_path(output_path),
+             *(Path(f"{prefix}{suffix}") for suffix in (".pgen", ".pvar", ".psam"))]
+    if len({path.resolve() for path in paths}) != len(paths):
+        raise ValueError("Step 08 input, outputs and reference files must have distinct paths")
     executable, version = check_plink(plink or config.PLINK2_EXECUTABLE)
     if not input_path.is_file():
         raise FileNotFoundError(f"Missing Step 07 input: {input_path}. Run Step 07 first.")
-    with input_path.open() as handle:
-        columns = next(csv.reader(handle, delimiter="\t"), [])
+    input_bytes = input_path.read_bytes()
+    source = io.StringIO(input_bytes.decode("utf-8-sig"))
+    columns = next(csv.reader(source, delimiter="\t"), [])
+    source.seek(0)
     if len(columns) != len(set(columns)):
         raise ValueError("Step 07 column names must be unique")
     # Strings preserve every original TSV field verbatim; numeric sort keys are
     # separate. This avoids loss of tiny GWAS p-values or changes to annotations.
-    frame = validate_input(pd.read_csv(input_path, sep="\t", dtype=str, keep_default_na=False))
+    frame = validate_input(read_snp_table(source))
     sample_info = validate_reference_files(prefix)
+    fingerprints, identities = _fingerprint_reference(prefix)
+    _check_reference_identity(identities)
+    sample_info = validate_reference_files(prefix)
+    if not sample_info["founder_ids"]:
+        raise ValueError("LD reference contains no pedigree founders")
     logger.info("Scanning reference PVAR for %d Step 07 SNPs", len(frame))
     reference, reference_info = read_reference_variants(prefix, set(frame.SNP))
     ambiguous = reference_info["ambiguous_candidates"]
@@ -486,7 +525,11 @@ def run_ld_clumping(
     # deterministic, while the PLINK log retains its runtime diagnostics.
     with _plink_workspace(intermediate) as workdir:
         (workdir / "candidates.txt").write_text("".join(f"{snp}\n" for snp in sorted(reference)))
+        (workdir / "founders.keep").write_text(
+            "#FID\tIID\n" + "".join(f"{fid}\t{iid}\n" for fid, iid in sample_info["founder_ids"])
+        )
         command = [executable, "--pfile", str(prefix.resolve()), "--extract", "candidates.txt",
+                   "--keep", "founders.keep",
                    "--allow-extra-chr", "--threads", "1", "--freq", "counts",
                    "cols=chrom,ref,alt,reffreq,altfreq,nobs", "--ac-founders",
                    "--write-snplist", "--out", "ld"]
@@ -514,32 +557,43 @@ def run_ld_clumping(
                 logger.warning("Reference candidates with unevaluable founder LD: %s", unevaluable)
             if expected:
                 pairs = read_ld_pairs(workdir / "ld.vcor", reference, expected)
+        _check_reference_identity(identities)
         result = select_domain_snps(frame, reference, pairs, threshold, window,
                                     set(ambiguous), set(unevaluable))
         manifest_command = command.copy() if reference else []
         if manifest_command:
             manifest_command[0] = plink or config.PLINK2_EXECUTABLE
             manifest_command[2] = _display_path(prefix)
+        output_bytes = result.to_csv(sep="\t", index=False, na_rep="").encode("utf-8")
         manifest = {
+            "schema_version": 1, "output_sha256": hashlib.sha256(output_bytes).hexdigest(),
+            "reference_files": fingerprints,
+            "reference_build_declared": config.LD_REFERENCE_BUILD,
+            "reference_build_evidence": reference_info["build_evidence"],
+            "gwas_build_compatibility": "not established; match by exact SNP ID",
+            "ld_sample_ids": sample_info["founder_ids"],
+            "ld_statistic": "PLINK --r2-unphased",
+
             "plink_version": version, "command": manifest_command,
             "command_path_note": (
                 "--pfile is relative to project root; remaining paths are relative to this folder"
             ),
-            "input_sha256": hashlib.sha256(input_path.read_bytes()).hexdigest(),
+            "input_sha256": hashlib.sha256(input_bytes).hexdigest(),
             "reference_prefix": _display_path(prefix),
             "ambiguous_reference_candidates": ambiguous,
             "unevaluable_reference_candidates": unevaluable,
             "duplicate_reference_policy": (
                 "Exclude all records for duplicate candidate IDs; preserve unresolved rows"
             ),
-            "reference_file_sizes": {suffix: Path(f"{prefix}{suffix}").stat().st_size
-                                     for suffix in (".pgen", ".pvar", ".psam")},
             "r2_threshold": threshold, "window_kb": window, "expected_same_domain_pairs": len(expected),
         }
-        (workdir / "command.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+        manifest_text = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
+        (workdir / "command.json").write_text(manifest_text)
         # Remove only this module's known artifacts from previous successful runs.
-        artifacts = ["candidates.txt", "command.json", "ld.log", "ld.acount", "ld.afreq", "ld.snplist",
-                     "ld.vcor", "plink.stdout.txt"]
+        artifacts = [
+            "founders.keep", "candidates.txt", "command.json", "ld.log", "ld.acount",
+            "ld.afreq", "ld.snplist", "ld.vcor", "plink.stdout.txt",
+        ]
         for name in artifacts:
             target = intermediate / name
             source = workdir / name
@@ -553,11 +607,12 @@ def run_ld_clumping(
         f"PLINK version: {version}", f"Reference panel: {_display_path(prefix)}",
         f"Reference genome build: {config.LD_REFERENCE_BUILD}",
         f"Reference build evidence: {reference_info['build_evidence']}",
-        "Input build compatibility: not established. Step 07 has no genome-build/coordinate/allele metadata;",
+        "Input build compatibility: not established.",
+        "GWAS annotations may contain coordinates and alleles.",
         "GTEx GRCh38 rsID annotations do not establish the build of every GWAS input. "
         "Matching is by exact SNP ID.",
         f"Reference samples: {sample_info['samples']}; pedigree founders: {sample_info['pedigree_founders']}",
-        "LD sample policy: PLINK default founders only; "
+        "LD sample policy: explicit pedigree founder list; "
         "pedigree founders are not guaranteed mutually unrelated.",
         f"Reference variant records: {reference_info['variant_records']}",
         "LD statistic: squared correlation of unphased genotype/dosage vectors (PLINK --r2-unphased)",
@@ -592,7 +647,15 @@ def run_ld_clumping(
         lines.append("\t".join([domain] + [str(domain_counts[key]) for key in count_keys]))
     ensure_parent_dir(output_path)
     ensure_parent_dir(report_path)
-    result.to_csv(output_path, sep="\t", index=False, na_rep="")
+    # Publish the table and sidecar with atomic per-file replacements. A reader
+    # encountering a mixed pair during publication rejects the output hash.
+    with tempfile.TemporaryDirectory(dir=output_path.parent) as staging:
+        staged_table = Path(staging) / output_path.name
+        staged_manifest = Path(staging) / ld_manifest_path(output_path).name
+        staged_table.write_bytes(output_bytes)
+        staged_manifest.write_text(manifest_text, encoding="utf-8")
+        staged_table.replace(output_path)
+        staged_manifest.replace(ld_manifest_path(output_path))
     report_path.write_text("\n".join(lines) + "\n")
     logger.info("Wrote %d rows to %s and QC report to %s", len(result), output_path, report_path)
     return result

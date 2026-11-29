@@ -22,7 +22,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.utils import ensure_parent_dir, get_logger, split_genes
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table, split_genes
 
 logger = get_logger(__name__)
 
@@ -96,7 +96,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP2_OUTPUT)
     args = parser.parse_args()
 
-    filtered_snps = pd.read_csv(args.filtered_snps, sep="\t", dtype=str)
+    filtered_snps = read_snp_table(args.filtered_snps)
     result = score_skin_expression(filtered_snps, rna_tissue_file=args.rna_tissue_file)
 
     ensure_parent_dir(args.output)
