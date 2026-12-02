@@ -554,7 +554,20 @@ an independent hand-calculated fixture including negative effects and missing ca
 
 ### Phase E — Standardise separately and report sensitivity
 
-Proposed module: `pipeline/score_standardization.py` (Step 13).
+Module: `pipeline/score_standardization.py` (Step 13).
+
+Run Step 13 from a completed Step 12 checkpoint with:
+
+```bash
+python run_pipeline.py --start-from 13 --stop-after 13 \
+  --scores-input path/to/raw_scores --standardization-output path/to/phase_e
+```
+
+Step 13 verifies the Step 11 checkpoint recorded by Step 12. If you moved the
+checkpoint, pass its new directory with `--eligibility-input`. The reference
+genotype files must be accessible for the locus contribution report. For later
+samples with harmonised dosages, `apply_frozen_calibration` accepts a saved
+model from `standardization.json` and applies its parameters and imputation.
 
 1. Fit the two mean/SD pairs from exactly `R`, using the definitions above.
    Do not restandardise by biological domain, subpopulation or each future

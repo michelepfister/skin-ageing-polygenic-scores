@@ -15,6 +15,7 @@ Executes, in order, every step described in the Methods section:
     10. gwas_effects         (opt-in, one documented discovery analysis)
     11. score_eligibility   (opt-in, shared sample and variant inputs)
     12. paired_scores      (opt-in, paired raw scores)
+    13. score_standardization (opt-in, calibrated scores and thesis figures)
 
 Each step reads the previous step's output (or a raw database file) and
 writes a TSV file to ``results/``. Use ``--start-from`` / ``--stop-after`` to
@@ -43,6 +44,7 @@ from pipeline.literature_evidence import score_literature_evidence
 from pipeline.paired_scores import run_paired_scores
 from pipeline.pathway_evidence import score_pathway_evidence
 from pipeline.score_eligibility import run_score_eligibility
+from pipeline.score_standardization import run_score_standardization
 from pipeline.skin_expression import score_skin_expression
 from pipeline.snp_priority_score import calculate_snp_priority_scores
 from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table
@@ -62,6 +64,7 @@ STEPS = {
     10: "Curate phenotype-specific GWAS effects",
     11: "Freeze shared samples and eligible score variants",
     12: "Calculate paired raw genetic scores",
+    13: "Standardize paired scores and generate thesis figures",
 }
 
 
@@ -73,7 +76,7 @@ def _write(df: pd.DataFrame, path) -> None:
 
 def _validate_range(
     start_from, stop_after, score_config, effects_output, effects_input, eligibility_output,
-    eligibility_input, scores_output,
+    eligibility_input, scores_output, scores_input=None, standardization_output=None,
 ):
     if start_from not in STEPS or stop_after not in STEPS or start_from > stop_after:
         raise ValueError(f"Expected 1 <= start_from <= stop_after <= {max(STEPS)}")
@@ -88,7 +91,7 @@ def _validate_range(
             raise ValueError("Use --effects-input only when starting at Step 11")
         if effects_output is not None and eligibility_output.resolve() == effects_output.resolve():
             raise ValueError("Steps 10 and 11 require separate output directories")
-    if stop_after == 12:
+    if start_from <= 12 <= stop_after:
         if scores_output is None:
             raise ValueError("Step 12 requires --scores-output")
         if start_from == 12 and eligibility_input is None:
@@ -101,6 +104,21 @@ def _validate_range(
             raise ValueError("Steps 11 and 12 require separate, non-nested directories")
         if scores_output.exists() or scores_output.is_symlink():
             raise FileExistsError(f"Use a new Step 12 output directory: {scores_output}")
+    if stop_after == 13:
+        if standardization_output is None:
+            raise ValueError("Step 13 requires --standardization-output")
+        if start_from == 13 and scores_input is None:
+            raise ValueError("Starting at Step 13 requires --scores-input")
+        if start_from <= 12 and scores_input is not None:
+            raise ValueError("Use --scores-input only when starting at Step 13")
+        destination = standardization_output.resolve()
+        for path in (scores_input or scores_output, eligibility_input or eligibility_output, effects_output,
+                     *(effects_input or [])):
+            if path is not None and (destination.is_relative_to(path.resolve())
+                                     or path.resolve().is_relative_to(destination)):
+                raise ValueError("Step 13 requires separate, non-nested checkpoint and output directories")
+        if standardization_output.exists() or standardization_output.is_symlink():
+            raise FileExistsError(f"Use a new Step 13 output directory: {standardization_output}")
 
 
 def run(
@@ -115,9 +133,13 @@ def run(
     eligibility_config: Path | None = None,
     eligibility_input: Path | None = None,
     scores_output: Path | None = None,
+    scores_input: Path | None = None,
+    standardization_output: Path | None = None,
 ) -> None:
-    _validate_range(start_from, stop_after, score_config, effects_output, effects_input,
-                    eligibility_output, eligibility_input, scores_output)
+    _validate_range(
+        start_from, stop_after, score_config, effects_output, effects_input,
+        eligibility_output, eligibility_input, scores_output, scores_input, standardization_output,
+    )
     for step, description in STEPS.items():
         if step < start_from or step > stop_after:
             continue
@@ -188,11 +210,20 @@ def run(
 
         elif step == 12:
             metadata = run_paired_scores(eligibility_input or eligibility_output, scores_output)
-            if metadata["status"] == "no_eligible_models":
+            if metadata["status"] == "no_eligible_models" and stop_after == 12:
                 raise RuntimeError(
                     f"Step 12: no eligible models ({metadata['step11_status']}). See {scores_output}."
                 )
             logger.info("Step 12 status: %s", metadata["status"])
+
+        elif step == 13:
+            metadata = run_score_standardization(
+                scores_input or scores_output, standardization_output,
+                eligibility_input or eligibility_output,
+            )
+            if metadata["status"] == "no_standardized_models":
+                raise RuntimeError(f"Step 13: no standardized models. See {standardization_output}.")
+            logger.info("Step 13 status: %s", metadata["status"])
 
         logger.info("Step %d finished in %.1fs", step, time.time() - started)
 
@@ -225,14 +256,17 @@ def main() -> None:
                         help="Curated Step 10 directory (repeatable when starting at Step 11)")
     parser.add_argument("--eligibility-output", type=Path, help="New directory for Step 11 outputs")
     parser.add_argument("--eligibility-config", type=Path, help="Optional Step 11 reference and QC settings")
-    parser.add_argument("--eligibility-input", type=Path, help="Frozen checkpoint when starting at Step 12")
+    parser.add_argument("--eligibility-input", type=Path, help="Frozen Step 11 checkpoint for Step 12 or 13")
     parser.add_argument("--scores-output", type=Path, help="New directory for Step 12 raw scores")
+    parser.add_argument("--scores-input", type=Path, help="Raw score checkpoint when starting at Step 13")
+    parser.add_argument("--standardization-output", type=Path, help="New directory for Step 13 reports")
     args = parser.parse_args()
 
     try:
         _validate_range(
             args.start_from, args.stop_after, args.score_config, args.effects_output,
             args.effects_input, args.eligibility_output, args.eligibility_input, args.scores_output,
+            args.scores_input, args.standardization_output,
         )
     except (ValueError, FileExistsError) as exc:
         parser.error(str(exc))
@@ -249,6 +283,8 @@ def main() -> None:
         eligibility_config=args.eligibility_config,
         eligibility_input=args.eligibility_input,
         scores_output=args.scores_output,
+        scores_input=args.scores_input,
+        standardization_output=args.standardization_output,
     )
 
 

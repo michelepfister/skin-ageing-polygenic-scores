@@ -11,9 +11,9 @@ from pipeline.score_eligibility import run_score_eligibility
 from tests.test_score_eligibility import make_effects, make_reference, read_tsv
 
 
-def make_checkpoint(folder, with_fid=True, analyses=("A", "B", "C")):
+def make_checkpoint(folder, with_fid=True, analyses=("A", "B", "C"), betas=None):
     reference = make_reference(folder)
-    candidates = make_effects(folder, betas={"rs4": "-0.4"})
+    candidates = make_effects(folder, betas={"rs4": "-0.4"} if betas is None else betas)
     fids = ("f", "f", "g", "f", "h", "i")
     if not with_fid:
         psam = reference.with_suffix(".psam")
