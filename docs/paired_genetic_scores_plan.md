@@ -2,7 +2,9 @@
 
 Review date: 19 November 2026. Reviewed checkout: `2942549`.
 Second review: corrected and expanded after independent code, data and scoring checks.
-Status: Phase A is implemented. Phases B–E describe the proposed scoring work.
+Status: Phases A–D are implemented. Phase B has completed the discovery scan
+and awaits a study choice. Phases C and D have been verified on synthetic data.
+Phase E is proposed.
 
 The requested comparison is feasible after the integration and data requirements
 below are met. For each defined phenotype, calculate a weighted score and a
@@ -28,20 +30,20 @@ verification below for the implementation results.
 
 ### Code and data flow
 
-| Component | Current behaviour and implication | Planned action |
-|---|---|---|
-| [Runner](../run_pipeline.py), [configuration](../pipeline/config.py) | The runner still imports the absent `pipeline.final_score`, exposes only Steps 1–7, and uses old Step 6/7 paths. Configuration defines `FINAL_SCORE_WEIGHTS`, while the available scorer expects `SNP_PRIORITY_SCORE_WEIGHTS`. LD and Step 9 constants are missing. README claims about runnable Steps 6–9 exceed the current code. | Restore one consistent runnable baseline before adding scoring stages. |
-| [Step 1](../pipeline/filter_gwas_catalog.py) | Omits effect/context fields and removes alternative associations through minimum-p-value deduplication. Float p-value keys underflow; ties and domain-tag order depend on input order. Multi-rsID records are expanded to SNP rows. | Capture a ledger inside Step 1 before either deduplication, use Decimal keys and deterministic tie rules, and select score effects separately. Never assign one haplotype/interaction effect to every expanded SNP. |
-| [Step 2](../pipeline/skin_expression.py) | Gene-level skin expression evidence. | Keep as biological evidence; it supplies neither phenotype effect direction nor individual dosage. |
-| [Step 3](../pipeline/eQTL_pQTL.py) | The SNP backbone retains selected annotations but drops Step 1 phenotype, study, coordinates and risk-allele fields. QTL matching retains p-values/counts rather than GWAS effects. | Preserve incoming SNP annotations and link to the separate effect ledger. Molecular effects remain evidence for their own traits. |
-| [Steps 4](../pipeline/literature_evidence.py) and [5](../pipeline/pathway_evidence.py), with [PubMed](../pipeline/pubmed_client.py) and [UniProt](../pipeline/uniprot_mapping.py) helpers | Gene-level evidence with cached external lookups. Failed requests are cached as zero hits or no mapping; runner `--no-cache` does not reach Step 5. The pathway heuristic still favours redox biology. | Freeze existing evidence for panel scoring; distinguish collection failures from confirmed zero evidence when rebuilding upstream results, and propagate cache policy. Record inherited selection biases. |
-| [Step 6](../pipeline/snp_priority_score.py) | Preserves the Step 3 backbone and calculates a biological evidence score, but its weight constant is absent. | Repair configuration. Keep `SNP_PRIORITY_SCORE` as the basis for within-domain selection rank, separate from GWAS coefficients. |
-| [Step 7](../pipeline/domain_ranking.py) | Imports the missing scorer, defaults to `FINAL_SCORE`, and reindexes to a fixed schema, which can discard annotations. This disagrees with its tests and the committed snapshots. | Rank `SNP_PRIORITY_SCORE`, preserve all source columns, and restore deterministic ordering, validation and documented missing/tie rules. Its SNP percentiles are unrelated to standardisation of individual genetic scores. |
-| [Step 8](../pipeline/ld_clumping.py) | Uses reference rsIDs and founder LD, selecting independently within primary domains. Missing, duplicate-ID and unevaluable variants are audited. It does not validate GWAS effect alleles or establish cross-domain independence. | Restore configuration/integration; reuse reference validation and provenance patterns. Audit residual LD in each score's eligible set without silently changing panel membership. |
-| [Step 9](../pipeline/final_candidate_panel.py) | Includes Step 8 retained variants and audits the rest, but is not wired into the runner. It validates LD thresholds/window against current global settings rather than the actual upstream run. | Integrate it, bind validation to a verified Step 8 manifest, and publish its included panel for biological prioritisation. Step 10 reads the full pre-clumping candidates for prediction. |
-| [Reference preparation](../European%20GRCh38%20reference%20panel/prepare_1000G_EUR.sh) and [provenance](../European%20GRCh38%20reference%20panel/output/README.md) | EUR selection preserves relatives and all variant types. The local panel has 633 people, including 525 pedigree founders. | Select score/reference individuals explicitly; do not rely on different PLINK commands having identical sample defaults. |
-| [Exploratory audit](../exploratory/PRS_terms.py), [summary extraction](../exploratory/headers_check.py), [PRS placeholder](../exploratory/PRS_calculation.py) | The audit inspects candidate inputs but certifies no signed GWAS weights or decoded individual dosages. The summary CSV can combine raw effects as text. PRS calculation is a placeholder. | Reuse audit concepts, not unvalidated parser conclusions or the flattened summary CSV, as production scoring inputs. |
-| [Existing tests](../tests/) and [CI](../.github/workflows/ci.yml) | Tests already specify preservation, deterministic ranking, LD audits and Step 9 integration. Several cannot collect against the current checkout. | Restore existing tests first, then add scientific and integration checks for paired scores. |
+| Component                                                                                                                                                                             | Current behaviour and implication                                                                                                                                                                                                                                                                                                           | Planned action                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Runner](../run_pipeline.py), [configuration](../pipeline/config.py)                                                                                                                    | The runner still imports the absent `pipeline.final_score`, exposes only Steps 1–7, and uses old Step 6/7 paths. Configuration defines `FINAL_SCORE_WEIGHTS`, while the available scorer expects `SNP_PRIORITY_SCORE_WEIGHTS`. LD and Step 9 constants are missing. README claims about runnable Steps 6–9 exceed the current code. | Restore one consistent runnable baseline before adding scoring stages.                                                                                                                                                        |
+| [Step 1](../pipeline/filter_gwas_catalog.py)                                                                                                                                           | Omits effect/context fields and removes alternative associations through minimum-p-value deduplication. Float p-value keys underflow; ties and domain-tag order depend on input order. Multi-rsID records are expanded to SNP rows.                                                                                                         | Capture a ledger inside Step 1 before either deduplication, use Decimal keys and deterministic tie rules, and select score effects separately. Never assign one haplotype/interaction effect to every expanded SNP.           |
+| [Step 2](../pipeline/skin_expression.py)                                                                                                                                               | Gene-level skin expression evidence.                                                                                                                                                                                                                                                                                                        | Keep as biological evidence; it supplies neither phenotype effect direction nor individual dosage.                                                                                                                            |
+| [Step 3](../pipeline/eQTL_pQTL.py)                                                                                                                                                     | The SNP backbone retains selected annotations but drops Step 1 phenotype, study, coordinates and risk-allele fields. QTL matching retains p-values/counts rather than GWAS effects.                                                                                                                                                         | Preserve incoming SNP annotations and link to the separate effect ledger. Molecular effects remain evidence for their own traits.                                                                                             |
+| [Steps 4](../pipeline/literature_evidence.py) and [5](../pipeline/pathway_evidence.py), with [PubMed](../pipeline/pubmed_client.py) and [UniProt](../pipeline/uniprot_mapping.py) helpers | Gene-level evidence with cached external lookups. Failed requests are cached as zero hits or no mapping; runner `--no-cache` does not reach Step 5. The pathway heuristic still favours redox biology.                                                                                                                                    | Freeze existing evidence for panel scoring; distinguish collection failures from confirmed zero evidence when rebuilding upstream results, and propagate cache policy. Record inherited selection biases.                     |
+| [Step 6](../pipeline/snp_priority_score.py)                                                                                                                                            | Preserves the Step 3 backbone and calculates a biological evidence score, but its weight constant is absent.                                                                                                                                                                                                                                | Repair configuration. Keep `SNP_PRIORITY_SCORE` as the basis for within-domain selection rank, separate from GWAS coefficients.                                                                                             |
+| [Step 7](../pipeline/domain_ranking.py)                                                                                                                                                | Imports the missing scorer, defaults to `FINAL_SCORE`, and reindexes to a fixed schema, which can discard annotations. This disagrees with its tests and the committed snapshots.                                                                                                                                                         | Rank `SNP_PRIORITY_SCORE`, preserve all source columns, and restore deterministic ordering, validation and documented missing/tie rules. Its SNP percentiles are unrelated to standardisation of individual genetic scores. |
+| [Step 8](../pipeline/ld_clumping.py)                                                                                                                                                   | Uses reference rsIDs and founder LD, selecting independently within primary domains. Missing, duplicate-ID and unevaluable variants are audited. It does not validate GWAS effect alleles or establish cross-domain independence.                                                                                                           | Restore configuration/integration; reuse reference validation and provenance patterns. Audit residual LD in each score's eligible set without silently changing panel membership.                                             |
+| [Step 9](../pipeline/final_candidate_panel.py)                                                                                                                                         | Includes Step 8 retained variants and audits the rest, but is not wired into the runner. It validates LD thresholds/window against current global settings rather than the actual upstream run.                                                                                                                                             | Integrate it, bind validation to a verified Step 8 manifest, and publish its included panel for biological prioritisation. Step 10 reads the full pre-clumping candidates for prediction.                                     |
+| [Reference preparation](<../European%20GRCh38%20reference%20panel/prepare_1000G_EUR.sh>) and [provenance](<../European%20GRCh38%20reference%20panel/output/README.md>)                  | EUR selection preserves relatives and all variant types. The local panel has 633 people, including 525 pedigree founders.                                                                                                                                                                                                                   | Select score/reference individuals explicitly; do not rely on different PLINK commands having identical sample defaults.                                                                                                      |
+| [Exploratory audit](../exploratory/PRS_terms.py), [summary extraction](../exploratory/headers_check.py), [PRS placeholder](../exploratory/PRS_calculation.py)                            | The audit inspects candidate inputs but certifies no signed GWAS weights or decoded individual dosages. The summary CSV can combine raw effects as text. PRS calculation is a placeholder.                                                                                                                                                  | Reuse audit concepts, not unvalidated parser conclusions or the flattened summary CSV, as production scoring inputs.                                                                                                          |
+| [Existing tests](../tests/) and [CI](../.github/workflows/ci.yml)                                                                                                                       | Tests already specify preservation, deterministic ranking, LD audits and Step 9 integration. Several cannot collect against the current checkout.                                                                                                                                                                                           | Restore existing tests first, then add scientific and integration checks for paired scores.                                                                                                                                   |
 
 Steps 2, 4 and 5 branch from Step 1; Step 3 supplies the SNP rows consumed by
 Step 6. Therefore, preserving effect metadata only in Step 1 or adding columns
@@ -63,8 +65,7 @@ and a separate ledger, while also fixing annotation preservation in Steps 3/7.
   not validated signed coefficients. Allowing any phenotype/study would find
   numeric values for 139 SNPs, which illustrates why rsID-only effect recovery
   would change the scientific question.
-- Two retained SNPs have the selected phenotype `Skin aging (microtopography
-  measurement)`: `rs35096708` and `rs4268748`. Their raw values are `0.1184` and
+- Two retained SNPs have the selected phenotype `Skin aging (microtopography measurement)`: `rs35096708` and `rs4268748`. Their raw values are `0.1184` and
   `0.1293`, both labelled `unit decrease`. This is a concrete direction-verification
   case, not permission to treat the positive stored numbers as positive betas.
   Their PMID is `28502801`; phenotype coding and allele orientation need review.
@@ -394,8 +395,56 @@ used by the [PGS Catalog scoring-file schema](https://www.pgscatalog.org/downloa
 
 ### Phase C — Freeze samples, harmonise variants and establish shared eligibility
 
-Proposed modules: `pipeline/reference_samples.py`, `pipeline/score_eligibility.py`
-(Step 11).
+Modules: `pipeline/reference_samples.py`, `pipeline/score_eligibility.py` (Step 11).
+
+After Step 10 has curated a study, run Step 11 against the **same Step 7
+snapshot** that Step 10 used:
+
+```bash
+GWAS_PIPELINE_RESULTS_DIR=results/scores/phase_b_discovery/inputs \
+  python run_pipeline.py --start-from 11 --stop-after 11 \
+  --effects-input results/scores/model_v1 \
+  --eligibility-output results/scores/model_v1_eligibility
+```
+
+Repeat `--effects-input` for multiple curated analyses. The standalone
+`python -m pipeline.score_eligibility` accepts the same options and an explicit
+`--candidates` path. A run that includes Steps 10 and 11 passes its
+`--effects-output` directory directly to Step 11.
+
+The default uses the configured 1000 Genomes PGEN reference and its EUR
+pedigree founders for both sample sets. An optional `--eligibility-config` JSON
+can specify `reference_prefix`, `reference_build`, `scoring_samples`,
+`reference_samples`, `sample_call_rate`, `variant_call_rate`, `ld_r2`,
+`ld_window_kb`, `domains` and `harmonisation`. Paths in that JSON are relative
+to the JSON file. Sample lists are tables with an `IID` header and a `FID`
+column when the reference uses family IDs. Supply both lists to use explicit
+scoring and reference populations. The reference subset must be present in the
+scoring set. The default call-rate thresholds are 0.95 and 0.98, respectively.
+Step 11 uses the configured LD cutoff and window (defaults 0.2 and 500 kb).
+
+PLINK exports the observed dosages (or hardcalls when dosage is absent).
+Step 11 checks the exported alleles and sample IDs and calculates pairwise
+unphased dosage r² over jointly observed calls in the final reference set.
+If a candidate's LD with a retained SNP in the same model cannot be evaluated,
+the lower-priority candidate is excluded unless it already has a measured
+clumping edge. The residual LD audit covers in-window pairs within each
+analysis, including across domains.
+
+Use the optional `harmonisation` TSV for verified remaps or strand evidence.
+Its columns are `analysis_id`, `SNP`, `scientific_key` (from Step 10),
+`target_build`, `chromosome`, `position`, `effect_allele`, `other_allele` and
+`verification_evidence`. Supply reviewed target coordinates and forward strand
+alleles. Phase C matches them against the reference while preserving the
+identity of the counted allele and the effect sign.
+
+The output contains one shared table per eligible model, linked from
+`model_summary.tsv`, and a combined `eligible_variants.tsv`. The sample lists,
+frozen `reference_frequencies.afreq`, and candidate and sample audits travel
+with the checkpoint. `upstream_manifest.json` records inputs, settings,
+file fingerprints, counts and status. Empty models are reported with no
+variant table. An empty QC pool or an insufficient reference sample set yields
+an audited checkpoint without eligible models.
 
 1. Validate the requested initial sample lists against the reference. Record sample
    identity as FID/IID where present, with explicit handling of IID-only PSAMs.
@@ -459,7 +508,27 @@ uninformative for magnitude sensitivity after separate standardisation.
 
 ### Phase D — Calculate both raw scores together
 
-Proposed module: `pipeline/paired_scores.py` (Step 12).
+Module `pipeline/paired_scores.py` (Step 12).
+
+Run Step 12 from a frozen Step 11 checkpoint once it contains an eligible model.
+
+```bash
+python run_pipeline.py --start-from 12 --stop-after 12 \
+  --eligibility-input results/scores/model_v1_eligibility \
+  --scores-output results/scores/model_v1_raw
+```
+
+The standalone command `python -m pipeline.paired_scores` accepts the same two
+directory arguments. A run that includes Steps 11 and 12 passes the preceding
+`--eligibility-output` to Step 12 directly.
+
+The new directory contains `individual_scores.tsv` with both raw sums and shared
+coverage on each row, plus `model_summary.tsv`, the frozen sample and frequency
+files, and per-model PLINK inputs and outputs. The manifest records the verified
+input and output fingerprints, PLINK version, commands and run status.
+An empty model is marked `skipped_empty`. If all models are empty, Step 12
+writes the summary and exits with an error. If PLINK's output fails verification,
+the directory contains failure diagnostics and logs.
 
 Use one PLINK scoring table with columns
 `ID COUNTED_ALLELE WEIGHTED_WEIGHT EQUAL_WEIGHT` and process both coefficient
@@ -473,15 +542,12 @@ is an allele-observation average, so explicitly request `scoresums`. Do not use
 `variance-standardize`: it scales individual variant dosages rather than each
 completed score. [PLINK linear scoring documentation](https://www.cog-genomics.org/plink/2.0/score).
 
-The implementation should check the installed version's supported flags and
-parse named output fields, including FID/IID and both `_SUM` columns. Validate
-observed/imputed counts using dosage availability, separately from the sum of
-named allele dosages. For retained diploid loci, a dosage-aware observed-allele
-count divided by two can be reconciled to observed SNPs only after its engine
-semantics are checked; the named dosage sum is never a SNP count. Persist
-`observed_loci + imputed_loci = len(V_t)` per individual and a common coverage
-status for both scores. Retain commands, versions, logs, frequency reports,
-used variants and sample manifests. Test dosage-based input as well as hardcalls.
+Step 12 checks supported PLINK flags and reads named output fields, including
+FID/IID and both `_SUM` columns. It uses the sample missingness report's
+`MISSING_DOSAGE_CT` and `OBS_CT` to reconcile
+`observed_loci + imputed_loci = len(V_t)` for every individual. The synthetic
+tests cover hardcalls, a valid dosage with a missing hardcall, and imputation
+from a reference group that differs from the group receiving scores.
 
 Gate: both raw scores exist for exactly `I`, use exactly `V_t`, and agree with
 an independent hand-calculated fixture including negative effects and missing calls.
@@ -526,10 +592,10 @@ Gate: within `R`, each z-score has mean approximately 0 and population SD
 approximately 1, with a declared numeric tolerance. Both use the same reference
 IDs and finite output rows. Correlation measures sensitivity to magnitudes;
 it does not establish predictive accuracy, causal biology or absolute risk.
-For predictive validation, predefine the measured outcome and evaluate both
+Predictive validation is optional. If suitable independent data are available,
+predefine the measured outcome and evaluate both
 frozen scores on the same independent people with that outcome recorded.
-Check for overlap with discovery samples. For a quantitative trait, compare
-held-out R² against the same covariate baseline and report uncertainty. Choose
+Check for overlap with discovery samples. Choose
 any combination weights or tuning parameters on separate training data. If
 independent outcomes are unavailable, report coverage and score agreement and
 mark predictive accuracy as unevaluated.
@@ -565,19 +631,19 @@ These are later implementation details. The initial settings table can use any r
 Use a new model/version directory under `results/scores/`; keep the existing
 candidate-panel artifacts intact and trace them by hash.
 
-| Artifact | Required content |
-|---|---|
-| `upstream_manifest.json` | Pre-clumping Step 7 snapshot, biological scoring rules/version, domain assignments and ranks, discovery analysis and reference fingerprints, actual trait-specific LD settings and sample IDs |
-| `effect_associations.tsv` | Raw and curated source associations, stable IDs, alternatives and verification evidence |
-| `eligibility_audit.tsv` | Trait, primary domain, candidate, biological priority score and domain rank, discovery tie-break p-value, harmonisation/QC status, LD decision, retained index and exclusion reason |
-| `eligible_variants.tsv` | Exactly `V_t`, both coefficients, counted alleles, reference dosage means if reporting contributions, and source association IDs |
-| `sample_qc_pool.tsv` | Common pre-scoring locus pool and the policy used to freeze development `I`/`R` |
-| `selected_samples.tsv`, `reference_samples.tsv` | Exact `I` and `R`, population/pedigree/QC information |
-| `reference_frequencies.afreq` | Frozen allele frequencies from `R`, matched to eligible loci |
-| `individual_scores.tsv` | Trait, primary domain, model ID, sample identity, two raw scores, two z-scores, common eligible count, dosage-aware observed/imputed counts and coverage status |
-| `standardization.json` | Separate means/SDs and all model/reference/weight hashes |
-| `figures/` | Paired-score scatterplots for completed models and SNP selection counts for all requested trait/domain pairs |
-| `sensitivity.tsv`, `qc_report.txt`, `manifest.json` | Comparison metrics, reconciliation, commands, versions, provenance and completion status |
+| Artifact                                                  | Required content                                                                                                                                                                              |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `upstream_manifest.json`                                | Pre-clumping Step 7 snapshot, biological scoring rules/version, domain assignments and ranks, discovery analysis and reference fingerprints, actual trait-specific LD settings and sample IDs |
+| `effect_associations.tsv`                               | Raw and curated source associations, stable IDs, alternatives and verification evidence                                                                                                       |
+| `eligibility_audit.tsv`                                 | Trait, primary domain, candidate, biological priority score and domain rank, discovery tie-break p-value, harmonisation/QC status, LD decision, retained index and exclusion reason           |
+| `eligible_variants.tsv`                                 | Exactly `V_t`, both coefficients, counted alleles, reference dosage means if reporting contributions, and source association IDs                                                            |
+| `sample_qc_pool.tsv`                                    | Common pre-scoring locus pool and the policy used to freeze development `I`/`R`                                                                                                           |
+| `selected_samples.tsv`, `reference_samples.tsv`       | Exact `I` and `R`, population/pedigree/QC information                                                                                                                                     |
+| `reference_frequencies.afreq`                           | Frozen allele frequencies from `R`, matched to eligible loci                                                                                                                                |
+| `individual_scores.tsv`                                 | Trait, primary domain, model ID, sample identity, two raw scores, two z-scores, common eligible count, dosage-aware observed/imputed counts and coverage status                               |
+| `standardization.json`                                  | Separate means/SDs and all model/reference/weight hashes                                                                                                                                      |
+| `figures/`                                              | Paired-score scatterplots for completed models and SNP selection counts for all requested trait/domain pairs                                                                                  |
+| `sensitivity.tsv`, `qc_report.txt`, `manifest.json` | Comparison metrics, reconciliation, commands, versions, provenance and completion status                                                                                                      |
 
 Runner integration should expose Steps 10–13 with a required `--score-config`
 for scoring, while retaining Step 9 as the default end of candidate prioritisation.
@@ -622,28 +688,28 @@ new reference fitting. Development requires `R` subset of `I` as specified above
 
 ## 5. Required validation
 
-| Check | Acceptance criterion |
-|---|---|
-| Existing baseline | Full existing suite and lint pass in supported Python; Steps 6–9 and CLI integration are restored. |
-| Upstream selection | Decimal p-values retain extreme ordering; exact p-value ties, domain-order changes and raw row permutations select the same scientific association/domain and canonical tags. |
-| Lineage and LD settings | Test non-default Step 8 settings through Step 9; reject mismatched manifests; preserve tiny p-values and literal `NA` through Steps 1–9; checkpoint/input/reference hashes bind the actual snapshots. |
-| Evidence completeness | For upstream reruns, missing source files and request failures remain distinct from confirmed no evidence; cache policy reaches Step 5; nonsignificant tissue matches cannot silently satisfy a claimed significant-tissue bonus. |
-| Effect recovery | Repeated rsIDs across traits/studies stay distinct; exact source identity is retained; missing metadata blocks eligibility rather than guessing. |
-| Direction/scale | Fixtures cover positive/negative beta, unsigned decrease text, OR above/below 1, already-log OR, OR <= 0, zero effects, infinities and incompatible units/models. |
-| Harmonisation | Test EA=REF, EA=ALT, complements, counted-allele swaps, unresolved palindromes, build mismatch, duplicate rsIDs, indels, multiallelic and multi-SNP exclusions. |
-| Prediction selection | Two correlated candidates in one domain: the higher biological rank lacks a verified effect for trait A. The eligible neighbour survives for A even if Step 9 dropped it. For trait B, where both qualify, the higher biological rank wins even with a larger discovery p-value. Swapping their ranks swaps the retained SNP in both scores. With equal ranks, test discovery p-values, missing values, canonical-key ties and row-order invariance. An eligible SNP outside LD with the others survives regardless of rank. |
-| Domain reporting | A retained correlated pair spanning two domains appears in the cross-domain audit. Shared variants across trait models are counted before combination. Empty domains have an explicit count and status. |
-| Paired membership | Weighted/equal used-variant IDs and sample IDs exactly equal their shared manifests; engine omissions fail before publication. |
-| Reference membership | Development rejects duplicate/unknown reference IDs and `R` outside `I`; post-QC counts/IDs reconcile, and original LD samples remain separately recorded. |
-| Missing calls | Both scores use fixed-reference imputation; `I != R`, nonfounder and dosage-present/hardcall-missing fixtures detect wrong default frequencies or missingness. Observed/imputed counts reconcile and fully imputed pairs are flagged. |
-| Raw arithmetic | Independent tiny genotype fixtures reproduce sums for mixed signs and dosage values. Test the real installed PLINK in addition to command mocks. |
-| Separate standardisation | Use a mixed-magnitude fixture where weighted/equal means and SDs differ. Verify each independently against known values with `ddof=0`. |
-| Reference reuse | Scoring a later batch preserves saved means/SDs/frequencies and produces the same value for an individual scored alone or in a larger batch. |
-| Invariants | Positive global rescaling, including very small weights, leaves weighted z-scores unchanged within scale-aware tolerance. Equal nonzero magnitudes give identical paired z-scores. Allele swaps with corresponding frequency/mean transformations preserve z-scores and the expected raw-score constant shift. |
-| Contributions | Centred locus contributions reconcile to `z_weighted - z_equal` and are unchanged by a consistent counted-allele swap. |
-| Degenerate inputs | Empty eligible set, no-call loci, too few reference samples, zero SD and polymorphic loci with cancelling effects produce clear audited failures; a singleton variant is labelled as a limited comparison. |
-| Reproducibility and publication | Row permutations preserve selected scientific associations and numerical results, while source IDs/hashes may change. Fixed inputs give deterministic scientific outputs. Failed/interrupted runs expose audits/checkpoints but no completed model; resume verifies dependencies. |
-| Full local acceptance | After phenotype/allele verification, run one real phenotype pair; reconcile every exclusion and sample, inspect dosage alignment, verify both reference z-distributions and review sensitivity results. |
+| Check                           | Acceptance criterion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Existing baseline               | Full existing suite and lint pass in supported Python; Steps 6–9 and CLI integration are restored.                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Upstream selection              | Decimal p-values retain extreme ordering; exact p-value ties, domain-order changes and raw row permutations select the same scientific association/domain and canonical tags.                                                                                                                                                                                                                                                                                                                                                |
+| Lineage and LD settings         | Test non-default Step 8 settings through Step 9; reject mismatched manifests; preserve tiny p-values and literal `NA` through Steps 1–9; checkpoint/input/reference hashes bind the actual snapshots.                                                                                                                                                                                                                                                                                                                     |
+| Evidence completeness           | For upstream reruns, missing source files and request failures remain distinct from confirmed no evidence; cache policy reaches Step 5; nonsignificant tissue matches cannot silently satisfy a claimed significant-tissue bonus.                                                                                                                                                                                                                                                                                            |
+| Effect recovery                 | Repeated rsIDs across traits/studies stay distinct; exact source identity is retained; missing metadata blocks eligibility rather than guessing.                                                                                                                                                                                                                                                                                                                                                                             |
+| Direction/scale                 | Fixtures cover positive/negative beta, unsigned decrease text, OR above/below 1, already-log OR, OR <= 0, zero effects, infinities and incompatible units/models.                                                                                                                                                                                                                                                                                                                                                            |
+| Harmonisation                   | Test EA=REF, EA=ALT, complements, counted-allele swaps, unresolved palindromes, build mismatch, duplicate rsIDs, indels, multiallelic and multi-SNP exclusions.                                                                                                                                                                                                                                                                                                                                                              |
+| Prediction selection            | Two correlated candidates in one domain: the higher biological rank lacks a verified effect for trait A. The eligible neighbour survives for A even if Step 9 dropped it. For trait B, where both qualify, the higher biological rank wins even with a larger discovery p-value. Swapping their ranks swaps the retained SNP in both scores. With equal ranks, test discovery p-values, missing values, canonical-key ties and row-order invariance. An eligible SNP outside LD with the others survives regardless of rank. |
+| Domain reporting                | A retained correlated pair spanning two domains appears in the cross-domain audit. Shared variants across trait models are counted before combination. Empty domains have an explicit count and status.                                                                                                                                                                                                                                                                                                                      |
+| Paired membership               | Weighted/equal used-variant IDs and sample IDs exactly equal their shared manifests; engine omissions fail before publication.                                                                                                                                                                                                                                                                                                                                                                                               |
+| Reference membership            | Development rejects duplicate/unknown reference IDs and `R` outside `I`; post-QC counts/IDs reconcile, and original LD samples remain separately recorded.                                                                                                                                                                                                                                                                                                                                                               |
+| Missing calls                   | Both scores use fixed-reference imputation; `I != R`, nonfounder and dosage-present/hardcall-missing fixtures detect wrong default frequencies or missingness. Observed/imputed counts reconcile and fully imputed pairs are flagged.                                                                                                                                                                                                                                                                                      |
+| Raw arithmetic                  | Independent tiny genotype fixtures reproduce sums for mixed signs and dosage values. Test the real installed PLINK in addition to command mocks.                                                                                                                                                                                                                                                                                                                                                                             |
+| Separate standardisation        | Use a mixed-magnitude fixture where weighted/equal means and SDs differ. Verify each independently against known values with `ddof=0`.                                                                                                                                                                                                                                                                                                                                                                                     |
+| Reference reuse                 | Scoring a later batch preserves saved means/SDs/frequencies and produces the same value for an individual scored alone or in a larger batch.                                                                                                                                                                                                                                                                                                                                                                                 |
+| Invariants                      | Positive global rescaling, including very small weights, leaves weighted z-scores unchanged within scale-aware tolerance. Equal nonzero magnitudes give identical paired z-scores. Allele swaps with corresponding frequency/mean transformations preserve z-scores and the expected raw-score constant shift.                                                                                                                                                                                                               |
+| Contributions                   | Centred locus contributions reconcile to `z_weighted - z_equal` and are unchanged by a consistent counted-allele swap.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Degenerate inputs               | Empty eligible set, no-call loci, too few reference samples, zero SD and polymorphic loci with cancelling effects produce clear audited failures; a singleton variant is labelled as a limited comparison.                                                                                                                                                                                                                                                                                                                   |
+| Reproducibility and publication | Row permutations preserve selected scientific associations and numerical results, while source IDs/hashes may change. Fixed inputs give deterministic scientific outputs. Failed/interrupted runs expose audits/checkpoints but no completed model; resume verifies dependencies.                                                                                                                                                                                                                                            |
+| Full local acceptance           | After phenotype/allele verification, run one real phenotype pair; reconcile every exclusion and sample, inspect dosage alignment, verify both reference z-distributions and review sensitivity results.                                                                                                                                                                                                                                                                                                                      |
 
 For each trait within a domain, verify that biological priority determined the
 clumping order after eligibility was established. The resulting score pair must

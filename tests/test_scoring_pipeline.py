@@ -72,3 +72,44 @@ def test_step_ten_requires_explicit_settings_and_output(tmp_path, monkeypatch):
         config.STEP7_OUTPUT, config.STEP1_ASSOCIATIONS, config.GWAS_CATALOG_FILE,
         config.STEP1_OUTPUT, output, settings,
     )]
+
+
+def test_step_eleven_requires_curated_inputs_and_accepts_step_ten_output(tmp_path, monkeypatch):
+    effects = tmp_path / "effects"
+    eligibility = tmp_path / "eligibility"
+    with pytest.raises(ValueError, match="--eligibility-output"):
+        run(start_from=11, stop_after=11)
+    with pytest.raises(ValueError, match="--effects-input"):
+        run(start_from=11, stop_after=11, eligibility_output=eligibility)
+    with pytest.raises(ValueError, match="--score-config"):
+        run(start_from=10, stop_after=11, eligibility_output=eligibility)
+
+    calls = []
+    monkeypatch.setattr(pipeline_runner, "run_gwas_effects",
+                        lambda *args: calls.append(args[-2]) or {"status": "effects_curated"})
+    monkeypatch.setattr(pipeline_runner, "run_score_eligibility",
+                        lambda *args: calls.append(args) or {"status": "eligibility_complete"})
+    run(start_from=10, stop_after=11, score_config=tmp_path / "study.json",
+        effects_output=effects, eligibility_output=eligibility)
+    assert calls == [effects, (config.STEP7_OUTPUT, [effects], eligibility, None)]
+
+
+def test_step_twelve_requires_a_checkpoint_and_accepts_step_eleven_output(tmp_path, monkeypatch):
+    effects = [tmp_path / "effects"]
+    eligibility = tmp_path / "eligibility"
+    scores = tmp_path / "scores"
+    with pytest.raises(ValueError, match="--scores-output"):
+        run(start_from=12, stop_after=12, eligibility_input=eligibility)
+    with pytest.raises(ValueError, match="--eligibility-input"):
+        run(start_from=12, stop_after=12, scores_output=scores)
+    with pytest.raises(ValueError, match="non-nested"):
+        run(start_from=12, stop_after=12, eligibility_input=eligibility, scores_output=eligibility / "scores")
+
+    calls = []
+    monkeypatch.setattr(pipeline_runner, "run_score_eligibility",
+                        lambda *args: calls.append(args) or {"status": "eligibility_complete"})
+    monkeypatch.setattr(pipeline_runner, "run_paired_scores",
+                        lambda *args: calls.append(args) or {"status": "raw_scores_complete"})
+    run(start_from=11, stop_after=12, effects_input=effects,
+        eligibility_output=eligibility, scores_output=scores)
+    assert calls == [(config.STEP7_OUTPUT, effects, eligibility, None), (eligibility, scores)]

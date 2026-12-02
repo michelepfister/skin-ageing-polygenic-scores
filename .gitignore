@@ -40,3 +40,5 @@ env/
 .DS_Store
 *.pdf
 ~$*.docx
+
+/perceived_age_study/perceived_age_summary_results.txt
