@@ -1,0 +1,128 @@
+{
+  "analyses": {
+    "gcat_36672889_ease_of_tanning": {
+      "input_hashes": {
+        "effect_associations": "0f66b6a65d035619f16548ad3c78b9669304ce0bbdccce456d7c375c454f8177",
+        "effect_manifest": "204c9a016cdbe85ef2134fadf849a455a1a3447a5e23b9e854ed9fd29ae33cb3",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "40e8020bdba113c97aef70ded5d5020078d51566c7b76941ee5c4c2e0344e915"
+      },
+      "settings": {
+        "analysis_id": "gcat_36672889_ease_of_tanning",
+        "ancestry": "Iberian",
+        "build": "GRCh37",
+        "catalog_match": {
+          "DISEASE/TRAIT": "Ease of skin tanning",
+          "INITIAL SAMPLE SIZE": "4,973 Iberian ancestry individuals",
+          "PUBMEDID": "36672889",
+          "STUDY": "Skin Phototype and Disease: A Comprehensive Genetic Approach to Pigmentary Traits Pleiotropy Using PRS in the GCAT Cohort."
+        },
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "tans more readily",
+        "model": "additive_per_allele",
+        "phenotype": "Ease of skin tanning",
+        "source_file": "gcat_ease_of_tanning_table_s6.tsv",
+        "source_sha256": "73eced78e4c5f4df9c42735f54b5f7689c6e4b512bfe08bd3a8db856033c860b",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859115/#s2-genes-14-00149",
+        "source_workbook_sha256": "4bd20d394470ee80befde7e6483084c7352516eb9ab1875395cbced8b986a476",
+        "units": "tanning_category",
+        "verification_evidence": "Farr\u00e9 et al. PMID 36672889, SupTables_Phototype.xlsx, Tables S1 and S6. Table S1 codes Ease suntan from 0 (never) through 3 (strongly), n=4973. Table S6 Ease suntan rows 80\u2013104 supply the tested variant in Indep sig SNP, effect allele A1, pair REF/ALT, BETA and P. The paper describes additive linear regression for continuous traits. Table S6 covers independent significant hits only."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": "432df557c55960b4198baaa67065e84428f99f280445c43cec62acf7d47a25e9",
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "202ed34fccfe1db34c68bd3a7db833c7a7587bd3bd86d2dcf93d6aa2a53b61fe",
+    "eligible_variants.tsv": "3150adce55dbd081531f4b86301619ae872adeaf9a2910f46ab2a862454bd711",
+    "model_summary.tsv": "6853335e706299975c81d24481af605461a47c19914b465da49917a1a996aa38",
+    "models/008.tsv": "3150adce55dbd081531f4b86301619ae872adeaf9a2910f46ab2a862454bd711",
+    "reference_frequencies.afreq": "ddef293d26354c212e0b05c9d6bd410dc1cd7b9b971192d8fd77881d4cbb47b0",
+    "reference_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
+    "residual_ld.tsv": "0141c36719e3801243ee6bb4b09acd4922fa81bbf4bbea8f958eef2228242b97",
+    "sample_qc_audit.tsv": "26758a17b1c00918eaa3d807805f5ee143cebb746d1861ea40ecf87610696419",
+    "sample_qc_pool.tsv": "82b10495b9d30c7706b5c5b9c9e697f9ed8bd65b2a21e2f783368c7ddc3d1753",
+    "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-v1k6kitr/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-v1k6kitr/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-v1k6kitr/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "ld_clumped": 3,
+    "no_verified_effect": 256,
+    "retained": 8,
+    "unsupported_source_alleles": 2
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 8,
+  "sample_lists_sha256": {
+    "reference": null,
+    "scoring": null
+  },
+  "sample_qc_pool_count": 11,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/skin_colour_benchmark/gcat_ease_of_tanning_harmonisation.tsv",
+    "ld_r2": 0.2,
+    "ld_window_kb": 500.0,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/skin_colour_benchmark/../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": null,
+    "sample_call_rate": 0.95,
+    "scoring_samples": null,
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "b18160a874a303673da4602a9db09c3d9006c15a8652d197375afa589eae3e69",
+  "step7_sha256": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+}

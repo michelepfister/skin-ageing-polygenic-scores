@@ -325,15 +325,23 @@ candidates and linked every candidate to its Step 1 association. The
 [coverage table](../results/scores/phase_b_discovery/catalog_coverage.tsv)
 groups matches by exact Catalog trait, PMID, study title and initial sample
 description. Its numeric counts describe raw Catalog records for single SNPs.
-The discovery analysis choice is pending.
+The perceived-age study is deferred. The discovery analysis choice is pending.
+To refresh the Catalog coverage report while choosing a study, run Step 10
+on its own. This uses the local GWAS Catalog and Step 7 candidate list.
 
+```bash
+python run_pipeline.py --start-from 10 --stop-after 10 \
+  --effects-output results/scores/catalog_coverage_refresh
+```
+
+Set `SCORE_CONFIG` to the path of your reviewed study settings JSON.
 To run curation after choosing the analysis, point the runner at the two
 frozen discovery inputs and a JSON file that describes the reviewed source.
 
 ```bash
 GWAS_PIPELINE_RESULTS_DIR=results/scores/phase_b_discovery/inputs \
   python run_pipeline.py --start-from 10 --stop-after 10 \
-  --score-config path/to/analysis.json --effects-output results/scores/model_v1
+  --score-config "${SCORE_CONFIG:?Set SCORE_CONFIG to your study settings JSON}" --effects-output results/scores/model_v1
 ```
 
 The JSON identifies `analysis_id`, `phenotype`, `higher_phenotype_means`,
@@ -658,8 +666,8 @@ candidate-panel artifacts intact and trace them by hash.
 | `figures/`                                              | Paired-score scatterplots for completed models and SNP selection counts for all requested trait/domain pairs                                                                                  |
 | `sensitivity.tsv`, `qc_report.txt`, `manifest.json` | Comparison metrics, reconciliation, commands, versions, provenance and completion status                                                                                                      |
 
-Runner integration should expose Steps 10–13 with a required `--score-config`
-for scoring, while retaining Step 9 as the default end of candidate prioritisation.
+The runner exposes Steps 10–13 and defaults to stopping at Step 9.
+Use `--score-config` for effect curation and when running from Step 10 into scoring.
 Starting at Step 10 requires the ranked pre-clumping Step 7 table and effect sources.
 Steps 8–9 are a separate biological output and their retained list is never
 substituted for the prediction input.
@@ -668,10 +676,15 @@ configuration; do not return success after doing no work. Update the existing
 test asserting `max(STEPS) == 9`: registered stages may extend to 13 while the
 default stop is independently tested to remain 9. Test opt-in scoring, CLI and
 Python API dispatch, intermediate restarts, and missing configuration errors.
-Proposed invocation after implementation:
+After preparing the study settings JSON, run Steps 10–13 with four new output directories:
 
 ```bash
-python run_pipeline.py --start-from 10 --stop-after 13 --score-config path/to/score_settings.tsv
+python run_pipeline.py --start-from 10 --stop-after 13 \
+  --score-config "${SCORE_CONFIG:?Set SCORE_CONFIG to your study settings JSON}" \
+  --effects-output results/scores/run1/10_effects \
+  --eligibility-output results/scores/run1/11_eligibility \
+  --scores-output results/scores/run1/12_raw_scores \
+  --standardization-output results/scores/run1/13_standardized
 ```
 
 Add standalone CLIs for the new stages. Validate upstream hashes/configuration

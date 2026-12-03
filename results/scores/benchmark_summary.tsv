@@ -1,0 +1,5 @@
+trait	published_pgs	method	spearman_rho	sample_count	status	benchmark_path
+Ease of skin tanning	PGS001937	equal	0.3192567912855189	525	defined	ease_of_tanning/benchmarks/PGS001937
+Ease of skin tanning	PGS001937	weighted	0.382861787046731	525	defined	ease_of_tanning/benchmarks/PGS001937
+Skin color	PGS001897	equal	0.30025731968463637	525	defined	skin_colour_pgs001897/pgs001897
+Skin color	PGS001897	weighted	0.3328220448813403	525	defined	skin_colour_pgs001897/pgs001897

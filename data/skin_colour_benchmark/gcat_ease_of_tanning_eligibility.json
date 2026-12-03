@@ -1,0 +1,5 @@
+{
+  "reference_prefix": "../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+  "reference_build": "GRCh38",
+  "harmonisation": "gcat_ease_of_tanning_harmonisation.tsv"
+}

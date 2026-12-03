@@ -1,0 +1,91 @@
+{
+  "agreement": [
+    {
+      "method": "weighted",
+      "sample_count": 525,
+      "spearman_rho": 0.382861787046731,
+      "status": "defined"
+    },
+    {
+      "method": "equal",
+      "sample_count": 525,
+      "spearman_rho": 0.3192567912855189,
+      "status": "defined"
+    }
+  ],
+  "exclusion_counts": {
+    "duplicate_reference_id": 99,
+    "missing_reference_variant": 18
+  },
+  "imputation": "Mean dosage from the frozen Step 11 reference samples, including nonfounders",
+  "interpretation": "Agreement with the published score",
+  "method": "Spearman correlation with average ranks for ties",
+  "outputs_sha256": {
+    "individual_scores.tsv": "1e7facca3190b153541ab71a66191fdb3d871625353056b8250a3d0dad013f1b",
+    "variant_audit.tsv": "324aab25faff9f97ca06756add1ca50eeedd7d366e121c5720567e9b62b47a29"
+  },
+  "plink_commands": [
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pgen",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "--psam",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "--pvar",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "--keep",
+      "scoring_samples.keep",
+      "--extract",
+      "eligible_variants.extract",
+      "--make-pgen",
+      "--no-psam-pheno",
+      "--out",
+      "subset"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--keep",
+      "reference_samples.keep",
+      "--nonfounders",
+      "--freq",
+      "cols=chrom,ref,alt,altfreq,nobs",
+      "--out",
+      "reference"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--read-freq",
+      "frequencies.afreq",
+      "--error-on-freq-calc",
+      "--score",
+      "weights.tsv",
+      "1",
+      "2",
+      "3",
+      "header-read",
+      "list-variants",
+      "cols=fid,denom,scoresums",
+      "--out",
+      "benchmark"
+    ]
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "published_higher_score_means": "tans less readily",
+  "published_variant_count": 16197,
+  "reference_count": 525,
+  "sample_count": 525,
+  "score_id": "PGS001937",
+  "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/PGS001937_hmPOS_GRCh38.txt.gz",
+  "score_sha256": "cf52e1e45d331352c57bd4f2efd5a4eded1137ba7f841a04ead22b9852bd627a",
+  "status": "benchmark_complete",
+  "step11_manifest_sha256": "a92cbd6eba6640223cc1e9da9475c46cf6a85f4203e122b3b7df52252d52f416",
+  "step13_manifest_sha256": "7870f500539411db64e45fb705116e27db2c631f1f34bf22d757c9338b3dca84",
+  "study_higher_score_means": "tans more readily",
+  "study_orientation_multiplier": -1,
+  "trait": "Ease of skin tanning",
+  "used_variant_count": 16080
+}

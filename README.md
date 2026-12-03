@@ -294,23 +294,9 @@ some behind a data-access agreement).
   lookups target a gene symbol, not an rsID; a SNP that maps to more than one
   gene is assigned the *maximum* gene-level score across its mapped genes
   (see `pipeline.snp_priority_score`).
-* **Pathway evidence (Step 2.4b) is partly keyword-based.** A gene's Reactome
-  pathway names are matched (case-insensitive substring) against predefined
-  keyword categories — glutathione metabolism, ROS detoxification,
-  antioxidant defense, and oxidative stress (direct); cellular senescence,
-  collagen/ECM biology, inflammation, lipid metabolism,
-  detoxification/xenobiotic metabolism, and skin aging (related) — see
-  `pipeline.config.PATHWAY_DIRECT_CATEGORIES` / `PATHWAY_RELATED_CATEGORIES`.
-  This is a transparent text-matching heuristic, not a curated ontology
-  mapping.
-* **GSR has a manually curated pathway-evidence fallback.** Automatic
-  Reactome/UniProt mapping does not reliably return a human pathway
-  annotation for GSR (glutathione reductase), so a manual biological
-  correction (`pipeline.config.PATHWAY_CURATED_OVERRIDES`) assigns it direct
-  pathway relevance, reflecting its well-established role in glutathione
-  recycling. This is explicitly labelled as curated in the `PATHWAY_REASON`
-  output column and only applies as a fallback (it never overrides a
-  better automatic result).
+* **Pathway evidence uses human Reactome pathway IDs.** Step 5 writes one
+  row per gene and domain. Step 6 takes the highest score across mapped genes
+  in the SNP's primary domain. See the [tier rules and pathway mappings](docs/biological_prioritization.md).
 * **`MAIN_REASON`** in the final ranked table (Step 6) is generated
   automatically from the evidence layers with the largest weighted
   contribution; it is a simplified heuristic summary, not a manual

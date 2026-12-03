@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
+gcat_36672889_ease_of_tanning	Ease of skin tanning	barrier_epidermal_maintenance	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	cellular_senescence	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	extracellular_matrix	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	genomic_stability	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	inflammation	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	mitochondrial_function	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	oxidative_stress	0	empty			skipped_empty
+gcat_36672889_ease_of_tanning	Ease of skin tanning	pigmentation	8	eligible	models/008.tsv	008	scored

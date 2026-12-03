@@ -1,0 +1,25 @@
+PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)
+Options in effect:
+  --error-on-freq-calc
+  --out benchmark
+  --pfile subset
+  --read-freq frequencies.afreq
+  --score weights.tsv 1 2 3 header-read list-variants cols=fid,denom,scoresums
+
+Hostname: Micheles-MacBook-Pro.local
+Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.pgs001897-3w67gwn3
+Start time: Thu Dec  3 19:35:00 2026
+
+Random number seed: 1796322900
+16384 MiB RAM detected; reserving 8192 MiB for main workspace.
+Using up to 10 threads (change this with --threads).
+525 samples (275 females, 250 males; 525 founders) loaded from subset.psam.
+15682 variants loaded from subset.pvar.
+Note: No phenotype data present.
+--read-freq: PLINK 2 --freq file detected.
+--read-freq: Frequencies for 15682 variants loaded.
+--score: 15682 variants processed.
+--score: Variant list written to benchmark.sscore.vars .
+--score: Results written to benchmark.sscore .
+
+End time: Thu Dec  3 19:35:00 2026

@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained	status	model_file
+gcat_36672889_skin_color	Skin color	barrier_epidermal_maintenance	0	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	cellular_senescence	0	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	extracellular_matrix	4	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	genomic_stability	101	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	inflammation	28	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	mitochondrial_function	15	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	oxidative_stress	39	0	0	0	empty	
+gcat_36672889_skin_color	Skin color	pigmentation	82	32	21	14	eligible	models/008.tsv

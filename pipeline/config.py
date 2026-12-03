@@ -345,65 +345,104 @@ LITERATURE_SCORE_BINS = [
 REACTOME_SPECIES = "Homo sapiens"
 UNIPROT_REST_URL = "https://rest.uniprot.org/uniprotkb/search"
 
-# Reactome pathway evidence is gene-level (not SNP-specific) and partly
-# keyword-based: a gene's Reactome pathway *names* are matched (case
-# insensitive substring) against the predefined keyword categories below to
-# decide the tier. This is a transparent text-matching heuristic, not a
-# curated ontology mapping, so pathways using different wording for a
-# biologically relevant process may be missed or misclassified.
-#
-# Tier 3: direct oxidative-stress / glutathione / ROS pathway membership.
-PATHWAY_DIRECT_CATEGORIES = {
-    "Glutathione metabolism": ["glutathione"],
-    "ROS detoxification": ["reactive oxygen species", "detoxification of reactive oxygen"],
-    "Antioxidant defense": ["antioxidant"],
-    "Oxidative stress": ["oxidative stress"],
-}
-# Tier 2: related skin-biology / general detoxification pathways.
-PATHWAY_RELATED_CATEGORIES = {
-    "Cellular senescence": ["senescence"],
-    "Collagen/ECM biology": ["collagen", "extracellular matrix"],
-    "Inflammation": ["inflamm"],
-    "Lipid metabolism": ["lipid", "lipoprotein"],
-    "Detoxification/xenobiotic metabolism": ["detoxification", "xenobiotic", "biological oxidations"],
-    "Skin aging": ["aging", "ageing"],
-}
-
-# Flattened keyword lists, derived from the category dicts above (kept for
-# simple substring matching in pipeline.pathway_evidence.classify_pathways).
-PATHWAY_DIRECT_KEYWORDS = [kw for kws in PATHWAY_DIRECT_CATEGORIES.values() for kw in kws]
-PATHWAY_RELATED_KEYWORDS = [kw for kws in PATHWAY_RELATED_CATEGORIES.values() for kw in kws]
-
-PATHWAY_REASON_DIRECT = "Direct oxidative stress/glutathione/ROS pathway"
-PATHWAY_REASON_RELATED = "Related detoxification or skin-aging pathway"
-PATHWAY_REASON_INDIRECT = "Indirect supporting pathway relevance"
-PATHWAY_REASON_NO_ANNOTATION = "No Reactome pathway annotation found"
-PATHWAY_REASON_NO_UNIPROT = "Gene was not mapped to a UniProt ID"
-
-# Manual curated overrides for specific genes where automatic Reactome/
-# UniProt mapping is known not to sufficiently capture a well-established,
-# direct biological role. This is an explicit, documented manual biological
-# correction (not derived from any automated database lookup), applied only
-# as a *fallback* when the automatic score would otherwise be lower than the
-# curated score - if Reactome/UniProt data later improves and the automatic
-# lookup returns an equal-or-better score on its own, the override no longer
-# has any effect.
-#
-# GSR (glutathione reductase) is included here because it has a direct,
-# well-established role in glutathione recycling, but the automatic
-# Reactome/UniProt lookup does not reliably return a matching human pathway
-# annotation for it.
-PATHWAY_CURATED_OVERRIDES = {
-    "GSR": {
-        "score": 3,
-        "reason": (
-            "Manually curated (biological correction): automatic Reactome/UniProt "
-            "mapping did not return a sufficient human pathway annotation for GSR, "
-            "which has a direct, well-established role in glutathione recycling."
-        ),
-        "pathways": ["Glutathione recycling (curated)"],
+# Human Reactome stable IDs. The All Levels export includes pathway ancestors.
+# See docs/biological_prioritization.md for the tier policy and mapping scope.
+PATHWAY_DOMAIN_IDS = {
+    "genomic_stability": {
+        "direct": {
+            "R-HSA-73894",  # DNA Repair
+            "R-HSA-157579",  # Telomere Maintenance
+        },
+        "related": {
+            "R-HSA-69306",  # DNA Replication
+            "R-HSA-69620",  # Cell Cycle Checkpoints
+        },
+    },
+    "mitochondrial_function": {
+        "direct": {
+            "R-HSA-1592230",  # Mitochondrial biogenesis
+            "R-HSA-611105",  # Respiratory electron transport
+            "R-HSA-5205647",  # Mitophagy
+            "R-HSA-1268020",  # Mitochondrial protein import
+        },
+        "related": {
+            "R-HSA-71403",  # Citric acid cycle (TCA cycle)
+            "R-HSA-9663891",  # Selective autophagy
+        },
+    },
+    "cellular_senescence": {
+        "direct": {
+            "R-HSA-2559583",  # Cellular Senescence, including SASP
+        },
+        "related": {
+            "R-HSA-69620",  # Cell Cycle Checkpoints
+            "R-HSA-5633007",  # Regulation of TP53 Activity
+        },
+    },
+    "inflammation": {
+        "direct": {
+            "R-HSA-449147",  # Signaling by Interleukins
+            "R-HSA-168898",  # Toll-like Receptor Cascades
+            "R-HSA-380108",  # Chemokine receptors bind chemokines
+            "R-HSA-5357956",  # TNFR1-induced NF-kappa-B signaling pathway
+        },
+        "related": {
+            "R-HSA-1280215",  # Cytokine Signaling in Immune system
+            "R-HSA-166658",  # Complement cascade
+        },
+    },
+    "oxidative_stress": {
+        "direct": {
+            "R-HSA-174403",  # Glutathione synthesis and recycling
+            "R-HSA-156590",  # Glutathione conjugation
+            "R-HSA-3299685",  # Detoxification of Reactive Oxygen Species
+            "R-HSA-9818027",  # NFE2L2 regulating anti-oxidant/detoxification enzymes
+        },
+        "related": {
+            "R-HSA-9711123",  # Cellular response to chemical stress
+            "R-HSA-9755511",  # KEAP1-NFE2L2 pathway
+        },
+    },
+    "barrier_epidermal_maintenance": {
+        "direct": {
+            "R-HSA-6805567",  # Keratinization
+            "R-HSA-6809371",  # Formation of the cornified envelope
+            "R-HSA-9725554",  # Keratinocyte differentiation in interfollicular epidermis
+        },
+        "related": {
+            "R-HSA-420029",  # Tight junction interactions
+            "R-HSA-428157",  # Sphingolipid metabolism
+        },
+    },
+    "extracellular_matrix": {
+        "direct": {
+            "R-HSA-1474244",  # Extracellular matrix organization
+            "R-HSA-1474290",  # Collagen formation
+            "R-HSA-1474228",  # Degradation of the extracellular matrix
+            "R-HSA-1566948",  # Elastic fibre formation
+        },
+        "related": {
+            "R-HSA-446728",  # Cell junction organization
+        },
+    },
+    "pigmentation": {
+        "direct": {
+            "R-HSA-5662702",  # Melanin biosynthesis
+            "R-HSA-9730414",  # MITF-M-regulated melanocyte development
+            "R-HSA-9824585",  # Regulation of MITF-M-dependent genes involved in pigmentation
+        },
+        "related": {
+            "R-HSA-8963691",  # Phenylalanine and tyrosine metabolism
+        },
     },
 }
+
+PATHWAY_REASON_DIRECT = "Direct Reactome pathway match for the domain"
+PATHWAY_REASON_RELATED = "Related Reactome pathway match for the domain"
+PATHWAY_REASON_OTHER = "Other human Reactome annotation"
+PATHWAY_REASON_NO_ANNOTATION = "No human Reactome pathway annotation found"
+PATHWAY_REASON_NO_UNIPROT = "Gene was not mapped to a UniProt ID"
+
 
 # ---------------------------------------------------------------------------
 # Step 2.5 - Final evidence score and ranking

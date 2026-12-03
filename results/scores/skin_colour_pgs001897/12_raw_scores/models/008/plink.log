@@ -1,0 +1,32 @@
+PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)
+Options in effect:
+  --error-on-freq-calc
+  --extract models/008/variants.extract
+  --missing sample-only scols=fid,nmissdosage,nobs
+  --out models/008/plink
+  --pfile subset
+  --read-freq models/008/reference_frequencies.afreq
+  --score models/008/weights.tsv 1 2 header-read list-variants cols=fid,scoresums
+  --score-col-nums 3,4
+
+Hostname: Micheles-MacBook-Pro.local
+Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-d-cdr0hthf/checkpoint
+Start time: Thu Dec  3 19:33:56 2026
+
+Random number seed: 1796322836
+16384 MiB RAM detected; reserving 8192 MiB for main workspace.
+Using up to 10 threads (change this with --threads).
+525 samples (275 females, 250 males; 525 founders) loaded from subset.psam.
+14 variants loaded from subset.pvar.
+Note: No phenotype data present.
+--extract: 14 variants remaining.
+Calculating sample missingness rates... done.
+--read-freq: PLINK 2 --freq file detected.
+--read-freq: Frequencies for 14 variants loaded.
+--missing: Sample missing data report written to models/008/plink.smiss .
+14 variants remaining after main filters.
+--score: 14 variants processed.
+--score: Variant list written to models/008/plink.sscore.vars .
+--score: Results written to models/008/plink.sscore .
+
+End time: Thu Dec  3 19:33:56 2026

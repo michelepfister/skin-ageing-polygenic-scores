@@ -1,0 +1,65 @@
+{
+  "dosage_export_command": [
+    "/opt/homebrew/bin/plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-e-gi67eh_i/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-e-gi67eh_i/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-e-gi67eh_i/genotypes"
+  ],
+  "figures": [
+    {
+      "file": "figures/paired_scores_008.pdf",
+      "fully_imputed_count": 0,
+      "kind": "paired_scores",
+      "model_id": "008",
+      "retained": 8,
+      "sample_count": 525
+    },
+    {
+      "analysis_id": "gcat_36672889_ease_of_tanning",
+      "domains": 8,
+      "file": "figures/snp_selection_001.pdf",
+      "kind": "snp_selection"
+    }
+  ],
+  "individual_score_rows": 525,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "model_version": 1,
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "202ed34fccfe1db34c68bd3a7db833c7a7587bd3bd86d2dcf93d6aa2a53b61fe",
+    "eligible_variants.tsv": "1560304fc6240339ff1e8adbacd6a962fc5262a2027201f52dfd885645f0a0ca",
+    "figures/paired_scores_008.pdf": "7c01a6dd095fbebb9591841dc01cb59ce1f9bd2c386c458876bb309bdbdcf83c",
+    "figures/snp_selection_001.pdf": "ce3fdeca3fc5b0903b7ef1716b34ee8a5b8aa533992a2d5fda00f02c06b93b03",
+    "individual_scores.tsv": "150374cf5aabf0b77105794d5ebd441f10f3d960a7e760b7c990d0968a6a3c2c",
+    "locus_contributions.tsv": "95ca2494b511f3825b57887243d1f1956f77300c6e31e243684dc911de47e522",
+    "qc_report.txt": "bfe7403c12bb595313e5b19ae851b258582d039ca32f45bf09e34b0ce8327ab1",
+    "reference_frequencies.afreq": "ddef293d26354c212e0b05c9d6bd410dc1cd7b9b971192d8fd77881d4cbb47b0",
+    "reference_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
+    "residual_ld.tsv": "0141c36719e3801243ee6bb4b09acd4922fa81bbf4bbea8f958eef2228242b97",
+    "sample_qc_audit.tsv": "26758a17b1c00918eaa3d807805f5ee143cebb746d1861ea40ecf87610696419",
+    "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
+    "sensitivity.tsv": "90b5482bdbad7f53efb6782c28687db6cf9273841662a63b3a12b16431a04bf2",
+    "snp_selection_counts.tsv": "7aad66ed60b9d68f15250790eaab7a3b8bb51b682a7375a0eee40d01038c3463",
+    "standardization.json": "f6a7748897210df77a72aeed1175b72d278a6377613009e085cfcc963cd7d9b6"
+  },
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "status": "standardization_complete",
+  "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/11_eligibility",
+  "step11_manifest_sha256": "a92cbd6eba6640223cc1e9da9475c46cf6a85f4203e122b3b7df52252d52f416",
+  "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/12_raw_scores",
+  "step12_manifest_sha256": "3d8f8320b3c7469bea77f83ec28a328526489900c8825ab60247e8472645eb39",
+  "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
+}

@@ -43,6 +43,7 @@ from pipeline.ld_clumping import run_ld_clumping
 from pipeline.literature_evidence import score_literature_evidence
 from pipeline.paired_scores import run_paired_scores
 from pipeline.pathway_evidence import score_pathway_evidence
+from pipeline.pgs001897_benchmark import run_benchmark, run_pgs001897_benchmark
 from pipeline.score_eligibility import run_score_eligibility
 from pipeline.score_standardization import run_score_standardization
 from pipeline.skin_expression import score_skin_expression
@@ -77,11 +78,20 @@ def _write(df: pd.DataFrame, path) -> None:
 def _validate_range(
     start_from, stop_after, score_config, effects_output, effects_input, eligibility_output,
     eligibility_input, scores_output, scores_input=None, standardization_output=None,
+    pgs001897_output=None, pgs001937_output=None,
 ):
     if start_from not in STEPS or stop_after not in STEPS or start_from > stop_after:
         raise ValueError(f"Expected 1 <= start_from <= stop_after <= {max(STEPS)}")
-    if start_from <= 10 <= stop_after and (score_config is None or effects_output is None):
-        raise ValueError("Step 10 requires both --score-config and --effects-output")
+    if start_from <= 10 <= stop_after:
+        if effects_output is None:
+            raise ValueError("Step 10 requires --effects-output")
+        if score_config is None and stop_after > 10:
+            raise ValueError("Continuing past Step 10 requires a study JSON via --score-config")
+        if score_config is not None and not score_config.is_file():
+            raise ValueError(
+                f"Step 10 cannot find a settings file at '{score_config}'. "
+                "Pass the path to your chosen study's JSON settings file with --score-config."
+            )
     if start_from <= 11 <= stop_after:
         if eligibility_output is None:
             raise ValueError("Step 11 requires --eligibility-output")
@@ -119,6 +129,21 @@ def _validate_range(
                 raise ValueError("Step 13 requires separate, non-nested checkpoint and output directories")
         if standardization_output.exists() or standardization_output.is_symlink():
             raise FileExistsError(f"Use a new Step 13 output directory: {standardization_output}")
+    if pgs001897_output is not None and pgs001937_output is not None:
+        raise ValueError("Select one published PGS benchmark per run")
+    for score_id, output in (("PGS001897", pgs001897_output), ("PGS001937", pgs001937_output)):
+        if output is None:
+            continue
+        if stop_after != 13:
+            raise ValueError(f"--{score_id.lower()}-output requires Step 13")
+        if output.exists() or output.is_symlink():
+            raise FileExistsError(f"Use a new {score_id} benchmark directory: {output}")
+        destination = output.resolve()
+        for path in (effects_output, eligibility_output, eligibility_input, scores_output, scores_input,
+                     standardization_output, *(effects_input or [])):
+            if path is not None and (destination.is_relative_to(path.resolve())
+                                     or path.resolve().is_relative_to(destination)):
+                raise ValueError(f"{score_id} requires a separate, non-nested output directory")
 
 
 def run(
@@ -135,10 +160,13 @@ def run(
     scores_output: Path | None = None,
     scores_input: Path | None = None,
     standardization_output: Path | None = None,
+    pgs001897_output: Path | None = None,
+    pgs001937_output: Path | None = None,
 ) -> None:
     _validate_range(
         start_from, stop_after, score_config, effects_output, effects_input,
-        eligibility_output, eligibility_input, scores_output, scores_input, standardization_output,
+        eligibility_output, eligibility_input, scores_output, scores_input,
+        standardization_output, pgs001897_output, pgs001937_output,
     )
     for step, description in STEPS.items():
         if step < start_from or step > stop_after:
@@ -224,6 +252,14 @@ def run(
             if metadata["status"] == "no_standardized_models":
                 raise RuntimeError(f"Step 13: no standardized models. See {standardization_output}.")
             logger.info("Step 13 status: %s", metadata["status"])
+            if pgs001897_output is not None:
+                benchmark = run_pgs001897_benchmark(standardization_output, pgs001897_output)
+                logger.info("PGS001897 used %d of %d published variants",
+                            benchmark["used_variant_count"], benchmark["published_variant_count"])
+            elif pgs001937_output is not None:
+                benchmark = run_benchmark(standardization_output, pgs001937_output, "PGS001937")
+                logger.info("PGS001937 used %d of %d published variants",
+                            benchmark["used_variant_count"], benchmark["published_variant_count"])
 
         logger.info("Step %d finished in %.1fs", step, time.time() - started)
 
@@ -250,7 +286,8 @@ def main() -> None:
         action="store_true",
         help="Disable local PubMed/UniProt caches and re-query the APIs",
     )
-    parser.add_argument("--score-config", type=Path, help="Step 10 discovery analysis settings")
+    parser.add_argument("--score-config", type=Path,
+                        help="Study settings JSON for Step 10 curation. Omit for a Step 10 coverage audit.")
     parser.add_argument("--effects-output", type=Path, help="New directory for Step 10 outputs")
     parser.add_argument("--effects-input", type=Path, action="append",
                         help="Curated Step 10 directory (repeatable when starting at Step 11)")
@@ -260,13 +297,17 @@ def main() -> None:
     parser.add_argument("--scores-output", type=Path, help="New directory for Step 12 raw scores")
     parser.add_argument("--scores-input", type=Path, help="Raw score checkpoint when starting at Step 13")
     parser.add_argument("--standardization-output", type=Path, help="New directory for Step 13 reports")
+    parser.add_argument("--pgs001897-output", type=Path,
+                        help="Opt in to the PGS001897 benchmark after Step 13")
+    parser.add_argument("--pgs001937-output", type=Path,
+                        help="Opt in to the PGS001937 benchmark after Step 13")
     args = parser.parse_args()
 
     try:
         _validate_range(
             args.start_from, args.stop_after, args.score_config, args.effects_output,
             args.effects_input, args.eligibility_output, args.eligibility_input, args.scores_output,
-            args.scores_input, args.standardization_output,
+            args.scores_input, args.standardization_output, args.pgs001897_output, args.pgs001937_output,
         )
     except (ValueError, FileExistsError) as exc:
         parser.error(str(exc))
@@ -285,6 +326,8 @@ def main() -> None:
         scores_output=args.scores_output,
         scores_input=args.scores_input,
         standardization_output=args.standardization_output,
+        pgs001897_output=args.pgs001897_output,
+        pgs001937_output=args.pgs001937_output,
     )
 
 

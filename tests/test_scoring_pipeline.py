@@ -58,8 +58,8 @@ def test_runner_propagates_no_cache_to_step_five(tmp_path, monkeypatch):
     assert output_path.read_bytes() == input_path.read_bytes()
 
 
-def test_step_ten_requires_explicit_settings_and_output(tmp_path, monkeypatch):
-    with pytest.raises(ValueError, match="requires both"):
+def test_step_ten_supports_coverage_audit_and_configured_curation(tmp_path, monkeypatch):
+    with pytest.raises(ValueError, match="--effects-output"):
         run(start_from=10, stop_after=10)
     calls = []
     monkeypatch.setattr(
@@ -67,11 +67,16 @@ def test_step_ten_requires_explicit_settings_and_output(tmp_path, monkeypatch):
         lambda *args: calls.append(args) or {"status": "effects_curated"},
     )
     settings, output = tmp_path / "settings.json", tmp_path / "effects"
+    run(start_from=10, stop_after=10, effects_output=output)
+    with pytest.raises(ValueError, match="Step 10 cannot find a settings file"):
+        run(start_from=10, stop_after=10, score_config=settings, effects_output=output)
+    settings.write_text("{}")
     run(start_from=10, stop_after=10, score_config=settings, effects_output=output)
-    assert calls == [(
+    inputs = (
         config.STEP7_OUTPUT, config.STEP1_ASSOCIATIONS, config.GWAS_CATALOG_FILE,
-        config.STEP1_OUTPUT, output, settings,
-    )]
+        config.STEP1_OUTPUT, output,
+    )
+    assert calls == [(*inputs, None), (*inputs, settings)]
 
 
 def test_step_eleven_requires_curated_inputs_and_accepts_step_ten_output(tmp_path, monkeypatch):
@@ -82,14 +87,16 @@ def test_step_eleven_requires_curated_inputs_and_accepts_step_ten_output(tmp_pat
     with pytest.raises(ValueError, match="--effects-input"):
         run(start_from=11, stop_after=11, eligibility_output=eligibility)
     with pytest.raises(ValueError, match="--score-config"):
-        run(start_from=10, stop_after=11, eligibility_output=eligibility)
+        run(start_from=10, stop_after=11, effects_output=effects, eligibility_output=eligibility)
 
     calls = []
     monkeypatch.setattr(pipeline_runner, "run_gwas_effects",
                         lambda *args: calls.append(args[-2]) or {"status": "effects_curated"})
     monkeypatch.setattr(pipeline_runner, "run_score_eligibility",
                         lambda *args: calls.append(args) or {"status": "eligibility_complete"})
-    run(start_from=10, stop_after=11, score_config=tmp_path / "study.json",
+    settings = tmp_path / "study.json"
+    settings.write_text("{}")
+    run(start_from=10, stop_after=11, score_config=settings,
         effects_output=effects, eligibility_output=eligibility)
     assert calls == [effects, (config.STEP7_OUTPUT, [effects], eligibility, None)]
 

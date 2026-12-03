@@ -1,0 +1,23 @@
+analysis_id	phenotype	snp_a	snp_b	domain_a	domain_b	distance_bp	r2	joint_observed	status
+gcat_36672889_skin_color	Skin color	rs4778138	rs6497263	pigmentation	pigmentation	15159	0.04121334517508226	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs4778138	rs1800407	pigmentation	pigmentation	105502	0.0008867809701927526	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs6497263	rs1800407	pigmentation	pigmentation	90343	9.441602166952606e-06	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs7116973	rs1042602	pigmentation	pigmentation	35370	0.11643135468476096	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs7116973	rs2187128	pigmentation	pigmentation	67151	0.0012716911406288319	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs1805005	rs1805009	pigmentation	pigmentation	702	4.726554439070893e-05	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs1042602	rs2187128	pigmentation	pigmentation	31781	0.011253998818045051	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs16891982	rs2278007	pigmentation	pigmentation	142	0.11177747148010207	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs16891982	rs35414	pigmentation	pigmentation	17935	0.0830682626970636	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs16891982	rs35404	pigmentation	pigmentation	7181	0.03949617064371163	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs16891982	rs6451050	pigmentation	pigmentation	16629	0.0122301050219959	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs16891982	rs57525174	pigmentation	pigmentation	10876	0.08856613835604811	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs2278007	rs35414	pigmentation	pigmentation	18077	0.01426170743987796	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs2278007	rs35404	pigmentation	pigmentation	7039	0.057851456107270056	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs2278007	rs6451050	pigmentation	pigmentation	16771	3.3285993254038713e-05	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs2278007	rs57525174	pigmentation	pigmentation	10734	0.005385360763267741	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs35414	rs35404	pigmentation	pigmentation	25116	0.0023706404482559712	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs35414	rs6451050	pigmentation	pigmentation	1306	0.0003347851014712631	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs35414	rs57525174	pigmentation	pigmentation	28811	0.01908199802867378	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs35404	rs6451050	pigmentation	pigmentation	23810	0.14122137404580154	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs35404	rs57525174	pigmentation	pigmentation	3695	0.00034311655405405413	525	below_threshold
+gcat_36672889_skin_color	Skin color	rs6451050	rs57525174	pigmentation	pigmentation	27505	4.8455391221374045e-05	525	below_threshold
