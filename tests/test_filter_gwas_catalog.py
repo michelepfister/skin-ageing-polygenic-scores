@@ -235,7 +235,9 @@ def test_single_snp_record_is_selected_unchanged(tmp_path, gwas_catalog_sample):
     selected, ledger, supplement = _run(path, tmp_path)
     assert selected["SNP"].tolist() == ["rs1"]
     row = selected.iloc[0]
-    assert (row["GWAS_P_VALUE"], row["STRONGEST_SNP_RISK_ALLELE"], row["CHR_POS"]) == ("1E-10", "rs1-A", "100")
+    assert (
+        row["GWAS_P_VALUE"], row["STRONGEST_SNP_RISK_ALLELE"], row["CHR_POS"]
+    ) == ("1E-10", "rs1-A", "100")
     assert row["GWAS_ASSOCIATION_ID"] == ledger.loc[0, "GWAS_ASSOCIATION_ID"]
     assert supplement.empty
 

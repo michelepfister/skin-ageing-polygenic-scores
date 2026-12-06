@@ -308,7 +308,8 @@ def _scan_catalog(
     ledger = pd.DataFrame(associations, columns=ledger_columns).sort_values("SOURCE_RECORD_NUMBER")
     matched = pd.DataFrame(candidates, columns=[*OUTPUT_COLUMNS, "_association_content"])
     selected = deduplicate_by_min_pvalue(matched).loc[:, OUTPUT_COLUMNS]
-    supplement = pd.DataFrame(multi_snp, columns=[c for c in MULTI_SNP_COLUMNS if c != "HAS_SINGLE_SNP_SELECTION"])
+    supplement_columns = [c for c in MULTI_SNP_COLUMNS if c != "HAS_SINGLE_SNP_SELECTION"]
+    supplement = pd.DataFrame(multi_snp, columns=supplement_columns)
     supplement.insert(
         MULTI_SNP_COLUMNS.index("HAS_SINGLE_SNP_SELECTION"),
         "HAS_SINGLE_SNP_SELECTION",

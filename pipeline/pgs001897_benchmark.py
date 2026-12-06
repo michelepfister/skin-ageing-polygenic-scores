@@ -312,8 +312,11 @@ def _match_position_batch(audit, reference, chrom):
         for identifier, ref, alt in records:
             if {ea, oa} == {ref, alt}:
                 successful.append((identifier, ref, alt, ea, "position_allele_pair"))
-            elif len(ea) == len(oa) == 1 and {ea.translate(COMPLEMENT), oa.translate(COMPLEMENT)} == {ref, alt}:
-                successful.append((identifier, ref, alt, ea.translate(COMPLEMENT), "position_strand_complement"))
+            elif (len(ea) == len(oa) == 1
+                  and {ea.translate(COMPLEMENT), oa.translate(COMPLEMENT)} == {ref, alt}):
+                successful.append((
+                    identifier, ref, alt, ea.translate(COMPLEMENT), "position_strand_complement",
+                ))
         if len(successful) != 1:
             row["reason"] = ("ambiguous_reference_match" if successful else
                              "reference_allele_mismatch" if records else "missing_reference_variant")
@@ -385,7 +388,9 @@ def _study_scores(standardized, manifest, upstream, selected, benchmark):
             if study or retained != 0:
                 raise ValueError(f"Empty model has scores or retained variants in {domain}")
         elif study.keys() != selected or not selected:
-            raise ValueError(f"Step 13 {benchmark.phenotype} scores do not cover the frozen samples in {domain}")
+            raise ValueError(
+                f"Step 13 {benchmark.phenotype} scores do not cover the frozen samples in {domain}"
+            )
         if status == "standardized" and any(
             not math.isfinite(float(row[f"{method}_z"])) for row in study.values() for method in METHODS
         ):
@@ -487,7 +492,10 @@ def _calculate_position_batches(work, stage, source_rows, plink, files, selected
         total += len(audit)
         exclusions.update(row["reason"] for row in audit if row["reason"] != "used")
         _tsv(stage / f"variant_audit_{chrom}.tsv.gz", AUDIT_FIELDS, audit)
-    scores = {sample: math.fsum(batch[sample] for batch in partial_scores) for sample in selected} if used else {}
+    scores = (
+        {sample: math.fsum(batch[sample] for batch in partial_scores) for sample in selected}
+        if used else {}
+    )
     return scores, used, total, exclusions
 
 
@@ -547,10 +555,15 @@ def run_benchmark(
         else:
             if not pool:
                 raise ValueError(f"No {score_id} variants matched the frozen reference")
-            scores, count = _calculate(work, plink, files, pool, audit, selected, reference, commands, score_id)
+            scores, count = _calculate(
+                work, plink, files, pool, audit, selected, reference, commands, score_id
+            )
             published_count = len(audit)
             exclusions = Counter(row["reason"] for row in audit if row["reason"] != "used")
-            audit_name = "variant_audit.tsv" if benchmark.primary_domain == "pigmentation" else "variant_audit.tsv.gz"
+            audit_name = (
+                "variant_audit.tsv"
+                if benchmark.primary_domain == "pigmentation" else "variant_audit.tsv.gz"
+            )
             _tsv(stage / audit_name, AUDIT_FIELDS, audit)
         if any(_snapshot(path) != (path, identity) for path, identity in files.values()):
             raise RuntimeError(f"Reference files changed during {score_id} scoring")
@@ -559,7 +572,9 @@ def run_benchmark(
                              if benchmark.reverse_published_direction else published_column)
         methods = (*METHODS, "biological") if step13.get("biological") else METHODS
         published_orientation = -1 if benchmark.reverse_published_direction else 1
-        orientation = published_orientation * (1 if benchmark.study_direction == benchmark.published_direction else -1)
+        orientation = published_orientation * (
+            1 if benchmark.study_direction == benchmark.published_direction else -1
+        )
         rows = {}
         for fid, iid in sorted(selected):
             value = scores.get((fid, iid))
@@ -628,7 +643,9 @@ def _biological_agreement(standardized, benchmark_folder, published_manifest):
     upstream, digest, _, selected, *_ = _read_checkpoint(eligibility)
     if digest != manifest["step11_manifest_sha256"]:
         raise ValueError("Biological scores differ from the frozen Step 11 checkpoint")
-    study, _, _ = _study_scores(standardized, manifest, upstream, selected, benchmark)[benchmark.primary_domain]
+    study, _, _ = _study_scores(
+        standardized, manifest, upstream, selected, benchmark
+    )[benchmark.primary_domain]
     name = "individual_scores.tsv"
     raw_column = f"{score_id.lower()}_raw"
     columns = {method: f"{method}_{benchmark.direction_label}_z" for method in METHODS}
@@ -681,7 +698,10 @@ def write_benchmark_summary(scores_root: Path) -> Path:
                 raise ValueError(f"Expected one agreement row per scoring method in {path.parent}")
             trait_folder = path.parent.parent if path == legacy else path.parent.parent.parent
             biological = trait_folder / "biological" / "13_standardized"
-            if not benchmark.additional_domains and "biological" not in methods and (biological / "manifest.json").is_file():
+            if (
+                not benchmark.additional_domains and "biological" not in methods
+                and (biological / "manifest.json").is_file()
+            ):
                 domain_agreements.append(_biological_agreement(biological.resolve(), path.parent, metadata))
             for row in domain_agreements:
                 if int(row["sample_count"]) != metadata["sample_count"]:

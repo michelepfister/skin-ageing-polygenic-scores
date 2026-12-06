@@ -9,8 +9,12 @@ import pytest
 from pipeline.gwas_effects import run_gwas_effects
 from pipeline.paired_scores import _check_plink, run_paired_scores
 from pipeline.pgs001897_benchmark import (
-    _agreement_row, _calculate_position_batches, _read_published,
-    run_benchmark, run_pgs001897_benchmark, write_benchmark_summary,
+    _agreement_row,
+    _calculate_position_batches,
+    _read_published,
+    run_benchmark,
+    run_pgs001897_benchmark,
+    write_benchmark_summary,
 )
 from pipeline.score_eligibility import run_score_eligibility
 from pipeline.score_standardization import run_score_standardization
@@ -85,7 +89,8 @@ def test_domain_benchmark_reuses_published_scores_and_tracks_direction(tmp_path,
     reference = make_reference(tmp_path)
     candidates = make_effects(tmp_path, betas={"rs4": "0"} if empty_matrix else None, evidence=lambda snp: {
         "GENE(S)": "GENE", "EQTL_SCORE": "0", "EQTL_SOURCE_STATUS": "missing files: skin",
-        "PQTL_SCORE": "0", "PQTL_SOURCE_STATUS": "scanned available files: file", "SKIN_EXPRESSION_SCORE": "1",
+        "PQTL_SCORE": "0", "PQTL_SOURCE_STATUS": "scanned available files: file",
+        "SKIN_EXPRESSION_SCORE": "1",
     })
     is_grip = score_id == "PGS002143"
     rows = read_tsv(candidates)
@@ -139,7 +144,10 @@ def test_domain_benchmark_reuses_published_scores_and_tracks_direction(tmp_path,
     if is_grip:
         assert len(summary) == 3
         assert {row["primary_domain"] for row in summary} == {"mitochondrial_function"}
-        assert all(float(row[f"{score_id.lower()}_weaker_grip"]) == -float(row[raw_column]) for row in scores.values())
+        assert all(
+            float(row[f"{score_id.lower()}_weaker_grip"]) == -float(row[raw_column])
+            for row in scores.values()
+        )
         for row in read_tsv(standardized / "individual_scores.tsv"):
             assert float(scores[row["IID"]]["weighted_weaker_grip_z"]) == -float(row["weighted_z"])
     else:
