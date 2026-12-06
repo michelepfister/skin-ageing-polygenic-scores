@@ -89,7 +89,10 @@ data/
   gwas-catalog-download-associations-v1.0-full.tsv   # NHGRI-EBI GWAS Catalog, full associations download
   rna_tissue_gtex.tsv                                # Human Protein Atlas, "RNA GTEx tissue gene data"
   GTEx_eQTL/                                        # extracted from GTEx_Analysis_v10_eQTL.tar
-    Skin_Sun_Exposed_Lower_leg.v10.eGenes.txt.gz
+    Skin_Sun_Exposed_Lower_leg.v10.eQTLs.signif_pairs.parquet
+    Skin_Not_Sun_Exposed_Suprapubic.v10.eQTLs.signif_pairs.parquet
+    Cells_Cultured_fibroblasts.v10.eQTLs.signif_pairs.parquet
+    Skin_Sun_Exposed_Lower_leg.v10.eGenes.txt.gz        # gene symbols for eQTL target genes
     Skin_Not_Sun_Exposed_Suprapubic.v10.eGenes.txt.gz
     Cells_Cultured_fibroblasts.v10.eGenes.txt.gz
   pQTL/
@@ -102,7 +105,7 @@ Sources:
 
 * GWAS Catalog: https://www.ebi.ac.uk/gwas/docs/file-downloads
 * Human Protein Atlas RNA GTEx tissue data: https://www.proteinatlas.org/about/download
-* GTEx eQTL eGenes files (from the `GTEx_Analysis_v10_eQTL.tar` archive): https://www.gtexportal.org/home/downloads/adult-gtex/qtl
+* GTEx eQTL significant-pairs and eGenes files (from the `GTEx_Analysis_v10_eQTL.tar` archive): https://www.gtexportal.org/home/downloads/adult-gtex/qtl
 * deCODE genetics pQTL summary statistics: https://www.decode.com/summarydata/
 * Reactome UniProt2Reactome mapping file: https://reactome.org/download-data
 
@@ -190,7 +193,7 @@ Step 9 also writes `results/09_final_candidate_panel_audit.tsv` and
 per-domain counts and the input SHA256. Defaults are configured in `pipeline/config.py`;
 the standalone CLI supports `--input`, `--manifest`, `--output`, `--audit` and
 `--report` overrides.
-The current snapshot yields 140 included SNPs, 90 LD exclusions and 37 unresolved
+The current snapshot yields 141 included SNPs, 89 LD exclusions and 37 unresolved
 SNPs, with all 267 SNPs preserved in the audit.
 
 On successful completion, it also writes
@@ -225,7 +228,8 @@ from successful searches with no results.
 
 Runtime note: Step 3 streams the full deCODE pQTL summary statistic files
 (tens of millions of rows each), which can take several minutes depending on
-disk speed and how many protein files are present.
+disk speed and how many protein files are present. Reading the GTEx parquet
+files requires `pyarrow` (listed in `requirements.txt`).
 
 ### Current Step 8 validation
 
@@ -233,7 +237,7 @@ The completed run preserves all 267 Step 7 SNPs. Of these, 237 have unique
 reference matches, 18 are absent, 12 have ambiguous duplicate reference IDs and
 7 matched variants are unevaluable among the reference founders. Ambiguous and
 unevaluable variants remain explicitly unresolved and do not enter LD selection.
-The run retained 140 SNPs and marked 90 as within-domain LD-redundant. See the
+The run retained 141 SNPs and marked 89 as within-domain LD-redundant. See the
 [Step 8 report](results/08_domain_ld_clumped_snps_report.txt) and
 [validation details](docs/ld_clumping.md#current-real-data-validation).
 
@@ -282,9 +286,13 @@ some behind a data-access agreement).
   (`pipeline.filter_gwas_catalog.deduplicate_by_min_pvalue`), so every later
   step operates on exactly one row per unique SNP.
 * **eQTL/pQTL evidence (Step 2.3, `pipeline/eQTL_pQTL.py`)** summarizes
-  multiple QTL matches per SNP (e.g. across skin eGene files or deCODE
-  protein files) by the *minimum* p-value and the *number of hits*; the
-  minimum p-value drives the tiered score.
+  multiple QTL matches per SNP (e.g. across GTEx tissues or deCODE protein
+  files) by the *minimum* p-value and the *number of hits*; the minimum
+  p-value drives the tiered score. eQTLs come from GTEx's significant
+  variant–gene pairs, matched on GRCh38 position and alleles, and the target
+  genes are reported in `EQTL_GENES`. Because deCODE files contain every
+  variant, pQTL support requires genome-wide significance (p < 5e-8); weaker
+  matches are reported but score 0.
 * **PubMed hit counts change over time** as new literature is published, so
   re-running Step 4 on a different date will not reproduce the exact counts
   reported in the paper's supplement — the category thresholds (0 / 1–10 /

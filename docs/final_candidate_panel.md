@@ -82,10 +82,10 @@ included + excluded_ld_redundant + all unresolved statuses = total input SNPs
 panel SNP identifiers = Step 08 retained SNP identifiers
 ```
 
-The current committed Step 08 snapshot has 267 SNPs: 140 included, 90 LD-redundant,
+The current committed Step 08 snapshot has 267 SNPs: 141 included, 89 LD-redundant,
 18 missing-reference, 12 ambiguous-reference and 7 unevaluable-reference SNPs
 (37 unresolved). Included domain sizes are extracellular matrix 3, genomic
-stability 50, inflammation 16, mitochondrial function 10, oxidative stress 20 and
+stability 51, inflammation 16, mitochondrial function 10, oxidative stress 20 and
 pigmentation 41. These are regression expectations for this snapshot, never
 hard-coded selection rules.
 

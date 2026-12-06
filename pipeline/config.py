@@ -52,9 +52,18 @@ REACTOME_FILE = Path(
     )
 )
 
-# GTEx v10 eGenes summary files used for skin eQTL evidence (2.3). One row per
-# gene, reporting only the strongest ("top") variant for that gene - matching
-# is therefore performed on the exact reported rsID.
+# GTEx v10 significant variant-gene pair files used for skin eQTL evidence
+# (2.3). They contain every variant-gene pair below GTEx's per-gene
+# significance threshold, not only each gene's lead variant. Variants are
+# identified as ``chr_pos_ref_alt_b38``, so SNPs are matched on their GRCh38
+# position and alleles.
+GTEX_EQTL_SIGNIF_PAIR_FILES = {
+    "Sun-exposed skin (lower leg)": "Skin_Sun_Exposed_Lower_leg.v10.eQTLs.signif_pairs.parquet",
+    "Non-sun-exposed skin (suprapubic)": "Skin_Not_Sun_Exposed_Suprapubic.v10.eQTLs.signif_pairs.parquet",
+    "Cultured fibroblasts": "Cells_Cultured_fibroblasts.v10.eQTLs.signif_pairs.parquet",
+}
+# The matching eGenes summary files, used only to translate GTEx gene IDs
+# into gene symbols for the reported eQTL target genes.
 GTEX_EQTL_EGENE_FILES = {
     "Sun-exposed skin (lower leg)": "Skin_Sun_Exposed_Lower_leg.v10.eGenes.txt.gz",
     "Non-sun-exposed skin (suprapubic)": "Skin_Not_Sun_Exposed_Suprapubic.v10.eGenes.txt.gz",
@@ -290,13 +299,23 @@ QTL_PVALUE_TIERS = [
 # Bonus added to the eQTL score when a SNP has significant eQTL evidence in
 # more than one relevant tissue/cell type ("eQTL scoring additionally
 # considering evidence across multiple relevant tissues"), capped at 3.
-EQTL_MULTI_TISSUE_METHOD = "nominal-p-lt-0.05-v1"
-EQTL_MULTI_TISSUE_PVALUE = 0.05
+# A tissue counts when the SNP appears in its GTEx significant-pair file,
+# i.e. passes GTEx's per-gene significance threshold.
+EQTL_MULTI_TISSUE_METHOD = "gtex-signif-pairs-v2"
 EQTL_MULTI_TISSUE_BONUS = 1
 EQTL_MULTI_TISSUE_MIN_COUNT = 2
 MAX_QTL_SCORE = 3
 
+# deCODE files hold genome-wide summary statistics for every variant, so a
+# nominal p < 0.05 in one of several protein files is expected by chance.
+# Only matches below the genome-wide threshold earn pQTL support; weaker
+# matches are still reported but score 0.
+PQTL_SIGNIFICANCE_PVALUE = 5e-8
+
 PQTL_NO_MATCH_REASON = "No matching pQTL found in available proteomics files"
+PQTL_NOT_SIGNIFICANT_REASON = (
+    f"pQTL matches found, none below genome-wide significance (p < {PQTL_SIGNIFICANCE_PVALUE:g})"
+)
 
 # ---------------------------------------------------------------------------
 # Step 2.4a - PubMed literature evidence

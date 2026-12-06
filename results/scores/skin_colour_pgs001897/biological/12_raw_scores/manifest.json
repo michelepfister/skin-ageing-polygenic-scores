@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "d74bca8c7729c5a2f14fdddec4924070a73625fae36efc885b3619c5d16c6089"
     }
   },
   "coverage_source": "PLINK --missing sample-only, MISSING_DOSAGE_CT and OBS_CT",
@@ -12,20 +12,20 @@
   "model_count": 1,
   "outputs_sha256": {
     "eligible_variants.extract": "249b018e14b8ecd90afd72a5427e31a910d853633680e0ec9dbbdebfdb1bb568",
-    "individual_scores.tsv": "615ecb2e3c8b260f1b47ca1343afca879ef6f59ecf9abcc31ccbbd908eac1557",
+    "individual_scores.tsv": "ae2fc93dea8f4aa4d813ab5425f0ca7bac4a62802ea5fd966a337231e5657451",
     "model_summary.tsv": "54a8fe37f28da5129edb6a375b5ff8f9d31f0d2f774eaa9220b804eed320fd71",
-    "models/008/plink.log": "15af7c2fde45a521814a3a663e4188d39eeb2f6fc9d5466758f5a47ffdc4e151",
+    "models/008/plink.log": "f2faf0961eca221a5a80d79646c92e55365862487d3d3281491c08858520494e",
     "models/008/plink.smiss": "28e5e6e88d38f0f44316d13a672b1e63b8fee6d8edf0e86d02b190c6873a65fa",
-    "models/008/plink.sscore": "25a8e93d694695f04fdadb894e68cb82ba49171f9ba0cbed8f91db6bf79ce337",
+    "models/008/plink.sscore": "b661e0aa7ac564e0d1ce3782d378240ce20fea21544ef42c1f7b310a316ebe30",
     "models/008/plink.sscore.vars": "249b018e14b8ecd90afd72a5427e31a910d853633680e0ec9dbbdebfdb1bb568",
     "models/008/reference_frequencies.afreq": "483ac871b25b8a7c2df4ce44b7cbad2c92fd13aa725f0940fc2f42111365356e",
     "models/008/variants.extract": "249b018e14b8ecd90afd72a5427e31a910d853633680e0ec9dbbdebfdb1bb568",
-    "models/008/weights.tsv": "350789bf16c60886c09bed09d25f9017ef8ac023fd86da5001a47ea0cad014b0",
+    "models/008/weights.tsv": "0c1caf9242ad65bb56fc91f0d67d5f0d33bd9a0ae219ab2f0b20756eee513860",
     "reference_frequencies.afreq": "483ac871b25b8a7c2df4ce44b7cbad2c92fd13aa725f0940fc2f42111365356e",
     "reference_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
     "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
     "selected_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
-    "subset.log": "1c18c79f3df336d244b63a40d0952da5f084a4ef3be104bbb3dfa66a045a6bf7"
+    "subset.log": "9de2a4d109de6983c7117fae217226ad703512d9e23b1b5ce7ee1fdcc324a0c4"
   },
   "plink_commands": [
     [
@@ -93,14 +93,14 @@
   "skipped_empty_model_count": 7,
   "status": "raw_scores_complete",
   "step11_inputs_sha256": {
-    "eligible_variants.tsv": "dcdd7d8be91c410e38105ea9a848f04a3071e7b654df95b093c460f27342b808",
+    "eligible_variants.tsv": "a6a051de90b976c49f2be7fc9d43e4fef2da1c94c7f16cab18ceb108020ebbf9",
     "model_summary.tsv": "ea221c4bab3a6f972c8f02c731c7a6720a9afbea0ebc5109e737fb2befd84073",
-    "models/008.tsv": "dcdd7d8be91c410e38105ea9a848f04a3071e7b654df95b093c460f27342b808",
+    "models/008.tsv": "a6a051de90b976c49f2be7fc9d43e4fef2da1c94c7f16cab18ceb108020ebbf9",
     "reference_frequencies.afreq": "483ac871b25b8a7c2df4ce44b7cbad2c92fd13aa725f0940fc2f42111365356e",
     "reference_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
     "selected_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c"
   },
   "step11_manifest_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/11_eligibility/upstream_manifest.json",
-  "step11_manifest_sha256": "efb834ffbf4f44ab60a41d092b69a28c785f2b046d963b1bca7765e0d85052bd",
+  "step11_manifest_sha256": "af61ad449f317022bc3cb7cbfd7beaf1d05518bc5ce6f7e81acdb875eeb07eac",
   "step11_status": "eligibility_complete"
 }

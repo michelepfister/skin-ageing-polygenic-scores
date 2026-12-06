@@ -5,7 +5,7 @@
       "analysis": {
         "input_hashes": {
           "effect_associations": "4eca8d6b2920972c467468a427e58f5afcf91c39111476441ec6e6a0b69e6f30",
-          "effect_manifest": "f634ebd6cbfb987307437c913f8fcd014aba57a3feda83b22a9e5df924eb148e",
+          "effect_manifest": "00ada2586055d13ce6e4ed1d91c3301bdf7f8c644166478666c3964060065f2a",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "a1b64483fa23f475cf2c37fe7f651a2b8af5a512d19b2b7e8c398e4eb3d3e4ce"
         },
@@ -115,7 +115,7 @@
           "weighted_weight": 0.434366
         }
       ],
-      "model_sha256": "f595e50e543a0e8f92631eaf08b0bcc62735d26ac406ed7e41b8c4f30d47ec54",
+      "model_sha256": "5b1011bc1be0ba145628c19a175fa814ece488b778663a4f86370867f2ceb412",
       "model_version": 1,
       "parameters": {
         "equal": {

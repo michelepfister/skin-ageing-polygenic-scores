@@ -96,7 +96,7 @@
     "GCST90029070": {
       "input_hashes": {
         "effect_associations": "1bef1fa2dd4fff36c97012b8f814b84cc06d2a46425ba7b7c45b152fc9148a5e",
-        "effect_manifest": "cd0c404df4bcce59ae0436acc03032794060889300deb3e60b75659fc5cc09f7",
+        "effect_manifest": "6fa3c16f8bd0c518087456f903a949280d0799cc752d691de89fb5449f48e81d",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "f443ed055e0976374c225e3dfbc82e48d5785121023886a1ec1a0f9e5dc400de"
       },

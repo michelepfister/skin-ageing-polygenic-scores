@@ -96,7 +96,7 @@
     "GCST90565845": {
       "input_hashes": {
         "effect_associations": "cd632b03550537c5d212f68577e5f49c83e26fa495fe075221be86ac514fefd0",
-        "effect_manifest": "053c46f9a7fd5585b0bbb892bc8ef96b2435fd71dd59e55308dd3b157a63d31b",
+        "effect_manifest": "89480227ae2538eec40407ca2756ce745fcac81dc21ed5e8d6187d85a76cfedc",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "97b25b4c61b217f807517baa97527c058a95c185c9dfd7947c686fa3ef4fede0"
       },

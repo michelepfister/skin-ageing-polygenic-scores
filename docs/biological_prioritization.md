@@ -114,9 +114,15 @@ Limitations and recommended follow-up analyses:
   double-count related evidence; it is not five independent confirmations.
 - Gene maxima favor SNPs assigned to more genes, and different layers may select
   different genes. They do not establish one coherent causal mechanism.
-- The current GTEx input contains lead eGene variants rather than all significant
-  variant–gene associations, and available pQTL proteins constrain coverage.
-  Lack of a match cannot establish lack of regulatory function.
+- eQTL evidence uses all GTEx v10 significant variant–gene pairs in two skin
+  tissues and cultured fibroblasts, matched on GRCh38 position and alleles. The
+  eQTL target gene (`EQTL_GENES`) need not be the SNP's mapped gene.
+- pQTL evidence covers only the deCODE proteins downloaded locally (GSTs, GSR,
+  GSS, APOE and APOC1), so in practice only oxidative-stress loci can earn
+  strong pQTL support. Because these files contain every variant, a nominal
+  p < 0.05 in one of several proteins is expected by chance; pQTL support
+  therefore requires genome-wide significance (p < 5e-8).
+- Lack of a match cannot establish lack of regulatory function.
 - QTL significance does not establish shared causality with a GWAS signal.
   The [GTEx Consortium atlas](https://pmc.ncbi.nlm.nih.gov/articles/PMC7737656/)
   uses colocalization to assess whether GWAS and QTL signals share a causal variant.

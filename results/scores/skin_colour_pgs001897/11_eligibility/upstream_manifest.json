@@ -3,7 +3,7 @@
     "gcat_36672889_skin_color": {
       "input_hashes": {
         "effect_associations": "3a68c861f6d28b3f6fc036aee3c143b2c942f361781d4d1e1d32598313f7e5bc",
-        "effect_manifest": "8bbc54b416d21ca96fd3fb3324971a8f5904ab052d61f741d366d435e1cac324",
+        "effect_manifest": "2ffc184645d6043e2c04ee807e71513bf10509ea6a3bb73279765007bd6cd0f2",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "2ed56a53f7a9454596e0e766b207ef9889349afad31e1d4a6a7b7d7332b8fe28"
       },
@@ -37,13 +37,13 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "3fe4c8c0e7999ef3644f6c452311340612222605d5d37ff6925eddde0633f693",
-    "eligible_variants.tsv": "dcdd7d8be91c410e38105ea9a848f04a3071e7b654df95b093c460f27342b808",
+    "eligibility_audit.tsv": "d68e97c01c63679376c3099066007c328e5fc59179f2a2414ba7a8d97669575b",
+    "eligible_variants.tsv": "a6a051de90b976c49f2be7fc9d43e4fef2da1c94c7f16cab18ceb108020ebbf9",
     "model_summary.tsv": "ea221c4bab3a6f972c8f02c731c7a6720a9afbea0ebc5109e737fb2befd84073",
-    "models/008.tsv": "dcdd7d8be91c410e38105ea9a848f04a3071e7b654df95b093c460f27342b808",
+    "models/008.tsv": "a6a051de90b976c49f2be7fc9d43e4fef2da1c94c7f16cab18ceb108020ebbf9",
     "reference_frequencies.afreq": "483ac871b25b8a7c2df4ce44b7cbad2c92fd13aa725f0940fc2f42111365356e",
     "reference_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
-    "residual_ld.tsv": "f2facf96b169d633be556379cb1e13740d87e7b8a225035f09f454b59337e381",
+    "residual_ld.tsv": "a236f0ac4e0a5b13ec1cbaf038257b43b305ed57c5769e7824c6bd50e1d089aa",
     "sample_qc_audit.tsv": "a1e8d3baa5d6f2c20ad8e17cfdb98a5749baf57ddf3841a84c0ad763cbc74c9f",
     "sample_qc_pool.tsv": "0767e629faf42a3e4fe2d28cfd4f56288abf18f62e0a84ab0e185a98c1ac52f8",
     "selected_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
@@ -58,13 +58,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-hwbe3n_k/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-bm4mpb9w/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-hwbe3n_k/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-bm4mpb9w/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-hwbe3n_k/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-bm4mpb9w/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -125,5 +125,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "bdc63829c650691c000f7cad2d03b0322d9344b0230c851c13ab755bf8539854",
-  "step7_sha256": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+  "step7_sha256": "d74bca8c7729c5a2f14fdddec4924070a73625fae36efc885b3619c5d16c6089"
 }

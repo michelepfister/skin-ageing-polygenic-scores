@@ -1,7 +1,7 @@
 analysis_id	phenotype	snp_a	snp_b	domain_a	domain_b	distance_bp	r2	joint_observed	status
 GCST90565845	Hand grip strength (mean of both)	rs12247015	rs78607199	mitochondrial_function	mitochondrial_function	14780	0.13909235993394578	525	below_threshold
-GCST90565845	Hand grip strength (mean of both)	rs12247015	rs16912229	mitochondrial_function	mitochondrial_function	21730	0.024969321735012047	525	below_threshold
+GCST90565845	Hand grip strength (mean of both)	rs12247015	rs578069621	mitochondrial_function	mitochondrial_function	8601	0.04006291928231795	525	below_threshold
 GCST90565845	Hand grip strength (mean of both)	rs12247015	rs76617049	mitochondrial_function	mitochondrial_function	75927	0.03640146488459161	525	below_threshold
-GCST90565845	Hand grip strength (mean of both)	rs78607199	rs16912229	mitochondrial_function	mitochondrial_function	6950	0.007061779649457819	525	below_threshold
+GCST90565845	Hand grip strength (mean of both)	rs78607199	rs578069621	mitochondrial_function	mitochondrial_function	6179	0.005261862340585147	525	below_threshold
 GCST90565845	Hand grip strength (mean of both)	rs78607199	rs76617049	mitochondrial_function	mitochondrial_function	61147	0.003668882076384183	525	below_threshold
-GCST90565845	Hand grip strength (mean of both)	rs16912229	rs76617049	mitochondrial_function	mitochondrial_function	54197	0.004595131644311972	525	below_threshold
+GCST90565845	Hand grip strength (mean of both)	rs578069621	rs76617049	mitochondrial_function	mitochondrial_function	67326	0.0037909836065573763	525	below_threshold

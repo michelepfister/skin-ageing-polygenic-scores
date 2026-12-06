@@ -19,15 +19,5 @@ def rna_tissue_sample() -> Path:
 
 
 @pytest.fixture
-def gtex_eqtl_dir_sample() -> Path:
-    return FIXTURES_DIR / "GTEx_eQTL"
-
-
-@pytest.fixture
-def pqtl_dir_sample() -> Path:
-    return FIXTURES_DIR / "pQTL"
-
-
-@pytest.fixture
 def reactome_sample() -> Path:
     return FIXTURES_DIR / "Reactome" / "UniProt2Reactome_All_Levels_sample.txt"

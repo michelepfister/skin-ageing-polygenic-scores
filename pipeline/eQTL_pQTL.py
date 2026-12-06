@@ -2,25 +2,35 @@
 
 This is the ``eQTL_pQTL.py`` script referenced in the Methods section: it
 reads the filtered GWAS SNP file (Step 2.1 output) and matches retained SNPs
-by rsID to:
+to:
 
-  * GTEx v10 eGene summary files for sun-exposed skin, non-sun-exposed skin,
-    and cultured fibroblasts (``GTEx_eQTL/*.v10.eGenes.txt.gz``), extracted
-    from the ``GTEx_Analysis_v10_eQTL.tar`` archive downloaded from the GTEx
-    Portal's Adult GTEx QTL download section.
+  * GTEx v10 significant variant-gene pair files for sun-exposed skin,
+    non-sun-exposed skin and cultured fibroblasts
+    (``GTEx_eQTL/*.v10.eQTLs.signif_pairs.parquet``), extracted from the
+    ``GTEx_Analysis_v10_eQTL.tar`` archive downloaded from the GTEx Portal's
+    Adult GTEx QTL download section. These files list every variant-gene pair
+    that passes GTEx's per-gene significance threshold. GTEx identifies
+    variants as ``chr_pos_ref_alt_b38``, so SNPs are matched on their GRCh38
+    position from the GWAS Catalog; when the GWAS risk allele is known it must
+    be the GTEx reference or alternative allele on either strand. The eGenes summary files are
+    read only to translate GTEx gene IDs into gene symbols.
   * deCODE genetics pQTL summary statistic files, one per assayed protein
-    (``pQTL/*.txt.gz``).
+    (``pQTL/*.txt.gz``), matched by rsID. A deCODE row may list several
+    rsIDs separated by commas; each of them is matched.
 
 For each SNP it records the associated gene(s) (carried over from Step 2.1),
-matched tissues/files, minimum QTL p-value, number of hits, and whether eQTL
-evidence, pQTL evidence, or both were present. When a SNP has more than one
-QTL match (e.g. present in more than one skin eGene file, or in more than one
-deCODE protein file), the matches are summarized per SNP by the *minimum*
-p-value across all matches (``EQTL_MIN_PVALUE`` / ``PQTL_MIN_PVALUE``) and
-the *number of hits* (``EQTL_NUM_HITS`` / ``PQTL_NUM_HITS``); the minimum
-p-value is what drives the tiered score. eQTL and pQTL support are scored
-based on the strongest association p-value, with eQTL scoring additionally
-considering evidence across multiple relevant tissues.
+matched tissues/files, the eQTL target genes, minimum QTL p-value, number of
+hits, and whether eQTL evidence, pQTL evidence, or both were present. When a
+SNP has more than one QTL match, the matches are summarized per SNP by the
+*minimum* p-value across all matches (``EQTL_MIN_PVALUE`` /
+``PQTL_MIN_PVALUE``) and the *number of hits* (``EQTL_NUM_HITS`` /
+``PQTL_NUM_HITS``); the minimum p-value drives the tiered score.
+
+eQTL scoring additionally adds a bonus when the SNP is a significant eQTL in
+at least two of the three tissues. Because deCODE files contain summary
+statistics for every variant, pQTL support requires genome-wide significance
+(``config.PQTL_SIGNIFICANCE_PVALUE``, p < 5e-8); weaker matches are reported
+but score 0.
 
 Output: one row per filtered SNP association, written to
 ``results/03_eqtl_pqtl_evidence.tsv``.
@@ -28,6 +38,7 @@ Output: one row per filtered SNP association, written to
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -45,6 +56,7 @@ OUTPUT_COLUMNS = [
     "GWAS_P_VALUE",
     "EQTL",
     "EQTL_MATCHED_TISSUES",
+    "EQTL_GENES",
     "EQTL_MIN_PVALUE",
     "EQTL_NUM_HITS",
     "EQTL_SCORE",
@@ -53,12 +65,32 @@ OUTPUT_COLUMNS = [
     "EQTL_MULTI_TISSUE_METHOD",
     "PQTL",
     "PQTL_MATCHED_FILES",
+    "PQTL_SIGNIFICANT_FILES",
     "PQTL_MIN_PVALUE",
     "PQTL_NUM_HITS",
     "PQTL_SCORE",
     "PQTL_REASON",
     "PQTL_SOURCE_STATUS",
 ]
+
+EQTL_NO_MATCH_REASON = "No significant eQTL found in available GTEx skin/fibroblast files"
+EQTL_NO_POSITION_REASON = "No GRCh38 position available for eQTL matching"
+
+_CHROMOSOME = re.compile(r"^(?:chr)?([0-9]{1,2}|X|Y|MT?)$", re.IGNORECASE)
+_ALLELE = re.compile(r"^[ACGT]+$")
+_COMPLEMENT = str.maketrans("ACGT", "TGCA")
+
+
+def _allele_matches(allele: str | None, ref: str, alt: str) -> bool:
+    """True when the risk allele is unknown or is GTEx's ref/alt allele on either strand.
+
+    The GWAS Catalog reports risk alleles on the strand used by each study, so
+    a reverse-complemented allele still identifies the same variant.
+    """
+    if allele is None:
+        return True
+    flipped = allele.translate(_COMPLEMENT)[::-1]
+    return bool({allele, flipped} & {ref, alt})
 
 
 def _qtl_tier(pvalue: float) -> tuple[int, str]:
@@ -88,44 +120,100 @@ def collect_target_rsids(filtered_snps: pd.DataFrame) -> set[str]:
     return set(filtered_snps["SNP"].dropna().unique())
 
 
+def _snp_locus(record: pd.Series) -> tuple[str, str | None] | None:
+    """Return the GTEx-style ``chrN_pos`` key and known risk allele, or None without a position."""
+    chromosome = _CHROMOSOME.match(str(record.get("CHR_ID", "")).strip())
+    position = str(record.get("CHR_POS", "")).strip()
+    if not chromosome or not position.isdigit():
+        return None
+    name = chromosome.group(1).upper()
+    name = "M" if name in {"M", "MT"} else name
+    risk = str(record.get("STRONGEST_SNP_RISK_ALLELE", "")).rsplit("-", 1)[-1].strip().upper()
+    return f"chr{name}_{position}", risk if _ALLELE.match(risk) else None
+
+
+def collect_target_loci(filtered_snps: pd.DataFrame) -> dict[str, tuple[str, str | None]]:
+    """Map each SNP with a usable GRCh38 position to its GTEx key and known risk allele."""
+    loci = {}
+    for _, record in filtered_snps.iterrows():
+        locus = _snp_locus(record)
+        if locus is not None:
+            loci[record["SNP"]] = locus
+    return loci
+
+
+def _gtex_gene_names(gtex_eqtl_dir: Path) -> dict[str, str]:
+    names: dict[str, str] = {}
+    for filename in config.GTEX_EQTL_EGENE_FILES.values():
+        path = gtex_eqtl_dir / filename
+        if not path.is_file():
+            logger.warning("GTEx eGenes file not found; gene IDs are reported without symbols: %s", path)
+            continue
+        genes = pd.read_csv(path, sep="\t", usecols=["gene_id", "gene_name"], dtype=str)
+        names.update(zip(genes["gene_id"], genes["gene_name"]))
+    return names
+
+
 def match_eqtl_evidence(
-    target_rsids: set[str],
+    target_loci: dict[str, tuple[str, str | None]],
     gtex_eqtl_dir: Path = config.GTEX_EQTL_DIR,
 ) -> dict[str, dict]:
-    """Match target rsIDs against GTEx v10 eGene summary files.
+    """Match target SNP positions against GTEx v10 significant variant-gene pair files.
 
-    Returns a mapping ``rsid -> {"tissues": [...], "genes": [...], "min_pvalue": float, "num_hits": int}``.
+    Returns a mapping
+    ``rsid -> {"tissues": [...], "genes": [...], "min_pvalue": float, "num_hits": int}``,
+    where ``num_hits`` counts significant variant-gene pairs across tissues.
     """
+    snps_by_key: dict[str, list[tuple[str, str | None]]] = {}
+    for rsid, (key, allele) in target_loci.items():
+        snps_by_key.setdefault(key, []).append((rsid, allele))
+    gene_names = _gtex_gene_names(gtex_eqtl_dir)
     evidence: dict[str, dict] = {}
 
-    for tissue_label, filename in config.GTEX_EQTL_EGENE_FILES.items():
+    for tissue_label, filename in config.GTEX_EQTL_SIGNIF_PAIR_FILES.items():
         file_path = gtex_eqtl_dir / filename
-        if not file_path.exists():
-            logger.warning("GTEx eGenes file not found, skipping: %s", file_path)
+        if not file_path.is_file():
+            logger.warning("GTEx significant-pairs file not found, skipping: %s", file_path)
             continue
 
-        egenes = pd.read_csv(
-            file_path,
-            sep="\t",
-            usecols=["gene_name", "rs_id_dbSNP155_GRCh38p13", "pval_nominal"],
-            dtype={"gene_name": str, "rs_id_dbSNP155_GRCh38p13": str, "pval_nominal": float},
-        )
-        hits = egenes[egenes["rs_id_dbSNP155_GRCh38p13"].isin(target_rsids)]
-        for _, record in hits.iterrows():
-            rsid = record["rs_id_dbSNP155_GRCh38p13"]
-            entry = evidence.setdefault(rsid, {"tissues": [], "genes": [], "min_pvalue": None, "num_hits": 0})
-            entry["tissues"].append(tissue_label)
-            entry["genes"].append(record["gene_name"])
-            entry["num_hits"] += 1
-            pval = record["pval_nominal"]
-            if 0 <= pval < config.EQTL_MULTI_TISSUE_PVALUE:
-                entry.setdefault("significant_tissues", set()).add(tissue_label)
-            if entry["min_pvalue"] is None or pval < entry["min_pvalue"]:
-                entry["min_pvalue"] = pval
+        pairs = pd.read_parquet(file_path, columns=["variant_id", "gene_id", "pval_nominal"])
+        parts = pairs["variant_id"].str.split("_", expand=True)
+        keys = parts[0] + "_" + parts[1]
+        in_targets = keys.isin(snps_by_key)
+        hits = pairs.loc[in_targets].assign(key=keys[in_targets], ref=parts.loc[in_targets, 2],
+                                            alt=parts.loc[in_targets, 3])
+        matched = 0
+        for record in hits.itertuples(index=False):
+            for rsid, allele in snps_by_key[record.key]:
+                if not _allele_matches(allele, record.ref, record.alt):
+                    continue
+                entry = evidence.setdefault(
+                    rsid, {"tissues": [], "genes": [], "min_pvalue": None, "num_hits": 0}
+                )
+                if tissue_label not in entry["tissues"]:
+                    entry["tissues"].append(tissue_label)
+                gene = gene_names.get(record.gene_id, record.gene_id)
+                if gene not in entry["genes"]:
+                    entry["genes"].append(gene)
+                entry["num_hits"] += 1
+                if entry["min_pvalue"] is None or record.pval_nominal < entry["min_pvalue"]:
+                    entry["min_pvalue"] = record.pval_nominal
+                matched += 1
 
-        logger.info("eQTL: %s -> %d matches", tissue_label, len(hits))
+        logger.info("eQTL: %s -> %d significant variant-gene pairs", tissue_label, matched)
 
     return evidence
+
+
+def _rsid_matches(chunk: pd.DataFrame, target_rsids: set[str]) -> pd.DataFrame:
+    """Rows whose rsID, or one of whose comma-separated rsIDs, is a target."""
+    single = chunk[chunk["rsids"].isin(target_rsids)]
+    multi = chunk[chunk["rsids"].str.contains(",", regex=False, na=False)]
+    if multi.empty:
+        return single
+    multi = multi.assign(rsids=multi["rsids"].str.split(",")).explode("rsids")
+    multi = multi.assign(rsids=multi["rsids"].str.strip())
+    return pd.concat([single, multi[multi["rsids"].isin(target_rsids)]])
 
 
 def match_pqtl_evidence(
@@ -135,7 +223,9 @@ def match_pqtl_evidence(
 ) -> dict[str, dict]:
     """Match target rsIDs against deCODE pQTL summary statistic files.
 
-    Returns a mapping ``rsid -> {"files": [...], "min_pvalue": float, "num_hits": int}``.
+    Returns a mapping ``rsid -> {"files": [...], "significant_files": [...],
+    "min_pvalue": float, "num_hits": int}``; ``significant_files`` lists the
+    proteins with p < ``config.PQTL_SIGNIFICANCE_PVALUE``.
     """
     evidence: dict[str, dict] = {}
     pqtl_files = sorted(pqtl_dir.glob("*.txt.gz"))
@@ -152,16 +242,19 @@ def match_pqtl_evidence(
             dtype={"rsids": str, "Pval": float},
             chunksize=chunksize,
         ):
-            hits = chunk[chunk["rsids"].isin(target_rsids)]
+            hits = _rsid_matches(chunk, target_rsids)
             if hits.empty:
                 continue
             file_hits += len(hits)
-            for _, record in hits.iterrows():
-                rsid = record["rsids"]
-                entry = evidence.setdefault(rsid, {"files": [], "min_pvalue": None, "num_hits": 0})
-                entry["files"].append(label)
+            for rsid, pval in zip(hits["rsids"], hits["Pval"]):
+                entry = evidence.setdefault(
+                    rsid, {"files": [], "significant_files": [], "min_pvalue": None, "num_hits": 0}
+                )
+                if label not in entry["files"]:
+                    entry["files"].append(label)
+                if pval < config.PQTL_SIGNIFICANCE_PVALUE and label not in entry["significant_files"]:
+                    entry["significant_files"].append(label)
                 entry["num_hits"] += 1
-                pval = record["Pval"]
                 if entry["min_pvalue"] is None or pval < entry["min_pvalue"]:
                     entry["min_pvalue"] = pval
 
@@ -176,15 +269,17 @@ def build_eqtl_pqtl_table(
     pqtl_dir: Path = config.PQTL_DIR,
 ) -> pd.DataFrame:
     target_rsids = collect_target_rsids(filtered_snps)
-    logger.info("Matching %d unique SNPs against eQTL/pQTL databases", len(target_rsids))
+    target_loci = collect_target_loci(filtered_snps)
+    logger.info("Matching %d unique SNPs against eQTL/pQTL databases (%d with GRCh38 positions)",
+                len(target_rsids), len(target_loci))
 
-    missing = [filename for filename in config.GTEX_EQTL_EGENE_FILES.values()
+    missing = [filename for filename in config.GTEX_EQTL_SIGNIF_PAIR_FILES.values()
                if not (gtex_eqtl_dir / filename).is_file()]
     eqtl_status = "missing files: " + "; ".join(missing) if missing else "all configured files scanned"
     pqtl_files = sorted(path.name for path in pqtl_dir.glob("*.txt.gz") if path.is_file())
     pqtl_status = "scanned available files: " + "; ".join(pqtl_files) if pqtl_files else "no source files"
     logger.info("QTL source coverage: GTEx %s; pQTL %s", eqtl_status, pqtl_status)
-    eqtl_evidence = match_eqtl_evidence(target_rsids, gtex_eqtl_dir=gtex_eqtl_dir)
+    eqtl_evidence = match_eqtl_evidence(target_loci, gtex_eqtl_dir=gtex_eqtl_dir)
     pqtl_evidence = match_pqtl_evidence(target_rsids, pqtl_dir=pqtl_dir)
 
     rows = []
@@ -195,12 +290,13 @@ def build_eqtl_pqtl_table(
 
         if eqtl:
             eqtl_score, eqtl_label = _qtl_tier(eqtl["min_pvalue"])
-            multi_tissue = len(eqtl.get("significant_tissues", set())) >= config.EQTL_MULTI_TISSUE_MIN_COUNT
+            multi_tissue = len(eqtl["tissues"]) >= config.EQTL_MULTI_TISSUE_MIN_COUNT
             if multi_tissue:
                 eqtl_score += config.EQTL_MULTI_TISSUE_BONUS
             eqtl_score = min(eqtl_score, config.MAX_QTL_SCORE)
             eqtl_flag = "Yes"
             eqtl_matched_tissues = "; ".join(eqtl["tissues"])
+            eqtl_genes = "; ".join(eqtl["genes"])
             eqtl_min_pvalue = eqtl["min_pvalue"]
             eqtl_num_hits = eqtl["num_hits"]
             eqtl_reason = f"{eqtl_label} eQTL evidence" + (
@@ -208,20 +304,21 @@ def build_eqtl_pqtl_table(
             )
         else:
             eqtl_score, eqtl_flag = 0, "No"
-            eqtl_matched_tissues, eqtl_min_pvalue, eqtl_num_hits = "", "", 0
-            eqtl_reason = "No matching eQTL found in available GTEx skin eGene files"
+            eqtl_matched_tissues, eqtl_genes, eqtl_min_pvalue, eqtl_num_hits = "", "", "", 0
+            eqtl_reason = EQTL_NO_MATCH_REASON if rsid in target_loci else EQTL_NO_POSITION_REASON
 
+        pqtl_matched_files, pqtl_significant_files, pqtl_min_pvalue, pqtl_num_hits = "", "", "", 0
+        pqtl_score, pqtl_flag, pqtl_reason = 0, "No", config.PQTL_NO_MATCH_REASON
         if pqtl:
-            pqtl_score, pqtl_label = _qtl_tier(pqtl["min_pvalue"])
-            pqtl_flag = "Yes"
             pqtl_matched_files = "; ".join(pqtl["files"])
+            pqtl_significant_files = "; ".join(pqtl["significant_files"])
             pqtl_min_pvalue = pqtl["min_pvalue"]
             pqtl_num_hits = pqtl["num_hits"]
-            pqtl_reason = f"{pqtl_label} pQTL evidence"
-        else:
-            pqtl_score, pqtl_flag = 0, "No"
-            pqtl_matched_files, pqtl_min_pvalue, pqtl_num_hits = "", "", 0
-            pqtl_reason = config.PQTL_NO_MATCH_REASON
+            if pqtl["min_pvalue"] < config.PQTL_SIGNIFICANCE_PVALUE:
+                pqtl_score, pqtl_label = _qtl_tier(pqtl["min_pvalue"])
+                pqtl_flag, pqtl_reason = "Yes", f"{pqtl_label} pQTL evidence"
+            else:
+                pqtl_reason = config.PQTL_NOT_SIGNIFICANT_REASON
 
         rows.append(
             {
@@ -233,6 +330,7 @@ def build_eqtl_pqtl_table(
                 "GWAS_P_VALUE": record["GWAS_P_VALUE"],
                 "EQTL": eqtl_flag,
                 "EQTL_MATCHED_TISSUES": eqtl_matched_tissues,
+                "EQTL_GENES": eqtl_genes,
                 "EQTL_MIN_PVALUE": eqtl_min_pvalue,
                 "EQTL_NUM_HITS": eqtl_num_hits,
                 "EQTL_SCORE": eqtl_score,
@@ -241,6 +339,7 @@ def build_eqtl_pqtl_table(
                 "EQTL_MULTI_TISSUE_METHOD": config.EQTL_MULTI_TISSUE_METHOD,
                 "PQTL": pqtl_flag,
                 "PQTL_MATCHED_FILES": pqtl_matched_files,
+                "PQTL_SIGNIFICANT_FILES": pqtl_significant_files,
                 "PQTL_MIN_PVALUE": pqtl_min_pvalue,
                 "PQTL_NUM_HITS": pqtl_num_hits,
                 "PQTL_SCORE": pqtl_score,

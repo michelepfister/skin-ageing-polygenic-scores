@@ -5,7 +5,7 @@
       "primary_domain": "oxidative_stress",
       "retained_snps": 19,
       "sample_count": 525,
-      "spearman_rho": -0.03222807899158397,
+      "spearman_rho": -0.023087477707277555,
       "status": "defined"
     },
     {
@@ -13,7 +13,7 @@
       "primary_domain": "oxidative_stress",
       "retained_snps": 19,
       "sample_count": 525,
-      "spearman_rho": 0.010248917272841628,
+      "spearman_rho": 0.014238358182046978,
       "status": "defined"
     },
     {
@@ -21,7 +21,7 @@
       "primary_domain": "oxidative_stress",
       "retained_snps": 19,
       "sample_count": 525,
-      "spearman_rho": -0.0324648994802165,
+      "spearman_rho": -0.023567602402124094,
       "status": "defined"
     }
   ],
@@ -39,8 +39,8 @@
   "interpretation": "Agreement with the published score",
   "method": "Spearman correlation with average ranks for ties",
   "outputs_sha256": {
-    "individual_scores.tsv": "08beff000578d05205686c4dd029188660979172b2a4c9c94f53521d670870af",
-    "variant_audit.tsv.gz": "81e1037d90083a436c66cd486a5c4bfe177cff0534cbae742fc422d5ddf4b4c4"
+    "individual_scores.tsv": "7bbdf962c9d5eed375250704173aa78dc7a81c5e0e8a945bb73bd608b45a8486",
+    "variant_audit.tsv.gz": "4d3a16dfc31d87834e8396d2428be70a3ba9955b559648538ba34947da0438c5"
   },
   "plink_commands": [
     [
@@ -101,8 +101,8 @@
   "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/oxidative_stress/PGS000260_hmPOS_GRCh38.txt.gz",
   "score_sha256": "3aa5485bf3f8cc20d058c3422cbe87dd41e73e047b23fc871c3a47b23cda4ee9",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "dca4ceea298d4ca88bfe79d3c1ccf15435ad59eb553dca298e0f9753a544c295",
-  "step13_manifest_sha256": "8086cd25e3a2cfe6e335ac891c75674822ba8f1b32434f4c180d792700f0aed0",
+  "step11_manifest_sha256": "954093f11d530efbfbf17e74c003ccf2b2fcd67583ea8c17c0ada41e3495bdc4",
+  "step13_manifest_sha256": "067fc7eca65428f405c3e20984ed0329e247a3e16bf96e8524d7b1f321e61691",
   "study_higher_score_means": "higher lox-1",
   "study_orientation_multiplier": 1,
   "trait": "LOX-1 protein levels",

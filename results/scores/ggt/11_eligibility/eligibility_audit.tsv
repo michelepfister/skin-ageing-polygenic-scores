@@ -1,268 +1,268 @@
 analysis_id	phenotype	primary_domain	SNP	variant_key	build	chromosome	position	ref	alt	counted_allele	weighted_weight	equal_weight	effect_allele_frequency_in_R	observed_alleles_in_R	effect_source_id	scientific_key	units	domain_rank	discovery_pvalue	harmonisation	harmonisation_evidence	biological_priority_score	pvalue_status	verified	qc_pass	source_build	source_chromosome	source_position	source_effect_allele	source_other_allele	I_observed	R_observed	I_call_rate	R_call_rate	reason	phase_b_reasons	ld_index_snp	ld_index_rank	ld_index_pvalue	ld_index_variant_key	ld_r2	ld_distance_bp	ld_joint_observed
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs10080040															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs10169524															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1042602															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs10461708															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs10565330															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs10936599															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs10936600															88				2.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs10936601															88				2.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs11006132															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11101981	GRCh38:1:109662028:T:C	GRCh38	1	109662028	T	C	C	0.000567513	1	0.35238095238095235	1050	52894162652846e2b800998cc7ab82460beb85557f7e2fab3af457244904e556	1dc4eed25c3863aa3c9984b8c7d553b89fb58d6b1ad7ea73236eafe24a7ff8b5	log10_serum_GGT_U_per_L	7	35E-2	direct		13.5	valid	1	1	GRCh38	1	109662028	C	T	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11101993	GRCh38:1:109726566:C:T	GRCh38	1	109726566	C	T	T	-0.000833645	-1	0.05428571428571427	1050	456fa263bdf257d1070fc6b2371bf3d730f227c8328f19517e11bc533219ca9a	0eea69e94cac72467f6c8c25ed5699dcd355d7743e45f9684cb18488455f4e31	log10_serum_GGT_U_per_L	7	19E-2	direct		13.5	valid	1	1	GRCh38	1	109726566	T	C	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs111372186															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs111812549	GRCh38:3:49356967:G:T	GRCh38	3	49356967	G	T	T	-0.00128943	-1	0.02285714285714291	1050	2ca0de1dcac30b508bf577cf856f9fd602636ba46b4682d924dc68cf1f4f01f0	fe0b07569e233f2f85977a84842a1f359afa6cdc675e5972b2713c1d9af7b45d	log10_serum_GGT_U_per_L	31	56E-2	direct		10.5	valid	1	1	GRCh38	3	49356967	T	G	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11211133	GRCh38:1:45525407:G:A	GRCh38	1	45525407	G	A	A	0.00167864	1	0.21904761904761905	1050	b5bf6a7c940272453e732e4b738bebfac686c20e142be0feaff2c854db83e5c8	bd065bf97cefc874d08b1bb07be5c4bc7dbde12f44230508d51581ff55f35159	log10_serum_GGT_U_per_L	31	59E-4	direct		10.5	valid	1	1	GRCh38	1	45525407	A	G	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11227841	GRCh38:11:67583319:C:T	GRCh38	11	67583319	C	T	T	-0.000835764	-1	0.48571428571428577	1050	105279b208103b393d26b1784276c632d0423e2d98bc618cc5a1538c42b84c6b	0d6f2515d4d32e3df32cb0bd8060e1592f1fcf164805d542138d4a1859bc5c01	log10_serum_GGT_U_per_L	31	43E-2	direct		10.5	valid	1	1	GRCh38	11	67583319	T	C	525	525	1.0	1.0	ld_clumped	selected	rs1695	31	76E-3	GRCh38:11:67585218:A:G	0.4375924470252132	1899	525
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs112290073															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs112333466															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs112401627															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1126809															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113136187															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113374218															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113394869															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113818057															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs11418587															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs114616103															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs10080040															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs10169524															13				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1042602															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs10461708															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs10565330															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs10936599															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs10936600															82				5.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs10936601															82				5.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs11006132															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11101981	GRCh38:1:109662028:T:C	GRCh38	1	109662028	T	C	C	0.000567513	1	0.35238095238095235	1050	52894162652846e2b800998cc7ab82460beb85557f7e2fab3af457244904e556	1dc4eed25c3863aa3c9984b8c7d553b89fb58d6b1ad7ea73236eafe24a7ff8b5	log10_serum_GGT_U_per_L	2	35E-2	direct		18.0	valid	1	1	GRCh38	1	109662028	C	T	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11101993	GRCh38:1:109726566:C:T	GRCh38	1	109726566	C	T	T	-0.000833645	-1	0.05428571428571427	1050	456fa263bdf257d1070fc6b2371bf3d730f227c8328f19517e11bc533219ca9a	0eea69e94cac72467f6c8c25ed5699dcd355d7743e45f9684cb18488455f4e31	log10_serum_GGT_U_per_L	2	19E-2	direct		18.0	valid	1	1	GRCh38	1	109726566	T	C	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs111372186															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs111812549	GRCh38:3:49356967:G:T	GRCh38	3	49356967	G	T	T	-0.00128943	-1	0.02285714285714291	1050	2ca0de1dcac30b508bf577cf856f9fd602636ba46b4682d924dc68cf1f4f01f0	fe0b07569e233f2f85977a84842a1f359afa6cdc675e5972b2713c1d9af7b45d	log10_serum_GGT_U_per_L	33	56E-2	direct		12.0	valid	1	1	GRCh38	3	49356967	T	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11211133	GRCh38:1:45525407:G:A	GRCh38	1	45525407	G	A	A	0.00167864	1	0.21904761904761905	1050	b5bf6a7c940272453e732e4b738bebfac686c20e142be0feaff2c854db83e5c8	bd065bf97cefc874d08b1bb07be5c4bc7dbde12f44230508d51581ff55f35159	log10_serum_GGT_U_per_L	17	59E-4	direct		15.0	valid	1	1	GRCh38	1	45525407	A	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11227841	GRCh38:11:67583319:C:T	GRCh38	11	67583319	C	T	T	-0.000835764	-1	0.48571428571428577	1050	105279b208103b393d26b1784276c632d0423e2d98bc618cc5a1538c42b84c6b	0d6f2515d4d32e3df32cb0bd8060e1592f1fcf164805d542138d4a1859bc5c01	log10_serum_GGT_U_per_L	34	43E-2	direct		10.5	valid	1	1	GRCh38	11	67583319	T	C	525	525	1.0	1.0	ld_clumped	selected	rs1695	17	76E-3	GRCh38:11:67585218:A:G	0.4375924470252132	1899	525
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs112290073															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs112333466															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs112401627															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1126809															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113136187															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113374218															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113394869															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs113818057															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs11418587															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs114616103															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs114865682															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1149178								-0.00015224	-1			9657c7b214f3018af06b7d00ca34f69bea8cd0720b6998cb38a8a1515a1489a3	22de5ab2540717d3601a7431adebba91a29cc8153eed9f78c708707690445447	log10_serum_GGT_U_per_L	7	68E-2			13.5	valid	1	0	GRCh38	1	109670378	A	T					unresolved_palindromic_strand	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs115451758															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs115981497															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs117238689															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1149178								-0.00015224	-1			9657c7b214f3018af06b7d00ca34f69bea8cd0720b6998cb38a8a1515a1489a3	22de5ab2540717d3601a7431adebba91a29cc8153eed9f78c708707690445447	log10_serum_GGT_U_per_L	2	68E-2			18.0	valid	1	0	GRCh38	1	109670378	A	T					unresolved_palindromic_strand	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs115451758															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs115981497															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs117238689															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs117694005															99				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs117694005															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs117811540															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11807	GRCh38:1:109718120:T:C	GRCh38	1	109718120	T	C	C	0.00000163473	1	0.18571428571428572	1050	440e0b8d7b3342985297f792e97e7215b7bb319cfce096de94a59fb07acdb625	e2ad59ff39ce38c8fae84d16b6984a93da705659dbc4ae46592b1482ebc0faa7	log10_serum_GGT_U_per_L	7	62E-2	direct		13.5	valid	1	1	GRCh38	1	109718120	C	T	525	525	1.0	1.0	ld_clumped	selected	rs11101993	7	19E-2	GRCh38:1:109726566:C:T	0.2481632077982833	8446	525
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1184030188															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs12068753															18				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1214023646															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs12247015															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs12601611															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs12638862															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs12696304															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs12731384	GRCh38:1:109711898:G:T	GRCh38	1	109711898	G	T	T	0.000398813	1	0.07523809523809522	1050	4e984b7908b7a03dfa112a32a6b4a77b4f1f2459ec5b3b65dfcf6e603b0f5409	6c889a26563ed0ca51c13905c5fdd03d91582b84d54a982c08cd4a341ce4a217	log10_serum_GGT_U_per_L	7	66E-2	direct		13.5	valid	1	1	GRCh38	1	109711898	T	G	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs12913832															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1292096	GRCh38:1:109710758:A:G	GRCh38	1	109710758	A	G	G	0.0000608129	1	0.8123809523809524	1050	575f3dab7f06dc8adddbc40b1f6f24471538cba7f408efcd688e3227fc4facba	9ee604e31fac1e2c287fb3ba891f61f600417b9e80b7e3ed5639aa01ab03961e	log10_serum_GGT_U_per_L	7	56E-2	direct		13.5	valid	1	1	GRCh38	1	109710758	G	A	525	525	1.0	1.0	ld_clumped	selected	rs11101993	7	19E-2	GRCh38:1:109726566:C:T	0.23838076536861497	15808	525
-GCST90013407	Gamma glutamyltransferase	inflammation	rs12942547															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs13089906															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs11807	GRCh38:1:109718120:T:C	GRCh38	1	109718120	T	C	C	0.00000163473	1	0.18571428571428572	1050	440e0b8d7b3342985297f792e97e7215b7bb319cfce096de94a59fb07acdb625	e2ad59ff39ce38c8fae84d16b6984a93da705659dbc4ae46592b1482ebc0faa7	log10_serum_GGT_U_per_L	2	62E-2	direct		18.0	valid	1	1	GRCh38	1	109718120	C	T	525	525	1.0	1.0	ld_clumped	selected	rs11101993	2	19E-2	GRCh38:1:109726566:C:T	0.2481632077982833	8446	525
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1184030188															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs12068753															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1214023646															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs12247015															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs12601611															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs12638862															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs12696304															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs12731384	GRCh38:1:109711898:G:T	GRCh38	1	109711898	G	T	T	0.000398813	1	0.07523809523809522	1050	4e984b7908b7a03dfa112a32a6b4a77b4f1f2459ec5b3b65dfcf6e603b0f5409	6c889a26563ed0ca51c13905c5fdd03d91582b84d54a982c08cd4a341ce4a217	log10_serum_GGT_U_per_L	13	66E-2	direct		16.5	valid	1	1	GRCh38	1	109711898	T	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs12913832															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1292096	GRCh38:1:109710758:A:G	GRCh38	1	109710758	A	G	G	0.0000608129	1	0.8123809523809524	1050	575f3dab7f06dc8adddbc40b1f6f24471538cba7f408efcd688e3227fc4facba	9ee604e31fac1e2c287fb3ba891f61f600417b9e80b7e3ed5639aa01ab03961e	log10_serum_GGT_U_per_L	2	56E-2	direct		18.0	valid	1	1	GRCh38	1	109710758	G	A	525	525	1.0	1.0	ld_clumped	selected	rs11101993	2	19E-2	GRCh38:1:109726566:C:T	0.23838076536861497	15808	525
+GCST90013407	Gamma glutamyltransferase	inflammation	rs12942547															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs13089906															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	inflammation	rs13126505															28				0.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs13156167															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs13167280															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs1317082															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs13181															1				14.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs13156167															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs13167280															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs1317082															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs13181															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	inflammation	rs1341665															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs138895564															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs140196								-0.00957271	-1			03a2452e4fb8dbeeecfe04a7a9a61693e2368ec23033bb22f320b419b206b0c2	a840da780c9a38b688ade686425a19f99800962d2e39c31ec0e7e7d586bc3954	log10_serum_GGT_U_per_L	22	18E-79			13.0	valid	1	0	GRCh38	22	23957216	C	T					missing_reference_variant	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1405689	GRCh38:4:24782946:C:T	GRCh38	4	24782946	C	T	T	-0.000211089	-1	0.34857142857142853	1050	14e903c0d4d6e98de2001933eb77cb6ae1c83f04cb2c1f8290cf8e58ffca3ace	14c3900811ba80154b686136928e128af0be97dac84a1b1fe59e7ef28624b2f2	log10_serum_GGT_U_per_L	35	74E-2	direct		9.5	valid	1	1	GRCh38	4	24782946	T	C	525	525	1.0	1.0	ld_clumped	selected	rs2536512	26	72E-2	GRCh38:4:24799693:G:A	0.2288795224112983	16747	525
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs138895564															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs140196								-0.00957271	-1			03a2452e4fb8dbeeecfe04a7a9a61693e2368ec23033bb22f320b419b206b0c2	a840da780c9a38b688ade686425a19f99800962d2e39c31ec0e7e7d586bc3954	log10_serum_GGT_U_per_L	31	18E-79			13.0	valid	1	0	GRCh38	22	23957216	C	T					missing_reference_variant	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1405689	GRCh38:4:24782946:C:T	GRCh38	4	24782946	C	T	T	-0.000211089	-1	0.34857142857142853	1050	14e903c0d4d6e98de2001933eb77cb6ae1c83f04cb2c1f8290cf8e58ffca3ace	14c3900811ba80154b686136928e128af0be97dac84a1b1fe59e7ef28624b2f2	log10_serum_GGT_U_per_L	20	74E-2	direct		14.0	valid	1	1	GRCh38	4	24782946	T	C	525	525	1.0	1.0	ld_clumped	selected	rs2536512	20	72E-2	GRCh38:4:24799693:G:A	0.2288795224112983	16747	525
 GCST90013407	Gamma glutamyltransferase	extracellular_matrix	rs142375394															3				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1426654															70				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1448484															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs145127539															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1453858															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs145967304															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs1474868															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs1481338															99				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1491276502															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs149579663															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs150763518															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1426654															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1448484															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs145127539															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1453858															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs145967304															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs1474868															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs1481338															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1491276502															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs149579663															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs150763518															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	extracellular_matrix	rs1561220															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1667392															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs16891982															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1667392															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs16891982															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs16912229															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1695	GRCh38:11:67585218:A:G	GRCh38	11	67585218	A	G	G	0.00100144	1	0.33333333333333337	1050	96d28c3d08b66bc80775eb88f71e300c433d2af60fc2844abd72d3bde7703446	7e3fcb3c6218ae986ebe89dbc7ddbd8d04585650e2e717b6ee0eb120f544d372	log10_serum_GGT_U_per_L	31	76E-3	direct		10.5	valid	1	1	GRCh38	11	67585218	G	A	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs17423182															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs17652091															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1695	GRCh38:11:67585218:A:G	GRCh38	11	67585218	A	G	G	0.00100144	1	0.33333333333333337	1050	96d28c3d08b66bc80775eb88f71e300c433d2af60fc2844abd72d3bde7703446	7e3fcb3c6218ae986ebe89dbc7ddbd8d04585650e2e717b6ee0eb120f544d372	log10_serum_GGT_U_per_L	17	76E-3	direct		15.0	valid	1	1	GRCh38	11	67585218	G	A	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs17423182															10				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs17652091															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	extracellular_matrix	rs17879749															4				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1799895								-0.000135526	-1			8cada471db371a982b631cdb410971ee9c8ab83b502fb2b6e39345aebc912527	e82e62519c09370158d876b7f4103ea5f42801d4f8abc9939b50f652afa0c398	log10_serum_GGT_U_per_L	26	77E-2			11.0	valid	1	0	GRCh38	4	24800212	G	C					unresolved_palindromic_strand	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1800404															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1800407															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1800414															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs1801673															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1805005															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1805007															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1805009															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs181080831															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs1834640															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs183671															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs185146															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs185857822															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs187013287															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs188399318															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs190887884															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs192999400															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs200426972															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs202126943															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs1799895								-0.000135526	-1			8cada471db371a982b631cdb410971ee9c8ab83b502fb2b6e39345aebc912527	e82e62519c09370158d876b7f4103ea5f42801d4f8abc9939b50f652afa0c398	log10_serum_GGT_U_per_L	35	77E-2			9.5	valid	1	0	GRCh38	4	24800212	G	C					unresolved_palindromic_strand	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1800404															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1800407															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1800414															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs1801673															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1805005															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1805007															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1805009															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs181080831															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs1834640															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs183671															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs185146															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs185857822															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs187013287															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs188399318															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs190887884															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs192999400															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs200426972															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs202126943															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs202187871															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2067350															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs2069835															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2075785															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2187128															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2228479															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs2231884															26				2.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs2236055															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs227080															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2278007															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2282326	GRCh38:10:104260640:A:C	GRCh38	10	104260640	A	C	C	-0.000588028	-1	0.3990476190476191	1050	51fcb5471d3b2b723c4f691c78149da9dba1145ef1c327db78c31541d2d88b95	36b5ba45a8f4e76ee600fa8c291251055cb7ce8bd48d3bfd7e6c704bb2c9acdd	log10_serum_GGT_U_per_L	7	24E-2	direct		13.5	valid	1	1	GRCh38	10	104260640	C	A	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs228595															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2290758	GRCh38:6:52797355:G:A	GRCh38	6	52797355	G	A	A	-0.00171066	-1	0.5742857142857143	1050	5a9474f8e5d0ffca4e6038c6f90dbc8de207112243f946c2ed32409ef5d89559	1706f3156b232eb94e47f65ceb50296bf9f8ec2224fd7ce9ac789f0d29223a1f	log10_serum_GGT_U_per_L	23	44E-5	direct		12.0	valid	1	1	GRCh38	6	52797355	A	G	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2293607															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2297439															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs230495															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2356552	GRCh38:1:45543644:T:C	GRCh38	1	45543644	T	C	C	0.00096728	1	0.9171428571428571	1050	6175d3c130a16f6f63b2c6165b25f1dccf14f61348e42e3759c7e542c8b03807	0bd11111f8daea78a10f481e655fea9828c99e9fbe442831e4d0a5f6ea18b76a	log10_serum_GGT_U_per_L	23	48E-2	direct		12.0	valid	1	1	GRCh38	1	45543644	C	T	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2402751															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2470102															70				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2536512	GRCh38:4:24799693:G:A	GRCh38	4	24799693	G	A	A	0.00026766	1	0.6209523809523809	1050	3252e0de4af8d39fac2f55e3bcf1bac3ae9e3e279ee3e37907ba8ad816f0d44c	9b4879832c8de6bf89d53c7447efefbcff9e1102f05c74bc3fa46a4164f31ad0	log10_serum_GGT_U_per_L	26	72E-2	direct		11.0	valid	1	1	GRCh38	4	24799693	A	G	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2608632	GRCh38:6:52762900:T:G	GRCh38	6	52762900	T	G	G	-0.00122474	-1	0.6952380952380952	1050	8d73f8bebc9f2d926ecf9d7dbfe83c7bc79ec2d638db645f734517cbe7be6096	62a1ab2b1cbe67f9480182f0482031cad8f0f3e526694a74791e4377a21e9d33	log10_serum_GGT_U_per_L	25	22E-3	direct		11.5	valid	1	1	GRCh38	6	52762900	G	T	525	525	1.0	1.0	ld_clumped	selected	rs2290758	23	44E-5	GRCh38:6:52797355:G:A	0.5842461919396417	34455	525
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2675345															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2735846															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2736098															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2736100															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs2762461															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs28117															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2853677															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2853687															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs28549287								-0.0012302	-1			684a90831de2984af25ad809d6c4e19a934da6a1f129fe04d390991cf1074148	98f6df9bdf5f9caca8d42578b307152bd4c3892fac39840998feb75cec9b34c2	log10_serum_GGT_U_per_L	2	55E-3			14.0	valid	1	0	GRCh38	1	109687516	A	G					missing_reference_variant	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs28743105								0.000368336	1			38b5bdbfda7b87e063b6cd6d6fcd042532e05e206835b1578ce9f2eb69c3135d	17d75fe71b2fd46359b3a9ae7b6c388e8b60d17031828d5dcf0378b1d83ec06b	log10_serum_GGT_U_per_L	7	48E-2			13.5	valid	1	0	GRCh38	1	109711891	G	C					unresolved_palindromic_strand	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs28777															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2067350															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs2069835															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2075785															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2187128															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2228479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs2231884															26				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs2236055															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs227080															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2278007															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2282326	GRCh38:10:104260640:A:C	GRCh38	10	104260640	A	C	C	-0.000588028	-1	0.3990476190476191	1050	51fcb5471d3b2b723c4f691c78149da9dba1145ef1c327db78c31541d2d88b95	36b5ba45a8f4e76ee600fa8c291251055cb7ce8bd48d3bfd7e6c704bb2c9acdd	log10_serum_GGT_U_per_L	2	24E-2	direct		18.0	valid	1	1	GRCh38	10	104260640	C	A	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs228595															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2290758	GRCh38:6:52797355:G:A	GRCh38	6	52797355	G	A	A	-0.00171066	-1	0.5742857142857143	1050	5a9474f8e5d0ffca4e6038c6f90dbc8de207112243f946c2ed32409ef5d89559	1706f3156b232eb94e47f65ceb50296bf9f8ec2224fd7ce9ac789f0d29223a1f	log10_serum_GGT_U_per_L	13	44E-5	direct		16.5	valid	1	1	GRCh38	6	52797355	A	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2293607															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2297439															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs230495															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2356552	GRCh38:1:45543644:T:C	GRCh38	1	45543644	T	C	C	0.00096728	1	0.9171428571428571	1050	6175d3c130a16f6f63b2c6165b25f1dccf14f61348e42e3759c7e542c8b03807	0bd11111f8daea78a10f481e655fea9828c99e9fbe442831e4d0a5f6ea18b76a	log10_serum_GGT_U_per_L	17	48E-2	direct		15.0	valid	1	1	GRCh38	1	45543644	C	T	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2402751															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2470102															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2536512	GRCh38:4:24799693:G:A	GRCh38	4	24799693	G	A	A	0.00026766	1	0.6209523809523809	1050	3252e0de4af8d39fac2f55e3bcf1bac3ae9e3e279ee3e37907ba8ad816f0d44c	9b4879832c8de6bf89d53c7447efefbcff9e1102f05c74bc3fa46a4164f31ad0	log10_serum_GGT_U_per_L	20	72E-2	direct		14.0	valid	1	1	GRCh38	4	24799693	A	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs2608632	GRCh38:6:52762900:T:G	GRCh38	6	52762900	T	G	G	-0.00122474	-1	0.6952380952380952	1050	8d73f8bebc9f2d926ecf9d7dbfe83c7bc79ec2d638db645f734517cbe7be6096	62a1ab2b1cbe67f9480182f0482031cad8f0f3e526694a74791e4377a21e9d33	log10_serum_GGT_U_per_L	15	22E-3	direct		16.0	valid	1	1	GRCh38	6	52762900	G	T	525	525	1.0	1.0	ld_clumped	selected	rs2290758	13	44E-5	GRCh38:6:52797355:G:A	0.5842461919396417	34455	525
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2675345															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2735846															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2736098															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2736100															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs2762461															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs28117															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2853677															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs2853687															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs28549287								-0.0012302	-1			684a90831de2984af25ad809d6c4e19a934da6a1f129fe04d390991cf1074148	98f6df9bdf5f9caca8d42578b307152bd4c3892fac39840998feb75cec9b34c2	log10_serum_GGT_U_per_L	20	55E-3			14.0	valid	1	0	GRCh38	1	109687516	A	G					missing_reference_variant	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs28743105								0.000368336	1			38b5bdbfda7b87e063b6cd6d6fcd042532e05e206835b1578ce9f2eb69c3135d	17d75fe71b2fd46359b3a9ae7b6c388e8b60d17031828d5dcf0378b1d83ec06b	log10_serum_GGT_U_per_L	27	48E-2			13.5	valid	1	0	GRCh38	1	109711891	G	C					unresolved_palindromic_strand	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs28777															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	inflammation	rs3024493															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	inflammation	rs3024495															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	inflammation	rs3024505															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs3087374															15				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs3093664															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs3098576															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs33961405															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs33987166															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs34022588															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34052286															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34094720															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs34369918															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34412639															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34978822															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35063026															79				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35096708															70				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35395															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35397															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35400															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35404															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35406															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35412															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35414															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs35553604								-0.000496822	-1			2b03e4fc5ab71e8d6994bd32940cee93fb4fa4bc4afcfa212a53a99df9eb1757	8be0d3b81c986d7a50ecdf82e13331736a69b0cb00e44fc8847b170865c28e1f	log10_serum_GGT_U_per_L	26	62E-2			11.0	valid	1	0	GRCh38	1	109703351	G	C					unresolved_palindromic_strand	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs35640778															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35795965															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs35812074															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs35902944															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs35960920															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs36002710															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs36101328															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs36209093								-0.00110522	-1			c282f85ab1da02d9e3c7a4e44f6c38fa12aee822d37bc24e3098e6c4a770c5fa	c8ff2ade587329d5bf350f114c6e72295eac0fd8eb4d681ac6796f8747cdcbef	log10_serum_GGT_U_per_L	7	91E-3			13.5	valid	1	0	GRCh38	1	109687165	T	C					missing_reference_variant	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs36210087								0.00145508	1			924b383628c0ba990eee70bdc1b782291d26016e2b5427c733fab32bead48fef	d023661ef80e8b51bc9979a4cc0bc8944120d65755a87831d7cbabdf666a0029	log10_serum_GGT_U_per_L	7	48E-2			13.5	valid	1	0	GRCh38	1	109686291	G	C					unresolved_palindromic_strand	selected							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs366732	GRCh38:1:109680385:C:T	GRCh38	1	109680385	C	T	T	-0.000349566	-1	0.2533333333333333	1050	942f4b279e2cdf36a7cbe40661b12c9011d196960ce4177085075eb07381031f	1a496e9aa2b9dc7a422a77345bf14741e1aeac70deff55032e3d61f9567932aa	log10_serum_GGT_U_per_L	7	65E-2	direct		13.5	valid	1	1	GRCh38	1	109680385	T	C	525	525	1.0	1.0	ld_clumped	selected	rs11101981	7	35E-2	GRCh38:1:109662028:T:C	0.3698283087119782	18357	525
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs368690906															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs3087374															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs3093664															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs3098576															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs33961405															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs33987166															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs34022588															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34052286															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34094720															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs34369918															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34412639															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs34978822															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35063026															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35096708															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35395															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35397															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35400															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35404															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35406															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35412															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35414															7				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs35553604								-0.000496822	-1			2b03e4fc5ab71e8d6994bd32940cee93fb4fa4bc4afcfa212a53a99df9eb1757	8be0d3b81c986d7a50ecdf82e13331736a69b0cb00e44fc8847b170865c28e1f	log10_serum_GGT_U_per_L	20	62E-2			14.0	valid	1	0	GRCh38	1	109703351	G	C					unresolved_palindromic_strand	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs35640778															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35795965															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs35812074															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs35902944															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs35960920															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs36002710															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs36101328															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs36209093								-0.00110522	-1			c282f85ab1da02d9e3c7a4e44f6c38fa12aee822d37bc24e3098e6c4a770c5fa	c8ff2ade587329d5bf350f114c6e72295eac0fd8eb4d681ac6796f8747cdcbef	log10_serum_GGT_U_per_L	27	91E-3			13.5	valid	1	0	GRCh38	1	109687165	T	C					missing_reference_variant	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs36210087								0.00145508	1			924b383628c0ba990eee70bdc1b782291d26016e2b5427c733fab32bead48fef	d023661ef80e8b51bc9979a4cc0bc8944120d65755a87831d7cbabdf666a0029	log10_serum_GGT_U_per_L	27	48E-2			13.5	valid	1	0	GRCh38	1	109686291	G	C					unresolved_palindromic_strand	selected							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs366732	GRCh38:1:109680385:C:T	GRCh38	1	109680385	C	T	T	-0.000349566	-1	0.2533333333333333	1050	942f4b279e2cdf36a7cbe40661b12c9011d196960ce4177085075eb07381031f	1a496e9aa2b9dc7a422a77345bf14741e1aeac70deff55032e3d61f9567932aa	log10_serum_GGT_U_per_L	27	65E-2	direct		13.5	valid	1	1	GRCh38	1	109680385	T	C	525	525	1.0	1.0	ld_clumped	selected	rs11101981	2	35E-2	GRCh38:1:109662028:T:C	0.3698283087119782	18357	525
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs368690906															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs369636044															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs369896246															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs3736164															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs3754446	GRCh38:1:109710619:A:C	GRCh38	1	109710619	A	C	C	0.000345389	1	0.3371428571428572	1050	02562613da5e48fc3b4d6c7d3431b3ac43c6ddc7175827422cdf0b7bbafa53e1	ef693fd64b84670542446ca92dcce6cd2e6caa94ff865d0839f1fb8958682e49	log10_serum_GGT_U_per_L	1	42E-2	direct		18.0	valid	1	1	GRCh38	1	109710619	C	A	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs375723022															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs3766744															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs3774937															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs3776546															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs3787089															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs3815026								-0.0000186392	-1			c2e54ff7907c0ecf347219977e268fecb84042a2a74cbe39e261ddd342e5a362	d033fef88c91078b14eae912b357ef01dd7d6e526a6c2f20d15fbcd017c19a07	log10_serum_GGT_U_per_L	2	92E-2			14.0	valid	1	0	GRCh38	1	109687451	G	C					unresolved_palindromic_strand	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs4074658															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs41308088															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs41308090															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs41309367															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs4268748															78				2.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs429358	GRCh38:19:44908684:T:C	GRCh38	19	44908684	T	C	C	-0.00528589	-1	0.15047619047619043	1050	2d03e549b870d88371ddb40a88cd57886fb38bcf3f9056dcaa46f443a3e76d82	6bc19f0d556f4407b0f29d9efdb8f392f0a719dc0455ad667ff8eb57e4e764b3	log10_serum_GGT_U_per_L	26	74E-14	direct		11.0	valid	1	1	GRCh38	19	44908684	C	T	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs4397793															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs4449583															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs4635969															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs4648051															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs369896246															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs3736164															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs3754446	GRCh38:1:109710619:A:C	GRCh38	1	109710619	A	C	C	0.000345389	1	0.3371428571428572	1050	02562613da5e48fc3b4d6c7d3431b3ac43c6ddc7175827422cdf0b7bbafa53e1	ef693fd64b84670542446ca92dcce6cd2e6caa94ff865d0839f1fb8958682e49	log10_serum_GGT_U_per_L	2	42E-2	direct		18.0	valid	1	1	GRCh38	1	109710619	C	A	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs375723022															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs3766744															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs3774937															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs3776546															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs3787089															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs3815026								-0.0000186392	-1			c2e54ff7907c0ecf347219977e268fecb84042a2a74cbe39e261ddd342e5a362	d033fef88c91078b14eae912b357ef01dd7d6e526a6c2f20d15fbcd017c19a07	log10_serum_GGT_U_per_L	20	92E-2			14.0	valid	1	0	GRCh38	1	109687451	G	C					unresolved_palindromic_strand	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs4074658															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs41308088															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs41308090															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs41309367															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs4268748															71				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs429358	GRCh38:19:44908684:T:C	GRCh38	19	44908684	T	C	C	-0.00528589	-1	0.15047619047619043	1050	2d03e549b870d88371ddb40a88cd57886fb38bcf3f9056dcaa46f443a3e76d82	6bc19f0d556f4407b0f29d9efdb8f392f0a719dc0455ad667ff8eb57e4e764b3	log10_serum_GGT_U_per_L	32	74E-14	direct		12.5	valid	1	1	GRCh38	19	44908684	C	T	525	525	1.0	1.0	ld_clumped	selected	rs483082	16	33E-13	GRCh38:19:44912921:G:T	0.6249699932045968	4237	525
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs4397793															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs4449583															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs4635969															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs4648051															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs4708928															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs4733505	GRCh38:8:30695913:A:G	GRCh38	8	30695913	A	G	G	0.00255143	1	0.6361904761904762	1050	d3dc6f09f1620ee6737b90689d39fa700cd172b790ec7cf4196a22e0d2b11024	191008f7d23fb838c6646eb7cef966e926cec63ee26a00a4a735516e7d396c96	log10_serum_GGT_U_per_L	2	63E-7	direct		14.0	valid	1	1	GRCh38	8	30695913	G	A	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs4753834															3				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778137															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778138															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778219															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778241															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs483082	GRCh38:19:44912921:G:T	GRCh38	19	44912921	G	T	T	-0.00442327	-1	0.21809523809523812	1050	71e5352b8003ca03cf21b067248d477b67930ba2d0516f560d4854f84d4770dc	4eb97a5da698787bd208f796f36eb890dfb853b05b13e45c9bdcb76757b3aa06	log10_serum_GGT_U_per_L	26	33E-13	direct		11.0	valid	1	1	GRCh38	19	44912921	T	G	525	525	1.0	1.0	ld_clumped	selected	rs429358	26	74E-14	GRCh38:19:44908684:T:C	0.6249699932045968	4237	525
-GCST90013407	Gamma glutamyltransferase	inflammation	rs4986790															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs516286															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs527897586															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs540821244															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs4733505	GRCh38:8:30695913:A:G	GRCh38	8	30695913	A	G	G	0.00255143	1	0.6361904761904762	1050	d3dc6f09f1620ee6737b90689d39fa700cd172b790ec7cf4196a22e0d2b11024	191008f7d23fb838c6646eb7cef966e926cec63ee26a00a4a735516e7d396c96	log10_serum_GGT_U_per_L	20	63E-7	direct		14.0	valid	1	1	GRCh38	8	30695913	G	A	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs4753834															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778137															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778138															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778219															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs4778241															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs483082	GRCh38:19:44912921:G:T	GRCh38	19	44912921	G	T	T	-0.00442327	-1	0.21809523809523812	1050	71e5352b8003ca03cf21b067248d477b67930ba2d0516f560d4854f84d4770dc	4eb97a5da698787bd208f796f36eb890dfb853b05b13e45c9bdcb76757b3aa06	log10_serum_GGT_U_per_L	16	33E-13	direct		15.5	valid	1	1	GRCh38	19	44912921	T	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs4986790															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs516286															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs527897586															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs540821244															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs553240214								0.0026693	1			c70bc7a106fb918f354dfd502351edd3796ca8a6a028600ff1010c6f44d4cddb	8bbc6fbb5775372448ca558cbcebfa86bb647d46cdb50e00ef9b15a70d98402e	log10_serum_GGT_U_per_L	35	86E-4			9.5	valid	1	0	GRCh38	1	109687773	G	C					unresolved_palindromic_strand	selected							
 GCST90013407	Gamma glutamyltransferase	inflammation	rs55705316															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs557649357	GRCh38:1:109747232:T:G	GRCh38	1	109747232	T	G	G	0.000453248	1	0.037142857142857144	1050	cf67e8ca2fb66c7d173f04d728cebf04e8701d7f0fd5495d607db3c5ddaa2572	0d650f5ac4f4ff6a4068b172abd36589e47b7865953529fc3e40de53554294a0	log10_serum_GGT_U_per_L	7	9E-1	direct		13.5	valid	1	1	GRCh38	1	109747232	G	T	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs55981864															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs560018	GRCh38:1:109657738:T:C	GRCh38	1	109657738	T	C	C	0.000272918	1	0.33904761904761904	1050	f2da2f8249e7c2973d834b8ee0de8b2fe54afc05a9fa997302f883662e60ffbc	3feb60d4bc6c971743e88886ac568dc366569639796b5f92dcd1f58ae71be1a1	log10_serum_GGT_U_per_L	7	73E-2	direct		13.5	valid	1	1	GRCh38	1	109657738	C	T	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs560973795															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs557649357	GRCh38:1:109747232:T:G	GRCh38	1	109747232	T	G	G	0.000453248	1	0.037142857142857144	1050	cf67e8ca2fb66c7d173f04d728cebf04e8701d7f0fd5495d607db3c5ddaa2572	0d650f5ac4f4ff6a4068b172abd36589e47b7865953529fc3e40de53554294a0	log10_serum_GGT_U_per_L	2	9E-1	direct		18.0	valid	1	1	GRCh38	1	109747232	G	T	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs55981864															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs560018	GRCh38:1:109657738:T:C	GRCh38	1	109657738	T	C	C	0.000272918	1	0.33904761904761904	1050	f2da2f8249e7c2973d834b8ee0de8b2fe54afc05a9fa997302f883662e60ffbc	3feb60d4bc6c971743e88886ac568dc366569639796b5f92dcd1f58ae71be1a1	log10_serum_GGT_U_per_L	2	73E-2	direct		18.0	valid	1	1	GRCh38	1	109657738	C	T	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs560973795															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs565783711															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs57066921															9				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs570902013															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs574093309															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs57525174															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs578069621															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs58843292															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs59294613															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6010620															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs6059655															1				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6062496															4				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs6088655	GRCh38:20:34940035:A:G	GRCh38	20	34940035	A	G	G	-0.00107235	-1	0.5695238095238095	1050	73f5ea26e6100b5ed288a08cad146aa9504ac569f3002da560ac9c3a7c456b7a	04c014ffac04354c65b734184724e10ae802a0f38be2bf6030b2489a86bfbd2e	log10_serum_GGT_U_per_L	2	46E-3	direct		14.0	valid	1	1	GRCh38	20	34940035	G	A	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6089763															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6089956															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs6142102															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs61748181															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs61753459															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs62007489															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs62328536															27				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs57066921															15				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs570902013															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs574093309															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs57525174															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs578069621															9				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs58843292															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs59294613															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6010620															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs6059655															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6062496															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs6088655	GRCh38:20:34940035:A:G	GRCh38	20	34940035	A	G	G	-0.00107235	-1	0.5695238095238095	1050	73f5ea26e6100b5ed288a08cad146aa9504ac569f3002da560ac9c3a7c456b7a	04c014ffac04354c65b734184724e10ae802a0f38be2bf6030b2489a86bfbd2e	log10_serum_GGT_U_per_L	1	46E-3	direct		18.5	valid	1	1	GRCh38	20	34940035	G	A	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6089763															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6089956															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs6142102															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs61748181															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs61753459															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs62007489															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs62328536															27				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs634013	GRCh38:10:104247967:T:C	GRCh38	10	104247967	T	C	C	-0.0447595	-1	0.0	1050	61b22adb8290c42d43b9e5dca72d71ce55eca3984aee17c0d06abee58e066af1	b4078595244c6823fdcf3622eebdb53963970ed805213b3728c2f7a06fd01dc4	log10_serum_GGT_U_per_L	38	25E-2	direct		9.0	valid	1	0	GRCh38	10	104247967	C	T	525	525	1.0	1.0	no_dosage_variation_in_reference	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6420020															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs6451047															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs6451050															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs6497263															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6897196															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs6927022															19				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6968500															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7113443															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs7116973															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs71575544															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs7174027															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs720613															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs7224339															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs72620727															80				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs72714109															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs73077127															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs732072															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs73624724															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs7380538															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs744166															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs74653330															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs74748720															76				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6420020															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs6451047															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs6451050															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs6497263															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6897196															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs6927022															14				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs6968500															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7113443															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs7116973															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs71575544															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs7174027															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs720613															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs7224339															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs72620727															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs72714109															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs73077127															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs732072															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs73624724															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs7380538															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs744166															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs74653330															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs74748720															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs74933484															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs75130944															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs75358947															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs755407864															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs75691080															87				2.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs74933484															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs75130944															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs75358947															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs755407864															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs75691080															76				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs757820539															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs76617049															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs7696323															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7705526															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7726159															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs77489340	GRCh38:1:109720988:T:C	GRCh38	1	109720988	T	C	C	0.000142404	1	0.06857142857142862	1050	e020d962ab250690084090ca47e18157dcbf3cd1f63d8a86d3384542dde85e8e	ddda9c7d68487043a90fc3c765cd7df96b7946aae055e2fd87f6ff296095df65	log10_serum_GGT_U_per_L	7	88E-2	direct		13.5	valid	1	1	GRCh38	1	109720988	C	T	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7776744															99				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs78340245															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs78607199															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs7696323															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7705526															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7726159															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs77489340	GRCh38:1:109720988:T:C	GRCh38	1	109720988	T	C	C	0.000142404	1	0.06857142857142862	1050	e020d962ab250690084090ca47e18157dcbf3cd1f63d8a86d3384542dde85e8e	ddda9c7d68487043a90fc3c765cd7df96b7946aae055e2fd87f6ff296095df65	log10_serum_GGT_U_per_L	2	88E-2	direct		18.0	valid	1	1	GRCh38	1	109720988	C	T	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs7776744															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs78340245															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	rs78607199															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs7894367	GRCh38:10:119191128:A:G	GRCh38	10	119191128	A	G	G	-0.00018595	-1	0.2980952380952381	1050	ddf0dfc6192dcbbfd42fe5b83fd048302b7d23be898b5fb882675de9dce48d72	916cd2e3d7157fcebcc48f62d2749ad944c57ef3ba141d7a139c33d5d5c98f72	log10_serum_GGT_U_per_L	35	65E-2	direct		9.5	valid	1	1	GRCh38	10	119191128	G	A	525	525	1.0	1.0	retained	selected							
 GCST90013407	Gamma glutamyltransferase	genomic_stability	rs79314063															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs79981941															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs8072566															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs8114049															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs8190955	GRCh38:8:30708107:G:A	GRCh38	8	30708107	G	A	A	-0.0027483	-1	0.003809523809523818	1050	784b9578ad0effdc9418e8ab03ad8d648df80c1d11608a13bd00b43172060226	af853bde5b6669fd896ef832d1f9ff0db0c9347f981bb81fc268a6eec58f08f6	log10_serum_GGT_U_per_L	2	82E-2	direct		14.0	valid	1	1	GRCh38	8	30708107	A	G	525	525	1.0	1.0	retained	selected							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs885479															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs895829															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs929166	GRCh38:1:109712552:T:G	GRCh38	1	109712552	T	G	G	0.000106296	1	0.2733333333333333	1050	eb1a9fabe24c0a28883a110a42e098f547953b2673cec6ef482659fa59a13293	5a6e40e01d84fb42a9e67e9d04ef8070b36fff068217c7115b01f90ef5afb814	log10_serum_GGT_U_per_L	7	97E-2	direct		13.5	valid	1	1	GRCh38	1	109712552	G	T	525	525	1.0	1.0	ld_clumped	selected	rs3754446	1	42E-2	GRCh38:1:109710619:A:C	0.7263326040354835	1933	525
-GCST90013407	Gamma glutamyltransferase	pigmentation	rs9561585															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	genomic_stability	rs9681784															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90013407	Gamma glutamyltransferase	inflammation	rs9897389															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs79981941															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs8072566															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs8114049															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs8190955	GRCh38:8:30708107:G:A	GRCh38	8	30708107	G	A	A	-0.0027483	-1	0.003809523809523818	1050	784b9578ad0effdc9418e8ab03ad8d648df80c1d11608a13bd00b43172060226	af853bde5b6669fd896ef832d1f9ff0db0c9347f981bb81fc268a6eec58f08f6	log10_serum_GGT_U_per_L	20	82E-2	direct		14.0	valid	1	1	GRCh38	8	30708107	A	G	525	525	1.0	1.0	retained	selected							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs885479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs895829															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	rs929166	GRCh38:1:109712552:T:G	GRCh38	1	109712552	T	G	G	0.000106296	1	0.2733333333333333	1050	eb1a9fabe24c0a28883a110a42e098f547953b2673cec6ef482659fa59a13293	5a6e40e01d84fb42a9e67e9d04ef8070b36fff068217c7115b01f90ef5afb814	log10_serum_GGT_U_per_L	2	97E-2	direct		18.0	valid	1	1	GRCh38	1	109712552	G	T	525	525	1.0	1.0	ld_clumped	selected	rs3754446	2	42E-2	GRCh38:1:109710619:A:C	0.7263326040354835	1933	525
+GCST90013407	Gamma glutamyltransferase	pigmentation	rs9561585															6				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	genomic_stability	rs9681784															89				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90013407	Gamma glutamyltransferase	inflammation	rs9897389															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
