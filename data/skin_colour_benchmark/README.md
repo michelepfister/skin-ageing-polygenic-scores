@@ -104,3 +104,37 @@ To score a benchmark on an existing standardized checkpoint, use
 `--summary-root results/scores` as a separate command to refresh
 `benchmark_summary.tsv` from completed runs. New benchmark checkpoints
 preserve the individual scores, variant audit and manifest.
+
+## Exploratory biological weighting
+
+The optional third score multiplies each signed GWAS effect by
+`1 + 0.10 × supported layers`. A positive Step 7 score counts once in each
+of the eQTL, pQTL and skin-expression layers. Zero and unavailable scores
+add no bonus. The Step 2 expression table identifies measured genes with
+zero support separately from genes without expression data. Step 12
+records layer support, multipliers and signed weights in its model
+`weights.tsv` and fingerprints both input tables in its manifest.
+
+Run Steps 12 and 13 from the frozen eligibility checkpoint. Use a new run
+directory for another attempt.
+
+```bash
+for trait in skin_colour_pgs001897 ease_of_tanning; do
+  run="results/scores/$trait"
+  python run_pipeline.py --start-from 12 --stop-after 13 \
+    --eligibility-input "$run/11_eligibility" \
+    --scores-output "$run/biological/12_raw_scores" \
+    --standardization-output "$run/biological/13_standardized" \
+    --biological-evidence results/domain_pathway_comparison/07_domain_normalized_ranked_snps.tsv \
+    results/domain_pathway_comparison/02_skin_expression_scores.tsv
+done
+python -m pipeline.pgs001897_benchmark --summary-root results/scores
+```
+
+Step 13 stores the biological raw score and z-score in
+`individual_scores.tsv` and its Spearman agreement with ordinary weighting
+in `sensitivity.tsv`. The summary rebuild checks that the biological runs
+reproduce the original weighted and equal-weight scores for each participant,
+aligns the direction to the published score and adds a biological row for
+each trait. Agreement with a published score describes similarity of the
+rankings in this sample.

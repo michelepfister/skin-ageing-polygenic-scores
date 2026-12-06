@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
+GCST90018944	Aspartate aminotransferase	barrier_epidermal_maintenance	0	empty			skipped_empty
+GCST90018944	Aspartate aminotransferase	cellular_senescence	0	empty			skipped_empty
+GCST90018944	Aspartate aminotransferase	extracellular_matrix	0	empty			skipped_empty
+GCST90018944	Aspartate aminotransferase	genomic_stability	0	empty			skipped_empty
+GCST90018944	Aspartate aminotransferase	inflammation	0	empty			skipped_empty
+GCST90018944	Aspartate aminotransferase	mitochondrial_function	10	eligible	models/006.tsv	006	scored
+GCST90018944	Aspartate aminotransferase	oxidative_stress	0	empty			skipped_empty
+GCST90018944	Aspartate aminotransferase	pigmentation	0	empty			skipped_empty

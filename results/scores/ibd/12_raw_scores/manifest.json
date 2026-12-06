@@ -1,0 +1,106 @@
+{
+  "biological": {
+    "increment": 0.1,
+    "source_sha256": {
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/domain_pathway_comparison/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/domain_pathway_comparison/07_domain_normalized_ranked_snps.tsv": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+    }
+  },
+  "coverage_source": "PLINK --missing sample-only, MISSING_DOSAGE_CT and OBS_CT",
+  "imputation": "mean dosage from Step 11 frozen reference frequencies",
+  "individual_score_rows": 525,
+  "model_count": 1,
+  "outputs_sha256": {
+    "eligible_variants.extract": "5efaa160391a1bbbbfad46b76fdb6de51db68e133e27639d6ad6e6e8fa0e14e8",
+    "individual_scores.tsv": "09cdf82618a0ffacec50f164168532020f51364af230f2f15e414e28bdbc4ba4",
+    "model_summary.tsv": "920e6d3a8b615ec703e68d8ee161aa8c35d82f9089bc5c646e241888ced4d8a9",
+    "models/005/plink.log": "f0dafd38fc3e9164e3c17b65b1e66b35b922a5129612b735793ec20ca2a6b1bd",
+    "models/005/plink.smiss": "6a49f3abd47887424964cca2a280c94b598216ad9b332e32da71a2882d20cb51",
+    "models/005/plink.sscore": "820be7f6624333a195d8d313b8d8797a70acef698faba962b9ed02cf4088d993",
+    "models/005/plink.sscore.vars": "5efaa160391a1bbbbfad46b76fdb6de51db68e133e27639d6ad6e6e8fa0e14e8",
+    "models/005/reference_frequencies.afreq": "7e3e2c04b356a32aac31f841ae3c1e1a5a4128c05d318c091fce5c63357a250b",
+    "models/005/variants.extract": "5efaa160391a1bbbbfad46b76fdb6de51db68e133e27639d6ad6e6e8fa0e14e8",
+    "models/005/weights.tsv": "0655723fe2bcb3cc698affcaecee86f9a6c2311ea83aaea819e9f0f77e5e10fb",
+    "reference_frequencies.afreq": "7e3e2c04b356a32aac31f841ae3c1e1a5a4128c05d318c091fce5c63357a250b",
+    "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
+    "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "subset.log": "7dfecc506c74e3af0a63e7d76ecf0d462a3bb691b665fb5b04a3c1de424d6997"
+  },
+  "plink_commands": [
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pgen",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "--pvar",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "--psam",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "--keep",
+      "scoring_samples.keep",
+      "--extract",
+      "eligible_variants.extract",
+      "--make-pgen",
+      "--no-psam-pheno",
+      "--out",
+      "subset"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--extract",
+      "models/005/variants.extract",
+      "--read-freq",
+      "models/005/reference_frequencies.afreq",
+      "--error-on-freq-calc",
+      "--score",
+      "models/005/weights.tsv",
+      "1",
+      "2",
+      "header-read",
+      "list-variants",
+      "cols=fid,scoresums",
+      "--score-col-nums",
+      "3,4,5",
+      "--missing",
+      "sample-only",
+      "scols=fid,nmissdosage,nobs",
+      "--out",
+      "models/005/plink"
+    ]
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_count": 525,
+  "scoring_count": 525,
+  "skipped_empty_model_count": 7,
+  "status": "raw_scores_complete",
+  "step11_inputs_sha256": {
+    "eligible_variants.tsv": "15709724baedb90a60fb5225615a443d82ca1076e00e3522f5e5915720f85a47",
+    "model_summary.tsv": "4f94090e20b9897f775656ae0b2c74e7d96ce7afb84d7576c2df251a55d16ecd",
+    "models/005.tsv": "15709724baedb90a60fb5225615a443d82ca1076e00e3522f5e5915720f85a47",
+    "reference_frequencies.afreq": "7e3e2c04b356a32aac31f841ae3c1e1a5a4128c05d318c091fce5c63357a250b",
+    "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb"
+  },
+  "step11_manifest_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ibd/11_eligibility/upstream_manifest.json",
+  "step11_manifest_sha256": "b84f3e33b07bc98f593a21a82477865c3a34af605da666cffb92fadfc8a77875",
+  "step11_status": "eligibility_complete"
+}

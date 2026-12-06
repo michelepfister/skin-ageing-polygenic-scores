@@ -23,7 +23,7 @@ from pipeline.score_eligibility import (
     _snapshot,
     _tsv,
 )
-from pipeline.utils import sha256_file
+from pipeline.utils import sha256_file, split_genes
 
 SAMPLE_FILES = ("selected_samples.tsv", "reference_samples.tsv")
 FREQUENCY_FILE = "reference_frequencies.afreq"
@@ -32,6 +32,10 @@ MODEL_FIELDS = ("analysis_id", "phenotype", "primary_domain", "retained", "statu
 SCORE_FIELDS = (
     "analysis_id", "phenotype", "primary_domain", "model_id", "FID", "IID",
     "weighted_raw", "equal_raw", "eligible_loci", "observed_loci", "imputed_loci", "coverage_status",
+)
+BIOLOGICAL_INCREMENT = 0.10
+BIOLOGICAL_WEIGHT_FIELDS = (
+    "BIOLOGICAL_WEIGHT", "EQTL_SUPPORT", "PQTL_SUPPORT", "SKIN_EXPRESSION_SUPPORT", "BIOLOGICAL_MULTIPLIER",
 )
 
 
@@ -216,7 +220,7 @@ def _write_ids(path, ids):
     path.write_text("".join(f"{snp}\n" for snp in sorted(ids)), encoding="utf-8")
 
 
-def _prepare_genotypes(stage, plink, references, pool, selected, build, commands):
+def _prepare_genotypes(stage, plink, references, pool, selected, build, commands, *, chromosome=None):
     _tsv(stage / "scoring_samples.keep", ("#FID", "IID"),
          ({"#FID": fid, "IID": iid} for fid, iid in sorted(selected)))
     _write_ids(stage / "eligible_variants.extract", pool)
@@ -224,6 +228,8 @@ def _prepare_genotypes(stage, plink, references, pool, selected, build, commands
     command = [plink]
     for ext, (path, _) in references.items():
         command.extend([f"--{ext}", str(path)])
+    if chromosome is not None:
+        command.extend(["--chr", chromosome])
     command.extend([
         "--keep", "scoring_samples.keep", "--extract", "eligible_variants.extract",
         "--make-pgen", "--no-psam-pheno", "--out", "subset",
@@ -241,14 +247,69 @@ def _read_plink_samples(path, columns, selected):
     return indexed
 
 
-def _score_model(stage, plink, summary, variants, selected, frequencies, commands):
+def _biological_evidence(paths, expected_step7_hash, pool):
+    step7, expression = (path.resolve(strict=True) for path in paths)
+    ranked, measured = step7.read_bytes(), expression.read_bytes()
+    if _sha(ranked) != expected_step7_hash:
+        raise ValueError("Biological evidence must use the Step 7 table sealed by Step 11")
+    layers = ("EQTL", "PQTL", "SKIN_EXPRESSION")
+    rows = _index(_read_tsv(ranked, step7, (
+        "SNP", "GENE(S)", "EQTL_SOURCE_STATUS", "PQTL_SOURCE_STATUS", *(f"{layer}_SCORE" for layer in layers),
+    )), lambda row: row["SNP"], step7)
+    expression_scores = defaultdict(float)
+    for measured_gene in _read_tsv(measured, expression, ("GENE", "SKIN_EXPRESSION_SCORE")):
+        gene = measured_gene["GENE"]
+        score = float(measured_gene["SKIN_EXPRESSION_SCORE"])
+        if not math.isfinite(score) or not 0 <= score <= 3:
+            raise ValueError(f"Invalid skin-expression score for {gene}")
+        expression_scores[gene] = max(expression_scores[gene], score)
+    if pool.keys() - rows.keys():
+        raise ValueError("Biological evidence is missing retained SNPs")
+    evidence = {}
+    for snp in pool:
+        row = rows[snp]
+        measured_scores = [expression_scores[gene] for gene in split_genes(row["GENE(S)"])
+                           if gene in expression_scores]
+        if row["SKIN_EXPRESSION_SCORE"] and float(row["SKIN_EXPRESSION_SCORE"]) != max(
+            measured_scores, default=0,
+        ):
+            raise ValueError(f"Skin-expression input disagrees with the frozen Step 7 score for {snp}")
+        available = (
+            row["EQTL_SOURCE_STATUS"] == "all configured files scanned",
+            row["PQTL_SOURCE_STATUS"].startswith("scanned available files:"),
+            bool(measured_scores),
+        )
+        statuses = {}
+        for layer, present in zip(layers, available):
+            value = float(row[f"{layer}_SCORE"]) if row[f"{layer}_SCORE"].strip() else None
+            if value is not None and (not math.isfinite(value) or not 0 <= value <= 3):
+                raise ValueError(f"Invalid {layer} evidence score for {snp}")
+            statuses[f"{layer}_SUPPORT"] = (
+                "supported" if value and value > 0
+                else "no_support" if present and value == 0 else "unavailable"
+            )
+        evidence[snp] = {
+            **statuses, "BIOLOGICAL_MULTIPLIER":
+                1 + BIOLOGICAL_INCREMENT * sum(value == "supported" for value in statuses.values()),
+        }
+    provenance = {
+        "increment": BIOLOGICAL_INCREMENT,
+        "source_sha256": {str(step7): _sha(ranked), str(expression): _sha(measured)},
+    }
+    return evidence, provenance
+
+
+def _score_model(stage, plink, summary, variants, selected, frequencies, commands, evidence=None):
     model_id = Path(summary["model_file"]).stem
     directory = stage / "models" / model_id
     directory.mkdir(parents=True)
     _write_ids(directory / "variants.extract", variants)
-    _tsv(directory / "weights.tsv", ("ID", "COUNTED_ALLELE", "WEIGHTED_WEIGHT", "EQUAL_WEIGHT"), (
+    weight_columns = ("WEIGHTED_WEIGHT", "EQUAL_WEIGHT")
+    extra = BIOLOGICAL_WEIGHT_FIELDS if evidence is not None else ()
+    _tsv(directory / "weights.tsv", ("ID", "COUNTED_ALLELE", *weight_columns, *extra), (
         {"ID": snp, "COUNTED_ALLELE": row["counted_allele"], "WEIGHTED_WEIGHT": row["weighted_weight"],
-         "EQUAL_WEIGHT": row["equal_weight"]}
+         "EQUAL_WEIGHT": row["equal_weight"], **({**evidence[snp], "BIOLOGICAL_WEIGHT":
+             float(row["weighted_weight"]) * evidence[snp]["BIOLOGICAL_MULTIPLIER"]} if extra else {})}
         for snp, row in sorted(variants.items())
     ))
     _tsv(directory / FREQUENCY_FILE, FREQUENCY_FIELDS, (frequencies[snp] for snp in sorted(variants)))
@@ -257,7 +318,8 @@ def _score_model(stage, plink, summary, variants, selected, frequencies, command
         plink, "--pfile", "subset", "--extract", f"{prefix}/variants.extract",
         "--read-freq", f"{prefix}/{FREQUENCY_FILE}", "--error-on-freq-calc",
         "--score", f"{prefix}/weights.tsv", "1", "2", "header-read", "list-variants", "cols=fid,scoresums",
-        "--score-col-nums", "3,4", "--missing", "sample-only", "scols=fid,nmissdosage,nobs",
+        "--score-col-nums", "3,4,5" if extra else "3,4",
+        "--missing", "sample-only", "scols=fid,nmissdosage,nobs",
         "--out", f"{prefix}/plink",
     ]
     commands.append(command)
@@ -269,16 +331,17 @@ def _score_model(stage, plink, summary, variants, selected, frequencies, command
     if "skipped" in result.stderr.lower():
         raise ValueError(f"Model {model_id}: PLINK skipped a scoring or frequency record\n{result.stderr}")
 
+    methods = ("weighted", "equal", "biological") if extra else ("weighted", "equal")
     sums = _read_plink_samples(
-        directory / "plink.sscore", ("WEIGHTED_WEIGHT_SUM", "EQUAL_WEIGHT_SUM"), selected,
+        directory / "plink.sscore", tuple(f"{m.upper()}_WEIGHT_SUM" for m in methods), selected,
     )
     missing = _read_plink_samples(directory / "plink.smiss", ("MISSING_DOSAGE_CT", "OBS_CT"), selected)
     size = len(variants)
     rows = []
     for fid, iid in sorted(selected):
         scores, counts = sums[fid, iid], missing[fid, iid]
-        weighted, equal = scores["WEIGHTED_WEIGHT_SUM"], scores["EQUAL_WEIGHT_SUM"]
-        if not all(math.isfinite(float(value)) for value in (weighted, equal)):
+        raw = {f"{m}_raw": scores[f"{m.upper()}_WEIGHT_SUM"] for m in methods}
+        if not all(math.isfinite(float(value)) for value in raw.values()):
             raise ValueError(f"Model {model_id}: nonfinite raw score for {(fid, iid)}")
         imputed = int(counts["MISSING_DOSAGE_CT"])
         if int(counts["OBS_CT"]) != size or not 0 <= imputed <= size:
@@ -286,7 +349,7 @@ def _score_model(stage, plink, summary, variants, selected, frequencies, command
         coverage = "complete" if imputed == 0 else "fully_imputed" if imputed == size else "partially_imputed"
         rows.append({
             **summary, "model_id": model_id, "FID": fid, "IID": iid,
-            "weighted_raw": weighted, "equal_raw": equal,
+            **raw,
             "eligible_loci": size, "observed_loci": size - imputed, "imputed_loci": imputed,
             "coverage_status": coverage,
         })
@@ -309,7 +372,9 @@ def _publish(stage, output):
     stage.rename(output)
 
 
-def run_paired_scores(eligibility: Path, output: Path) -> dict:
+def run_paired_scores(
+    eligibility: Path, output: Path, biological_evidence: tuple[Path, Path] | None = None,
+) -> dict:
     """Verify and consume a Phase C checkpoint and publish the Phase D raw sums."""
     eligibility = eligibility.resolve(strict=True)
     if output.exists() or output.is_symlink():
@@ -336,6 +401,13 @@ def run_paired_scores(eligibility: Path, output: Path) -> dict:
         "plink_commands": [],
     }
     build = upstream["settings"]["reference_build"]
+    evidence = None
+    fields = SCORE_FIELDS
+    if biological_evidence is not None:
+        evidence, metadata["biological"] = _biological_evidence(
+            biological_evidence, upstream["step7_sha256"], pool,
+        )
+        fields = (*fields, "biological_raw")
     references = _reference_snapshots(upstream["reference"], pool, build) if pool else {}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".phase-d-", dir=output.parent) as scratch:
@@ -353,7 +425,8 @@ def run_paired_scores(eligibility: Path, output: Path) -> dict:
             for summary, variants in models.values():
                 if variants:
                     rows.extend(_score_model(
-                        stage, plink, summary, variants, selected, frequencies, metadata["plink_commands"],
+                        stage, plink, summary, variants, selected, frequencies,
+                        metadata["plink_commands"], evidence,
                     ))
                 summary_rows.append({
                     **summary, "model_id": Path(summary["model_file"]).stem if variants else "",
@@ -374,7 +447,7 @@ def run_paired_scores(eligibility: Path, output: Path) -> dict:
 
         _tsv(stage / "model_summary.tsv", (*MODEL_FIELDS, "model_id", "scoring_status"), summary_rows)
         if pool:
-            _tsv(stage / "individual_scores.tsv", SCORE_FIELDS, rows)
+            _tsv(stage / "individual_scores.tsv", fields, rows)
             for ext in references:
                 (stage / f"subset.{ext}").unlink()
         metadata["individual_score_rows"] = len(rows)
@@ -387,8 +460,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--eligibility-input", type=Path, required=True)
     parser.add_argument("--scores-output", type=Path, required=True)
+    parser.add_argument("--biological-evidence", type=Path, nargs=2, metavar=("STEP7", "SKIN_EXPRESSION"))
     args = parser.parse_args()
-    metadata = run_paired_scores(args.eligibility_input, args.scores_output)
+    metadata = run_paired_scores(args.eligibility_input, args.scores_output, args.biological_evidence)
     if metadata["status"] == "no_eligible_models":
         parser.exit(
             1, f"Step 12: no eligible models ({metadata['step11_status']}). See {args.scores_output}.\n",

@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
+scallop_33067605_lox1	LOX-1 protein levels	barrier_epidermal_maintenance	0	empty			skipped_empty
+scallop_33067605_lox1	LOX-1 protein levels	cellular_senescence	0	empty			skipped_empty
+scallop_33067605_lox1	LOX-1 protein levels	extracellular_matrix	0	empty			skipped_empty
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	0	empty			skipped_empty
+scallop_33067605_lox1	LOX-1 protein levels	inflammation	0	empty			skipped_empty
+scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	0	empty			skipped_empty
+scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	19	eligible	models/007.tsv	007	scored
+scallop_33067605_lox1	LOX-1 protein levels	pigmentation	0	empty			skipped_empty

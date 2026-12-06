@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained
+GCST90565845	Hand grip strength (mean of both)	barrier_epidermal_maintenance	0	0	0	0
+GCST90565845	Hand grip strength (mean of both)	cellular_senescence	0	0	0	0
+GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	4	0	0	0
+GCST90565845	Hand grip strength (mean of both)	genomic_stability	101	0	0	0
+GCST90565845	Hand grip strength (mean of both)	inflammation	28	0	0	0
+GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	15	14	13	9
+GCST90565845	Hand grip strength (mean of both)	oxidative_stress	39	0	0	0
+GCST90565845	Hand grip strength (mean of both)	pigmentation	82	0	0	0

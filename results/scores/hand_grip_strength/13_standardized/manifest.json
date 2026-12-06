@@ -1,0 +1,72 @@
+{
+  "biological": {
+    "increment": 0.1,
+    "source_sha256": {
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/domain_pathway_comparison/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/domain_pathway_comparison/07_domain_normalized_ranked_snps.tsv": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+    }
+  },
+  "dosage_export_command": [
+    "/opt/homebrew/bin/plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-e-ms4kdks3/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-e-ms4kdks3/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-e-ms4kdks3/genotypes"
+  ],
+  "figures": [
+    {
+      "file": "figures/paired_scores_006.pdf",
+      "fully_imputed_count": 0,
+      "kind": "paired_scores",
+      "model_id": "006",
+      "retained": 9,
+      "sample_count": 525
+    },
+    {
+      "analysis_id": "GCST90565845",
+      "domains": 8,
+      "file": "figures/snp_selection_001.pdf",
+      "kind": "snp_selection"
+    }
+  ],
+  "individual_score_rows": 525,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "model_version": 1,
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "bd744367c7ac16aa4e523deaf739ec0825e069021f44b278eaa1e314f4408eac",
+    "eligible_variants.tsv": "c29db2d9bedb6db95c9da48a604c423a0c649d162284a5f91bcbf2236a49a862",
+    "figures/paired_scores_006.pdf": "9606bae4905a6ff2e2887474bbc70bcdc7fd98efbbd5f49165fab5fe486f39d6",
+    "figures/snp_selection_001.pdf": "129aac4615cfdc177c23f15d08c82bfd7c2334b9c660bbc0b4dedb0964d9ee67",
+    "individual_scores.tsv": "3a6fcaf1cc8cacf2e6982a4ad086fbcf8c9bfb1183df4326db9f04f0a347a96c",
+    "locus_contributions.tsv": "41ac9474413f32d5b9737391df91932adfda8fe5559b193675af15dcc6c38990",
+    "qc_report.txt": "c371295948c2cab2e4acad57a93b0bd09578f01e5d8c9f93cefa002a1fc2e658",
+    "reference_frequencies.afreq": "5e67d3b00ed0eae38fa5d4663c9365ca7fc8f1152b62f03f6f98499efd6f6c92",
+    "reference_samples.tsv": "34a15f66a8020d06c7d9cfd783f15544732d6755d8f40346bcb2bf8c9d402353",
+    "residual_ld.tsv": "f6356aa2676e8ccd6d08e13520ae7f5430681ea9574dbc944089061b266dba97",
+    "sample_qc_audit.tsv": "c0770a0618f3970de474105675c7e284a552ea259d50b976a4ae4f1e68741d8f",
+    "selected_samples.tsv": "34a15f66a8020d06c7d9cfd783f15544732d6755d8f40346bcb2bf8c9d402353",
+    "sensitivity.tsv": "046ab3b5bbd970afe255d3ae6a86d8a0e03971d19b58ad7c85549ada4d618175",
+    "snp_selection_counts.tsv": "a86b3f561907bb06f083c30213e9c86986cb84eca0576e116573ae3065a25d8c",
+    "standardization.json": "11b18eed9a2bdac94ae8b704b03341d222ab3bdb612573ebf30913e499a01bfd"
+  },
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "status": "standardization_complete",
+  "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/11_eligibility",
+  "step11_manifest_sha256": "b4b9ca4d739bcc9752469419fc4a020bce9b84cbe41c0733ea0457c05bf4511f",
+  "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/12_raw_scores",
+  "step12_manifest_sha256": "b413925776e055ccb0d64d774e71e0845465231c932e9d29d1e751b8494c6e0e",
+  "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
+}

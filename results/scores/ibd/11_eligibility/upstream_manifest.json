@@ -1,0 +1,123 @@
+{
+  "analyses": {
+    "GCST004131": {
+      "input_hashes": {
+        "effect_associations": "0aaf39b5dc8b6e9a02ffa6905ff3f9d7338fa18cabaca7525ebda4561caa2bed",
+        "effect_manifest": "bb529341a391810b4c70268e21539bb5e555399d5001e503f38f9a444063f47b",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "eb4f3839fdc16cd3a5693440cfe158209ab0d868dac4e391e1d6ad3b5e0b37d6"
+      },
+      "settings": {
+        "analysis_id": "GCST004131",
+        "ancestry": "European and ancestry not reported",
+        "build": "GRCh38",
+        "effect_type": "log_odds_beta",
+        "higher_phenotype_means": "higher ibd risk",
+        "model": "additive_per_allele",
+        "original_source_md5": "46584bf329093ce9f2207e514c7e0144",
+        "original_source_sha256": "45298e9ddc7ed8272c8a150cd49e523dea0b9e821641ee662aadce797789b67e",
+        "phenotype": "Inflammatory bowel disease",
+        "source_file": "ibd_effects.tsv",
+        "source_sha256": "eced56340545fa16da8aca4f27170d2ad0b5e5efbae3ff4f4bb4cf584b6f062b",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST004001-GCST005000/GCST004131/harmonised/28067908-GCST004131-EFO_0003767.h.tsv.gz",
+        "units": "log_odds",
+        "verification_evidence": "de Lange et al. PMID 28067908, IBD case-control GWAS, 25,042 cases and 34,915 controls. Discovery population described in the GWAS Catalog as European and ancestry not reported. Positive beta means increased odds of IBD. Khera et al. used the earlier Liu et al. GCST003043 GWAS for PGS000017. Both IBD GWAS draw on the International IBD Genetics Consortium, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": null,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "5ca1b0c3d7f3b33f8b9cd01894dac3e4ea883346f9760080986f99f8efcfda59",
+    "eligible_variants.tsv": "15709724baedb90a60fb5225615a443d82ca1076e00e3522f5e5915720f85a47",
+    "model_summary.tsv": "4f94090e20b9897f775656ae0b2c74e7d96ce7afb84d7576c2df251a55d16ecd",
+    "models/005.tsv": "15709724baedb90a60fb5225615a443d82ca1076e00e3522f5e5915720f85a47",
+    "reference_frequencies.afreq": "7e3e2c04b356a32aac31f841ae3c1e1a5a4128c05d318c091fce5c63357a250b",
+    "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "residual_ld.tsv": "fb177f9f5a9d65f523106efee34c0bb1f4853c0a05bd551e3e4c9ff2398170fa",
+    "sample_qc_audit.tsv": "d5ab48abd323df0ee72eda0a7bff4ad9de3b7a376bb8607354e6b18ff8b3e4d2",
+    "sample_qc_pool.tsv": "5b3f1099d605206d588d2079e34f8b8fb89476fb9c4497e7430d04c5ff58067e",
+    "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ibd/.phase-c-lsz8wa_i/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ibd/.phase-c-lsz8wa_i/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ibd/.phase-c-lsz8wa_i/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "ld_clumped": 10,
+    "no_verified_effect": 244,
+    "retained": 13,
+    "unresolved_palindromic_strand": 2
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 13,
+  "sample_lists_sha256": {
+    "reference": null,
+    "scoring": null
+  },
+  "sample_qc_pool_count": 23,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": null,
+    "ld_r2": 0.2,
+    "ld_window_kb": 500.0,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/inflammation_benchmark/../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": null,
+    "sample_call_rate": 0.95,
+    "scoring_samples": null,
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
+  "step7_sha256": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+}

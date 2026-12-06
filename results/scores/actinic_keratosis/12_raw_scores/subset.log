@@ -1,0 +1,36 @@
+PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)
+Options in effect:
+  --extract eligible_variants.extract
+  --keep scoring_samples.keep
+  --make-pgen
+  --no-psam-pheno
+  --out subset
+  --pgen /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen
+  --psam /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam
+  --pvar /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar
+
+Hostname: Micheles-MacBook-Pro.local
+Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-d-sz1rtkrg/checkpoint
+Start time: Sat Dec  5 15:41:42 2026
+
+Random number seed: 1796481702
+16384 MiB RAM detected; reserving 8192 MiB for main workspace.
+Using up to 10 threads (change this with --threads).
+633 samples (328 females, 305 males; 525 founders) loaded from
+/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European
+GRCh38 reference panel/input/1000G_EUR_hg38.psam.
+Note: 2585 nonstandard chromosome codes present.
+75193455 variants loaded from
+/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European
+GRCh38 reference panel/input/1000G_EUR_hg38.pvar.
+Note: No phenotype data present.
+--extract: 42 variants remaining.
+--keep: 525 samples remaining.
+525 samples (275 females, 250 males; 525 founders) remaining after main
+filters.
+42 variants remaining after main filters.
+Writing subset.psam ... done.
+Writing subset.pvar ... done.
+Writing subset.pgen ... done.
+
+End time: Sat Dec  5 15:41:47 2026

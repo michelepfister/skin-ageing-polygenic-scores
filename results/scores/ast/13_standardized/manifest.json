@@ -1,0 +1,72 @@
+{
+  "biological": {
+    "increment": 0.1,
+    "source_sha256": {
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/domain_pathway_comparison/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/domain_pathway_comparison/07_domain_normalized_ranked_snps.tsv": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+    }
+  },
+  "dosage_export_command": [
+    "/opt/homebrew/bin/plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-lmhvbf4_/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-lmhvbf4_/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-lmhvbf4_/genotypes"
+  ],
+  "figures": [
+    {
+      "file": "figures/paired_scores_006.pdf",
+      "fully_imputed_count": 0,
+      "kind": "paired_scores",
+      "model_id": "006",
+      "retained": 10,
+      "sample_count": 525
+    },
+    {
+      "analysis_id": "GCST90018944",
+      "domains": 8,
+      "file": "figures/snp_selection_001.pdf",
+      "kind": "snp_selection"
+    }
+  ],
+  "individual_score_rows": 525,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "model_version": 1,
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "787524eada8ea39dde3dfd25aae14bb9696fa7c09693e72c6b9eb98cebe9d7a2",
+    "eligible_variants.tsv": "bdc2826611c015633f5c25db0777b46f486dced227f711d04872f80f0261083a",
+    "figures/paired_scores_006.pdf": "025cab6a252cdbbe2921084dc203cf993285bf87bd7eb5c9e63e8e4254b7adc5",
+    "figures/snp_selection_001.pdf": "1f5c8982554949eaa0050e807738f9cf4346a09cb9640868407ea40628a44d16",
+    "individual_scores.tsv": "1a743c42df248295e6077e61861d7e48780ade7a020030c2ad7e8b28bcfce51a",
+    "locus_contributions.tsv": "a0be7054a15b3ca9d06bb5956ee34b509dd4c0320a234d87b309405080049d02",
+    "qc_report.txt": "b689b140508ab7665462781742e09a6c9ceeb2e648e8985b5c05030c3398b9f8",
+    "reference_frequencies.afreq": "051043b3daacd9688a7087ed7edd76c233c02558a39af100b57c39743f6b2b73",
+    "reference_samples.tsv": "a99f34cdd65327859899d08097cb33f570086d185206e412bf2a1be8a2147a22",
+    "residual_ld.tsv": "6230bfc2d1d315b2d423d58b7d4375a4129028ec2d50601065fcb01704d7d2ea",
+    "sample_qc_audit.tsv": "9514854bbe55cf0fbf2fe3460beff32883aa74e26d93ec42d8f7f236b5d1e5e2",
+    "selected_samples.tsv": "a99f34cdd65327859899d08097cb33f570086d185206e412bf2a1be8a2147a22",
+    "sensitivity.tsv": "1a0fe92bd1427140cc294c458d82224c491f2f8acb379cfa9bce5e5e2df8612d",
+    "snp_selection_counts.tsv": "a12ec24ae3c7e50d90f981325ddbad4e2966c9e3b791940b48c3411e2e52d82a",
+    "standardization.json": "429623c0dda5b2cbf8e9aedb3cc8195a59f3065ecf17d52089efb710cc1ec47d"
+  },
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "status": "standardization_complete",
+  "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/11_eligibility",
+  "step11_manifest_sha256": "69387d363b7c71cc6a9a9e4c4839bed7d1fd1564f78b5a47913e9ba3af4bbb8b",
+  "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/12_raw_scores",
+  "step12_manifest_sha256": "3a5928d31f2a4037aede58f91159e5c98776c56d0a053b47a8b11745c436ce24",
+  "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
+}

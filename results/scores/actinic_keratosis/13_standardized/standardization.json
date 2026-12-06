@@ -1,0 +1,543 @@
+{
+  "model_version": 1,
+  "models": {
+    "003": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "430d65eaffe91f4f9eb36d63b6d06e1e609c0603a836602ba0b3dfaf1500bccd",
+          "effect_manifest": "69fdb9c8dd2235040a906521aca3dc90f56fae681f8b6fe7d43f0d884bfdfe25",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
+        },
+        "settings": {
+          "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+          "ancestry": "Finnish European",
+          "build": "GRCh38",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "higher actinic keratosis susceptibility",
+          "model": "additive_per_allele",
+          "original_source_sha256": "02d6fa2ed75315e673b77ded85d78a4bb5d03836cfc218eddf4f50561eaeecff",
+          "phenotype": "Actinic keratosis",
+          "source_file": "actinic_keratosis_effects.tsv",
+          "source_sha256": "c55ab5e6e873ef7d651e6ebb0398cc55f911ff3cb537e83e72f55f36599dc715",
+          "source_url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_L12_ACTINKERA.gz",
+          "units": "log_odds",
+          "verification_evidence": "FinnGen R12 endpoint L12_ACTINKERA, 15,597 cases and 482,972 controls. Registry-defined actinic keratosis. The GRCh38 source beta is the additive log-odds coefficient for ALT (REF is the other allele), per FinnGen data dictionary. Positive beta indicates higher odds of actinic keratosis. The planned GCST90095184 archive reports p-values and alleles without signed estimates. FinnGen contributes to development of PGS020001, so cohort overlap is expected. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 genomic stability and extracellular matrix candidates."
+        }
+      },
+      "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+      "counted_allele_weight_sha256": "2ad52e622730c69dc8570172779683d1eef6d4258d94a53737235bc1031ad2bc",
+      "ddof": 0,
+      "eligible_set_sha256": "49cd53b9c5ea3402ef2db25e4c750c9091c490bcf585e6717e003a9d1bc3cd60",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs1561220",
+          "biological_weight": -0.00626916,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.700952380952381,
+          "imputation_dosage": 1.700952380952381,
+          "variant_key": "GRCh38:16:55470656:A:G",
+          "weighted_weight": -0.0052243
+        },
+        {
+          "SNP": "rs74780677",
+          "biological_weight": 0.01886256,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.05333333333333334,
+          "imputation_dosage": 0.05333333333333323,
+          "variant_key": "GRCh38:3:48564341:A:G",
+          "weighted_weight": 0.0157188
+        }
+      ],
+      "model_sha256": "d27350e2ec8c715b322c198fc47e1dd7877465c532a70a17f46af775ced27659",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.009657525638095238,
+          "sd": 0.005289649276402163
+        },
+        "equal": {
+          "mean": -1.6476190476190475,
+          "sd": 0.5551653958777018
+        },
+        "weighted": {
+          "mean": -0.008047949523809524,
+          "sd": 0.004408046945409937
+        }
+      },
+      "phenotype": "Actinic keratosis",
+      "primary_domain": "extracellular_matrix",
+      "reference_count": 525,
+      "reference_sha256": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
+      "status": "standardized",
+      "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23"
+    },
+    "004": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "430d65eaffe91f4f9eb36d63b6d06e1e609c0603a836602ba0b3dfaf1500bccd",
+          "effect_manifest": "69fdb9c8dd2235040a906521aca3dc90f56fae681f8b6fe7d43f0d884bfdfe25",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
+        },
+        "settings": {
+          "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+          "ancestry": "Finnish European",
+          "build": "GRCh38",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "higher actinic keratosis susceptibility",
+          "model": "additive_per_allele",
+          "original_source_sha256": "02d6fa2ed75315e673b77ded85d78a4bb5d03836cfc218eddf4f50561eaeecff",
+          "phenotype": "Actinic keratosis",
+          "source_file": "actinic_keratosis_effects.tsv",
+          "source_sha256": "c55ab5e6e873ef7d651e6ebb0398cc55f911ff3cb537e83e72f55f36599dc715",
+          "source_url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_L12_ACTINKERA.gz",
+          "units": "log_odds",
+          "verification_evidence": "FinnGen R12 endpoint L12_ACTINKERA, 15,597 cases and 482,972 controls. Registry-defined actinic keratosis. The GRCh38 source beta is the additive log-odds coefficient for ALT (REF is the other allele), per FinnGen data dictionary. Positive beta indicates higher odds of actinic keratosis. The planned GCST90095184 archive reports p-values and alleles without signed estimates. FinnGen contributes to development of PGS020001, so cohort overlap is expected. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 genomic stability and extracellular matrix candidates."
+        }
+      },
+      "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+      "counted_allele_weight_sha256": "759f3c575f8194d8ff06127ea5ded0601dbe0e84f4d8ac8ad3c26c970289a45e",
+      "ddof": 0,
+      "eligible_set_sha256": "b7b1a583992536d81a801efe550496b311697353b43e4842b9b0389f6e70541e",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs112333466",
+          "biological_weight": -0.0128566,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.01904761904761905,
+          "imputation_dosage": 0.01904761904761898,
+          "variant_key": "GRCh38:5:1249701:C:T",
+          "weighted_weight": -0.0128566
+        },
+        {
+          "SNP": "rs112401627",
+          "biological_weight": -0.0211304,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.06476190476190476,
+          "imputation_dosage": 0.0647619047619048,
+          "variant_key": "GRCh38:5:1300154:G:A",
+          "weighted_weight": -0.0211304
+        },
+        {
+          "SNP": "rs113818057",
+          "biological_weight": 0.0555756,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.17333333333333334,
+          "imputation_dosage": 0.17333333333333334,
+          "variant_key": "GRCh38:3:169741052:G:A",
+          "weighted_weight": 0.0555756
+        },
+        {
+          "SNP": "rs114616103",
+          "biological_weight": -0.0222019,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.07047619047619047,
+          "imputation_dosage": 0.07047619047619058,
+          "variant_key": "GRCh38:5:1292843:C:T",
+          "weighted_weight": -0.0222019
+        },
+        {
+          "SNP": "rs114865682",
+          "biological_weight": -0.010598,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.13904761904761906,
+          "imputation_dosage": 0.1390476190476191,
+          "variant_key": "GRCh38:3:169756195:C:T",
+          "weighted_weight": -0.010598
+        },
+        {
+          "SNP": "rs115451758",
+          "biological_weight": -0.146981,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.03238095238095238,
+          "imputation_dosage": 0.0323809523809524,
+          "variant_key": "GRCh38:5:1289162:G:A",
+          "weighted_weight": -0.146981
+        },
+        {
+          "SNP": "rs117238689",
+          "biological_weight": -0.02817816,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.0838095238095238,
+          "imputation_dosage": 0.08380952380952378,
+          "variant_key": "GRCh38:20:63693051:C:T",
+          "weighted_weight": -0.0234818
+        },
+        {
+          "SNP": "rs117694005",
+          "biological_weight": -0.0108872,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.09904761904761905,
+          "imputation_dosage": 0.09904761904761905,
+          "variant_key": "GRCh38:7:124994593:G:A",
+          "weighted_weight": -0.0108872
+        },
+        {
+          "SNP": "rs117811540",
+          "biological_weight": 0.04170397000000001,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.01904761904761905,
+          "imputation_dosage": 0.01904761904761898,
+          "variant_key": "GRCh38:7:124929862:G:A",
+          "weighted_weight": 0.0379127
+        },
+        {
+          "SNP": "rs13167280",
+          "biological_weight": 0.0307608,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.259047619047619,
+          "imputation_dosage": 0.25904761904761897,
+          "variant_key": "GRCh38:5:1280362:G:A",
+          "weighted_weight": 0.0307608
+        },
+        {
+          "SNP": "rs13181",
+          "biological_weight": 0.01765062,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.7257142857142858,
+          "imputation_dosage": 0.7257142857142858,
+          "variant_key": "GRCh38:19:45351661:T:G",
+          "weighted_weight": 0.0135774
+        },
+        {
+          "SNP": "rs138895564",
+          "biological_weight": 0.030197750000000002,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.022857142857142857,
+          "imputation_dosage": 0.02285714285714291,
+          "variant_key": "GRCh38:5:1271959:C:T",
+          "weighted_weight": 0.0274525
+        },
+        {
+          "SNP": "rs145127539",
+          "biological_weight": 0.09249504000000001,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.0038095238095238095,
+          "imputation_dosage": 0.003809523809523707,
+          "variant_key": "GRCh38:5:1302631:T:C",
+          "weighted_weight": 0.0840864
+        },
+        {
+          "SNP": "rs181080831",
+          "biological_weight": -0.2279717,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.0038095238095238095,
+          "imputation_dosage": 0.003809523809523707,
+          "variant_key": "GRCh38:20:63695521:G:A",
+          "weighted_weight": -0.207247
+        },
+        {
+          "SNP": "rs185857822",
+          "biological_weight": 0.0310453,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.030476190476190476,
+          "imputation_dosage": 0.030476190476190546,
+          "variant_key": "GRCh38:5:1285219:C:T",
+          "weighted_weight": 0.0310453
+        },
+        {
+          "SNP": "rs190887884",
+          "biological_weight": 0.038290120000000004,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.02095238095238095,
+          "imputation_dosage": 0.020952380952381056,
+          "variant_key": "GRCh38:20:63690937:G:A",
+          "weighted_weight": 0.0348092
+        },
+        {
+          "SNP": "rs2075785",
+          "biological_weight": 0.0111052,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.2361904761904762,
+          "imputation_dosage": 0.23619047619047628,
+          "variant_key": "GRCh38:5:1278469:C:T",
+          "weighted_weight": 0.0111052
+        },
+        {
+          "SNP": "rs2293607",
+          "biological_weight": 0.026218280000000004,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.4876190476190476,
+          "imputation_dosage": 0.4876190476190476,
+          "variant_key": "GRCh38:3:169764547:T:C",
+          "weighted_weight": 0.0238348
+        },
+        {
+          "SNP": "rs2297439",
+          "biological_weight": -0.059852100000000005,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.1676190476190476,
+          "imputation_dosage": 0.16761904761904756,
+          "variant_key": "GRCh38:20:63679775:T:G",
+          "weighted_weight": -0.054411
+        },
+        {
+          "SNP": "rs2402751",
+          "biological_weight": 0.04607416,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.4514285714285714,
+          "imputation_dosage": 0.4514285714285715,
+          "variant_key": "GRCh38:7:124794706:G:A",
+          "weighted_weight": 0.0418856
+        },
+        {
+          "SNP": "rs2736098",
+          "biological_weight": 0.0130682,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.47619047619047616,
+          "imputation_dosage": 0.4761904761904763,
+          "variant_key": "GRCh38:5:1293971:C:T",
+          "weighted_weight": 0.0130682
+        },
+        {
+          "SNP": "rs2853677",
+          "biological_weight": 0.0141432,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.177142857142857,
+          "imputation_dosage": 1.177142857142857,
+          "variant_key": "GRCh38:5:1287079:G:A",
+          "weighted_weight": 0.0141432
+        },
+        {
+          "SNP": "rs33987166",
+          "biological_weight": -0.013052820000000001,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.0419047619047619,
+          "imputation_dosage": 0.04190476190476189,
+          "variant_key": "GRCh38:5:1296643:T:C",
+          "weighted_weight": -0.0118662
+        },
+        {
+          "SNP": "rs34094720",
+          "biological_weight": 0.215361,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.007619047619047619,
+          "imputation_dosage": 0.007619047619047636,
+          "variant_key": "GRCh38:5:1293652:G:A",
+          "weighted_weight": 0.215361
+        },
+        {
+          "SNP": "rs35640778",
+          "biological_weight": 0.056213740000000005,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.022857142857142857,
+          "imputation_dosage": 0.02285714285714291,
+          "variant_key": "GRCh38:20:63689775:G:A",
+          "weighted_weight": 0.0511034
+        },
+        {
+          "SNP": "rs36002710",
+          "biological_weight": 0.6061253000000001,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.009523809523809525,
+          "imputation_dosage": 0.00952380952380949,
+          "variant_key": "GRCh38:5:1281905:T:C",
+          "weighted_weight": 0.551023
+        },
+        {
+          "SNP": "rs375723022",
+          "biological_weight": -0.05716282,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.05523809523809524,
+          "imputation_dosage": 0.05523809523809531,
+          "variant_key": "GRCh38:3:169741576:G:A",
+          "weighted_weight": -0.0519662
+        },
+        {
+          "SNP": "rs41308090",
+          "biological_weight": 0.09125303,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.009523809523809525,
+          "imputation_dosage": 0.00952380952380949,
+          "variant_key": "GRCh38:20:63693063:G:A",
+          "weighted_weight": 0.0829573
+        },
+        {
+          "SNP": "rs4635969",
+          "biological_weight": -0.036327,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.37714285714285717,
+          "imputation_dosage": 0.3771428571428572,
+          "variant_key": "GRCh38:5:1308437:G:A",
+          "weighted_weight": -0.036327
+        },
+        {
+          "SNP": "rs4753834",
+          "biological_weight": 0.06624145000000001,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.5028571428571429,
+          "imputation_dosage": 0.5028571428571429,
+          "variant_key": "GRCh38:11:108242251:G:T",
+          "weighted_weight": 0.0602195
+        },
+        {
+          "SNP": "rs540821244",
+          "biological_weight": 0.128279,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.005714285714285714,
+          "imputation_dosage": 0.005714285714285783,
+          "variant_key": "GRCh38:5:1291705:C:T",
+          "weighted_weight": 0.128279
+        },
+        {
+          "SNP": "rs55981864",
+          "biological_weight": -0.015207610000000002,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.05904761904761905,
+          "imputation_dosage": 0.059047619047619015,
+          "variant_key": "GRCh38:3:169750721:C:A",
+          "weighted_weight": -0.0138251
+        },
+        {
+          "SNP": "rs61753459",
+          "biological_weight": -0.005862461,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.22476190476190477,
+          "imputation_dosage": 0.22476190476190472,
+          "variant_key": "GRCh38:20:63689836:C:T",
+          "weighted_weight": -0.00532951
+        },
+        {
+          "SNP": "rs7113443",
+          "biological_weight": -0.026359630000000002,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.7657142857142857,
+          "imputation_dosage": 0.7657142857142858,
+          "variant_key": "GRCh38:11:108361630:T:C",
+          "weighted_weight": -0.0239633
+        },
+        {
+          "SNP": "rs73624724",
+          "biological_weight": 0.025321560000000003,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.259047619047619,
+          "imputation_dosage": 0.25904761904761897,
+          "variant_key": "GRCh38:20:63805045:T:C",
+          "weighted_weight": 0.0230196
+        },
+        {
+          "SNP": "rs75358947",
+          "biological_weight": 0.006007692,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.06476190476190476,
+          "imputation_dosage": 0.0647619047619048,
+          "variant_key": "GRCh38:7:124874714:G:A",
+          "weighted_weight": 0.00500641
+        },
+        {
+          "SNP": "rs7726159",
+          "biological_weight": 0.023508980000000002,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.7047619047619048,
+          "imputation_dosage": 0.7047619047619047,
+          "variant_key": "GRCh38:5:1282204:C:A",
+          "weighted_weight": 0.0213718
+        },
+        {
+          "SNP": "rs78340245",
+          "biological_weight": -0.00556965,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.13142857142857142,
+          "imputation_dosage": 0.13142857142857145,
+          "variant_key": "GRCh38:5:1302587:G:T",
+          "weighted_weight": -0.00556965
+        },
+        {
+          "SNP": "rs8114049",
+          "biological_weight": -0.05626231,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.4038095238095238,
+          "imputation_dosage": 1.4038095238095238,
+          "variant_key": "GRCh38:20:63679453:C:T",
+          "weighted_weight": -0.0432787
+        },
+        {
+          "SNP": "rs9681784",
+          "biological_weight": -0.02102947,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.15428571428571428,
+          "imputation_dosage": 0.15428571428571436,
+          "variant_key": "GRCh38:3:169735651:A:G",
+          "weighted_weight": -0.0191177
+        }
+      ],
+      "model_sha256": "d796561fcffda26d791aad2b89dcab14c9ff02cf5f2f26c04621097166f57354",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": 0.01368719066857143,
+          "sd": 0.12059177122733855
+        },
+        "equal": {
+          "mean": 1.7771428571428571,
+          "sd": 2.7709120775471385
+        },
+        "weighted": {
+          "mean": 0.023801214304761904,
+          "sd": 0.10982741476660104
+        }
+      },
+      "phenotype": "Actinic keratosis",
+      "primary_domain": "genomic_stability",
+      "reference_count": 525,
+      "reference_sha256": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
+      "status": "standardized",
+      "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23"
+    }
+  }
+}

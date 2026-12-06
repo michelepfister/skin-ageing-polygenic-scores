@@ -1,0 +1,156 @@
+{
+  "model_version": 1,
+  "models": {
+    "006": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "1dbd7e880b22dd90747e120c6af31bd1bbeacac1254ffa1420395df9235377ad",
+          "effect_manifest": "428cbc178b8c24f31b0e2cbbd6f7cd91e9e71abe4928dde9b24728fc5c6f0e00",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "97b25b4c61b217f807517baa97527c058a95c185c9dfd7947c686fa3ef4fede0"
+        },
+        "settings": {
+          "analysis_id": "GCST90565845",
+          "ancestry": "European",
+          "build": "GRCh38",
+          "effect_type": "signed_beta",
+          "higher_phenotype_means": "stronger grip",
+          "model": "additive_per_allele",
+          "original_source_md5": "be7da5dce983d532dd767a0c41c306ca",
+          "original_source_sha256": "8edc851b216b9a1467676ad15c6ce0fce99221d61273a28dce454e8ec1b80927",
+          "phenotype": "Hand grip strength (mean of both)",
+          "phenotype_definition_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-59383-0/MediaObjects/41467_2025_59383_MOESM1_ESM.pdf",
+          "source_file": "hand_grip_strength_effects.tsv",
+          "source_sha256": "eceda80525ccf0bcdef6905d4d923714bdff02b7a759dfa7daedff28f4128ff9",
+          "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90565001-GCST90566000/GCST90565845/harmonised/GCST90565845.h.tsv.gz",
+          "units": "effect on age-adjusted baseline grip strength",
+          "verification_evidence": "Schoeler et al. PMID 40374629 baseline hand grip strength GWAS, 404,112 UK Biobank participants. Supplementary Information page 3 defines grip strength as the mean of right (field 47) and left (field 46) hand measures. The positive signed beta indicates stronger baseline grip after the study adjustment for age and age squared. The extract uses the named effect and other alleles from the GRCh38 harmonised Catalog file and preserves original data-row indices for mitochondrial-function Step 7 candidates with matching rsID and position. PGS002143 was also developed in UK Biobank, so participants may overlap."
+        }
+      },
+      "analysis_id": "GCST90565845",
+      "counted_allele_weight_sha256": "3d88c3f469c65fb0bac6483adf400a3fd3e895326c64c4f4297c59de0a83ed06",
+      "ddof": 0,
+      "eligible_set_sha256": "e0da06cd6c418c09021420afa531ec007b6370efe9a7b4609a7c6ac97f5e23be",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs12247015",
+          "biological_weight": -0.003418044,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.8438095238095238,
+          "imputation_dosage": 0.8438095238095238,
+          "variant_key": "GRCh38:10:58385319:A:G",
+          "weighted_weight": -0.00284837
+        },
+        {
+          "SNP": "rs13089906",
+          "biological_weight": -0.00042151559999999995,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.0761904761904762,
+          "imputation_dosage": 0.07619047619047614,
+          "variant_key": "GRCh38:3:179348516:T:C",
+          "weighted_weight": -0.000351263
+        },
+        {
+          "SNP": "rs16912229",
+          "biological_weight": 0.007373256000000001,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.05714285714285714,
+          "imputation_dosage": 0.05714285714285716,
+          "variant_key": "GRCh38:10:58407049:A:C",
+          "weighted_weight": 0.00670296
+        },
+        {
+          "SNP": "rs2236055",
+          "biological_weight": 0.0001318212,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.9504761904761905,
+          "imputation_dosage": 0.9504761904761905,
+          "variant_key": "GRCh38:1:11982204:A:G",
+          "weighted_weight": 0.000109851
+        },
+        {
+          "SNP": "rs3087374",
+          "biological_weight": 0.001580964,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.17142857142857143,
+          "imputation_dosage": 0.17142857142857149,
+          "variant_key": "GRCh38:15:89316763:C:A",
+          "weighted_weight": 0.00131747
+        },
+        {
+          "SNP": "rs4708928",
+          "biological_weight": 0.0025552670000000004,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.49142857142857144,
+          "imputation_dosage": 0.4914285714285713,
+          "variant_key": "GRCh38:6:161736828:A:G",
+          "weighted_weight": 0.00232297
+        },
+        {
+          "SNP": "rs57066921",
+          "biological_weight": 0.009759432,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.03619047619047619,
+          "imputation_dosage": 0.036190476190476106,
+          "variant_key": "GRCh38:10:100992588:T:G",
+          "weighted_weight": 0.00813286
+        },
+        {
+          "SNP": "rs76617049",
+          "biological_weight": -0.0033256850000000005,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.07047619047619047,
+          "imputation_dosage": 0.07047619047619058,
+          "variant_key": "GRCh38:10:58461246:C:T",
+          "weighted_weight": -0.00302335
+        },
+        {
+          "SNP": "rs78607199",
+          "biological_weight": -0.002652192,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.1676190476190476,
+          "imputation_dosage": 0.16761904761904756,
+          "variant_key": "GRCh38:10:58400099:T:C",
+          "weighted_weight": -0.00221016
+        }
+      ],
+      "model_sha256": "7b93c19aa1e2f2c806f2a56c7803a8f8162903ceb56b608d01b195c93cf1ede0",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.001168658425904762,
+          "sd": 0.004033953828562569
+        },
+        "equal": {
+          "mean": 0.5485714285714286,
+          "sd": 1.4475012483399032
+        },
+        "weighted": {
+          "mean": -0.0008645893542857143,
+          "sd": 0.0034597792385343603
+        }
+      },
+      "phenotype": "Hand grip strength (mean of both)",
+      "primary_domain": "mitochondrial_function",
+      "reference_count": 525,
+      "reference_sha256": "34a15f66a8020d06c7d9cfd783f15544732d6755d8f40346bcb2bf8c9d402353",
+      "status": "standardized",
+      "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23"
+    }
+  }
+}

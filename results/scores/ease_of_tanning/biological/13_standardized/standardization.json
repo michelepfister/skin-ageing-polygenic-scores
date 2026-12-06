@@ -1,0 +1,150 @@
+{
+  "model_version": 1,
+  "models": {
+    "008": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "0f66b6a65d035619f16548ad3c78b9669304ce0bbdccce456d7c375c454f8177",
+          "effect_manifest": "204c9a016cdbe85ef2134fadf849a455a1a3447a5e23b9e854ed9fd29ae33cb3",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "40e8020bdba113c97aef70ded5d5020078d51566c7b76941ee5c4c2e0344e915"
+        },
+        "settings": {
+          "analysis_id": "gcat_36672889_ease_of_tanning",
+          "ancestry": "Iberian",
+          "build": "GRCh37",
+          "catalog_match": {
+            "DISEASE/TRAIT": "Ease of skin tanning",
+            "INITIAL SAMPLE SIZE": "4,973 Iberian ancestry individuals",
+            "PUBMEDID": "36672889",
+            "STUDY": "Skin Phototype and Disease: A Comprehensive Genetic Approach to Pigmentary Traits Pleiotropy Using PRS in the GCAT Cohort."
+          },
+          "effect_type": "signed_beta",
+          "higher_phenotype_means": "tans more readily",
+          "model": "additive_per_allele",
+          "phenotype": "Ease of skin tanning",
+          "source_file": "gcat_ease_of_tanning_table_s6.tsv",
+          "source_sha256": "73eced78e4c5f4df9c42735f54b5f7689c6e4b512bfe08bd3a8db856033c860b",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859115/#s2-genes-14-00149",
+          "source_workbook_sha256": "4bd20d394470ee80befde7e6483084c7352516eb9ab1875395cbced8b986a476",
+          "units": "tanning_category",
+          "verification_evidence": "Farr\u00e9 et al. PMID 36672889, SupTables_Phototype.xlsx, Tables S1 and S6. Table S1 codes Ease suntan from 0 (never) through 3 (strongly), n=4973. Table S6 Ease suntan rows 80\u2013104 supply the tested variant in Indep sig SNP, effect allele A1, pair REF/ALT, BETA and P. The paper describes additive linear regression for continuous traits. Table S6 covers independent significant hits only."
+        }
+      },
+      "analysis_id": "gcat_36672889_ease_of_tanning",
+      "counted_allele_weight_sha256": "b1a33f8b12ff225fd485077c0f0a6f3561eb35cdba21fcbf1ad876f4210ac685",
+      "ddof": 0,
+      "eligible_set_sha256": "8c591bbb7acb69013b8f27c3edb878553a62e9057e5fa3d7d5317b1fa3e6dca4",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs12913832",
+          "biological_weight": -0.11990110000000001,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.2952380952380953,
+          "imputation_dosage": 1.295238095238095,
+          "variant_key": "GRCh38:15:28120472:A:G",
+          "weighted_weight": -0.109001
+        },
+        {
+          "SNP": "rs16891982",
+          "biological_weight": 0.40865110000000004,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.12,
+          "imputation_dosage": 0.12,
+          "variant_key": "GRCh38:5:33951588:C:G",
+          "weighted_weight": 0.371501
+        },
+        {
+          "SNP": "rs1805007",
+          "biological_weight": -0.5675153000000001,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.14666666666666667,
+          "imputation_dosage": 0.14666666666666672,
+          "variant_key": "GRCh38:16:89919709:C:T",
+          "weighted_weight": -0.515923
+        },
+        {
+          "SNP": "rs1805009",
+          "biological_weight": -0.42524790000000007,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.015238095238095238,
+          "imputation_dosage": 0.015238095238095273,
+          "variant_key": "GRCh38:16:89920138:G:C",
+          "weighted_weight": -0.386589
+        },
+        {
+          "SNP": "rs2278007",
+          "biological_weight": 0.4907771,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.017142857142857144,
+          "imputation_dosage": 0.017142857142857126,
+          "variant_key": "GRCh38:5:33951446:A:G",
+          "weighted_weight": 0.446161
+        },
+        {
+          "SNP": "rs35404",
+          "biological_weight": 0.445258,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.013333333333333334,
+          "imputation_dosage": 0.01333333333333342,
+          "variant_key": "GRCh38:5:33944407:A:G",
+          "weighted_weight": 0.445258
+        },
+        {
+          "SNP": "rs35414",
+          "biological_weight": 0.113707,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.7123809523809523,
+          "imputation_dosage": 0.7123809523809523,
+          "variant_key": "GRCh38:5:33969523:T:C",
+          "weighted_weight": 0.113707
+        },
+        {
+          "SNP": "rs6451047",
+          "biological_weight": 0.434366,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.011428571428571429,
+          "imputation_dosage": 0.011428571428571429,
+          "variant_key": "GRCh38:5:33956911:T:C",
+          "weighted_weight": 0.434366
+        }
+      ],
+      "model_sha256": "9bf31856353b33da2a8bebc0ec979e9039353878be4d849f26e94ce0530f7b7f",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.0956608260952381,
+          "sd": 0.3516418713889868
+        },
+        "equal": {
+          "mean": -0.5828571428571429,
+          "sd": 1.333556443918159
+        },
+        "weighted": {
+          "mean": -0.07860959238095239,
+          "sd": 0.3254727188606129
+        }
+      },
+      "phenotype": "Ease of skin tanning",
+      "primary_domain": "pigmentation",
+      "reference_count": 525,
+      "reference_sha256": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
+      "status": "standardized",
+      "step11_settings_sha256": "b18160a874a303673da4602a9db09c3d9006c15a8652d197375afa589eae3e69"
+    }
+  }
+}

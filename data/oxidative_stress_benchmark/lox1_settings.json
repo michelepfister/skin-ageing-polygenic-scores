@@ -1,0 +1,16 @@
+{
+  "analysis_id": "scallop_33067605_lox1",
+  "phenotype": "LOX-1 protein levels",
+  "ancestry": "European",
+  "build": "GRCh38",
+  "units": "standardized_Olink_NPX",
+  "effect_type": "signed_beta",
+  "model": "additive_per_allele",
+  "higher_phenotype_means": "higher lox-1",
+  "source_file": "lox1_effects.tsv",
+  "source_sha256": "daedf6bc8d7178fc76527f4f6d5d72eb1bc2e54cd38ac935c64c000bf937a36f",
+  "source_url": "https://zenodo.org/records/2615265/files/LOX-1.txt.gz?download=1",
+  "verification_evidence": "Folkersen et al. PMID 33067605, SCALLOP CVD-I LOX-1 Olink pQTL meta-analysis. Cohorts inverse-normal transformed and/or standardized log2 NPX. METAL Allele1 is the effect allele and Effect is its signed estimate. Match the GRCh38 candidate to the unique GRCh37 marker via UCSC hg38ToHg19, confirm the allele pair against 1000 Genomes GRCh38, and retain the original marker, alleles and line. Positive beta points toward higher LOX-1. This meta-analysis also supplied input data for the published LDpred benchmark, so the comparison shares discovery evidence.",
+  "original_source_sha256": "a47f674d95393c61056fa4fd89c2d271084ee2fd079ed81ec0fd56df87fdb026",
+  "mapping_chain_sha256": "14a712e8e147d9fc8e9d87d51977b46f6f8ddb93efbe5d0843d86b6205f587b1"
+}

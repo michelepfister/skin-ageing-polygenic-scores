@@ -1,0 +1,127 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 6,
+    "standardized": 2
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "FinnGen_R12_L12_ACTINKERA": {
+      "input_hashes": {
+        "effect_associations": "430d65eaffe91f4f9eb36d63b6d06e1e609c0603a836602ba0b3dfaf1500bccd",
+        "effect_manifest": "69fdb9c8dd2235040a906521aca3dc90f56fae681f8b6fe7d43f0d884bfdfe25",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
+      },
+      "settings": {
+        "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+        "ancestry": "Finnish European",
+        "build": "GRCh38",
+        "effect_type": "log_odds_beta",
+        "higher_phenotype_means": "higher actinic keratosis susceptibility",
+        "model": "additive_per_allele",
+        "original_source_sha256": "02d6fa2ed75315e673b77ded85d78a4bb5d03836cfc218eddf4f50561eaeecff",
+        "phenotype": "Actinic keratosis",
+        "source_file": "actinic_keratosis_effects.tsv",
+        "source_sha256": "c55ab5e6e873ef7d651e6ebb0398cc55f911ff3cb537e83e72f55f36599dc715",
+        "source_url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_L12_ACTINKERA.gz",
+        "units": "log_odds",
+        "verification_evidence": "FinnGen R12 endpoint L12_ACTINKERA, 15,597 cases and 482,972 controls. Registry-defined actinic keratosis. The GRCh38 source beta is the additive log-odds coefficient for ALT (REF is the other allele), per FinnGen data dictionary. Positive beta indicates higher odds of actinic keratosis. The planned GCST90095184 archive reports p-values and alleles without signed estimates. FinnGen contributes to development of PGS020001, so cohort overlap is expected. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 genomic stability and extracellular matrix candidates."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "duplicate_reference_id": 1,
+    "ld_clumped": 30,
+    "no_verified_effect": 185,
+    "unresolved_palindromic_strand": 11
+  }
+}

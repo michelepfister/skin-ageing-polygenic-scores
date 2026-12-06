@@ -1,0 +1,101 @@
+{
+  "agreement": [
+    {
+      "method": "weighted",
+      "sample_count": 525,
+      "spearman_rho": 0.16888992624125104,
+      "status": "defined"
+    },
+    {
+      "method": "equal",
+      "sample_count": 525,
+      "spearman_rho": 0.045071167653175245,
+      "status": "defined"
+    },
+    {
+      "method": "biological",
+      "sample_count": 525,
+      "spearman_rho": 0.16934556270376805,
+      "status": "defined"
+    }
+  ],
+  "exclusion_counts": {
+    "duplicate_reference_id": 6919,
+    "missing_harmonised_position": 93,
+    "missing_reference_variant": 1234,
+    "reference_allele_mismatch": 128,
+    "unresolved_palindromic_strand": 110,
+    "unsupported_source_alleles": 213392
+  },
+  "imputation": "Mean dosage from the frozen Step 11 reference samples, including nonfounders",
+  "interpretation": "Agreement with the published score",
+  "method": "Spearman correlation with average ranks for ties",
+  "outputs_sha256": {
+    "individual_scores.tsv": "e8cc93aaafc4fe10e511feec39d78035d191ee69d121bacb759e85aff2a0229f",
+    "variant_audit.tsv.gz": "220101ec2e5e107ff0b46a7a0a85fa31b6f4de21e4a02d639337e1267c21dd11"
+  },
+  "plink_commands": [
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pgen",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "--psam",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "--pvar",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "--keep",
+      "scoring_samples.keep",
+      "--extract",
+      "eligible_variants.extract",
+      "--make-pgen",
+      "--no-psam-pheno",
+      "--out",
+      "subset"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--keep",
+      "reference_samples.keep",
+      "--nonfounders",
+      "--freq",
+      "cols=chrom,ref,alt,altfreq,nobs",
+      "--out",
+      "reference"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--read-freq",
+      "frequencies.afreq",
+      "--error-on-freq-calc",
+      "--score",
+      "weights.tsv",
+      "1",
+      "2",
+      "3",
+      "header-read",
+      "list-variants",
+      "cols=fid,denom,scoresums",
+      "--out",
+      "benchmark"
+    ]
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "published_higher_score_means": "higher crp",
+  "published_variant_count": 1059939,
+  "reference_count": 525,
+  "sample_count": 525,
+  "score_id": "PGS004335",
+  "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/inflammation/PGS004335_hmPOS_GRCh38.txt.gz",
+  "score_sha256": "11c5170af6436d54f33e0a58b84662781eb7d7cd994169c4f5c9a76c1df5a630",
+  "status": "benchmark_complete",
+  "step11_manifest_sha256": "64c32213b9e317943557142508190ebc01cee9c2b7bc9a9c38e0ba815bf2714d",
+  "step13_manifest_sha256": "ebe52df8875fa99c4f32ee4d58a329b507dc45c9c3610caffd663f13127898f7",
+  "study_higher_score_means": "higher crp",
+  "study_orientation_multiplier": 1,
+  "trait": "C-reactive protein",
+  "used_variant_count": 838063
+}

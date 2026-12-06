@@ -8,12 +8,13 @@ import pytest
 from pipeline import paired_scores
 from pipeline.paired_scores import run_paired_scores
 from pipeline.score_eligibility import run_score_eligibility
+from pipeline.score_standardization import run_score_standardization
 from tests.test_score_eligibility import make_effects, make_reference, read_tsv
 
 
-def make_checkpoint(folder, with_fid=True, analyses=("A", "B", "C"), betas=None):
+def make_checkpoint(folder, with_fid=True, analyses=("A", "B", "C"), betas=None, evidence=None):
     reference = make_reference(folder)
-    candidates = make_effects(folder, betas={"rs4": "-0.4"} if betas is None else betas)
+    candidates = make_effects(folder, betas={"rs4": "-0.4"} if betas is None else betas, evidence=evidence)
     fids = ("f", "f", "g", "f", "h", "i")
     if not with_fid:
         psam = reference.with_suffix(".psam")
@@ -94,6 +95,52 @@ def test_real_plink_scores_match_hand_calculation(tmp_path, with_fid):
         run_paired_scores(checkpoint, output)
     with pytest.raises(ValueError, match="outside"):
         run_paired_scores(checkpoint, checkpoint / "scores")
+
+
+@pytest.mark.parametrize("uniform", [False, True])
+def test_biological_scores_with_frozen_dosages(tmp_path, uniform):
+    def evidence(snp):
+        support = uniform or snp == "rs4"
+        return {
+            "GENE(S)": "SUPPORTED" if support else "UNMEASURED",
+            "EQTL_SCORE": "0", "EQTL_SOURCE_STATUS": "missing files: skin",
+            "PQTL_SCORE": "1" if support else "0", "PQTL_SOURCE_STATUS": "scanned available files: file",
+            "SKIN_EXPRESSION_SCORE": "1" if support else "0",
+        }
+
+    checkpoint, _ = make_checkpoint(tmp_path, analyses=("A",), evidence=evidence)
+    candidates = tmp_path / "07_domain_normalized_ranked_snps.tsv"
+    expression = tmp_path / "expression.tsv"
+    expression.write_text("GENE\tSKIN_EXPRESSION_SCORE\nSUPPORTED\t1\n")
+    output = tmp_path / "scores"
+    run_paired_scores(checkpoint, output, (candidates, expression))
+    rows = [r for r in read_tsv(output / "individual_scores.tsv") if r["primary_domain"] == "pigmentation"]
+    by_id = {r["IID"]: r for r in rows}
+    expected = {"A": -0.96, "B": -0.08, "C": 0.8, "D": -0.505, "E": 0.8, "F": -0.18625}
+    for sample, row in by_id.items():
+        value = 1.2 * float(row["weighted_raw"]) if uniform else expected[sample]
+        assert float(row["biological_raw"]) == pytest.approx(value)
+    assert by_id["D"]["imputed_loci"] == "1"
+    table = output / "models" / by_id["D"]["model_id"] / "weights.tsv"
+    weights = {r["ID"]: r for r in read_tsv(table)}
+    assert weights["rs4"]["EQTL_SUPPORT"] == "unavailable"
+    assert weights["rs4"]["BIOLOGICAL_MULTIPLIER"] == "1.2"
+    assert float(weights["rs4"]["BIOLOGICAL_WEIGHT"]) == pytest.approx(-0.48)
+    if not uniform:
+        assert weights["rs6"]["SKIN_EXPRESSION_SUPPORT"] == "unavailable"
+        assert weights["rs6"]["BIOLOGICAL_MULTIPLIER"] == "1.0"
+
+    standardized = tmp_path / "standardized"
+    run_score_standardization(output, standardized)
+    scores = [r for r in read_tsv(standardized / "individual_scores.tsv")
+              if r["primary_domain"] == "pigmentation"]
+    assert len(scores) == len(rows)
+    if uniform:
+        assert all(r["biological_z"] == r["weighted_z"] for r in scores)
+    else:
+        ref = [float(r["biological_z"]) for r in scores if r["IID"] in "ABCD"]
+        assert sum(ref) == pytest.approx(0, abs=1e-12)
+        assert sum(value ** 2 for value in ref) / len(ref) == pytest.approx(1)
 
 
 def test_tampered_checkpoint_and_reference_rejected(tmp_path):

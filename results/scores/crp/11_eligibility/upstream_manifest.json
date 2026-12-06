@@ -1,0 +1,123 @@
+{
+  "analyses": {
+    "GCST90029070": {
+      "input_hashes": {
+        "effect_associations": "b2c9874be8ffab7d378654f5d69671d2e8e6abdb4bef99089b3b2eee8160133a",
+        "effect_manifest": "83b28590e3684091d10c36353dfe025651f29232c880dafdb986af8d6057c193",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "f443ed055e0976374c225e3dfbc82e48d5785121023886a1ec1a0f9e5dc400de"
+      },
+      "settings": {
+        "analysis_id": "GCST90029070",
+        "ancestry": "European",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "higher crp",
+        "model": "additive_per_allele",
+        "original_source_md5": "8156fe76b6149c33cb31232cd949bc1e",
+        "original_source_sha256": "e361ec3fca5134a72e81268018602db53ea4d9763b46ef8dc7b327286a721797",
+        "phenotype": "C-reactive protein",
+        "source_file": "crp_effects.tsv",
+        "source_sha256": "70fd9cd7a5e6257921513a15167b73719fc9de93ac2be0aaa5cef36a6f5888eb",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90029001-GCST90030000/GCST90029070/harmonised/35459240-GCST90029070-EFO_0004458.h.tsv.gz",
+        "units": "ln_serum_CRP_mg_per_L",
+        "verification_evidence": "Said et al. PMID 35459240, inverse-variance meta-analysis of UK Biobank and CHARGE serum CRP (575,531 European ancestry participants). CRP is natural-log transformed and positive beta means higher CRP. PGS004335 was trained in UK Biobank, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": null,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "3eb6b7b9b790555b5e1196e47b76201e182c353d5566c43a66daaaf0be29ef41",
+    "eligible_variants.tsv": "c2a4fcfe56bb8410c04442bd454c0c706488e8716abdfdad05ea2a676ddaee00",
+    "model_summary.tsv": "59556bdfa46d9bf887ea42cba4fa05dda683e89a7233f11566aa05d9334bb187",
+    "models/005.tsv": "c2a4fcfe56bb8410c04442bd454c0c706488e8716abdfdad05ea2a676ddaee00",
+    "reference_frequencies.afreq": "8f49ca2043e6fdc216ba16dd8fe4a46e292d0461565a23f5848403faf930aa21",
+    "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "residual_ld.tsv": "1f9fe538b5f5855f8444c1ffbf76439859c4fa3b394771d9ac3679a0f88ebd86",
+    "sample_qc_audit.tsv": "d5ab48abd323df0ee72eda0a7bff4ad9de3b7a376bb8607354e6b18ff8b3e4d2",
+    "sample_qc_pool.tsv": "b2a44de1a85eafc255780c1b61e5a6c1d68deedabca97f3f29d725aa737d392e",
+    "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/.phase-c-8t4x1qv0/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/.phase-c-8t4x1qv0/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/.phase-c-8t4x1qv0/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "ld_clumped": 11,
+    "no_verified_effect": 244,
+    "retained": 12,
+    "unresolved_palindromic_strand": 2
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 12,
+  "sample_lists_sha256": {
+    "reference": null,
+    "scoring": null
+  },
+  "sample_qc_pool_count": 23,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": null,
+    "ld_r2": 0.2,
+    "ld_window_kb": 500.0,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/inflammation_benchmark/../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": null,
+    "sample_call_rate": 0.95,
+    "scoring_samples": null,
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
+  "step7_sha256": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+}

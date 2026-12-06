@@ -1,0 +1,185 @@
+{
+  "model_version": 1,
+  "models": {
+    "005": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "b2c9874be8ffab7d378654f5d69671d2e8e6abdb4bef99089b3b2eee8160133a",
+          "effect_manifest": "83b28590e3684091d10c36353dfe025651f29232c880dafdb986af8d6057c193",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "f443ed055e0976374c225e3dfbc82e48d5785121023886a1ec1a0f9e5dc400de"
+        },
+        "settings": {
+          "analysis_id": "GCST90029070",
+          "ancestry": "European",
+          "build": "GRCh38",
+          "effect_type": "signed_beta",
+          "higher_phenotype_means": "higher crp",
+          "model": "additive_per_allele",
+          "original_source_md5": "8156fe76b6149c33cb31232cd949bc1e",
+          "original_source_sha256": "e361ec3fca5134a72e81268018602db53ea4d9763b46ef8dc7b327286a721797",
+          "phenotype": "C-reactive protein",
+          "source_file": "crp_effects.tsv",
+          "source_sha256": "70fd9cd7a5e6257921513a15167b73719fc9de93ac2be0aaa5cef36a6f5888eb",
+          "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90029001-GCST90030000/GCST90029070/harmonised/35459240-GCST90029070-EFO_0004458.h.tsv.gz",
+          "units": "ln_serum_CRP_mg_per_L",
+          "verification_evidence": "Said et al. PMID 35459240, inverse-variance meta-analysis of UK Biobank and CHARGE serum CRP (575,531 European ancestry participants). CRP is natural-log transformed and positive beta means higher CRP. PGS004335 was trained in UK Biobank, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference."
+        }
+      },
+      "analysis_id": "GCST90029070",
+      "counted_allele_weight_sha256": "80e73f9c8c8d9f86af1813a1c7d591ecb547c5743ce4001a3ebf5c988b6b1694",
+      "ddof": 0,
+      "eligible_set_sha256": "e31cfa97ce4dba545aa2c72dcd333dad526a9713b9c95c7f168f406ad21f6e72",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs10169524",
+          "biological_weight": -0.0063,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.5428571428571428,
+          "imputation_dosage": 0.5428571428571429,
+          "variant_key": "GRCh38:2:112771295:A:G",
+          "weighted_weight": -0.0063
+        },
+        {
+          "SNP": "rs13126505",
+          "biological_weight": 0.0002,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.12571428571428572,
+          "imputation_dosage": 0.12571428571428567,
+          "variant_key": "GRCh38:4:101944147:G:A",
+          "weighted_weight": 0.0002
+        },
+        {
+          "SNP": "rs1341665",
+          "biological_weight": -0.18590000000000004,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.6419047619047619,
+          "imputation_dosage": 0.641904761904762,
+          "variant_key": "GRCh38:1:159721769:G:A",
+          "weighted_weight": -0.169
+        },
+        {
+          "SNP": "rs2069835",
+          "biological_weight": 0.02556,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.1219047619047619,
+          "imputation_dosage": 0.12190476190476196,
+          "variant_key": "GRCh38:7:22728252:T:C",
+          "weighted_weight": 0.0213
+        },
+        {
+          "SNP": "rs2231884",
+          "biological_weight": 0.01298,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.3238095238095238,
+          "imputation_dosage": 0.32380952380952377,
+          "variant_key": "GRCh38:11:65889093:C:T",
+          "weighted_weight": 0.0118
+        },
+        {
+          "SNP": "rs3024505",
+          "biological_weight": 0.0127,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.3295238095238095,
+          "imputation_dosage": 0.32952380952380955,
+          "variant_key": "GRCh38:1:206766559:G:A",
+          "weighted_weight": 0.0127
+        },
+        {
+          "SNP": "rs3774937",
+          "biological_weight": -0.013750000000000002,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.68,
+          "imputation_dosage": 0.6799999999999999,
+          "variant_key": "GRCh38:4:102513096:T:C",
+          "weighted_weight": -0.0125
+        },
+        {
+          "SNP": "rs4986790",
+          "biological_weight": -0.024239999999999998,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.11047619047619048,
+          "imputation_dosage": 0.1104761904761904,
+          "variant_key": "GRCh38:9:117713024:A:G",
+          "weighted_weight": -0.0202
+        },
+        {
+          "SNP": "rs516286",
+          "biological_weight": 0.0015400000000000001,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.36,
+          "imputation_dosage": 0.3600000000000001,
+          "variant_key": "GRCh38:11:105023444:T:G",
+          "weighted_weight": 0.0014
+        },
+        {
+          "SNP": "rs732072",
+          "biological_weight": -0.01464,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.15428571428571428,
+          "imputation_dosage": 0.15428571428571436,
+          "variant_key": "GRCh38:11:65660097:G:A",
+          "weighted_weight": -0.0122
+        },
+        {
+          "SNP": "rs7696323",
+          "biological_weight": 0.0032400000000000003,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.7333333333333333,
+          "imputation_dosage": 0.7333333333333334,
+          "variant_key": "GRCh38:4:153684593:C:T",
+          "weighted_weight": 0.0027
+        },
+        {
+          "SNP": "rs8072566",
+          "biological_weight": -0.022440000000000005,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.4095238095238095,
+          "imputation_dosage": 0.4095238095238096,
+          "variant_key": "GRCh38:17:42324345:G:A",
+          "weighted_weight": -0.0204
+        }
+      ],
+      "model_sha256": "3a58cc2fb57cfcc7e1ca885818f223fa4e985829b63e7a38235eb3ea03a88c8e",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.13176706666666665,
+          "sd": 0.12968652792889745
+        },
+        "equal": {
+          "mean": -0.5447619047619048,
+          "sd": 1.9223983508891007
+        },
+        "weighted": {
+          "mean": -0.11975847619047619,
+          "sd": 0.11788216339719006
+        }
+      },
+      "phenotype": "C-reactive protein",
+      "primary_domain": "inflammation",
+      "reference_count": 525,
+      "reference_sha256": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+      "status": "standardized",
+      "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23"
+    }
+  }
+}

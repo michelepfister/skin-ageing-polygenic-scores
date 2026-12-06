@@ -39,12 +39,19 @@ def test_filter_gwas_catalog_requires_both_gene_and_keyword_match(gwas_catalog_s
     assert "rs2222222" not in set(result["SNP"])
 
 
-def test_filter_gwas_catalog_explodes_multiple_rsids(gwas_catalog_sample):
+def test_filter_gwas_catalog_excludes_multi_snp_record_from_selection(gwas_catalog_sample, tmp_path):
+    # Study F is a haplotype record ("rs11807; rs929166") with no single-SNP
+    # association for either SNP, so neither may be selected from it.
     result = _filter_oxidative_stress(gwas_catalog_sample)
+    assert not set(result["SNP"]) & {"rs11807", "rs929166"}
 
-    # Study F lists two rsIDs in the SNPS field; both should become separate rows.
-    matches = result[result["GENE(S)"] == "GSTM5"]
-    assert set(matches["SNP"]) == {"rs11807", "rs929166"}
+    supplement_path = tmp_path / "multi.tsv"
+    filter_gwas_domains(gwas_catalog_sample, ["oxidative_stress"], multi_snp_path=supplement_path)
+    supplement = pd.read_csv(supplement_path, sep="\t", dtype=str, keep_default_na=False)
+    assert set(supplement["SNP"]) == {"rs11807", "rs929166"}
+    assert set(supplement["ASSOCIATION_TYPE"]) == {"multi_snp_haplotype"}
+    assert set(supplement["JOINT_P_VALUE_RAW"]) == {"9E-40"}
+    assert set(supplement["HAS_SINGLE_SNP_SELECTION"]) == {"False"}
 
 
 def test_filter_gwas_catalog_preserves_multi_gene_field(gwas_catalog_sample):
@@ -173,3 +180,248 @@ def test_exact_pvalues_and_pre_deduplication_ledger(tmp_path, monkeypatch, gwas_
 def test_bad_pvalues_sort_after_valid_and_remain_auditable():
     source = pd.DataFrame({"SNP": ["rs1"] * 6, "GWAS_P_VALUE": ["-1", "Inf", "NaN", "bad", "", "1"]})
     assert deduplicate_by_min_pvalue(source).loc[0, "GWAS_P_VALUE"] == "1"
+
+
+# --- Multi-SNP records (haplotypes and SNP x SNP interactions) -------------
+
+import pytest  # noqa: E402
+
+from pipeline.filter_gwas_catalog import classify_snps_field  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    ("snps", "expected"),
+    [
+        ("rs1695", "single_snp"),
+        ("  rs1695  ", "single_snp"),
+        ("rs1695; rs1695", "single_snp"),
+        ("rs1805008; rs1805007; rs1805009", "multi_snp_haplotype"),
+        ("rs1, rs2", "multi_snp_haplotype"),
+        ("rs1; chr2:123456", "multi_snp_haplotype"),
+        ("rs1 x rs2", "snp_x_snp_interaction"),
+        ("rs1 X rs2", "snp_x_snp_interaction"),
+        ("rs1 x chr2:123456", "snp_x_snp_interaction"),
+        ("chr2:123456", "no_rsid"),
+        ("", "no_rsid"),
+    ],
+)
+def test_classify_snps_field(snps, expected):
+    assert classify_snps_field(snps) == expected
+
+
+def _write_catalog(tmp_path, gwas_catalog_sample, rows):
+    """Write a small catalog of GSTP1 / oxidative-stress records with custom SNPS and p-values."""
+    source = pd.read_csv(gwas_catalog_sample, sep="\t", dtype=str, keep_default_na=False)
+    seed = source.loc[source["STUDY"].eq("Test study A")].iloc[0].to_dict()
+    records = [
+        {**seed, "STUDY": study, "SNPS": snps, "P-VALUE": pvalue,
+         "STRONGEST SNP-RISK ALLELE": allele, "CHR_POS": position}
+        for study, snps, pvalue, allele, position in rows
+    ]
+    path = tmp_path / "catalog.tsv"
+    pd.DataFrame(records).to_csv(path, sep="\t", index=False)
+    return path
+
+
+def _run(path, tmp_path):
+    ledger, supplement = tmp_path / "ledger.tsv", tmp_path / "multi.tsv"
+    selected = filter_gwas_domains(path, ["oxidative_stress"], ledger_path=ledger, multi_snp_path=supplement)
+    read = lambda p: pd.read_csv(p, sep="\t", dtype=str, keep_default_na=False)  # noqa: E731
+    return selected, read(ledger), read(supplement)
+
+
+def test_single_snp_record_is_selected_unchanged(tmp_path, gwas_catalog_sample):
+    path = _write_catalog(tmp_path, gwas_catalog_sample, [("Single", "rs1", "1E-10", "rs1-A", "100")])
+    selected, ledger, supplement = _run(path, tmp_path)
+    assert selected["SNP"].tolist() == ["rs1"]
+    row = selected.iloc[0]
+    assert (row["GWAS_P_VALUE"], row["STRONGEST_SNP_RISK_ALLELE"], row["CHR_POS"]) == ("1E-10", "rs1-A", "100")
+    assert row["GWAS_ASSOCIATION_ID"] == ledger.loc[0, "GWAS_ASSOCIATION_ID"]
+    assert supplement.empty
+
+
+def test_haplotype_record_is_supplementary_only(tmp_path, gwas_catalog_sample):
+    path = _write_catalog(
+        tmp_path, gwas_catalog_sample, [("Haplotype", "rs1; rs2", "1E-30", "rs1-?; rs2-?", "100;200")]
+    )
+    selected, ledger, supplement = _run(path, tmp_path)
+    assert selected.empty
+    assert len(ledger) == 1  # still retained in the association ledger
+    assert supplement["SNP"].tolist() == ["rs1", "rs2"]
+    assert set(supplement["ASSOCIATION_TYPE"]) == {"multi_snp_haplotype"}
+    assert set(supplement["MULTI_SNP_RSIDS"]) == {"rs1; rs2"}
+    assert set(supplement["JOINT_P_VALUE_RAW"]) == {"1E-30"}
+    assert set(supplement["CHR_POS_RAW"]) == {"100;200"}
+    assert set(supplement["GWAS_ASSOCIATION_ID"]) == {ledger.loc[0, "GWAS_ASSOCIATION_ID"]}
+    assert set(supplement["HAS_SINGLE_SNP_SELECTION"]) == {"False"}
+
+
+def test_interaction_record_is_supplementary_only(tmp_path, gwas_catalog_sample):
+    path = _write_catalog(
+        tmp_path, gwas_catalog_sample, [("Interaction", "rs1 x rs2", "1E-30", "rs1-? x rs2-?", "100;200")]
+    )
+    selected, ledger, supplement = _run(path, tmp_path)
+    assert selected.empty
+    assert len(ledger) == 1
+    assert supplement["SNP"].tolist() == ["rs1", "rs2"]
+    assert set(supplement["ASSOCIATION_TYPE"]) == {"snp_x_snp_interaction"}
+
+
+def test_snp_in_single_and_multi_snp_records_keeps_its_own_statistics(tmp_path, gwas_catalog_sample):
+    # rs1 has a weaker single-SNP association and a much stronger joint haplotype
+    # p-value; the joint statistic must not win the p-value deduplication.
+    path = _write_catalog(
+        tmp_path,
+        gwas_catalog_sample,
+        [
+            ("Haplotype", "rs1; rs2", "1E-30", "rs1-?; rs2-?", "100;200"),
+            ("Single rs1", "rs1", "1E-9", "rs1-T", "100"),
+            ("Interaction", "rs1 x rs3", "1E-40", "rs1-? x rs3-?", "100;300"),
+        ],
+    )
+    selected, ledger, supplement = _run(path, tmp_path)
+    assert selected["SNP"].tolist() == ["rs1"]  # rs2 and rs3 have no single-SNP evidence
+    row = selected.iloc[0]
+    assert row["STUDY"] == "Single rs1"
+    assert (row["GWAS_P_VALUE"], row["STRONGEST_SNP_RISK_ALLELE"], row["CHR_POS"]) == ("1E-9", "rs1-T", "100")
+    single_id = ledger.loc[ledger["STUDY"].eq("Single rs1"), "GWAS_ASSOCIATION_ID"].item()
+    assert row["GWAS_ASSOCIATION_ID"] == single_id
+    flags = supplement.groupby("SNP")["HAS_SINGLE_SNP_SELECTION"].agg(set).to_dict()
+    assert flags == {"rs1": {"True"}, "rs2": {"False"}, "rs3": {"False"}}
+    assert len(ledger) == 3
+
+
+def test_multi_snp_table_cannot_overwrite_ledger(tmp_path, gwas_catalog_sample):
+    path = _write_catalog(tmp_path, gwas_catalog_sample, [("Single", "rs1", "1E-10", "rs1-A", "100")])
+    same = tmp_path / "ledger.tsv"
+    with pytest.raises(ValueError, match="multi-SNP table"):
+        filter_gwas_domains(path, ["oxidative_stress"], ledger_path=same, multi_snp_path=same)
+
+
+# ---------------------------------------------------------------------------
+# Whole-word / whole-phrase trait keyword matching
+# ---------------------------------------------------------------------------
+from pipeline.filter_gwas_catalog import _compile_keyword_pattern  # noqa: E402
+
+
+def _matches(keywords, trait):
+    return bool(_compile_keyword_pattern(keywords).search(trait))
+
+
+@pytest.mark.parametrize(
+    ("keyword", "trait"),
+    [
+        ("redox", "Thioredoxin domain-containing protein 12 levels"),
+        ("redox", "Peroxiredoxin-1 levels"),
+        ("collagen", "Interstitial collagenase levels"),
+        ("collagen", "72 kDa type IV collagenase levels"),
+        ("collagen", "Procollagen galactosyltransferase 1 levels"),
+        ("glutathione", "Hydroxyacylglutathione hydrolase, mitochondrial levels"),
+        ("telomere", "Telomerase activity"),
+        ("p16", "p16INK4a expression"),
+    ],
+)
+def test_keyword_does_not_match_inside_a_longer_word(keyword, trait):
+    assert not _matches([keyword], trait)
+
+
+@pytest.mark.parametrize(
+    ("keyword", "trait"),
+    [
+        ("redox", "Redox-regulatory protein FAM213A levels"),  # hyphen is a word boundary
+        ("glutathione", "Glutathione S-transferase Mu 1 levels"),
+        ("collagen", "Collagen alpha-1(I) chain levels"),
+        ("telomere", "Leukocyte telomere length"),
+        ("inflammatory", "Anti-inflammatory drug use"),
+        ("oxidative stress", "OXIDATIVE STRESS markers"),  # case-insensitive
+    ],
+)
+def test_keyword_matches_whole_word(keyword, trait):
+    assert _matches([keyword], trait)
+
+
+@pytest.mark.parametrize(
+    ("keyword", "trait"),
+    [
+        ("telomere", "Telomeres"),
+        ("cytokine", "Circulating cytokines"),
+        ("fibroblast", "Dermal fibroblasts"),
+        ("wrinkle", "Facial wrinkles"),
+        ("dermal fibroblast", "Dermal fibroblasts in culture"),  # plural on the last word of a phrase
+    ],
+)
+def test_keyword_accepts_regular_plural(keyword, trait):
+    assert _matches([keyword], trait)
+
+
+def test_plural_does_not_reopen_compound_matches():
+    assert not _matches(["collagen"], "Collagenases")
+    assert not _matches(["telomere"], "Telomeresque")
+
+
+@pytest.mark.parametrize(
+    ("keyword", "trait"),
+    [
+        ("cell-cycle arrest", "Cell cycle arrest"),
+        ("cell-cycle arrest", "Cell-cycle arrest"),
+        ("cell cycle arrest", "Cell-cycle arrest"),
+        ("nf-kb", "NF-kB activation"),
+        ("nf-kb", "NF kB activation"),
+        ("nf-kb", "NFkB activation"),
+        ("skin color", "Skin-color measurement"),
+        ("double-strand break", "DNA double strand break repair"),
+    ],
+)
+def test_keyword_treats_hyphen_and_space_alike(keyword, trait):
+    assert _matches([keyword], trait)
+
+
+def test_phrase_does_not_match_across_other_words():
+    assert not _matches(["oxidative stress"], "Oxidative and nitrosative stress")
+    assert not _matches(["skin color"], "Skin and hair color")
+
+
+def test_empty_keyword_is_rejected():
+    with pytest.raises(ValueError, match="must not be empty"):
+        _compile_keyword_pattern(["  "])
+
+
+@pytest.mark.parametrize(
+    ("domain", "trait"),
+    [
+        ("extracellular_matrix", "Interstitial collagenase levels"),
+        ("extracellular_matrix", "72 kDa type IV collagenase levels"),
+        ("extracellular_matrix", "Procollagen galactosyltransferase 1 levels (COLGALT1.5638.23.3)"),
+        ("oxidative_stress", "Thioredoxin domain-containing protein 12 levels"),
+        ("oxidative_stress", "Thioredoxin-dependent peroxide reductase, mitochondrial levels"),
+        ("oxidative_stress", "Peroxiredoxin-1 levels"),
+        ("oxidative_stress", "Hydroxyacylglutathione hydrolase, mitochondrial levels"),
+        ("oxidative_stress", "Redox-regulatory protein FAM213A levels"),
+    ],
+)
+def test_configured_domain_keywords_cover_intended_compound_traits(domain, trait):
+    assert _matches(config.BIOLOGICAL_DOMAINS[domain]["keywords"], trait)
+
+
+def _write_trait_catalog(tmp_path, gwas_catalog_sample, traits):
+    source = pd.read_csv(gwas_catalog_sample, sep="\t", dtype=str, keep_default_na=False)
+    seed = source.loc[source["STUDY"].eq("Test study A")].iloc[0].to_dict()
+    records = [
+        {**seed, "STUDY": f"Study {i}", "SNPS": f"rs{i}", "DISEASE/TRAIT": trait,
+         "STRONGEST SNP-RISK ALLELE": f"rs{i}-A"}
+        for i, trait in enumerate(traits, start=1)
+    ]
+    path = tmp_path / "catalog.tsv"
+    pd.DataFrame(records).to_csv(path, sep="\t", index=False)
+    return path
+
+
+def test_catalog_filter_uses_whole_word_keywords(tmp_path, gwas_catalog_sample):
+    path = _write_trait_catalog(
+        tmp_path, gwas_catalog_sample,
+        ["Thioredoxin levels", "Redox state", "Peroxiredoxins in plasma"],
+    )
+    redox_only = filter_gwas_catalog(path, genes=["GSTP1"], keywords=["redox"])
+    assert redox_only["SNP"].tolist() == ["rs2"]
+    explicit = filter_gwas_catalog(path, genes=["GSTP1"], keywords=["thioredoxin", "peroxiredoxin"])
+    assert sorted(explicit["SNP"]) == ["rs1", "rs3"]

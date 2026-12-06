@@ -1,0 +1,124 @@
+{
+  "analyses": {
+    "GCST90013407": {
+      "input_hashes": {
+        "effect_associations": "dc0a13b8a6e6f5583e74ca655e00f5de8544ff41ca6d459c969191ec88390590",
+        "effect_manifest": "4214a3a4a4736a91dfc698c8598856670148f2cff60d1bfd5142dbfdde49f03a",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "38b7089b620c303b6d8d231fb5b76a6640ab0a441e22314d908850eefc215855"
+      },
+      "settings": {
+        "analysis_id": "GCST90013407",
+        "ancestry": "European",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "higher ggt",
+        "model": "additive_per_allele",
+        "original_source_sha256": "a436844cc98aaf4f81ecf3f0b2c7eefb40e391f467aaf1f6ffbe76397dcef17a",
+        "phenotype": "Gamma glutamyltransferase",
+        "source_file": "ggt_effects.tsv",
+        "source_sha256": "4111acd6f2ac96bce13bca5af6f1770fd2c87865d80e8e634c405f830deb2b92",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90013001-GCST90014000/GCST90013407/harmonised/GCST90013407.h.tsv.gz",
+        "units": "log10_serum_GGT_U_per_L",
+        "verification_evidence": "Pazoki et al. PMID 33972514, GCST90013407 UK Biobank discovery (437,194 European ancestry participants). The study fits additive effects on log10 serum GGT. Catalog GRCh38 harmonised fields provide the signed beta, counted allele and other allele. Extract matches candidate rsID and chromosome/position and retains the original file line number. Positive beta points toward higher GGT."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": null,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "fbe9f63c662014abd94d045b42a1097f624c5514c33fd22422f73954b8787664",
+    "eligible_variants.tsv": "aad5309c43cefd4326e243d833af7950602d8e12d5ccee6e2eb25d3306c5acce",
+    "model_summary.tsv": "f31f777510546ed2c2190dc070abcfa6c4f5150b3c4e05d6fd00a45804000872",
+    "models/007.tsv": "aad5309c43cefd4326e243d833af7950602d8e12d5ccee6e2eb25d3306c5acce",
+    "reference_frequencies.afreq": "c14b1a9de961f1602e5dbb753ea11a1f2901779e7bf1137d25458f8c79312915",
+    "reference_samples.tsv": "9dc1edb4a88c01693fd1824e67e265470c24210e6d7cf3d6ec8ec6380ee9f0bf",
+    "residual_ld.tsv": "a00c9fbf07611fafc012fea9cc2a627da806f2bb5647b0884086112adb1e7659",
+    "sample_qc_audit.tsv": "82b993a605f12689ad9412e28f5fafebd3dfdb9ef0e18400a104f62c7981c1a5",
+    "sample_qc_pool.tsv": "ee90d4e87b2f8682b0459464ea5b012d8b12e9919dd49c82fa193485e33ce2d3",
+    "selected_samples.tsv": "9dc1edb4a88c01693fd1824e67e265470c24210e6d7cf3d6ec8ec6380ee9f0bf",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-c-m981ohmq/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-c-m981ohmq/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-c-m981ohmq/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "ld_clumped": 8,
+    "missing_reference_variant": 3,
+    "no_dosage_variation_in_reference": 1,
+    "no_verified_effect": 231,
+    "retained": 19,
+    "unresolved_palindromic_strand": 7
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 19,
+  "sample_lists_sha256": {
+    "reference": null,
+    "scoring": null
+  },
+  "sample_qc_pool_count": 28,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": null,
+    "ld_r2": 0.2,
+    "ld_window_kb": 500.0,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/oxidative_stress_benchmark/../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": null,
+    "sample_call_rate": 0.95,
+    "scoring_samples": null,
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
+  "step7_sha256": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+}

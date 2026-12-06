@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
+GCST90565845	Hand grip strength (mean of both)	barrier_epidermal_maintenance	0	empty			skipped_empty
+GCST90565845	Hand grip strength (mean of both)	cellular_senescence	0	empty			skipped_empty
+GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	0	empty			skipped_empty
+GCST90565845	Hand grip strength (mean of both)	genomic_stability	0	empty			skipped_empty
+GCST90565845	Hand grip strength (mean of both)	inflammation	0	empty			skipped_empty
+GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	9	eligible	models/006.tsv	006	scored
+GCST90565845	Hand grip strength (mean of both)	oxidative_stress	0	empty			skipped_empty
+GCST90565845	Hand grip strength (mean of both)	pigmentation	0	empty			skipped_empty

@@ -162,12 +162,15 @@ def run(
     standardization_output: Path | None = None,
     pgs001897_output: Path | None = None,
     pgs001937_output: Path | None = None,
+    biological_evidence: tuple[Path, Path] | None = None,
 ) -> None:
     _validate_range(
         start_from, stop_after, score_config, effects_output, effects_input,
         eligibility_output, eligibility_input, scores_output, scores_input,
         standardization_output, pgs001897_output, pgs001937_output,
     )
+    if biological_evidence is not None and not start_from <= 12 <= stop_after:
+        raise ValueError("--biological-evidence requires Step 12")
     for step, description in STEPS.items():
         if step < start_from or step > stop_after:
             continue
@@ -175,10 +178,16 @@ def run(
         started = time.time()
 
         if step == 1:
-            paths = (config.GWAS_CATALOG_FILE, config.STEP1_OUTPUT, config.STEP1_ASSOCIATIONS)
+            paths = (config.GWAS_CATALOG_FILE, config.STEP1_OUTPUT, config.STEP1_ASSOCIATIONS,
+                     config.STEP1_MULTI_SNP_ASSOCIATIONS)
             if len({path.resolve() for path in paths}) != len(paths):
-                raise ValueError("GWAS Catalog, SNP table and association ledger paths must be distinct")
-            result = filter_gwas_domains(domain_names=domain_names, ledger_path=config.STEP1_ASSOCIATIONS)
+                raise ValueError(
+                    "GWAS Catalog, SNP table, association ledger and multi-SNP table paths must be distinct"
+                )
+            result = filter_gwas_domains(
+                domain_names=domain_names, ledger_path=config.STEP1_ASSOCIATIONS,
+                multi_snp_path=config.STEP1_MULTI_SNP_ASSOCIATIONS,
+            )
             _write(result, config.STEP1_OUTPUT)
 
         elif step == 2:
@@ -237,7 +246,10 @@ def run(
             logger.info("Step 11 status: %s", metadata["status"])
 
         elif step == 12:
-            metadata = run_paired_scores(eligibility_input or eligibility_output, scores_output)
+            score_options = {"biological_evidence": biological_evidence} if biological_evidence else {}
+            metadata = run_paired_scores(
+                eligibility_input or eligibility_output, scores_output, **score_options,
+            )
             if metadata["status"] == "no_eligible_models" and stop_after == 12:
                 raise RuntimeError(
                     f"Step 12: no eligible models ({metadata['step11_status']}). See {scores_output}."
@@ -301,6 +313,8 @@ def main() -> None:
                         help="Opt in to the PGS001897 benchmark after Step 13")
     parser.add_argument("--pgs001937-output", type=Path,
                         help="Opt in to the PGS001937 benchmark after Step 13")
+    parser.add_argument("--biological-evidence", nargs=2, type=Path, metavar=("STEP7", "SKIN_EXPRESSION"),
+                        help="Opt in to biological weighting using the Step 7 and skin-expression tables")
     args = parser.parse_args()
 
     try:
@@ -328,6 +342,7 @@ def main() -> None:
         standardization_output=args.standardization_output,
         pgs001897_output=args.pgs001897_output,
         pgs001937_output=args.pgs001937_output,
+        biological_evidence=tuple(args.biological_evidence) if args.biological_evidence is not None else None,
     )
 
 

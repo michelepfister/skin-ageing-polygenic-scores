@@ -1,0 +1,210 @@
+{
+  "model_version": 1,
+  "models": {
+    "008": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "2c34c10191e904cdc5a13d8995f27c6aedb04881da88af1c79dc428883d88dbb",
+          "effect_manifest": "bd2ce12fe8a291f5d4b97fb930fad9d67c98672c9b2572024769584a3993ad66",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "f37b16a96380bbb0e378762186ba354f8c657803aad3b3dd76747583b792b4b4"
+        },
+        "settings": {
+          "analysis_id": "gcat_36672889_skin_color",
+          "ancestry": "Iberian",
+          "build": "GRCh37",
+          "catalog_match": {
+            "DISEASE/TRAIT": "Skin color",
+            "INITIAL SAMPLE SIZE": "4,985 Iberian ancestry individuals",
+            "PUBMEDID": "36672889",
+            "STUDY": "Skin Phototype and Disease: A Comprehensive Genetic Approach to Pigmentary Traits Pleiotropy Using PRS in the GCAT Cohort."
+          },
+          "effect_type": "signed_beta",
+          "higher_phenotype_means": "lighter skin",
+          "model": "additive_per_allele",
+          "phenotype": "Skin color",
+          "source_file": "gcat_skin_colour_table_s6.tsv",
+          "source_sha256": "3f82221891d29b5fc1c56dc71d32a11de215bc1c2b2cc7f321fc951a3169a5dc",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859115/#s2-genes-14-00149",
+          "source_workbook_sha256": "4bd20d394470ee80befde7e6483084c7352516eb9ab1875395cbced8b986a476",
+          "units": "skin_colour_category",
+          "verification_evidence": "Farr\u00e9 et al. PMID 36672889, SupTables_Phototype.xlsx, Tables S1 and S6. Table S1 codes constitutive skin colour 1 (black) to 5 (very white), n=4985. Table S6 Skin colour rows 474\u2013539 supply the tested variant in Indep sig SNP, effect allele A1, pair REF/ALT, BETA and P. The paper describes additive regression and its Figure 5 describes positive effects for fair skin at rs12203592-T and rs12913832-G, consistent with S1 and S6. Table S6 covers independent significant hits, not the full GWAS."
+        }
+      },
+      "analysis_id": "gcat_36672889_skin_color",
+      "counted_allele_weight_sha256": "a60725cd8fe731dde915ef98b82578df8c73ad33fea8523abaaeef001e879229",
+      "ddof": 0,
+      "eligible_set_sha256": "dc26086d38786be2debab56e19e7783e6a62283aca1baf36672cce2d1ed03703",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs1042602",
+          "biological_weight": 0.10314828,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.7485714285714286,
+          "imputation_dosage": 0.7485714285714287,
+          "variant_key": "GRCh38:11:89178528:C:A",
+          "weighted_weight": 0.0859569
+        },
+        {
+          "SNP": "rs16891982",
+          "biological_weight": -0.6033016000000001,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.12,
+          "imputation_dosage": 0.12,
+          "variant_key": "GRCh38:5:33951588:C:G",
+          "weighted_weight": -0.548456
+        },
+        {
+          "SNP": "rs1800407",
+          "biological_weight": 0.18925390000000003,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.14666666666666667,
+          "imputation_dosage": 0.14666666666666672,
+          "variant_key": "GRCh38:15:27985172:C:T",
+          "weighted_weight": 0.172049
+        },
+        {
+          "SNP": "rs1805005",
+          "biological_weight": 0.15023519999999999,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.22476190476190477,
+          "imputation_dosage": 0.22476190476190472,
+          "variant_key": "GRCh38:16:89919436:G:T",
+          "weighted_weight": 0.125196
+        },
+        {
+          "SNP": "rs1805009",
+          "biological_weight": 0.38443570000000005,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.015238095238095238,
+          "imputation_dosage": 0.015238095238095273,
+          "variant_key": "GRCh38:16:89920138:G:C",
+          "weighted_weight": 0.349487
+        },
+        {
+          "SNP": "rs2187128",
+          "biological_weight": -0.1570668,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.9561904761904763,
+          "imputation_dosage": 1.9561904761904763,
+          "variant_key": "GRCh38:11:89146747:T:C",
+          "weighted_weight": -0.142788
+        },
+        {
+          "SNP": "rs2278007",
+          "biological_weight": -0.6799067000000001,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.017142857142857144,
+          "imputation_dosage": 0.017142857142857126,
+          "variant_key": "GRCh38:5:33951446:A:G",
+          "weighted_weight": -0.618097
+        },
+        {
+          "SNP": "rs35404",
+          "biological_weight": -0.619321,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.013333333333333334,
+          "imputation_dosage": 0.01333333333333342,
+          "variant_key": "GRCh38:5:33944407:A:G",
+          "weighted_weight": -0.619321
+        },
+        {
+          "SNP": "rs35414",
+          "biological_weight": -0.16084,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.7123809523809523,
+          "imputation_dosage": 0.7123809523809523,
+          "variant_key": "GRCh38:5:33969523:T:C",
+          "weighted_weight": -0.16084
+        },
+        {
+          "SNP": "rs4778138",
+          "biological_weight": -0.14122079999999998,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.32571428571428573,
+          "imputation_dosage": 0.3257142857142856,
+          "variant_key": "GRCh38:15:28090674:A:G",
+          "weighted_weight": -0.117684
+        },
+        {
+          "SNP": "rs57525174",
+          "biological_weight": -0.464985,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.024761904761904763,
+          "imputation_dosage": 0.024761904761904763,
+          "variant_key": "GRCh38:5:33940712:G:A",
+          "weighted_weight": -0.464985
+        },
+        {
+          "SNP": "rs6451050",
+          "biological_weight": -0.717845,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.0019047619047619048,
+          "imputation_dosage": 0.0019047619047619048,
+          "variant_key": "GRCh38:5:33968217:T:G",
+          "weighted_weight": -0.717845
+        },
+        {
+          "SNP": "rs6497263",
+          "biological_weight": -0.1673604,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.1657142857142857,
+          "imputation_dosage": 0.1657142857142857,
+          "variant_key": "GRCh38:15:28075515:T:A",
+          "weighted_weight": -0.139467
+        },
+        {
+          "SNP": "rs7116973",
+          "biological_weight": -0.17368920000000002,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.25333333333333335,
+          "imputation_dosage": 0.2533333333333334,
+          "variant_key": "GRCh38:11:89213898:T:A",
+          "weighted_weight": -0.144741
+        }
+      ],
+      "model_sha256": "43f4e552df83e71304b63c164bc20736348ce5aff6c0c97efba207827d9ad781",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.5001591547047619,
+          "sd": 0.4097943060964888
+        },
+        "equal": {
+          "mean": -2.455238095238095,
+          "sd": 1.6166974539462762
+        },
+        "weighted": {
+          "mean": -0.4665165432380952,
+          "sd": 0.37713536470159664
+        }
+      },
+      "phenotype": "Skin color",
+      "primary_domain": "pigmentation",
+      "reference_count": 525,
+      "reference_sha256": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
+      "status": "standardized",
+      "step11_settings_sha256": "bdc63829c650691c000f7cad2d03b0322d9344b0230c851c13ab755bf8539854"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "GCST90013407": {
+      "input_hashes": {
+        "effect_associations": "dc0a13b8a6e6f5583e74ca655e00f5de8544ff41ca6d459c969191ec88390590",
+        "effect_manifest": "4214a3a4a4736a91dfc698c8598856670148f2cff60d1bfd5142dbfdde49f03a",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "38b7089b620c303b6d8d231fb5b76a6640ab0a441e22314d908850eefc215855"
+      },
+      "settings": {
+        "analysis_id": "GCST90013407",
+        "ancestry": "European",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "higher ggt",
+        "model": "additive_per_allele",
+        "original_source_sha256": "a436844cc98aaf4f81ecf3f0b2c7eefb40e391f467aaf1f6ffbe76397dcef17a",
+        "phenotype": "Gamma glutamyltransferase",
+        "source_file": "ggt_effects.tsv",
+        "source_sha256": "4111acd6f2ac96bce13bca5af6f1770fd2c87865d80e8e634c405f830deb2b92",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90013001-GCST90014000/GCST90013407/harmonised/GCST90013407.h.tsv.gz",
+        "units": "log10_serum_GGT_U_per_L",
+        "verification_evidence": "Pazoki et al. PMID 33972514, GCST90013407 UK Biobank discovery (437,194 European ancestry participants). The study fits additive effects on log10 serum GGT. Catalog GRCh38 harmonised fields provide the signed beta, counted allele and other allele. Extract matches candidate rsID and chromosome/position and retains the original file line number. Positive beta points toward higher GGT."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "ld_clumped": 8,
+    "missing_reference_variant": 3,
+    "no_dosage_variation_in_reference": 1,
+    "no_verified_effect": 231,
+    "unresolved_palindromic_strand": 7
+  }
+}

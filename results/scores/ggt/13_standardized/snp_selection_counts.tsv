@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained
+GCST90013407	Gamma glutamyltransferase	barrier_epidermal_maintenance	0	0	0	0
+GCST90013407	Gamma glutamyltransferase	cellular_senescence	0	0	0	0
+GCST90013407	Gamma glutamyltransferase	extracellular_matrix	4	0	0	0
+GCST90013407	Gamma glutamyltransferase	genomic_stability	101	0	0	0
+GCST90013407	Gamma glutamyltransferase	inflammation	28	0	0	0
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	15	0	0	0
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	39	38	27	19
+GCST90013407	Gamma glutamyltransferase	pigmentation	82	0	0	0

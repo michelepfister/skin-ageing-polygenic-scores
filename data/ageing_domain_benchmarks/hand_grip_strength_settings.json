@@ -1,0 +1,17 @@
+{
+  "analysis_id": "GCST90565845",
+  "phenotype": "Hand grip strength (mean of both)",
+  "higher_phenotype_means": "stronger grip",
+  "ancestry": "European",
+  "units": "effect on age-adjusted baseline grip strength",
+  "effect_type": "signed_beta",
+  "verification_evidence": "Schoeler et al. PMID 40374629 baseline hand grip strength GWAS, 404,112 UK Biobank participants. Supplementary Information page 3 defines grip strength as the mean of right (field 47) and left (field 46) hand measures. The positive signed beta indicates stronger baseline grip after the study adjustment for age and age squared. The extract uses the named effect and other alleles from the GRCh38 harmonised Catalog file and preserves original data-row indices for mitochondrial-function Step 7 candidates with matching rsID and position. PGS002143 was also developed in UK Biobank, so participants may overlap.",
+  "build": "GRCh38",
+  "model": "additive_per_allele",
+  "source_file": "hand_grip_strength_effects.tsv",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90565001-GCST90566000/GCST90565845/harmonised/GCST90565845.h.tsv.gz",
+  "original_source_sha256": "8edc851b216b9a1467676ad15c6ce0fce99221d61273a28dce454e8ec1b80927",
+  "source_sha256": "eceda80525ccf0bcdef6905d4d923714bdff02b7a759dfa7daedff28f4128ff9",
+  "original_source_md5": "be7da5dce983d532dd767a0c41c306ca",
+  "phenotype_definition_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-59383-0/MediaObjects/41467_2025_59383_MOESM1_ESM.pdf"
+}

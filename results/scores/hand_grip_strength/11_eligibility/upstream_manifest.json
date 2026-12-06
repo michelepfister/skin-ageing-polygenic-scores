@@ -1,0 +1,124 @@
+{
+  "analyses": {
+    "GCST90565845": {
+      "input_hashes": {
+        "effect_associations": "1dbd7e880b22dd90747e120c6af31bd1bbeacac1254ffa1420395df9235377ad",
+        "effect_manifest": "428cbc178b8c24f31b0e2cbbd6f7cd91e9e71abe4928dde9b24728fc5c6f0e00",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "97b25b4c61b217f807517baa97527c058a95c185c9dfd7947c686fa3ef4fede0"
+      },
+      "settings": {
+        "analysis_id": "GCST90565845",
+        "ancestry": "European",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "stronger grip",
+        "model": "additive_per_allele",
+        "original_source_md5": "be7da5dce983d532dd767a0c41c306ca",
+        "original_source_sha256": "8edc851b216b9a1467676ad15c6ce0fce99221d61273a28dce454e8ec1b80927",
+        "phenotype": "Hand grip strength (mean of both)",
+        "phenotype_definition_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-59383-0/MediaObjects/41467_2025_59383_MOESM1_ESM.pdf",
+        "source_file": "hand_grip_strength_effects.tsv",
+        "source_sha256": "eceda80525ccf0bcdef6905d4d923714bdff02b7a759dfa7daedff28f4128ff9",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90565001-GCST90566000/GCST90565845/harmonised/GCST90565845.h.tsv.gz",
+        "units": "effect on age-adjusted baseline grip strength",
+        "verification_evidence": "Schoeler et al. PMID 40374629 baseline hand grip strength GWAS, 404,112 UK Biobank participants. Supplementary Information page 3 defines grip strength as the mean of right (field 47) and left (field 46) hand measures. The positive signed beta indicates stronger baseline grip after the study adjustment for age and age squared. The extract uses the named effect and other alleles from the GRCh38 harmonised Catalog file and preserves original data-row indices for mitochondrial-function Step 7 candidates with matching rsID and position. PGS002143 was also developed in UK Biobank, so participants may overlap."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": null,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "bd744367c7ac16aa4e523deaf739ec0825e069021f44b278eaa1e314f4408eac",
+    "eligible_variants.tsv": "d79cc9328f70c31a65e9355cab4aa32adf1be41c2285b43f9342982aec400b8a",
+    "model_summary.tsv": "e7df9c35858678e0c21dbc864196dd6db4b827b5fbe44209b70e553229a9b6e8",
+    "models/006.tsv": "d79cc9328f70c31a65e9355cab4aa32adf1be41c2285b43f9342982aec400b8a",
+    "reference_frequencies.afreq": "5e67d3b00ed0eae38fa5d4663c9365ca7fc8f1152b62f03f6f98499efd6f6c92",
+    "reference_samples.tsv": "34a15f66a8020d06c7d9cfd783f15544732d6755d8f40346bcb2bf8c9d402353",
+    "residual_ld.tsv": "f6356aa2676e8ccd6d08e13520ae7f5430681ea9574dbc944089061b266dba97",
+    "sample_qc_audit.tsv": "c0770a0618f3970de474105675c7e284a552ea259d50b976a4ae4f1e68741d8f",
+    "sample_qc_pool.tsv": "0cef94810d31e925b630729d415670ac4bc5ed9a6e7bfbfe594707a5ee1193e0",
+    "selected_samples.tsv": "34a15f66a8020d06c7d9cfd783f15544732d6755d8f40346bcb2bf8c9d402353",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-o6_kt_3j/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-o6_kt_3j/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-o6_kt_3j/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "ld_clumped": 4,
+    "no_verified_effect": 255,
+    "retained": 9,
+    "unresolved_palindromic_strand": 1
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 9,
+  "sample_lists_sha256": {
+    "reference": null,
+    "scoring": null
+  },
+  "sample_qc_pool_count": 13,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": null,
+    "ld_r2": 0.2,
+    "ld_window_kb": 500.0,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/inflammation_benchmark/../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": null,
+    "sample_call_rate": 0.95,
+    "scoring_samples": null,
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
+  "step7_sha256": "46d1fe2be46602f096bb718bef0287df713d2bbcf9bbbab56a69c38aa884e8e9"
+}

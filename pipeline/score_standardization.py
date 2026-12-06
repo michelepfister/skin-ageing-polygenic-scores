@@ -16,6 +16,7 @@ import pandas as pd
 from pipeline import config
 from pipeline.ld_clumping import _run_plink
 from pipeline.paired_scores import (
+    BIOLOGICAL_WEIGHT_FIELDS,
     FREQUENCY_FILE,
     MODEL_FIELDS,
     SAMPLE_FILES,
@@ -132,12 +133,12 @@ def _rows_by_model(raw_rows, summaries, models, selected):
     return groups
 
 
-def _parameters(rows, reference):
+def _parameters(rows, reference, methods=METHODS):
     subset = [row for row in rows if _sample_id(row) in reference]
     if len(subset) != len(reference) or len(reference) < 2:
         raise ValueError("Calibration requires exactly the frozen reference IDs and at least two people")
     parameters = {}
-    for method in METHODS:
+    for method in methods:
         values = [float(row[f"{method}_raw"]) for row in subset]
         parameters[method] = {"mean": mean(values), "sd": pstdev(values)}
     return parameters
@@ -181,17 +182,19 @@ def _dosage_rows(variants, rows, reference, ref_dosages):
     return loci, dosages
 
 
+def _rounding_bound(rows, weights, method):
+    size = math.fsum(abs(w) for w in weights)
+    scale = max(abs(float(row[f"{method}_raw"])) for row in rows)
+    # Allow for both rounded PLINK text streams and floating-point arithmetic.
+    return TEXT_ROUNDING * (size + scale) + 16 * math.ulp(size + scale)
+
+
 def _compare_scores(rows, parameters, reference, loci, dosages):
     if any(not math.isfinite(params["sd"]) or params["sd"] <= 0 for params in parameters.values()):
         return "zero_or_nonfinite_reference_sd", None, []
 
     weights = {method: [locus[f"{method}_weight"] for locus in loci] for method in METHODS}
-    bounds = {}
-    for method in METHODS:
-        size = math.fsum(abs(w) for w in weights[method])
-        scale = max(abs(float(row[f"{method}_raw"])) for row in rows)
-        # A conservative allowance for both rounded text streams, plus floating-point arithmetic.
-        bounds[method] = TEXT_ROUNDING * (size + scale) + 16 * math.ulp(size + scale)
+    bounds = {method: _rounding_bound(rows, weights[method], method) for method in METHODS}
     tolerance = math.fsum(bounds[m] / parameters[m]["sd"] for m in METHODS) + Z_TOLERANCE
     if tolerance > MAX_Z_ROUNDING:
         return "insufficient_numeric_precision", tolerance, []
@@ -225,6 +228,38 @@ def _compare_scores(rows, parameters, reference, loci, dosages):
         ):
             return "reference_standardization_check_failed", tolerance, []
     return "standardized", tolerance, contributions
+
+
+def _standardize_biological(rows, reference, loci, dosages, weights):
+    if weights.keys() != {locus["SNP"] for locus in loci}:
+        raise ValueError("Biological weight table differs from the eligible SNPs")
+    coefficients, multipliers = [], set()
+    for locus in loci:
+        source = weights[locus["SNP"]]
+        if locus["counted_allele"] != source["COUNTED_ALLELE"]:
+            raise ValueError(f"Biological weight allele differs for {locus['SNP']}")
+        weight = float(source["BIOLOGICAL_WEIGHT"])
+        coefficients.append(weight)
+        multipliers.add(float(source["BIOLOGICAL_MULTIPLIER"]))
+        locus["biological_weight"] = weight
+    parameters = _parameters(rows, reference, ("biological",))["biological"]
+    if parameters["sd"] <= 0 or not math.isfinite(parameters["sd"]):
+        return "undefined_reference_sd", None
+    bound = _rounding_bound(rows, coefficients, "biological")
+    if bound / parameters["sd"] > MAX_Z_ROUNDING:
+        return "insufficient_numeric_precision", None
+    for row in rows:
+        value = float(row["biological_raw"])
+        calculated = math.fsum(w * d for w, d in zip(coefficients, dosages[_sample_id(row)]))
+        if not math.isclose(calculated, value, rel_tol=0, abs_tol=bound):
+            raise ValueError(f"Reconstructed biological score differs from Step 12 for {_sample_id(row)}")
+        # A uniform multiplier cancels in standardization. Preserve ties across PLINK rounding.
+        row["biological_z"] = (row["weighted_z"] if len(multipliers) == 1
+                               else _standardize(value, parameters))
+    values = [row["biological_z"] for row in rows if _sample_id(row) in reference]
+    if abs(mean(values)) > Z_TOLERANCE or abs(pstdev(values) - 1) > Z_TOLERANCE:
+        raise ValueError("Biological score failed reference standardization")
+    return "standardized", parameters
 
 
 def _sensitivity(rows):
@@ -277,7 +312,7 @@ def apply_frozen_calibration(model, counted_dosages):
             raise ValueError(f"Invalid counted dosage at {locus['variant_key']}")
         values.append(dosage)
     result = {}
-    for method in METHODS:
+    for method in model["parameters"]:
         raw = math.fsum(locus[f"{method}_weight"] * value for locus, value in zip(model["loci"], values))
         result[f"{method}_raw"] = raw
         result[f"{method}_z"] = _standardize(raw, model["parameters"][method])
@@ -341,7 +376,12 @@ def run_score_standardization(scores: Path, output: Path, eligibility: Path | No
             or prior["scoring_status"] != ("scored" if variants else "skipped_empty")
         ):
             raise ValueError(f"Step 12 model summary differs from Step 11 for {key}")
-    rows = score_table("individual_scores.tsv", SCORE_FIELDS) if pool else []
+    biological = raw.get("biological")
+    score_fields = (*SCORE_FIELDS, "biological_raw") if biological else SCORE_FIELDS
+    z_fields = (*Z_FIELDS, "biological_z") if biological else Z_FIELDS
+    rows = score_table("individual_scores.tsv", score_fields) if pool else []
+    if biological and any(not math.isfinite(float(row["biological_raw"])) for row in rows):
+        raise ValueError("Step 12 biological scores must be finite")
     if len(rows) != raw["individual_score_rows"]:
         raise ValueError("Step 12 row count differs from the manifest")
     groups = _rows_by_model(rows, summaries, models, selected)
@@ -400,6 +440,20 @@ def run_score_standardization(scores: Path, output: Path, eligibility: Path | No
                             for locus in loci)
             status, tolerance, terms = _compare_scores(model_rows, parameters, reference, loci, dosages)
             comparison.update(standardization_status=status, contribution_tolerance=tolerance)
+            if biological and status == "standardized":
+                path = f"models/{model_id}/weights.tsv"
+                weights = _index(score_table(path, ("ID", "COUNTED_ALLELE", *BIOLOGICAL_WEIGHT_FIELDS)),
+                                 lambda row: row["ID"], path)
+                biological_status, biological_parameters = _standardize_biological(
+                    model_rows, reference, loci, dosages, weights,
+                )
+                comparison["biological_status"] = biological_status
+                if biological_parameters is not None:
+                    parameters["biological"] = biological_parameters
+                    ranks = pd.DataFrame(model_rows)[["weighted_z", "biological_z"]].rank()
+                    comparison["biological_vs_weighted_spearman"] = float(
+                        ranks["weighted_z"].corr(ranks["biological_z"])
+                    )
             model = {
                 "status": status, "model_version": VERSION, "ddof": 0,
                 "reference_count": len(reference), "reference_sha256": _sha(snapshots[SAMPLE_FILES[1]]),
@@ -435,7 +489,7 @@ def run_score_standardization(scores: Path, output: Path, eligibility: Path | No
             (stage / name).write_bytes(data)
         _tsv(stage / "snp_selection_counts.tsv", (*IDENTITY[:3], *COUNTS), selection)
         _tsv(stage / "eligible_variants.tsv", (*VARIANT_FIELDS, "model_id", "gbar"), eligible)
-        _tsv(stage / "individual_scores.tsv", (*SCORE_FIELDS, *Z_FIELDS), results)
+        _tsv(stage / "individual_scores.tsv", (*score_fields, *z_fields), results)
         base = ("analysis_id", "phenotype", "primary_domain", "model_id", *COUNTS, "status",
                 "standardization_status", "sample_count", "reference_count", "complete_count",
                 "partially_imputed_count", "fully_imputed_count", "correlation_status",
@@ -488,6 +542,8 @@ def run_score_standardization(scores: Path, output: Path, eligibility: Path | No
             "model_version": VERSION, "figures": figures, "dosage_export_command": command,
             "step12_plink_version": raw["plink_version"], "plink_version": plink_version,
         }
+        if biological:
+            metadata["biological"] = biological
         _write_manifest(stage, metadata)
         if output.exists() or output.is_symlink():
             raise FileExistsError(f"Use a new Step 13 output directory: {output}")

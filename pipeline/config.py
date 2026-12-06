@@ -66,6 +66,10 @@ GTEX_EQTL_EGENE_FILES = {
 STEP1_OUTPUT = RESULTS_DIR / "01_filtered_gwas_snps.tsv"
 STEP1_ASSOCIATIONS = Path(os.environ.get("GWAS_PIPELINE_STEP1_ASSOCIATIONS",
                                         RESULTS_DIR / "01_gwas_associations.tsv"))
+# Haplotype and SNP x SNP interaction records: supplementary only, never used
+# for SNP selection, p-value ranking or effect sizes.
+STEP1_MULTI_SNP_ASSOCIATIONS = Path(os.environ.get("GWAS_PIPELINE_STEP1_MULTI_SNP_ASSOCIATIONS",
+                                                  RESULTS_DIR / "01_multi_snp_associations.tsv"))
 STEP2_OUTPUT = RESULTS_DIR / "02_skin_expression_scores.tsv"
 STEP3_OUTPUT = RESULTS_DIR / "03_eqtl_pqtl_evidence.tsv"
 STEP4_OUTPUT = RESULTS_DIR / "04_literature_evidence.tsv"
@@ -122,13 +126,22 @@ OXIDATIVE_STRESS_GENES = [
     "PRDX4", "PRDX5", "PRDX6", "TXN", "TXNRD1", "NOX1", "NOX4", "APOE",
 ]
 
-# Keywords matched (case-insensitive substring) against the DISEASE/TRAIT
-# column. These terms cover glutathione as well as broader redox homeostasis.
+# Keywords are matched case-insensitively against the DISEASE/TRAIT column as
+# whole words or phrases (see ``filter_gwas_catalog._compile_keyword_pattern``):
+# a keyword never matches inside a longer word, spaces and hyphens are
+# interchangeable, and a regular plural ending (-s/-es) is accepted. Compound
+# names that should match are therefore listed explicitly. These terms cover
+# glutathione as well as broader redox homeostasis.
 OXIDATIVE_STRESS_KEYWORDS = [
     "oxidative stress",
     "glutathione",
     "reactive oxygen species",
     "redox", "antioxidant", "superoxide", "lipid peroxidation",
+    # Redox enzyme families named as compounds in protein-level traits:
+    # thioredoxins (TXN family) and peroxiredoxins (PRDX1-6).
+    "thioredoxin", "peroxiredoxin",
+    # Glyoxalase II (HAGH), a glutathione-dependent detoxification enzyme.
+    "hydroxyacylglutathione hydrolase",
 ] + SKIN_AGING_CONTEXT_KEYWORDS
 
 GENOMIC_STABILITY_GENES = [
@@ -191,6 +204,9 @@ EXTRACELLULAR_MATRIX_GENES = [
 ]
 EXTRACELLULAR_MATRIX_KEYWORDS = [
     "extracellular matrix", "matrix remodeling", "matrix remodelling", "collagen",
+    # Collagen-degrading (MMP-1, MMP-2) and collagen-processing enzymes and
+    # precursors; whole-word matching no longer finds them through "collagen".
+    "collagenase", "procollagen",
     "elastin", "skin elasticity", "skin wrinkling", "wrinkle", "dermal fibroblast",
     "fibroblast", "dermal aging", "dermal ageing",
 ] + SKIN_AGING_CONTEXT_KEYWORDS

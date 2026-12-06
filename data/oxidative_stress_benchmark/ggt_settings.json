@@ -1,0 +1,15 @@
+{
+  "analysis_id": "GCST90013407",
+  "phenotype": "Gamma glutamyltransferase",
+  "ancestry": "European",
+  "build": "GRCh38",
+  "units": "log10_serum_GGT_U_per_L",
+  "effect_type": "signed_beta",
+  "model": "additive_per_allele",
+  "higher_phenotype_means": "higher ggt",
+  "source_file": "ggt_effects.tsv",
+  "source_sha256": "4111acd6f2ac96bce13bca5af6f1770fd2c87865d80e8e634c405f830deb2b92",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90013001-GCST90014000/GCST90013407/harmonised/GCST90013407.h.tsv.gz",
+  "verification_evidence": "Pazoki et al. PMID 33972514, GCST90013407 UK Biobank discovery (437,194 European ancestry participants). The study fits additive effects on log10 serum GGT. Catalog GRCh38 harmonised fields provide the signed beta, counted allele and other allele. Extract matches candidate rsID and chromosome/position and retains the original file line number. Positive beta points toward higher GGT.",
+  "original_source_sha256": "a436844cc98aaf4f81ecf3f0b2c7eefb40e391f467aaf1f6ffbe76397dcef17a"
+}

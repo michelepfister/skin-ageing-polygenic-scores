@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained	status	model_file
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	barrier_epidermal_maintenance	0	0	0	0	empty	
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	cellular_senescence	0	0	0	0	empty	
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	extracellular_matrix	4	2	2	2	eligible	models/003.tsv
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	genomic_stability	101	82	70	40	eligible	models/004.tsv
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	inflammation	28	0	0	0	empty	
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	mitochondrial_function	15	0	0	0	empty	
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	oxidative_stress	39	0	0	0	empty	
+FinnGen_R12_L12_ACTINKERA	Actinic keratosis	pigmentation	82	0	0	0	empty	

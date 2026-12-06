@@ -1,5 +1,31 @@
-trait	published_pgs	method	spearman_rho	sample_count	status	benchmark_path
-Ease of skin tanning	PGS001937	equal	0.3192567912855189	525	defined	ease_of_tanning/benchmarks/PGS001937
-Ease of skin tanning	PGS001937	weighted	0.382861787046731	525	defined	ease_of_tanning/benchmarks/PGS001937
-Skin color	PGS001897	equal	0.30025731968463637	525	defined	skin_colour_pgs001897/pgs001897
-Skin color	PGS001897	weighted	0.3328220448813403	525	defined	skin_colour_pgs001897/pgs001897
+trait	primary_domain	published_pgs	method	spearman_rho	sample_count	status	retained_snps	published_variants	used_published_variants	detail	benchmark_path
+Actinic keratosis	extracellular_matrix	PGS020001	biological	-0.03114241859303928	525	defined	2	6794567	5726666		actinic_keratosis/benchmarks/PGS020001
+Actinic keratosis	extracellular_matrix	PGS020001	equal	-0.027784456307545773	525	defined	2	6794567	5726666		actinic_keratosis/benchmarks/PGS020001
+Actinic keratosis	extracellular_matrix	PGS020001	weighted	-0.03114241859303928	525	defined	2	6794567	5726666		actinic_keratosis/benchmarks/PGS020001
+Actinic keratosis	genomic_stability	PGS020001	biological	0.07727620650907448	525	defined	40	6794567	5726666		actinic_keratosis/benchmarks/PGS020001
+Actinic keratosis	genomic_stability	PGS020001	equal	0.06639962484166233	525	defined	40	6794567	5726666		actinic_keratosis/benchmarks/PGS020001
+Actinic keratosis	genomic_stability	PGS020001	weighted	0.07385465084939732	525	defined	40	6794567	5726666		actinic_keratosis/benchmarks/PGS020001
+Aspartate aminotransferase	mitochondrial_function	PGS004721	biological	0.02926555627706172	525	defined	10	1196185	976985		ast/benchmarks/PGS004721
+Aspartate aminotransferase	mitochondrial_function	PGS004721	equal	0.05009516077411811	525	defined	10	1196185	976985		ast/benchmarks/PGS004721
+Aspartate aminotransferase	mitochondrial_function	PGS004721	weighted	0.02887297200571877	525	defined	10	1196185	976985		ast/benchmarks/PGS004721
+C-reactive protein	inflammation	PGS004335	biological	0.16934556270376805	525	defined		1059939	838063		crp/benchmarks/PGS004335
+C-reactive protein	inflammation	PGS004335	equal	0.045071167653175245	525	defined		1059939	838063		crp/benchmarks/PGS004335
+C-reactive protein	inflammation	PGS004335	weighted	0.16888992624125104	525	defined		1059939	838063		crp/benchmarks/PGS004335
+Ease of skin tanning	pigmentation	PGS001937	biological	0.4083147062110712	525	defined		16197	16080		ease_of_tanning/benchmarks/PGS001937
+Ease of skin tanning	pigmentation	PGS001937	equal	0.3192567912855189	525	defined		16197	16080		ease_of_tanning/benchmarks/PGS001937
+Ease of skin tanning	pigmentation	PGS001937	weighted	0.382861787046731	525	defined		16197	16080		ease_of_tanning/benchmarks/PGS001937
+Gamma glutamyltransferase	oxidative_stress	PGS004336	biological	0.047691599385390505	525	defined		1059939	838063		ggt/benchmarks/PGS004336
+Gamma glutamyltransferase	oxidative_stress	PGS004336	equal	0.027907026252995192	525	defined		1059939	838063		ggt/benchmarks/PGS004336
+Gamma glutamyltransferase	oxidative_stress	PGS004336	weighted	0.04713995854725158	525	defined		1059939	838063		ggt/benchmarks/PGS004336
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	biological	-0.012992955956298246	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	equal	0.03805952362449847	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	weighted	-0.01977234045499504	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
+Inflammatory bowel disease	inflammation	PGS000017	biological	0.06491081147914096	525	defined		6907112	6733580		ibd/benchmarks/PGS000017
+Inflammatory bowel disease	inflammation	PGS000017	equal	-0.015383510909617804	525	defined		6907112	6733580		ibd/benchmarks/PGS000017
+Inflammatory bowel disease	inflammation	PGS000017	weighted	0.062302145944548144	525	defined		6907112	6733580		ibd/benchmarks/PGS000017
+LOX-1 protein levels	oxidative_stress	PGS000260	biological	-0.0324648994802165	525	defined		552045	411592		lox1/benchmarks/PGS000260
+LOX-1 protein levels	oxidative_stress	PGS000260	equal	0.010248917272841628	525	defined		552045	411592		lox1/benchmarks/PGS000260
+LOX-1 protein levels	oxidative_stress	PGS000260	weighted	-0.03222807899158397	525	defined		552045	411592		lox1/benchmarks/PGS000260
+Skin color	pigmentation	PGS001897	biological	0.34220305280997504	525	defined		15817	15682		skin_colour_pgs001897/pgs001897
+Skin color	pigmentation	PGS001897	equal	0.30025731968463637	525	defined		15817	15682		skin_colour_pgs001897/pgs001897
+Skin color	pigmentation	PGS001897	weighted	0.3328220448813403	525	defined		15817	15682		skin_colour_pgs001897/pgs001897

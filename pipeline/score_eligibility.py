@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -64,7 +65,9 @@ def _read_tsv(raw: bytes, path: Path, required) -> list[dict]:
 
 
 def _tsv(path, columns, rows):
-    with path.open("w", encoding="utf-8", newline="") as handle:
+    stream = (gzip.open(path, "wt", encoding="utf-8", newline="") if path.suffix == ".gz"
+              else path.open("w", encoding="utf-8", newline=""))
+    with stream as handle:
         writer = csv.DictWriter(handle, columns, delimiter="\t", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)

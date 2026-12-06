@@ -65,7 +65,7 @@ def make_reference(folder):
     return prefix
 
 
-def make_effects(folder, betas=None):
+def make_effects(folder, betas=None, evidence=None):
     positions = [100, 200, 300, 2_000, 3_000, 4_000, 5_000, 6_000, 7_000, 8_000, 9_000]
     candidates = folder / "07_domain_normalized_ranked_snps.tsv"
     ledger = folder / "ledger.tsv"
@@ -76,6 +76,7 @@ def make_effects(folder, betas=None):
         candidate_rows.append({
             "SNP": snp, "PRIMARY_DOMAIN": "inflammation" if index == 3 else "pigmentation",
             "DOMAIN_RANK": index, "GWAS_ASSOCIATION_ID": f"ledger{index}",
+            **(evidence(snp) if evidence else {}),
         })
         ledger_rows.append({
             "GWAS_ASSOCIATION_ID": f"ledger{index}", "SNPS": snp, "DISEASE/TRAIT": "Prioritisation trait",

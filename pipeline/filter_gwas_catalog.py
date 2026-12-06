@@ -6,6 +6,9 @@ associations whose mapped/reported gene(s) match a predefined list of
 domain genes *and* whose disease/trait description matches that domain's
 keywords (see ``pipeline.config``). Both conditions are required so that
 pleiotropic genes do not pull unrelated associations into the longevity set.
+Keywords match whole words or phrases only (``redox`` does not match
+``Thioredoxin``); spaces and hyphens are interchangeable and a regular plural
+ending is accepted.
 
 If the same SNP (rsID) is retained from more than one GWAS Catalog entry
 (e.g. reported in several studies, or via both the mapped and reported gene
@@ -15,8 +18,18 @@ Step 2.1, before any of the downstream evidence-scoring steps run, so every
 later step (skin expression, eQTL/pQTL, literature, pathway, final ranking)
 operates on exactly one row per unique SNP.
 
-Output: one row per unique SNP that passed the filter, written to
-``results/01_filtered_gwas_snps.tsv``.
+Multi-SNP records (haplotypes such as ``rs1; rs2`` and SNP x SNP interactions
+such as ``rs1 x rs2``) report a *joint* statistic for several variants. That
+p-value, risk-allele string and position list do not describe any single SNP,
+so these records never enter SNP selection or the p-value deduplication above.
+A SNP listed in a multi-SNP record is retained only if it also has its own
+single-SNP association that passes the same gene and trait filters. Multi-SNP
+records stay in the association ledger and are additionally written, one row
+per listed rsID, to a supplementary table for traceability.
+
+Outputs: one row per unique SNP that passed the filter, written to
+``results/01_filtered_gwas_snps.tsv``; the multi-SNP supplement is written to
+``results/01_multi_snp_associations.tsv``.
 """
 from __future__ import annotations
 
@@ -65,15 +78,92 @@ OUTPUT_COLUMNS = [
     "GWAS_ASSOCIATION_ID",
 ]
 
+SINGLE_SNP = "single_snp"
+HAPLOTYPE = "multi_snp_haplotype"
+INTERACTION = "snp_x_snp_interaction"
+NO_RSID = "no_rsid"
+
+MULTI_SNP_COLUMNS = [
+    "SNP",
+    "ASSOCIATION_TYPE",
+    "MULTI_SNP_RSIDS",
+    "HAS_SINGLE_SNP_SELECTION",
+    "DOMAIN_TAGS",
+    "PRIMARY_DOMAIN",
+    "GENE(S)",
+    "DISEASE_TRAIT",
+    "JOINT_P_VALUE_RAW",
+    "SNPS_RAW",
+    "CHR_ID_RAW",
+    "CHR_POS_RAW",
+    "STRONGEST_SNP_RISK_ALLELE_RAW",
+    "PUBMEDID",
+    "STUDY",
+    "GWAS_ASSOCIATION_ID",
+]
+
+_INTERACTION_SEPARATOR = re.compile(r"\s+x\s+", re.IGNORECASE)
+_HAPLOTYPE_SEPARATOR = re.compile(r"[;,]")
+
+
+def classify_snps_field(text: str) -> str:
+    """Classify a GWAS Catalog ``SNPS`` value as a single-SNP or multi-SNP record.
+
+    Interactions are written ``rs1 x rs2`` and haplotypes ``rs1; rs2`` (or with
+    commas). Any listed variant counts, including non-rsID identifiers, so a
+    record such as ``rs1; chr2:123`` is still treated as multi-SNP.
+    """
+    text = (text or "").strip()
+    if not extract_rsids(text):
+        return NO_RSID
+    if _INTERACTION_SEPARATOR.search(text):
+        return INTERACTION
+    tokens = {token.strip() for token in _HAPLOTYPE_SEPARATOR.split(text) if token.strip()}
+    return HAPLOTYPE if len(tokens) > 1 else SINGLE_SNP
+
 
 def _compile_gene_pattern(genes: list[str]) -> re.Pattern:
     escaped = sorted((re.escape(g) for g in genes), key=len, reverse=True)
     return re.compile(r"\b(?:" + "|".join(escaped) + r")\b", re.IGNORECASE)
 
 
+_KEYWORD_PARTS = re.compile(r"(\s+|-)")
+
+
+def _keyword_regex(keyword: str) -> str:
+    """Translate one trait keyword or phrase into a whole-word regular expression.
+
+    - A space in the keyword matches one or more spaces or hyphens, so
+      ``"skin color"`` also matches ``"skin-color"``.
+    - A hyphen in the keyword matches a hyphen, a space or nothing, so
+      ``"nf-kb"`` matches ``"NF-kB"``, ``"NF kB"`` and ``"NFkB"``.
+    - The last word may carry a regular plural ending (``-s`` or ``-es``).
+    """
+    parts = [part for part in _KEYWORD_PARTS.split(keyword.strip().lower()) if part]
+    if not parts:
+        raise ValueError("Trait keywords must not be empty")
+    pieces = []
+    for part in parts:
+        if part == "-":
+            pieces.append(r"[\s\-]?")
+        elif part.isspace():
+            pieces.append(r"[\s\-]+")
+        else:
+            pieces.append(re.escape(part))
+    return "".join(pieces) + r"(?:e?s)?"
+
+
 def _compile_keyword_pattern(keywords: list[str]) -> re.Pattern:
-    escaped = sorted((re.escape(k) for k in keywords), key=len, reverse=True)
-    return re.compile("|".join(escaped), re.IGNORECASE)
+    """Match keywords as whole words or phrases, never inside a longer word.
+
+    ``"redox"`` matches ``"Redox-regulatory protein"`` but not
+    ``"Thioredoxin"``, and ``"collagen"`` does not match ``"collagenase"``.
+    Terms that are wanted inside such compounds are listed explicitly in
+    ``pipeline.config``. A hyphen counts as a word boundary.
+    """
+    alternatives = sorted({_keyword_regex(k) for k in keywords}, key=len, reverse=True)
+    body = "|".join(alternatives)
+    return re.compile(rf"(?<![a-z0-9])(?:{body})(?![a-z0-9])", re.IGNORECASE)
 
 
 def _parse_pvalue(value: str) -> Decimal:
@@ -122,14 +212,14 @@ def deduplicate_by_min_pvalue(matched_snps: pd.DataFrame) -> pd.DataFrame:
 
 def _scan_catalog(
     path: Path, domains: dict[str, tuple[list[str], list[str]]], chunksize: int,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     patterns = {}
     for name, (genes, keywords) in domains.items():
         if not genes or not keywords:
             raise ValueError("genes and keywords must both contain at least one value")
         patterns[name] = (_compile_gene_pattern(genes), _compile_keyword_pattern(keywords))
 
-    candidates, associations = [], []
+    candidates, associations, multi_snp = [], [], []
     with path.open("rb") as handle:
         identity = file_identity(os.fstat(handle.fileno()))
         source_hash = sha256_file(handle)
@@ -167,6 +257,29 @@ def _scan_catalog(
                         **record,
                     })
                     raw_pvalue = record["P-VALUE"]
+                    association_type = classify_snps_field(record["SNPS"])
+                    if association_type in (HAPLOTYPE, INTERACTION):
+                        # Joint statistics never describe a single SNP: keep them
+                        # for traceability only, outside selection and ranking.
+                        for rsid in rsids:
+                            multi_snp.append({
+                                "SNP": rsid,
+                                "ASSOCIATION_TYPE": association_type,
+                                "MULTI_SNP_RSIDS": "; ".join(rsids),
+                                "DOMAIN_TAGS": _join_tags(domains_for_record),
+                                "PRIMARY_DOMAIN": domains_for_record[0],
+                                "GENE(S)": record["MAPPED_GENE"] or record["REPORTED GENE(S)"],
+                                "DISEASE_TRAIT": record["DISEASE/TRAIT"],
+                                "JOINT_P_VALUE_RAW": raw_pvalue,
+                                "SNPS_RAW": record["SNPS"],
+                                "CHR_ID_RAW": record["CHR_ID"],
+                                "CHR_POS_RAW": record["CHR_POS"],
+                                "STRONGEST_SNP_RISK_ALLELE_RAW": record["STRONGEST SNP-RISK ALLELE"],
+                                "PUBMEDID": record["PUBMEDID"],
+                                "STUDY": record["STUDY"],
+                                "GWAS_ASSOCIATION_ID": association_id,
+                            })
+                        continue
                     pvalue = raw_pvalue if _parse_pvalue(raw_pvalue).is_finite() else ""
                     for rsid in rsids:
                         candidates.append({
@@ -195,9 +308,19 @@ def _scan_catalog(
     ledger = pd.DataFrame(associations, columns=ledger_columns).sort_values("SOURCE_RECORD_NUMBER")
     matched = pd.DataFrame(candidates, columns=[*OUTPUT_COLUMNS, "_association_content"])
     selected = deduplicate_by_min_pvalue(matched).loc[:, OUTPUT_COLUMNS]
-    logger.info("Scanned %d GWAS records, matched %d associations and retained %d SNPs",
-                scanned, len(ledger), len(selected))
-    return selected, ledger
+    supplement = pd.DataFrame(multi_snp, columns=[c for c in MULTI_SNP_COLUMNS if c != "HAS_SINGLE_SNP_SELECTION"])
+    supplement.insert(
+        MULTI_SNP_COLUMNS.index("HAS_SINGLE_SNP_SELECTION"),
+        "HAS_SINGLE_SNP_SELECTION",
+        supplement["SNP"].isin(set(selected["SNP"])),
+    )
+    supplement = supplement.sort_values(["GWAS_ASSOCIATION_ID", "SNP"], kind="stable").reset_index(drop=True)
+    logger.info(
+        "Scanned %d GWAS records, matched %d associations (%d multi-SNP, kept as supplementary only) "
+        "and retained %d SNPs",
+        scanned, len(ledger), supplement["GWAS_ASSOCIATION_ID"].nunique(), len(selected),
+    )
+    return selected, ledger, supplement
 
 
 def filter_gwas_catalog(
@@ -214,7 +337,7 @@ def filter_gwas_catalog(
         domain = config.BIOLOGICAL_DOMAINS[domain_name]
         genes = genes if genes is not None else domain["genes"]
         keywords = keywords if keywords is not None else domain["keywords"]
-    selected, _ = _scan_catalog(Path(gwas_catalog_file), {domain_name: (genes, keywords)}, chunksize)
+    selected, _, _ = _scan_catalog(Path(gwas_catalog_file), {domain_name: (genes, keywords)}, chunksize)
     return selected
 
 
@@ -223,8 +346,13 @@ def filter_gwas_domains(
     domain_names: list[str] | tuple[str, ...] | None = None,
     chunksize: int = 200_000,
     ledger_path: Path | None = None,
+    multi_snp_path: Path | None = None,
 ) -> pd.DataFrame:
-    """Filter domains in one scan and optionally retain their pre-deduplication associations."""
+    """Filter domains in one scan and optionally retain their pre-deduplication associations.
+
+    ``multi_snp_path`` optionally receives the supplementary table of multi-SNP
+    (haplotype / interaction) records, which are excluded from SNP selection.
+    """
     names = config.DEFAULT_DOMAIN_NAMES if domain_names is None else domain_names
     domains = {}
     for name in sorted(set(names), key=_domain_key):
@@ -236,10 +364,17 @@ def filter_gwas_domains(
         return pd.DataFrame(columns=OUTPUT_COLUMNS)
     if ledger_path is not None and ledger_path.resolve() == Path(gwas_catalog_file).resolve():
         raise ValueError("GWAS Catalog and association ledger paths must be distinct")
-    selected, ledger = _scan_catalog(Path(gwas_catalog_file), domains, chunksize)
+    if multi_snp_path is not None and multi_snp_path.resolve() in {
+        Path(gwas_catalog_file).resolve(), *([ledger_path.resolve()] if ledger_path is not None else []),
+    }:
+        raise ValueError("The multi-SNP table must not overwrite the GWAS Catalog or association ledger")
+    selected, ledger, supplement = _scan_catalog(Path(gwas_catalog_file), domains, chunksize)
     if ledger_path is not None:
         ensure_parent_dir(ledger_path)
         ledger.to_csv(ledger_path, sep="\t", index=False)
+    if multi_snp_path is not None:
+        ensure_parent_dir(multi_snp_path)
+        supplement.to_csv(multi_snp_path, sep="\t", index=False)
     return selected
 
 
@@ -265,12 +400,16 @@ def main() -> None:
         help="Path to the output TSV file",
     )
     parser.add_argument("--ledger", type=Path, default=config.STEP1_ASSOCIATIONS)
+    parser.add_argument("--multi-snp-output", type=Path, default=config.STEP1_MULTI_SNP_ASSOCIATIONS,
+                        help="Supplementary table of multi-SNP (haplotype/interaction) records")
     args = parser.parse_args()
-    if len({path.resolve() for path in (args.gwas_catalog_file, args.output, args.ledger)}) != 3:
-        parser.error("GWAS Catalog, SNP table and association ledger paths must be distinct")
+    paths = (args.gwas_catalog_file, args.output, args.ledger, args.multi_snp_output)
+    if len({path.resolve() for path in paths}) != len(paths):
+        parser.error("GWAS Catalog, SNP table, association ledger and multi-SNP table paths must be distinct")
 
     result = filter_gwas_domains(
-        gwas_catalog_file=args.gwas_catalog_file, domain_names=args.domains, ledger_path=args.ledger
+        gwas_catalog_file=args.gwas_catalog_file, domain_names=args.domains, ledger_path=args.ledger,
+        multi_snp_path=args.multi_snp_output,
     )
     ensure_parent_dir(args.output)
     result.to_csv(args.output, sep="\t", index=False)

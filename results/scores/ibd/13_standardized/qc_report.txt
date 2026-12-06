@@ -1,0 +1,127 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "GCST004131": {
+      "input_hashes": {
+        "effect_associations": "0aaf39b5dc8b6e9a02ffa6905ff3f9d7338fa18cabaca7525ebda4561caa2bed",
+        "effect_manifest": "bb529341a391810b4c70268e21539bb5e555399d5001e503f38f9a444063f47b",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "eb4f3839fdc16cd3a5693440cfe158209ab0d868dac4e391e1d6ad3b5e0b37d6"
+      },
+      "settings": {
+        "analysis_id": "GCST004131",
+        "ancestry": "European and ancestry not reported",
+        "build": "GRCh38",
+        "effect_type": "log_odds_beta",
+        "higher_phenotype_means": "higher ibd risk",
+        "model": "additive_per_allele",
+        "original_source_md5": "46584bf329093ce9f2207e514c7e0144",
+        "original_source_sha256": "45298e9ddc7ed8272c8a150cd49e523dea0b9e821641ee662aadce797789b67e",
+        "phenotype": "Inflammatory bowel disease",
+        "source_file": "ibd_effects.tsv",
+        "source_sha256": "eced56340545fa16da8aca4f27170d2ad0b5e5efbae3ff4f4bb4cf584b6f062b",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST004001-GCST005000/GCST004131/harmonised/28067908-GCST004131-EFO_0003767.h.tsv.gz",
+        "units": "log_odds",
+        "verification_evidence": "de Lange et al. PMID 28067908, IBD case-control GWAS, 25,042 cases and 34,915 controls. Discovery population described in the GWAS Catalog as European and ancestry not reported. Positive beta means increased odds of IBD. Khera et al. used the earlier Liu et al. GCST003043 GWAS for PGS000017. Both IBD GWAS draw on the International IBD Genetics Consortium, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "ld_clumped": 10,
+    "no_verified_effect": 244,
+    "unresolved_palindromic_strand": 2
+  }
+}
