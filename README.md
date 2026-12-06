@@ -241,6 +241,21 @@ The run retained 141 SNPs and marked 89 as within-domain LD-redundant. See the
 [Step 8 report](results/08_domain_ld_clumped_snps_report.txt) and
 [validation details](docs/ld_clumping.md#current-real-data-validation).
 
+### Thesis figures and benchmark confidence intervals
+
+After a rescore, a standalone script summarises the published-PGS benchmarks
+without touching the pipeline outputs:
+
+```bash
+python scripts/thesis_figures.py --replace
+```
+
+It writes `results/thesis_figures/`: the benchmark summary with 95% confidence
+intervals (Fisher z with the Bonett–Wright variance for Spearman's ρ, and a
+paired bootstrap for differences between weighting methods), a forest plot of
+the agreement and a SNP-selection funnel. See
+[benchmark confidence intervals](docs/benchmark_confidence_intervals.md).
+
 ## Tests
 
 Unit tests run against small synthetic fixtures in `tests/fixtures/` (not the
