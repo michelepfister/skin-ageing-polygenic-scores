@@ -190,7 +190,6 @@ rs10080040	pigmentation	1	unique	5:33950346:T:A
 rs1042602	pigmentation	1	unique	11:89178528:C:A
 rs10461708	pigmentation	1	unique	5:33940314:G:A
 rs10565330	pigmentation	4	ambiguous	5:33960278:C:CAT;5:33960278:CAT:C;5:33960278:CATAT:C;5:33960278:CATATAT:C
-rs1110400	pigmentation	1	unique	16:89919722:T:C
 rs111372186	pigmentation	3	ambiguous	5:33952362:A:AT;5:33952362:AT:A;5:33952362:ATT:A
 rs1126809	pigmentation	1	unique	11:89284793:G:A
 rs1184030188	pigmentation	0	missing	NA
@@ -210,7 +209,6 @@ rs1800407	pigmentation	1	unique	15:27985172:C:T
 rs1800414	pigmentation	1	unique	15:27951891:T:C
 rs1805005	pigmentation	1	unique	16:89919436:G:T
 rs1805007	pigmentation	1	unique	16:89919709:C:T
-rs1805008	pigmentation	1	unique	16:89919736:C:T
 rs1805009	pigmentation	1	unique	16:89920138:G:C
 rs1834640	pigmentation	1	unique	15:48099968:A:G
 rs183671	pigmentation	1	unique	5:33964105:T:G

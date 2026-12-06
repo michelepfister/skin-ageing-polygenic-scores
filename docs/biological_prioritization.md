@@ -27,6 +27,51 @@ not joined directly because that would multiply SNP rows.
   by domain identifier, domain rank, then SNP identifier (lexicographic).
 - Empty tables with the required schema remain empty with output columns present.
 
+## Step 5 Reactome pathway evidence by domain
+
+Step 5 joins gene-to-UniProt mappings to human entries in Reactome's
+[UniProt All Levels export](https://reactome.org/download-data). It groups
+isoform accessions with the base protein accession for every gene and counts
+each stable pathway ID once per gene. The export includes ancestor pathways,
+so a mapped subpathway can also supply evidence through its listed ancestor.
+
+Each gene gets one row per domain. The highest available tier determines
+the score. The domain's direct pathways describe core processes, while its
+related pathways support those processes through a broader or adjacent mechanism.
+
+| Score | Rule |
+|---|---|
+| 3 | A stable pathway ID matches the domain's direct list |
+| 2 | A stable pathway ID matches the domain's related list |
+| 1 | The gene has other human Reactome pathway annotations |
+| 0 | No mapped human pathway is available |
+
+`PATHWAY_REASON` records the tier and `UNIPROT_LOOKUP_STATUS` distinguishes
+lookup status. For tiers 3 and 2, `RELEVANT_REACTOME_IDS` and
+`RELEVANT_REACTOME_PATHWAYS` record the matching annotations.
+
+The [mapping in configuration](../pipeline/config.py) lists the full sets of
+direct and related IDs. Examples of direct pathways are shown below.
+
+| Primary domain | Example direct pathway |
+|---|---|
+| Genomic stability | [DNA Repair](https://reactome.org/content/detail/R-HSA-73894) |
+| Mitochondrial function | [Mitochondrial biogenesis](https://reactome.org/content/detail/R-HSA-1592230) |
+| Cellular senescence | [Cellular Senescence](https://reactome.org/content/detail/R-HSA-2559583) |
+| Inflammation | [Signaling by Interleukins](https://reactome.org/content/detail/R-HSA-449147) |
+| Oxidative stress | [Detoxification of Reactive Oxygen Species](https://reactome.org/content/detail/R-HSA-3299685) |
+| Barrier and epidermal maintenance | [Formation of the cornified envelope](https://reactome.org/content/detail/R-HSA-6809371) |
+| Extracellular matrix | [Collagen formation](https://reactome.org/content/detail/R-HSA-1474290) |
+| Pigmentation | [Melanin biosynthesis](https://reactome.org/content/detail/R-HSA-5662702) |
+
+The previous manual GSR override was retired. The local export links
+`P00390-1` and `P00390-2` to ROS detoxification, so GSR earns tier 3 in
+oxidative stress through the common isoform rule. [Reactome GSR annotation](https://reactome.org/content/detail/R-HSA-3322998)
+
+Step 6 uses the pathway score for the SNP's primary domain. It can also read
+historical gene-only pathway tables for reproduction and logs when it uses
+their original scores. Rerun Step 5 to obtain domain-specific pathway evidence.
+
 ## Step 6 methodology review
 
 The retained heuristic is:
@@ -62,9 +107,9 @@ outside 0–3, nonnumeric scores and infinities are rejected.
 
 Limitations and recommended follow-up analyses:
 
-- Annotation and publication density favor well-studied genes. The Reactome
-  direct-category keywords still emphasize oxidative stress, even though domains
-  now cover wider biology. Within-domain ranking cannot repair this bias.
+- Annotation and publication density favor well-studied genes. All domains can
+  reach tier 3, and their Reactome coverage and breadth of annotated processes
+  can still differ. The pathway mapping is curated for this analysis.
 - Expression, eQTL, pQTL and pathway evidence can be correlated. Their sum can
   double-count related evidence; it is not five independent confirmations.
 - Gene maxima favor SNPs assigned to more genes, and different layers may select

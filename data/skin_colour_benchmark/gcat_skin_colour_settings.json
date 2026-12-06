@@ -1,0 +1,21 @@
+{
+  "analysis_id": "gcat_36672889_skin_color",
+  "phenotype": "Skin color",
+  "ancestry": "Iberian",
+  "build": "GRCh37",
+  "units": "skin_colour_category",
+  "effect_type": "signed_beta",
+  "model": "additive_per_allele",
+  "higher_phenotype_means": "lighter skin",
+  "source_file": "gcat_skin_colour_table_s6.tsv",
+  "source_sha256": "3f82221891d29b5fc1c56dc71d32a11de215bc1c2b2cc7f321fc951a3169a5dc",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859115/#s2-genes-14-00149",
+  "verification_evidence": "Farré et al. PMID 36672889, SupTables_Phototype.xlsx, Tables S1 and S6. Table S1 codes constitutive skin colour 1 (black) to 5 (very white), n=4985. Table S6 Skin colour rows 474–539 supply the tested variant in Indep sig SNP, effect allele A1, pair REF/ALT, BETA and P. The paper describes additive regression and its Figure 5 describes positive effects for fair skin at rs12203592-T and rs12913832-G, consistent with S1 and S6. Table S6 covers independent significant hits, not the full GWAS.",
+  "source_workbook_sha256": "4bd20d394470ee80befde7e6483084c7352516eb9ab1875395cbced8b986a476",
+  "catalog_match": {
+    "DISEASE/TRAIT": "Skin color",
+    "PUBMEDID": "36672889",
+    "STUDY": "Skin Phototype and Disease: A Comprehensive Genetic Approach to Pigmentary Traits Pleiotropy Using PRS in the GCAT Cohort.",
+    "INITIAL SAMPLE SIZE": "4,985 Iberian ancestry individuals"
+  }
+}

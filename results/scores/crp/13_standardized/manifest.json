@@ -1,0 +1,72 @@
+{
+  "biological": {
+    "increment": 0.1,
+    "source_sha256": {
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+    }
+  },
+  "dosage_export_command": [
+    "/opt/homebrew/bin/plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/.phase-e-8h15m4dx/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/.phase-e-8h15m4dx/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/.phase-e-8h15m4dx/genotypes"
+  ],
+  "figures": [
+    {
+      "file": "figures/paired_scores_005.pdf",
+      "fully_imputed_count": 0,
+      "kind": "paired_scores",
+      "model_id": "005",
+      "retained": 12,
+      "sample_count": 525
+    },
+    {
+      "analysis_id": "GCST90029070",
+      "domains": 8,
+      "file": "figures/snp_selection_001.pdf",
+      "kind": "snp_selection"
+    }
+  ],
+  "individual_score_rows": 525,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "model_version": 1,
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "0000d4ca79a15b10242d4dcca32e80b07931906f825a0d625f2f26efdd31c24d",
+    "eligible_variants.tsv": "0579a9a899e0ce7f8d633f648191e7d7429009091aa38f76260dbec5e3515ded",
+    "figures/paired_scores_005.pdf": "3fd68bc89a367cc0c22a0955ac57d256e01a4ae103c9be34c4b0c63386b05a82",
+    "figures/snp_selection_001.pdf": "8429d5e31344c993068a15ead6e714e3e6c39a9a9080e89a2dcaff03c42f64c1",
+    "individual_scores.tsv": "353510a46b83ffa6c6600f8e97a91629e8984afd4d344a864aaca28fe8cfe2a4",
+    "locus_contributions.tsv": "72bcbbce5aa518d8196295bc3e62c1df3c1ae21b0affef640da3a7ef1bb8f8c5",
+    "qc_report.txt": "61e7fc511c29c1f7ba83e62499c1e5f25d971f223c6c1a800c982380efd8a3cb",
+    "reference_frequencies.afreq": "8f49ca2043e6fdc216ba16dd8fe4a46e292d0461565a23f5848403faf930aa21",
+    "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "residual_ld.tsv": "1f9fe538b5f5855f8444c1ffbf76439859c4fa3b394771d9ac3679a0f88ebd86",
+    "sample_qc_audit.tsv": "d5ab48abd323df0ee72eda0a7bff4ad9de3b7a376bb8607354e6b18ff8b3e4d2",
+    "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+    "sensitivity.tsv": "7acf9b330bbee18be7f9a4c50c1a8cbc639db09d5be495252ae00b2bfca16048",
+    "snp_selection_counts.tsv": "5f3669df6a695e46ec3255a583dab17cfb5d112c4a74258793a5b1fb504a6bb4",
+    "standardization.json": "3b6898b7bf8147bde12ced36b69812fb89df6c66eacb3273eafad07a3242a054"
+  },
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "status": "standardization_complete",
+  "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/11_eligibility",
+  "step11_manifest_sha256": "71685f5bf9f73ca4bd2ea7b9e4635b1756dba2f75326c7397f0fff05227f0694",
+  "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/12_raw_scores",
+  "step12_manifest_sha256": "fb44706d814c2e2d7b949569e035fa7ca5624aed1d5be94d90b8cf90fc7ffcbe",
+  "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
+}

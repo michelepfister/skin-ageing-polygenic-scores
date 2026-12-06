@@ -1,0 +1,85 @@
+GENE	TISSUE	NTPM	EXPRESSION_CATEGORY	SKIN_EXPRESSION_SCORE
+GSTP1	skin	997.5	High	3
+MMP2	skin	435.0	High	3
+APOE	skin	370.0	High	3
+PRDX1	skin	301.8	High	3
+GPX1	skin	142.8	High	3
+RALY	skin	116.5	High	3
+SOD3	skin	94.1	Moderate	2
+GSTM2	skin	84.0	Moderate	2
+APOC1	skin	78.2	Moderate	2
+GSTO1	skin	75.3	Moderate	2
+GSTM1	skin	68.8	Moderate	2
+CCDC85B	skin	68.4	Moderate	2
+RELA	skin	67.3	Moderate	2
+AKR1A1	skin	65.5	Moderate	2
+STAT3	skin	60.4	Moderate	2
+DUSP23	skin	57.4	Moderate	2
+COL7A1	skin	55.9	Moderate	2
+DEF8	skin	43.5	Moderate	2
+TYRP1	skin	40.2	Moderate	2
+EIF2S2	skin	38.9	Moderate	2
+FIBP	skin	38.7	Moderate	2
+PRDX3	skin	36.9	Moderate	2
+MFN2	skin	30.4	Moderate	2
+GSTT2B	skin	30.3	Moderate	2
+GSS	skin	28.6	Moderate	2
+HLA-DQA1	skin	27.9	Moderate	2
+USP4	skin	27.3	Moderate	2
+CASP1	skin	23.8	Moderate	2
+GSTM4	skin	19.4	Moderate	2
+STMN3	skin	19.3	Moderate	2
+DCT	skin	16.7	Moderate	2
+TNFRSF6B	skin	13.9	Moderate	2
+GSTM5	skin	12.6	Moderate	2
+GSR	skin	12.1	Moderate	2
+NFKB1	skin	11.3	Moderate	2
+MFN1	skin	10.6	Moderate	2
+POLG	skin	10.1	Moderate	2
+TYR	skin	8.0	Low	1
+IL6	skin	7.0	Low	1
+TFAM	skin	6.6	Low	1
+MC1R	skin	6.2	Low	1
+ERCC2	skin	5.9	Low	1
+TGDS	skin	5.5	Low	1
+BICC1	skin	5.5	Low	1
+MYNN	skin	5.1	Low	1
+TLR2	skin	4.7	Low	1
+TWNK	skin	4.5	Low	1
+GRK5	skin	4.2	Low	1
+FANCI	skin	4.1	Low	1
+OCA2	skin	4.1	Low	1
+UBE2D1	skin	4.0	Low	1
+SPATA33	skin	3.7	Low	1
+RTEL1	skin	3.5	Low	1
+TLR4	skin	2.9	Low	1
+HERC2	skin	2.7	Low	1
+POT1	skin	2.4	Low	1
+BRCA1	skin	2.3	Low	1
+KITLG	skin	2.2	Low	1
+ZBTB46	skin	2.0	Low	1
+SPIRE2	skin	1.9	Low	1
+PRKN	skin	1.8	Low	1
+SLC24A5	skin	1.7	Low	1
+MYEF2	skin	1.6	Low	1
+TNF	skin	1.4	Low	1
+NOX4	skin	1.4	Low	1
+IL1A	skin	0.9	Very low/not detected	0
+ATM	skin	0.8	Very low/not detected	0
+GSTA1	skin	0.8	Very low/not detected	0
+SLC45A2	skin	0.5	Very low/not detected	0
+CRP	skin	0.5	Very low/not detected	0
+CKAP2L	skin	0.5	Very low/not detected	0
+BANK1	skin	0.4	Very low/not detected	0
+MMP1	skin	0.3	Very low/not detected	0
+C11orf65	skin	0.3	Very low/not detected	0
+GABRG3	skin	0.3	Very low/not detected	0
+IL10	skin	0.3	Very low/not detected	0
+LRRC34	skin	0.2	Very low/not detected	0
+GRM5	skin	0.0	Very low/not detected	0
+SLC6A18	skin	0.0	Very low/not detected	0
+TERT	skin	0.0	Very low/not detected	0
+RXFP3	skin	0.0	Very low/not detected	0
+GSTA2	skin	0.0	Very low/not detected	0
+CASP5	skin	0.0	Very low/not detected	0
+CABP2	skin	0.0	Very low/not detected	0

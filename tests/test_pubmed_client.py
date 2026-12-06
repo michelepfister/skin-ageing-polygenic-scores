@@ -48,8 +48,24 @@ def test_get_literature_evidence_handles_request_failure(tmp_path, monkeypatch):
     monkeypatch.setattr("pipeline.pubmed_client.requests.get", fake_get)
     monkeypatch.setattr("pipeline.pubmed_client.time.sleep", lambda *_: None)
 
-    result = get_literature_evidence(["GSTP1"], cache_file=cache_file, use_cache=False)
+    statuses = {}
+    result = get_literature_evidence(["GSTP1"], cache_file=cache_file, statuses=statuses)
     assert result["GSTP1"] == (0, [])
+    assert statuses == {"GSTP1": "request_failed"}
+    assert not cache_file.exists()
+
+    monkeypatch.setattr("pipeline.pubmed_client.requests.get", lambda *a, **kw: _FakeResponse(
+        {"esearchresult": {"count": "0", "idlist": []}}
+    ))
+    get_literature_evidence(["GSTP1"], cache_file=cache_file, statuses=statuses)
+    assert statuses == {"GSTP1": "confirmed_zero_hits"}
+    assert cache_file.exists()
+
+    monkeypatch.setattr("pipeline.pubmed_client.requests.get", fake_get)
+    get_literature_evidence(["GSTP1"], cache_file=cache_file, statuses=statuses)
+    assert statuses == {"GSTP1": "confirmed_zero_hits"}
+    get_literature_evidence(["GSTP1"], cache_file=cache_file, use_cache=False, statuses=statuses)
+    assert statuses == {"GSTP1": "request_failed"}
 
 
 def test_pubmed_vocabulary_balances_all_longevity_domains():

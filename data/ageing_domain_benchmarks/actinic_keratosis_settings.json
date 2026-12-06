@@ -1,0 +1,15 @@
+{
+  "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+  "phenotype": "Actinic keratosis",
+  "higher_phenotype_means": "higher actinic keratosis susceptibility",
+  "ancestry": "Finnish European",
+  "units": "log_odds",
+  "effect_type": "log_odds_beta",
+  "verification_evidence": "FinnGen R12 endpoint L12_ACTINKERA, 15,597 cases and 482,972 controls. Registry-defined actinic keratosis. The GRCh38 source beta is the additive log-odds coefficient for ALT (REF is the other allele), per FinnGen data dictionary. Positive beta indicates higher odds of actinic keratosis. The planned GCST90095184 archive reports p-values and alleles without signed estimates. FinnGen contributes to development of PGS020001, so cohort overlap is expected. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 genomic stability and extracellular matrix candidates.",
+  "build": "GRCh38",
+  "model": "additive_per_allele",
+  "source_file": "actinic_keratosis_effects.tsv",
+  "source_url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_L12_ACTINKERA.gz",
+  "original_source_sha256": "02d6fa2ed75315e673b77ded85d78a4bb5d03836cfc218eddf4f50561eaeecff",
+  "source_sha256": "c55ab5e6e873ef7d651e6ebb0398cc55f911ff3cb537e83e72f55f36599dc715"
+}

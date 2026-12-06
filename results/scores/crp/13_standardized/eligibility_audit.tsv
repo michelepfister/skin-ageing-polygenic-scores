@@ -1,0 +1,268 @@
+analysis_id	phenotype	primary_domain	SNP	variant_key	build	chromosome	position	ref	alt	counted_allele	weighted_weight	equal_weight	effect_allele_frequency_in_R	observed_alleles_in_R	effect_source_id	scientific_key	units	domain_rank	discovery_pvalue	harmonisation	harmonisation_evidence	biological_priority_score	pvalue_status	verified	qc_pass	source_build	source_chromosome	source_position	source_effect_allele	source_other_allele	I_observed	R_observed	I_call_rate	R_call_rate	reason	phase_b_reasons	ld_index_snp	ld_index_rank	ld_index_pvalue	ld_index_variant_key	ld_r2	ld_distance_bp	ld_joint_observed
+GCST90029070	C-reactive protein	pigmentation	rs10080040															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs10169524	GRCh38:2:112771295:A:G	GRCh38	2	112771295	A	G	G	-0.0063	-1	0.27142857142857146	1050	1c64f2255bd6ef7a2196086f79e5252d8f5a3112e638478783f14303459d09b1	c0c77bec939a832cf4f6f3a367e74d13277004c56e3ddfbbe2ff4905510aa56d	ln_serum_CRP_mg_per_L	20	4914E-6	direct		7.5	valid	1	1	GRCh38	2	112771295	G	A	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	pigmentation	rs1042602															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs10461708															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs10565330															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs10936599															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs10936600															88				2.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs10936601															88				2.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs11006132															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs11101981															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs11101993															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs111372186															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs111812549															31				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs11211133															31				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs11227841															31				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs112290073															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs112333466															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs112401627															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1126809															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs113136187															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs113374218															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs113394869															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs113818057															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs11418587															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs114616103															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs114865682															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs1149178															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs115451758															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs115981497								-0.007	-1			266dc71abb0beb6d55f044e3042a917bb1433493c21edb0f58653dba083727d5	474c0bcb30e96a97d6cfab51cea2f64f0871c6be79947bd666f85091df361e57	ln_serum_CRP_mg_per_L	2	3329E-4			10.0	valid	1	0	GRCh38	9	117754086	A	T					unresolved_palindromic_strand	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs117238689															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs117694005															99				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs117811540															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs11807															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1184030188															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs12068753								0.2203	1			017dbc0e77c1e54fe6d98e1cd8286990c8ededa44d247922c2a57a446f5a86e5	7a7a85035a88bf6f80c1787749b5e2a2c01c4debed8cefa2e148ae8df42d91d9	ln_serum_CRP_mg_per_L	18	719E-581			9.0	valid	1	0	GRCh38	1	159722747	A	T					unresolved_palindromic_strand	selected							
+GCST90029070	C-reactive protein	pigmentation	rs1214023646															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs12247015															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs12601611	GRCh38:17:42345810:C:T	GRCh38	17	42345810	C	T	T	-0.0141	-1	0.28476190476190477	1050	1d8473d226bb59c0da8fff14d0eaf04667cbf8f2b471133a45e4b4a4b9fe216f	0ac080d3cbc61c63bd212f108a4f99ac7c929215ea00ebbbf286a2670df7c2bc	ln_serum_CRP_mg_per_L	7	3075E-13	direct		9.5	valid	1	1	GRCh38	17	42345810	T	C	525	525	1.0	1.0	ld_clumped	selected	rs8072566	7	1105E-18	GRCh38:17:42324345:G:A	0.4496847655249815	21465	525
+GCST90029070	C-reactive protein	genomic_stability	rs12638862															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs12696304															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs12731384															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs12913832															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs1292096															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs12942547	GRCh38:17:42375526:A:G	GRCh38	17	42375526	A	G	G	-0.0028	-1	0.41714285714285715	1050	b65f7d56d88aa8d683ee7fd906e71cea21470541392e100165e973536e1019f9	3527b764531fa89ed5d23a2df0f55c7887b92e9485ca9f0b0cb10c3b5ddcc40e	ln_serum_CRP_mg_per_L	7	1691E-4	direct		9.5	valid	1	1	GRCh38	17	42375526	G	A	525	525	1.0	1.0	ld_clumped	selected	rs8072566	7	1105E-18	GRCh38:17:42324345:G:A	0.27352213835120825	51181	525
+GCST90029070	C-reactive protein	mitochondrial_function	rs13089906															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs13126505	GRCh38:4:101944147:G:A	GRCh38	4	101944147	G	A	A	0.0002	1	0.06285714285714283	1050	a13db3a13cf2f09dabea0371d3f8609e7c954f4414e98ed88745170a0ec67430	d7b4c38deae6f56fb3cdd3487671406993f6a5854c0363cb099714c5c7436085	ln_serum_CRP_mg_per_L	28	9627E-4	direct		0.5	valid	1	1	GRCh38	4	101944147	A	G	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs13156167															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs13167280															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs1317082															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs13181															1				14.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs1341665	GRCh38:1:159721769:G:A	GRCh38	1	159721769	G	A	A	-0.169	-1	0.320952380952381	1050	541c37c1cc62f2cdd44e235e5ccb7ff5c792080fb0c01724b33297d17790fe3a	fbf3ba111afa479bdf42da47fe19659c9c238755e4b915c54084b4b76ad99fcc	ln_serum_CRP_mg_per_L	20	21E-1360	direct		7.5	valid	1	1	GRCh38	1	159721769	A	G	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs138895564															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs140196															22				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs1405689															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	extracellular_matrix	rs142375394															3				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1426654															70				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1448484															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs145127539															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1453858															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs145967304															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs1474868															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs1481338															99				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1491276502															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs149579663															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs150763518															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	extracellular_matrix	rs1561220															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1667392															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs16891982															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs16912229															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs1695															31				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs17423182															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs17652091															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	extracellular_matrix	rs17879749															4				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs1799895															26				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1800404															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1800407															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1800414															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs1801673															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1805005															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1805007															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1805009															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs181080831															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs1834640															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs183671															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs185146															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs185857822															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs187013287															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs188399318															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs190887884															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs192999400															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs200426972															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs202126943															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs202187871															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2067350															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs2069835	GRCh38:7:22728252:T:C	GRCh38	7	22728252	T	C	C	0.0213	1	0.06095238095238098	1050	83abee3e122a3b491ee04319b779aac7cb64ed82a66e0aba25a2a3f4e59d14bb	40283e8dba28e2165b1105958a13de7f3ba3e2fc9c5242a1e3173f1212e4e622	ln_serum_CRP_mg_per_L	2	1143E-9	direct		10.0	valid	1	1	GRCh38	7	22728252	C	T	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs2075785															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2187128															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2228479															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs2231884	GRCh38:11:65889093:C:T	GRCh38	11	65889093	C	T	T	0.0118	1	0.16190476190476188	1050	d219f14ab171d46f6f6e018a9b9ad7d003a06fb058e14e8ef5fd433fb575bb33	961ed40dca4c8bb2efca90eb1b94d2d3c3294c36775917f6eaab5845a05f782e	ln_serum_CRP_mg_per_L	26	1767E-8	direct		2.0	valid	1	1	GRCh38	11	65889093	T	C	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	mitochondrial_function	rs2236055															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs227080															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2278007															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs2282326															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs228595															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs2290758															23				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2293607															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2297439															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs230495	GRCh38:4:102566143:A:G	GRCh38	4	102566143	A	G	G	0.0103	1	0.5923809523809525	1050	984e03ab65b9dfa83227645707e788174351ea8c2ead4d6fbdd2e29c864ce45e	9a854698a6db2eac2bd1e7ef1c752c5ccb6aab3f90a7c29fcfec13a58c9ae9fa	ln_serum_CRP_mg_per_L	7	4231E-10	direct		9.5	valid	1	1	GRCh38	4	102566143	G	A	525	525	1.0	1.0	ld_clumped	selected	rs3774937	7	5025E-12	GRCh38:4:102513096:T:C	0.6940713819416262	53047	525
+GCST90029070	C-reactive protein	oxidative_stress	rs2356552															23				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2402751															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2470102															70				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs2536512															26				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs2608632															25				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2675345															73				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2735846															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2736098															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2736100															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs2762461															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs28117															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2853677															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs2853687															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs28549287															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs28743105															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs28777															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs3024493	GRCh38:1:206770623:C:A	GRCh38	1	206770623	C	A	A	0.0127	1	0.1628571428571428	1050	93dcdd3104c5b5c1185368e55f45bf96cb3e1760aead06d987d364e9a37ff1d3	2b70a6583b35226df3ac72fd97b9dc0ef5fe6b4935fcc48d06cc683a78ad1256	ln_serum_CRP_mg_per_L	20	3839E-9	direct		7.5	valid	1	1	GRCh38	1	206770623	A	C	525	525	1.0	1.0	ld_clumped	selected	rs3024505	20	3839E-9	GRCh38:1:206766559:G:A	0.9869100264137181	4064	525
+GCST90029070	C-reactive protein	inflammation	rs3024495	GRCh38:1:206769068:C:T	GRCh38	1	206769068	C	T	T	0.0127	1	0.16476190476190478	1050	e00d213b61a97ba02733868661672d4543e55869fbaeab945defa62c77e301ff	fd73eb82b918bd6bda53b6d8cb0dd9fbb161d5ca4e46b2118b5e6ebe09df89f3	ln_serum_CRP_mg_per_L	20	3839E-9	direct		7.5	valid	1	1	GRCh38	1	206769068	T	C	525	525	1.0	1.0	ld_clumped	selected	rs3024505	20	3839E-9	GRCh38:1:206766559:G:A	1.0	2509	525
+GCST90029070	C-reactive protein	inflammation	rs3024505	GRCh38:1:206766559:G:A	GRCh38	1	206766559	G	A	A	0.0127	1	0.16476190476190478	1050	e64c71b9c2c8714c334828464aac303780c5edb236757c851ddbabf8c95eca75	7172e82f0c71eddd599d2885a4a73ac7036de10ce1137cb941da1e3125eeeaae	ln_serum_CRP_mg_per_L	20	3839E-9	direct		7.5	valid	1	1	GRCh38	1	206766559	A	G	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	mitochondrial_function	rs3087374															15				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs3093664															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs3098576															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs33961405															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs33987166															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs34022588															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs34052286															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs34094720															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs34369918															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs34412639															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs34978822															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35063026															79				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35096708															70				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35395															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35397															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35400															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35404															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35406															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35412															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35414															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs35553604															26				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs35640778															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35795965															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs35812074															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs35902944															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs35960920															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs36002710															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs36101328															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs36209093															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs36210087															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs366732															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs368690906															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs369636044															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs369896246															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs3736164	GRCh38:17:42387807:T:G	GRCh38	17	42387807	T	G	G	0.0145	1	0.7171428571428571	1050	d2fb628664e5622f575e276e8321860e791386dfd769468cfc3b2add6cd73f7e	d69a01ef5cd1ac762502cf19ad8f358b03736a1b9a2ddcb542f250721ec6d054	ln_serum_CRP_mg_per_L	7	9575E-14	direct		9.5	valid	1	1	GRCh38	17	42387807	G	T	525	525	1.0	1.0	ld_clumped	selected	rs8072566	7	1105E-18	GRCh38:17:42324345:G:A	0.4546748719605614	63462	525
+GCST90029070	C-reactive protein	oxidative_stress	rs3754446															1				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs375723022															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs3766744															1				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs3774937	GRCh38:4:102513096:T:C	GRCh38	4	102513096	T	C	C	-0.0125	-1	0.33999999999999997	1050	f9f87c703595c8bbf7d1692f4f3aa626abf4ab2f81a660a3af1ac48660e1e59d	867ea7e349fd3259cfdc2f0563742af41f1b2dabe128557331ab7fd8b28a8525	ln_serum_CRP_mg_per_L	7	5025E-12	direct		9.5	valid	1	1	GRCh38	4	102513096	C	T	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	pigmentation	rs3776546															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs3787089															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs3815026															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs4074658															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs41308088															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs41308090															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs41309367															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs4268748															78				2.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs429358															26				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs4397793															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs4449583															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs4635969															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs4648051	GRCh38:4:102593836:A:G	GRCh38	4	102593836	A	G	G	-0.0122	-1	0.3047619047619048	1050	7c51fd30294b5b0cc97e712b154a531ac8b9b08a8d872b0b60c5a1ae2c8a8300	9c9fade18c8f6d95894f7a612f36b183d0c3eb5718a27802f98ad7fdc5c3361b	ln_serum_CRP_mg_per_L	7	5132E-11	direct		9.5	valid	1	1	GRCh38	4	102593836	G	A	525	525	1.0	1.0	ld_clumped	selected	rs3774937	7	5025E-12	GRCh38:4:102513096:T:C	0.7596532816927946	80740	525
+GCST90029070	C-reactive protein	mitochondrial_function	rs4708928															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs4733505															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs4753834															3				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs4778137															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs4778138															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs4778219															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs4778241															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs483082															26				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs4986790	GRCh38:9:117713024:A:G	GRCh38	9	117713024	A	G	G	-0.0202	-1	0.0552380952380952	1050	5392c92fb35d58ba583458c29534efba0c8eae1f385bbbe1de380cb581deffeb	98729845312a1661467f69bf1e38da1c3016a1e9e338534a6758a061d977015e	ln_serum_CRP_mg_per_L	2	2314E-9	direct		10.0	valid	1	1	GRCh38	9	117713024	G	A	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	inflammation	rs516286	GRCh38:11:105023444:T:G	GRCh38	11	105023444	T	G	G	0.0014	1	0.18000000000000005	1050	8d7bbc4dc6f1235fe203151613c88e042b72f88d15f45f9c3b0ad4fcce17e001	170a6b09a9464b4b17d394e862b6097cf4c937ec1d218f9aa364c1dd05f32696	ln_serum_CRP_mg_per_L	7	5969E-4	direct		9.5	valid	1	1	GRCh38	11	105023444	G	T	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs527897586															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs540821244															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs553240214															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs55705316	GRCh38:1:206760172:T:G	GRCh38	1	206760172	T	G	G	0.0093	1	0.14095238095238094	1050	05013b56cc79c4a6e351fb886a139b8c1005515e9eca552543ea1c581b088f6f	7eb01bef01a979fdbf0ed7836b4faafce25a766f26ace9e77ee46d907179d014	ln_serum_CRP_mg_per_L	20	1105E-6	direct		7.5	valid	1	1	GRCh38	1	206760172	G	T	525	525	1.0	1.0	ld_clumped	selected	rs3024505	20	3839E-9	GRCh38:1:206766559:G:A	0.5486510634356335	6387	525
+GCST90029070	C-reactive protein	oxidative_stress	rs557649357															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs55981864															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs560018															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs560973795															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs565783711															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs57066921															9				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs570902013															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs574093309															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs57525174															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs578069621															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs58843292															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs59294613															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6010620															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs6059655															1				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6062496															4				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs6088655															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6089763															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6089956															6				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs6142102															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs61748181															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs61753459															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs62007489															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs62328536	GRCh38:4:102477892:C:A	GRCh38	4	102477892	C	A	A	-0.0126	-1	0.33619047619047615	1050	1296368526a92f80e4def07576353c359d32ea722869a2a39d15c8364a266e73	8e25973a07c1136addfabf82434b4f78958c4bab70273ef795022ca648808b54	ln_serum_CRP_mg_per_L	27	379E-11	direct		1.5	valid	1	1	GRCh38	4	102477892	A	C	525	525	1.0	1.0	ld_clumped	selected	rs3774937	7	5025E-12	GRCh38:4:102513096:T:C	0.9521928154684399	35204	525
+GCST90029070	C-reactive protein	oxidative_stress	rs634013															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6420020															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs6451047															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs6451050															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs6497263															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6897196															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs6927022															19				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs6968500															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs7113443															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs7116973															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs71575544															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs7174027															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs720613															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs7224339															7				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs72620727															80				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs72714109															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs73077127															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs732072	GRCh38:11:65660097:G:A	GRCh38	11	65660097	G	A	A	-0.0122	-1	0.07714285714285718	1050	85a7df5c5a4deb54fa0a4241b40aa014ab2cff18caf3b655d48b39a0862a4530	ed4379459cd4f52e8356a2f8521adef10401484b8c0d1a96a9057b186e7332dc	ln_serum_CRP_mg_per_L	1	1614E-6	direct		11.0	valid	1	1	GRCh38	11	65660097	A	G	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs73624724															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs7380538															51				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs744166	GRCh38:17:42362183:A:G	GRCh38	17	42362183	A	G	G	-0.0022	-1	0.41714285714285715	1050	d20c0cfbdc7a277e863447f43b6a9cde30e9dc284303b3b03049e324c4d2a07c	ff959711298deabd5df0ff3078c44ee5f4cda0d4071ab6856e9c1904c29fe37e	ln_serum_CRP_mg_per_L	7	28E-2	direct		9.5	valid	1	1	GRCh38	17	42362183	G	A	525	525	1.0	1.0	ld_clumped	selected	rs8072566	7	1105E-18	GRCh38:17:42324345:G:A	0.27352213835120825	37838	525
+GCST90029070	C-reactive protein	pigmentation	rs74653330															33				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs74748720															76				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs74933484															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs75130944															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs75358947															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs755407864															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs75691080															87				2.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs757820539															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs76617049															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs7696323	GRCh38:4:153684593:C:T	GRCh38	4	153684593	C	T	T	0.0027	1	0.3666666666666667	1050	02795c53d801aa3149a9bdcae0466098b57be648daf6aac84f23f19e44d5fb53	b7d0a5d00b488b4ec6b5a5ffb658866e82320876e94ec07392a063b38727c343	ln_serum_CRP_mg_per_L	2	2067E-4	direct		10.0	valid	1	1	GRCh38	4	153684593	T	C	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs7705526															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs7726159															13				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs77489340															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs7776744															99				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs78340245															45				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	mitochondrial_function	rs78607199															5				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs7894367															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs79314063															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs79981941															33				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs8072566	GRCh38:17:42324345:G:A	GRCh38	17	42324345	G	A	A	-0.0204	-1	0.2047619047619048	1050	c0c462413596478e598b0b201f8f0d1f8f14967c07cc23979800ce9df413b364	c60f26100526f845be201fbe772c8e55c7b939096fb5741ceb18a7b42d36aa3c	ln_serum_CRP_mg_per_L	7	1105E-18	direct		9.5	valid	1	1	GRCh38	17	42324345	A	G	525	525	1.0	1.0	retained	selected							
+GCST90029070	C-reactive protein	genomic_stability	rs8114049															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs8190955															2				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs885479															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs895829															2				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	oxidative_stress	rs929166															7				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	pigmentation	rs9561585															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	genomic_stability	rs9681784															77				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90029070	C-reactive protein	inflammation	rs9897389	GRCh38:17:42371707:T:C	GRCh38	17	42371707	T	C	C	-0.0023	-1	0.41714285714285715	1050	4a9f518966e73ffa3460e1fe8c35c8b3162d2e7f425a5dc8ef845b28aea64bb4	08591ca222177fd946710bd0f5c52ba6b776ff0e6c64f2446a370f53760e7250	ln_serum_CRP_mg_per_L	7	2587E-4	direct		9.5	valid	1	1	GRCh38	17	42371707	C	T	525	525	1.0	1.0	ld_clumped	selected	rs8072566	7	1105E-18	GRCh38:17:42324345:G:A	0.27352213835120825	47362	525

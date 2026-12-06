@@ -1,0 +1,127 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "GCST90029070": {
+      "input_hashes": {
+        "effect_associations": "1bef1fa2dd4fff36c97012b8f814b84cc06d2a46425ba7b7c45b152fc9148a5e",
+        "effect_manifest": "cd0c404df4bcce59ae0436acc03032794060889300deb3e60b75659fc5cc09f7",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "f443ed055e0976374c225e3dfbc82e48d5785121023886a1ec1a0f9e5dc400de"
+      },
+      "settings": {
+        "analysis_id": "GCST90029070",
+        "ancestry": "European",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "higher crp",
+        "model": "additive_per_allele",
+        "original_source_md5": "8156fe76b6149c33cb31232cd949bc1e",
+        "original_source_sha256": "e361ec3fca5134a72e81268018602db53ea4d9763b46ef8dc7b327286a721797",
+        "phenotype": "C-reactive protein",
+        "source_file": "crp_effects.tsv",
+        "source_sha256": "70fd9cd7a5e6257921513a15167b73719fc9de93ac2be0aaa5cef36a6f5888eb",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90029001-GCST90030000/GCST90029070/harmonised/35459240-GCST90029070-EFO_0004458.h.tsv.gz",
+        "units": "ln_serum_CRP_mg_per_L",
+        "verification_evidence": "Said et al. PMID 35459240, inverse-variance meta-analysis of UK Biobank and CHARGE serum CRP (575,531 European ancestry participants). CRP is natural-log transformed and positive beta means higher CRP. PGS004335 was trained in UK Biobank, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "ld_clumped": 11,
+    "no_verified_effect": 242,
+    "unresolved_palindromic_strand": 2
+  }
+}

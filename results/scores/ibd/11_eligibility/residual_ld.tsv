@@ -1,0 +1,2 @@
+analysis_id	phenotype	snp_a	snp_b	domain_a	domain_b	distance_bp	r2	joint_observed	status
+GCST004131	Inflammatory bowel disease	rs732072	rs2231884	inflammation	inflammation	228996	0.003744497580411412	525	below_threshold

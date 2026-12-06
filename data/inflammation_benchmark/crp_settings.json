@@ -1,0 +1,16 @@
+{
+  "analysis_id": "GCST90029070",
+  "phenotype": "C-reactive protein",
+  "build": "GRCh38",
+  "ancestry": "European",
+  "units": "ln_serum_CRP_mg_per_L",
+  "effect_type": "signed_beta",
+  "model": "additive_per_allele",
+  "higher_phenotype_means": "higher crp",
+  "source_file": "crp_effects.tsv",
+  "source_sha256": "70fd9cd7a5e6257921513a15167b73719fc9de93ac2be0aaa5cef36a6f5888eb",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90029001-GCST90030000/GCST90029070/harmonised/35459240-GCST90029070-EFO_0004458.h.tsv.gz",
+  "verification_evidence": "Said et al. PMID 35459240, inverse-variance meta-analysis of UK Biobank and CHARGE serum CRP (575,531 European ancestry participants). CRP is natural-log transformed and positive beta means higher CRP. PGS004335 was trained in UK Biobank, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference.",
+  "original_source_sha256": "e361ec3fca5134a72e81268018602db53ea4d9763b46ef8dc7b327286a721797",
+  "original_source_md5": "8156fe76b6149c33cb31232cd949bc1e"
+}

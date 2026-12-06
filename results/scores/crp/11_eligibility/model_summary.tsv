@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained	status	model_file
+GCST90029070	C-reactive protein	barrier_epidermal_maintenance	0	0	0	0	empty	
+GCST90029070	C-reactive protein	cellular_senescence	0	0	0	0	empty	
+GCST90029070	C-reactive protein	extracellular_matrix	4	0	0	0	empty	
+GCST90029070	C-reactive protein	genomic_stability	101	0	0	0	empty	
+GCST90029070	C-reactive protein	inflammation	28	25	23	12	eligible	models/005.tsv
+GCST90029070	C-reactive protein	mitochondrial_function	15	0	0	0	empty	
+GCST90029070	C-reactive protein	oxidative_stress	39	0	0	0	empty	
+GCST90029070	C-reactive protein	pigmentation	80	0	0	0	empty	

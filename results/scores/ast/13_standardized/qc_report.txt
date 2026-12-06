@@ -1,0 +1,127 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "GCST90018944": {
+      "input_hashes": {
+        "effect_associations": "5aa143d3d28e5de967b1207f3474c3d939ddf9116be307edbf9e2bc2079314de",
+        "effect_manifest": "9a2055eebbe549c6476d841cf3e6759bcb8a0f313f9f33e89ab97f267e1a7373",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "55de9835aa8e7ec91cc975ee60db88345e69a243fdae3a49c1febc1e9102506e"
+      },
+      "settings": {
+        "analysis_id": "GCST90018944",
+        "ancestry": "European and East Asian",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "higher ast",
+        "model": "additive_per_allele",
+        "original_source_md5": "694538b4bc2312d2a1b698ad722c75f0",
+        "original_source_sha256": "4eb10ab75d6a322fd2f2a7ef6de1f08a90e229321ad80151598a7aab74e19771",
+        "phenotype": "Aspartate aminotransferase",
+        "source_file": "ast_effects.tsv",
+        "source_sha256": "ab805338d86ed249e10fac91ee312c2d3a2ef07cc76a6aa67f00c5354d6720f6",
+        "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90018001-GCST90019000/GCST90018944/harmonised/GCST90018944.h.tsv.gz",
+        "units": "effect on transformed AST",
+        "verification_evidence": "Sakaue et al. PMID 34594039 quantitative blood AST GWAS meta-analysis. A positive signed beta indicates higher AST on the transformed analysis scale. The named effect allele and the other allele are taken from the GRCh38 GWAS Catalog harmonised row. The planned GCST90011899 harmonised file reports no beta estimates. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 mitochondrial function candidates. The consortium source pools UK Biobank and Biobank Japan. The Catalog lists All of Us as the published score training and evaluation cohort. Overlap through PRSmixPlus input scores has not been established."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "ld_clumped": 4,
+    "no_verified_effect": 252,
+    "unresolved_palindromic_strand": 1
+  }
+}

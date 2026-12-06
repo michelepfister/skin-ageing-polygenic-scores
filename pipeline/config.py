@@ -64,29 +64,42 @@ GTEX_EQTL_EGENE_FILES = {
 # Output files, one per Methods step, mirroring the structure of the report's
 # supplement tables.
 STEP1_OUTPUT = RESULTS_DIR / "01_filtered_gwas_snps.tsv"
+STEP1_ASSOCIATIONS = Path(os.environ.get("GWAS_PIPELINE_STEP1_ASSOCIATIONS",
+                                        RESULTS_DIR / "01_gwas_associations.tsv"))
+# Haplotype and SNP x SNP interaction records: supplementary only, never used
+# for SNP selection, p-value ranking or effect sizes.
+STEP1_MULTI_SNP_ASSOCIATIONS = Path(os.environ.get("GWAS_PIPELINE_STEP1_MULTI_SNP_ASSOCIATIONS",
+                                                  RESULTS_DIR / "01_multi_snp_associations.tsv"))
 STEP2_OUTPUT = RESULTS_DIR / "02_skin_expression_scores.tsv"
 STEP3_OUTPUT = RESULTS_DIR / "03_eqtl_pqtl_evidence.tsv"
 STEP4_OUTPUT = RESULTS_DIR / "04_literature_evidence.tsv"
 STEP5_OUTPUT = RESULTS_DIR / "05_pathway_evidence.tsv"
 STEP6_OUTPUT = RESULTS_DIR / "06_snp_priority_score.tsv"
 STEP7_OUTPUT = RESULTS_DIR / "07_domain_normalized_ranked_snps.tsv"
-STEP8_OUTPUT = RESULTS_DIR / "08_domain_ld_clumped_snps.tsv"
-STEP8_REPORT = RESULTS_DIR / "08_domain_ld_clumped_snps_report.txt"
-STEP9_OUTPUT = RESULTS_DIR / "09_final_candidate_panel.tsv"
-STEP9_AUDIT = RESULTS_DIR / "09_final_candidate_panel_audit.tsv"
-STEP9_REPORT = RESULTS_DIR / "09_final_candidate_panel_report.txt"
 
-# Step 08 methodological parameters: genotype-correlation r² and physical
-# distance are inclusive cutoffs. Biological priority always comes from Step 07.
-LD_R2_THRESHOLD = 0.20
-LD_WINDOW_KB = 500
+STEP8_OUTPUT = Path(os.environ.get(
+    "GWAS_PIPELINE_STEP8_OUTPUT", RESULTS_DIR / "08_domain_ld_clumped_snps.tsv",
+))
+STEP8_REPORT = Path(os.environ.get("GWAS_PIPELINE_STEP8_REPORT",
+                                  RESULTS_DIR / "08_domain_ld_clumped_snps_report.txt"))
+STEP9_OUTPUT = Path(os.environ.get(
+    "GWAS_PIPELINE_STEP9_OUTPUT", RESULTS_DIR / "09_final_candidate_panel.tsv",
+))
+STEP9_AUDIT = Path(os.environ.get("GWAS_PIPELINE_STEP9_AUDIT",
+                                 RESULTS_DIR / "09_final_candidate_panel_audit.tsv"))
+STEP9_REPORT = Path(os.environ.get("GWAS_PIPELINE_STEP9_REPORT",
+                                  RESULTS_DIR / "09_final_candidate_panel_report.txt"))
+
+PLINK2_EXECUTABLE = os.environ.get("GWAS_PIPELINE_PLINK2", os.environ.get("PLINK2", "plink2"))
 LD_REFERENCE_PREFIX = Path(os.environ.get(
     "GWAS_PIPELINE_LD_REFERENCE_PREFIX",
     REPO_ROOT / "European GRCh38 reference panel" / "output" / "1000G_EUR_hg38",
 ))
-LD_REFERENCE_BUILD = "GRCh38/hg38"
-LD_INTERMEDIATE_DIR = RESULTS_DIR / "intermediate" / "step08_ld"
-PLINK2_EXECUTABLE = os.environ.get("PLINK2", "plink2")
+LD_REFERENCE_BUILD = os.environ.get("GWAS_PIPELINE_LD_REFERENCE_BUILD", "GRCh38/hg38")
+LD_R2_THRESHOLD = float(os.environ.get("GWAS_PIPELINE_LD_R2_THRESHOLD", "0.2"))
+LD_WINDOW_KB = float(os.environ.get("GWAS_PIPELINE_LD_WINDOW_KB", "500"))
+LD_INTERMEDIATE_DIR = Path(os.environ.get("GWAS_PIPELINE_LD_INTERMEDIATE_DIR",
+                                         RESULTS_DIR / "intermediate" / "step08_ld"))
 
 UNIPROT_CACHE_FILE = CACHE_DIR / "gene_to_uniprot.json"
 PUBMED_CACHE_FILE = CACHE_DIR / "pubmed_hit_counts.json"
@@ -113,13 +126,22 @@ OXIDATIVE_STRESS_GENES = [
     "PRDX4", "PRDX5", "PRDX6", "TXN", "TXNRD1", "NOX1", "NOX4", "APOE",
 ]
 
-# Keywords matched (case-insensitive substring) against the DISEASE/TRAIT
-# column. These terms cover glutathione as well as broader redox homeostasis.
+# Keywords are matched case-insensitively against the DISEASE/TRAIT column as
+# whole words or phrases (see ``filter_gwas_catalog._compile_keyword_pattern``):
+# a keyword never matches inside a longer word, spaces and hyphens are
+# interchangeable, and a regular plural ending (-s/-es) is accepted. Compound
+# names that should match are therefore listed explicitly. These terms cover
+# glutathione as well as broader redox homeostasis.
 OXIDATIVE_STRESS_KEYWORDS = [
     "oxidative stress",
     "glutathione",
     "reactive oxygen species",
     "redox", "antioxidant", "superoxide", "lipid peroxidation",
+    # Redox enzyme families named as compounds in protein-level traits:
+    # thioredoxins (TXN family) and peroxiredoxins (PRDX1-6).
+    "thioredoxin", "peroxiredoxin",
+    # Glyoxalase II (HAGH), a glutathione-dependent detoxification enzyme.
+    "hydroxyacylglutathione hydrolase",
 ] + SKIN_AGING_CONTEXT_KEYWORDS
 
 GENOMIC_STABILITY_GENES = [
@@ -182,6 +204,9 @@ EXTRACELLULAR_MATRIX_GENES = [
 ]
 EXTRACELLULAR_MATRIX_KEYWORDS = [
     "extracellular matrix", "matrix remodeling", "matrix remodelling", "collagen",
+    # Collagen-degrading (MMP-1, MMP-2) and collagen-processing enzymes and
+    # precursors; whole-word matching no longer finds them through "collagen".
+    "collagenase", "procollagen",
     "elastin", "skin elasticity", "skin wrinkling", "wrinkle", "dermal fibroblast",
     "fibroblast", "dermal aging", "dermal ageing",
 ] + SKIN_AGING_CONTEXT_KEYWORDS
@@ -233,7 +258,8 @@ BIOLOGICAL_DOMAINS = {
 # A normal pipeline run covers the complete, balanced longevity framework.
 # DEFAULT_DOMAIN_NAME remains for the single-domain filter API; it is no
 # longer oxidative stress and does not control the full-pipeline default.
-DEFAULT_DOMAIN_NAMES = tuple(BIOLOGICAL_DOMAINS)
+DOMAIN_PRIORITY = tuple(BIOLOGICAL_DOMAINS)
+DEFAULT_DOMAIN_NAMES = DOMAIN_PRIORITY
 DEFAULT_DOMAIN_NAME = DEFAULT_DOMAIN_NAMES[0]
 
 # ---------------------------------------------------------------------------
@@ -264,6 +290,8 @@ QTL_PVALUE_TIERS = [
 # Bonus added to the eQTL score when a SNP has significant eQTL evidence in
 # more than one relevant tissue/cell type ("eQTL scoring additionally
 # considering evidence across multiple relevant tissues"), capped at 3.
+EQTL_MULTI_TISSUE_METHOD = "nominal-p-lt-0.05-v1"
+EQTL_MULTI_TISSUE_PVALUE = 0.05
 EQTL_MULTI_TISSUE_BONUS = 1
 EQTL_MULTI_TISSUE_MIN_COUNT = 2
 MAX_QTL_SCORE = 3
@@ -333,70 +361,109 @@ LITERATURE_SCORE_BINS = [
 REACTOME_SPECIES = "Homo sapiens"
 UNIPROT_REST_URL = "https://rest.uniprot.org/uniprotkb/search"
 
-# Reactome pathway evidence is gene-level (not SNP-specific) and partly
-# keyword-based: a gene's Reactome pathway *names* are matched (case
-# insensitive substring) against the predefined keyword categories below to
-# decide the tier. This is a transparent text-matching heuristic, not a
-# curated ontology mapping, so pathways using different wording for a
-# biologically relevant process may be missed or misclassified.
-#
-# Tier 3: direct oxidative-stress / glutathione / ROS pathway membership.
-PATHWAY_DIRECT_CATEGORIES = {
-    "Glutathione metabolism": ["glutathione"],
-    "ROS detoxification": ["reactive oxygen species", "detoxification of reactive oxygen"],
-    "Antioxidant defense": ["antioxidant"],
-    "Oxidative stress": ["oxidative stress"],
-}
-# Tier 2: related skin-biology / general detoxification pathways.
-PATHWAY_RELATED_CATEGORIES = {
-    "Cellular senescence": ["senescence"],
-    "Collagen/ECM biology": ["collagen", "extracellular matrix"],
-    "Inflammation": ["inflamm"],
-    "Lipid metabolism": ["lipid", "lipoprotein"],
-    "Detoxification/xenobiotic metabolism": ["detoxification", "xenobiotic", "biological oxidations"],
-    "Skin aging": ["aging", "ageing"],
-}
-
-# Flattened keyword lists, derived from the category dicts above (kept for
-# simple substring matching in pipeline.pathway_evidence.classify_pathways).
-PATHWAY_DIRECT_KEYWORDS = [kw for kws in PATHWAY_DIRECT_CATEGORIES.values() for kw in kws]
-PATHWAY_RELATED_KEYWORDS = [kw for kws in PATHWAY_RELATED_CATEGORIES.values() for kw in kws]
-
-PATHWAY_REASON_DIRECT = "Direct oxidative stress/glutathione/ROS pathway"
-PATHWAY_REASON_RELATED = "Related detoxification or skin-aging pathway"
-PATHWAY_REASON_INDIRECT = "Indirect supporting pathway relevance"
-PATHWAY_REASON_NO_ANNOTATION = "No Reactome pathway annotation found"
-PATHWAY_REASON_NO_UNIPROT = "Gene was not mapped to a UniProt ID"
-
-# Manual curated overrides for specific genes where automatic Reactome/
-# UniProt mapping is known not to sufficiently capture a well-established,
-# direct biological role. This is an explicit, documented manual biological
-# correction (not derived from any automated database lookup), applied only
-# as a *fallback* when the automatic score would otherwise be lower than the
-# curated score - if Reactome/UniProt data later improves and the automatic
-# lookup returns an equal-or-better score on its own, the override no longer
-# has any effect.
-#
-# GSR (glutathione reductase) is included here because it has a direct,
-# well-established role in glutathione recycling, but the automatic
-# Reactome/UniProt lookup does not reliably return a matching human pathway
-# annotation for it.
-PATHWAY_CURATED_OVERRIDES = {
-    "GSR": {
-        "score": 3,
-        "reason": (
-            "Manually curated (biological correction): automatic Reactome/UniProt "
-            "mapping did not return a sufficient human pathway annotation for GSR, "
-            "which has a direct, well-established role in glutathione recycling."
-        ),
-        "pathways": ["Glutathione recycling (curated)"],
+# Human Reactome stable IDs. The All Levels export includes pathway ancestors.
+# See docs/biological_prioritization.md for the tier policy and mapping scope.
+PATHWAY_DOMAIN_IDS = {
+    "genomic_stability": {
+        "direct": {
+            "R-HSA-73894",  # DNA Repair
+            "R-HSA-157579",  # Telomere Maintenance
+        },
+        "related": {
+            "R-HSA-69306",  # DNA Replication
+            "R-HSA-69620",  # Cell Cycle Checkpoints
+        },
+    },
+    "mitochondrial_function": {
+        "direct": {
+            "R-HSA-1592230",  # Mitochondrial biogenesis
+            "R-HSA-611105",  # Respiratory electron transport
+            "R-HSA-5205647",  # Mitophagy
+            "R-HSA-1268020",  # Mitochondrial protein import
+        },
+        "related": {
+            "R-HSA-71403",  # Citric acid cycle (TCA cycle)
+            "R-HSA-9663891",  # Selective autophagy
+        },
+    },
+    "cellular_senescence": {
+        "direct": {
+            "R-HSA-2559583",  # Cellular Senescence, including SASP
+        },
+        "related": {
+            "R-HSA-69620",  # Cell Cycle Checkpoints
+            "R-HSA-5633007",  # Regulation of TP53 Activity
+        },
+    },
+    "inflammation": {
+        "direct": {
+            "R-HSA-449147",  # Signaling by Interleukins
+            "R-HSA-168898",  # Toll-like Receptor Cascades
+            "R-HSA-380108",  # Chemokine receptors bind chemokines
+            "R-HSA-5357956",  # TNFR1-induced NF-kappa-B signaling pathway
+        },
+        "related": {
+            "R-HSA-1280215",  # Cytokine Signaling in Immune system
+            "R-HSA-166658",  # Complement cascade
+        },
+    },
+    "oxidative_stress": {
+        "direct": {
+            "R-HSA-174403",  # Glutathione synthesis and recycling
+            "R-HSA-156590",  # Glutathione conjugation
+            "R-HSA-3299685",  # Detoxification of Reactive Oxygen Species
+            "R-HSA-9818027",  # NFE2L2 regulating anti-oxidant/detoxification enzymes
+        },
+        "related": {
+            "R-HSA-9711123",  # Cellular response to chemical stress
+            "R-HSA-9755511",  # KEAP1-NFE2L2 pathway
+        },
+    },
+    "barrier_epidermal_maintenance": {
+        "direct": {
+            "R-HSA-6805567",  # Keratinization
+            "R-HSA-6809371",  # Formation of the cornified envelope
+            "R-HSA-9725554",  # Keratinocyte differentiation in interfollicular epidermis
+        },
+        "related": {
+            "R-HSA-420029",  # Tight junction interactions
+            "R-HSA-428157",  # Sphingolipid metabolism
+        },
+    },
+    "extracellular_matrix": {
+        "direct": {
+            "R-HSA-1474244",  # Extracellular matrix organization
+            "R-HSA-1474290",  # Collagen formation
+            "R-HSA-1474228",  # Degradation of the extracellular matrix
+            "R-HSA-1566948",  # Elastic fibre formation
+        },
+        "related": {
+            "R-HSA-446728",  # Cell junction organization
+        },
+    },
+    "pigmentation": {
+        "direct": {
+            "R-HSA-5662702",  # Melanin biosynthesis
+            "R-HSA-9730414",  # MITF-M-regulated melanocyte development
+            "R-HSA-9824585",  # Regulation of MITF-M-dependent genes involved in pigmentation
+        },
+        "related": {
+            "R-HSA-8963691",  # Phenylalanine and tyrosine metabolism
+        },
     },
 }
 
+PATHWAY_REASON_DIRECT = "Direct Reactome pathway match for the domain"
+PATHWAY_REASON_RELATED = "Related Reactome pathway match for the domain"
+PATHWAY_REASON_OTHER = "Other human Reactome annotation"
+PATHWAY_REASON_NO_ANNOTATION = "No human Reactome pathway annotation found"
+PATHWAY_REASON_NO_UNIPROT = "Gene was not mapped to a UniProt ID"
+
+
 # ---------------------------------------------------------------------------
-# Step 2.5 - SNP priority score and ranking
+# Step 2.5 - Final evidence score and ranking
 # ---------------------------------------------------------------------------
-# SNP priority score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
+# Final score = 2 x pathway score + 1.5 x eQTL score + 1.5 x pQTL score
 #             + skin expression score + 0.5 x literature score
 SNP_PRIORITY_SCORE_WEIGHTS = {
     "pathway_score": 2.0,

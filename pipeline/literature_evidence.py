@@ -36,11 +36,11 @@ import pandas as pd
 
 from pipeline import config
 from pipeline.pubmed_client import get_literature_evidence
-from pipeline.utils import ensure_parent_dir, get_logger, split_genes
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table, split_genes
 
 logger = get_logger(__name__)
 
-OUTPUT_COLUMNS = ["GENE", "PUBMED_HIT_COUNT", "TOP_PUBMED_IDS", "LITERATURE_SCORE"]
+OUTPUT_COLUMNS = ["GENE", "PUBMED_HIT_COUNT", "TOP_PUBMED_IDS", "LITERATURE_SCORE", "PUBMED_LOOKUP_STATUS"]
 
 
 def literature_score(hit_count: int) -> int:
@@ -66,7 +66,8 @@ def score_literature_evidence(
     genes = collect_genes_of_interest(filtered_snps)
     logger.info("Querying PubMed literature evidence for %d genes", len(genes))
 
-    evidence = get_literature_evidence(genes, cache_file=cache_file, use_cache=use_cache)
+    statuses: dict[str, str] = {}
+    evidence = get_literature_evidence(genes, cache_file=cache_file, use_cache=use_cache, statuses=statuses)
 
     rows = []
     for gene in genes:
@@ -77,6 +78,7 @@ def score_literature_evidence(
                 "PUBMED_HIT_COUNT": hit_count,
                 "TOP_PUBMED_IDS": ", ".join(top_ids),
                 "LITERATURE_SCORE": literature_score(hit_count),
+                "PUBMED_LOOKUP_STATUS": statuses.get(gene, "unknown"),
             }
         )
 
@@ -92,7 +94,7 @@ def main() -> None:
     parser.add_argument("--no-cache", action="store_true", help="Disable the PubMed results cache")
     args = parser.parse_args()
 
-    filtered_snps = pd.read_csv(args.filtered_snps, sep="\t", dtype=str)
+    filtered_snps = read_snp_table(args.filtered_snps)
     result = score_literature_evidence(filtered_snps, use_cache=not args.no_cache)
 
     ensure_parent_dir(args.output)

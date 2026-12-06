@@ -1,0 +1,16 @@
+{
+  "analysis_id": "GCST90018944",
+  "phenotype": "Aspartate aminotransferase",
+  "higher_phenotype_means": "higher ast",
+  "ancestry": "European and East Asian",
+  "units": "effect on transformed AST",
+  "effect_type": "signed_beta",
+  "verification_evidence": "Sakaue et al. PMID 34594039 quantitative blood AST GWAS meta-analysis. A positive signed beta indicates higher AST on the transformed analysis scale. The named effect allele and the other allele are taken from the GRCh38 GWAS Catalog harmonised row. The planned GCST90011899 harmonised file reports no beta estimates. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 mitochondrial function candidates. The consortium source pools UK Biobank and Biobank Japan. The Catalog lists All of Us as the published score training and evaluation cohort. Overlap through PRSmixPlus input scores has not been established.",
+  "build": "GRCh38",
+  "model": "additive_per_allele",
+  "source_file": "ast_effects.tsv",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90018001-GCST90019000/GCST90018944/harmonised/GCST90018944.h.tsv.gz",
+  "original_source_sha256": "4eb10ab75d6a322fd2f2a7ef6de1f08a90e229321ad80151598a7aab74e19771",
+  "source_sha256": "ab805338d86ed249e10fac91ee312c2d3a2ef07cc76a6aa67f00c5354d6720f6",
+  "original_source_md5": "694538b4bc2312d2a1b698ad722c75f0"
+}

@@ -1,0 +1,124 @@
+{
+  "analyses": {
+    "FinnGen_R12_L12_ACTINKERA": {
+      "input_hashes": {
+        "effect_associations": "d6d06537da3de7e92c0baac812ad7ec7b7c8711e883fdc0653c4fede910bf13a",
+        "effect_manifest": "33b59d1b7016ed16780377216f2f2330beb264798a7da1f786315026080d6e0a",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
+      },
+      "settings": {
+        "analysis_id": "FinnGen_R12_L12_ACTINKERA",
+        "ancestry": "Finnish European",
+        "build": "GRCh38",
+        "effect_type": "log_odds_beta",
+        "higher_phenotype_means": "higher actinic keratosis susceptibility",
+        "model": "additive_per_allele",
+        "original_source_sha256": "02d6fa2ed75315e673b77ded85d78a4bb5d03836cfc218eddf4f50561eaeecff",
+        "phenotype": "Actinic keratosis",
+        "source_file": "actinic_keratosis_effects.tsv",
+        "source_sha256": "c55ab5e6e873ef7d651e6ebb0398cc55f911ff3cb537e83e72f55f36599dc715",
+        "source_url": "https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_L12_ACTINKERA.gz",
+        "units": "log_odds",
+        "verification_evidence": "FinnGen R12 endpoint L12_ACTINKERA, 15,597 cases and 482,972 controls. Registry-defined actinic keratosis. The GRCh38 source beta is the additive log-odds coefficient for ALT (REF is the other allele), per FinnGen data dictionary. Positive beta indicates higher odds of actinic keratosis. The planned GCST90095184 archive reports p-values and alleles without signed estimates. FinnGen contributes to development of PGS020001, so cohort overlap is expected. The extract preserves original data-row indices and selects matching rsIDs and GRCh38 positions among Step 7 genomic stability and extracellular matrix candidates."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": null,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "8b607f70c06c8e8ea48c70efa4e5c8acd92bc63afda0b0657cfe77ddf3fb4593",
+    "eligible_variants.tsv": "6d4e8b63b7bd539fb225dba5b377d2fe39e3dd40524e9e5953bcd2b01f362ad2",
+    "model_summary.tsv": "edbb414da604257c8711d8ce2bfb10356e4ba11e05949665dd46bf23527a938b",
+    "models/003.tsv": "120d93af08487965bf38ad2f4805a3fee48466914ba4958a500cbde10a3fa72e",
+    "models/004.tsv": "87eb64f40d404751e3fa2f1bede1812e0da60c5b64393b3b4d4b1343847f03e2",
+    "reference_frequencies.afreq": "a7a7201c06bf170b43a5e8178479af4eec37a63c1a18638c720b772c48640649",
+    "reference_samples.tsv": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
+    "residual_ld.tsv": "fb881ae69f0c654c6ea577919029de4d9b5c0c93e5c95db86facb562c4cd8d95",
+    "sample_qc_audit.tsv": "32d37325745ca7427102c9e1ede9075541afd71c9aafd2acc96b63de5bc5d2a2",
+    "sample_qc_pool.tsv": "09c6851214b812f83a732ef38ae3bdee9bd920eb7f9321a90e5a4ef8fe6806b5",
+    "selected_samples.tsv": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-y04kq42b/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-y04kq42b/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-y04kq42b/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "duplicate_reference_id": 1,
+    "ld_clumped": 30,
+    "no_verified_effect": 183,
+    "retained": 42,
+    "unresolved_palindromic_strand": 11
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 42,
+  "sample_lists_sha256": {
+    "reference": null,
+    "scoring": null
+  },
+  "sample_qc_pool_count": 72,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": null,
+    "ld_r2": 0.2,
+    "ld_window_kb": 500.0,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/data/inflammation_benchmark/../../European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": null,
+    "sample_call_rate": 0.95,
+    "scoring_samples": null,
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
+  "step7_sha256": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+}

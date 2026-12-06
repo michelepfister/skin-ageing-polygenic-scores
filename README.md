@@ -7,17 +7,17 @@ than defining the model. The pipeline writes a TSV file after every step.
 
 ## Pipeline steps
 
-| # | Methods section | Script | Output |
-|---|---|---|---|
-| 1 | 2.1 Filter GWAS Catalog | [`pipeline/filter_gwas_catalog.py`](pipeline/filter_gwas_catalog.py) | `results/01_filtered_gwas_snps.tsv` |
-| 2 | 2.2 Skin expression evidence | [`pipeline/skin_expression.py`](pipeline/skin_expression.py) | `results/02_skin_expression_scores.tsv` |
-| 3 | 2.3 GTEx eQTL / deCODE pQTL evidence | [`pipeline/eQTL_pQTL.py`](pipeline/eQTL_pQTL.py) | `results/03_eqtl_pqtl_evidence.tsv` |
-| 4 | 2.4a Literature evidence (PubMed) | [`pipeline/literature_evidence.py`](pipeline/literature_evidence.py) | `results/04_literature_evidence.tsv` |
-| 5 | 2.4b Pathway evidence (Reactome) | [`pipeline/pathway_evidence.py`](pipeline/pathway_evidence.py) | `results/05_pathway_evidence.tsv` |
-| 6 | 2.5 SNP priority score | [`pipeline/snp_priority_score.py`](pipeline/snp_priority_score.py) | `results/06_snp_priority_score.tsv` |
-| 7 | Within-domain normalization and ranking | [`pipeline/domain_ranking.py`](pipeline/domain_ranking.py) | `results/07_domain_normalized_ranked_snps.tsv` |
-| 8 | Biology-aware LD clumping within domains | [`pipeline/ld_clumping.py`](pipeline/ld_clumping.py) | `results/08_domain_ld_clumped_snps.tsv` |
-| 9 | Final candidate-panel assembly and QC | [`pipeline/final_candidate_panel.py`](pipeline/final_candidate_panel.py) | `results/09_final_candidate_panel.tsv` |
+| # | Methods section                          | Script                                                                    | Output                                           |
+|---|------------------------------------------|---------------------------------------------------------------------------|--------------------------------------------------|
+| 1 | 2.1 Filter GWAS Catalog                  | [`pipeline/filter_gwas_catalog.py`](pipeline/filter_gwas_catalog.py)     | `results/01_filtered_gwas_snps.tsv`            |
+| 2 | 2.2 Skin expression evidence             | [`pipeline/skin_expression.py`](pipeline/skin_expression.py)             | `results/02_skin_expression_scores.tsv`        |
+| 3 | 2.3 GTEx eQTL / deCODE pQTL evidence     | [`pipeline/eQTL_pQTL.py`](pipeline/eQTL_pQTL.py)                         | `results/03_eqtl_pqtl_evidence.tsv`            |
+| 4 | 2.4a Literature evidence (PubMed)        | [`pipeline/literature_evidence.py`](pipeline/literature_evidence.py)     | `results/04_literature_evidence.tsv`           |
+| 5 | 2.4b Pathway evidence (Reactome)         | [`pipeline/pathway_evidence.py`](pipeline/pathway_evidence.py)           | `results/05_pathway_evidence.tsv`              |
+| 6 | 2.5 SNP priority score                   | [`pipeline/snp_priority_score.py`](pipeline/snp_priority_score.py)       | `results/06_snp_priority_score.tsv`            |
+| 7 | Within-domain normalization and ranking  | [`pipeline/domain_ranking.py`](pipeline/domain_ranking.py)               | `results/07_domain_normalized_ranked_snps.tsv` |
+| 8 | Biology-aware LD clumping within domains | [`pipeline/ld_clumping.py`](pipeline/ld_clumping.py)                     | `results/08_domain_ld_clumped_snps.tsv`        |
+| 9 | Final candidate-panel assembly and QC    | [`pipeline/final_candidate_panel.py`](pipeline/final_candidate_panel.py) | `results/09_final_candidate_panel.tsv`         |
 
 Steps 6 and 7 retain every SNP and preserve the SNP evidence columns. Step 6
 computes `SNP_PRIORITY_SCORE`; Step 7 retains it and adds `DOMAIN_RANK`,
@@ -44,6 +44,12 @@ after LD filtering. No additional biological cutoff or per-domain quota is appli
 See [Step 9 policy, validation and outputs](docs/final_candidate_panel.md).
 This candidate panel supports downstream PRS development; it is not a finished PRS.
 `SNP_PRIORITY_SCORE` is not a PRS effect-size weight.
+
+See the [paired genetic-score implementation plan](docs/paired_genetic_scores_plan.md)
+for the pipeline review, prerequisite repairs, phenotype/effect harmonization,
+shared SNP/sample selection, and separate reference standardization needed to
+compare weighted and direction-preserving equal-weight scores. This is a plan;
+the genetic-score stages are not implemented.
 
 All gene lists, keyword lists, scoring thresholds and the SNP priority score weights
 are defined in one place: [`pipeline/config.py`](pipeline/config.py).
@@ -93,6 +99,7 @@ data/
 ```
 
 Sources:
+
 * GWAS Catalog: https://www.ebi.ac.uk/gwas/docs/file-downloads
 * Human Protein Atlas RNA GTEx tissue data: https://www.proteinatlas.org/about/download
 * GTEx eQTL eGenes files (from the `GTEx_Analysis_v10_eQTL.tar` archive): https://www.gtexportal.org/home/downloads/adult-gtex/qtl
@@ -130,7 +137,7 @@ The prepared panel contains 633 EUR individuals, including 525 pedigree
 founders, selected from the 3,202-sample GRCh38 dataset. The observed source
 metadata is consistent with the high-coverage expansion of 1000 Genomes Phase 3,
 rather than the original 2,504-sample Phase 3 release. Exact historical download
-checksums were not available. See [reference provenance and reproduction](European%20GRCh38%20reference%20panel/output/README.md)
+checksums were not available. See [reference provenance and reproduction](<European%20GRCh38%20reference%20panel/output/README.md>)
 before describing this panel in the thesis. Rebuild after obtaining the listed
 raw inputs with:
 
@@ -169,9 +176,11 @@ python run_pipeline.py --start-from 8 --stop-after 8
 python -m pipeline.ld_clumping --help
 ```
 
-Run Step 9 alone from the existing Step 8 snapshot (no PLINK or network access):
+Run Step 9 alone when you have a Step 8 table and its matching manifest.
+For the historical checked-in table, regenerate Steps 8–9 first.
 
 ```bash
+python run_pipeline.py --start-from 8
 python run_pipeline.py --start-from 9 --stop-after 9
 python -m pipeline.final_candidate_panel --help
 ```
@@ -179,18 +188,21 @@ python -m pipeline.final_candidate_panel --help
 Step 9 also writes `results/09_final_candidate_panel_audit.tsv` and
 `results/09_final_candidate_panel_report.txt`, with all input SNPs, final decisions,
 per-domain counts and the input SHA256. Defaults are configured in `pipeline/config.py`;
-the standalone CLI supports `--input`, `--output`, `--audit` and `--report` overrides.
-The current snapshot yields 145 included SNPs, 87 LD exclusions and 37 unresolved
-SNPs, with all 269 SNPs preserved in the audit.
+the standalone CLI supports `--input`, `--manifest`, `--output`, `--audit` and
+`--report` overrides.
+The current snapshot yields 140 included SNPs, 90 LD exclusions and 37 unresolved
+SNPs, with all 267 SNPs preserved in the audit.
 
 On successful completion, it also writes
 `results/08_domain_ld_clumped_snps_report.txt` with match rates, parameters and
-per-domain counts. PLINK provenance artifacts are kept together
+per-domain counts. The `08_domain_ld_clumped_snps.manifest.json` sidecar binds the
+clumped table to the Step 7 snapshot, LD settings, exact founder IDs and
+reference checksums. PLINK provenance artifacts are kept together
 under `results/intermediate/step08_ld/` and ignored by Git. Missing-reference
 SNPs remain explicitly unevaluated and Step 9 keeps them unresolved outside the
-high-confidence panel. The current Step 7 snapshot has no declared build or coordinates, so
-its build compatibility cannot be independently established; LD uses rsID
-matches and the reference panel's GRCh38 positions.
+high-confidence panel. LD uses exact rsID matches and the reference panel's
+GRCh38 positions. Build compatibility for the GWAS records requires independent
+source verification.
 
 Run (or re-run) a subset of steps, e.g. only Step 3:
 
@@ -201,8 +213,15 @@ python run_pipeline.py --start-from 3 --stop-after 3
 Each script can also be run standalone with its own CLI flags, e.g.:
 
 ```bash
-python -m pipeline.filter_gwas_catalog --output results/01_filtered_gwas_snps.tsv
+python -m pipeline.filter_gwas_catalog --output results/01_filtered_gwas_snps.tsv \
+  --ledger results/01_gwas_associations.tsv
 ```
+
+Step 1 records every matching Catalog association in the ledger before selecting
+one per SNP. It ranks exact decimal p-values first and keeps the original fields
+for tracing each selection. The runner's `--no-cache` option refreshes the
+PubMed and UniProt lookups. The evidence tables flag failed lookups separately
+from successful searches with no results.
 
 Runtime note: Step 3 streams the full deCODE pQTL summary statistic files
 (tens of millions of rows each), which can take several minutes depending on
@@ -210,14 +229,13 @@ disk speed and how many protein files are present.
 
 ### Current Step 8 validation
 
-The real run is blocked by 12 candidate rsIDs that identify multiple reference
-records with different alleles. The [reference-matching audit](results/08_reference_matching_audit.tsv)
-contains all 269 Step 7 SNPs: 251 are present (93.31%; 239 unique matches and
-12 ambiguous matches), and 18 are absent. The strict error for ambiguous IDs
-remains in place. The final Step 8 TSV and QC report have not been generated;
-retained/clumped counts are undefined. Completing the real run requires allele
-disambiguation or an explicitly approved handling policy. See
-[the validation details](docs/ld_clumping.md#current-real-data-validation).
+The completed run preserves all 267 Step 7 SNPs. Of these, 237 have unique
+reference matches, 18 are absent, 12 have ambiguous duplicate reference IDs and
+7 matched variants are unevaluable among the reference founders. Ambiguous and
+unevaluable variants remain explicitly unresolved and do not enter LD selection.
+The run retained 140 SNPs and marked 90 as within-domain LD-redundant. See the
+[Step 8 report](results/08_domain_ld_clumped_snps_report.txt) and
+[validation details](docs/ld_clumping.md#current-real-data-validation).
 
 ## Tests
 
@@ -276,23 +294,9 @@ some behind a data-access agreement).
   lookups target a gene symbol, not an rsID; a SNP that maps to more than one
   gene is assigned the *maximum* gene-level score across its mapped genes
   (see `pipeline.snp_priority_score`).
-* **Pathway evidence (Step 2.4b) is partly keyword-based.** A gene's Reactome
-  pathway names are matched (case-insensitive substring) against predefined
-  keyword categories — glutathione metabolism, ROS detoxification,
-  antioxidant defense, and oxidative stress (direct); cellular senescence,
-  collagen/ECM biology, inflammation, lipid metabolism,
-  detoxification/xenobiotic metabolism, and skin aging (related) — see
-  `pipeline.config.PATHWAY_DIRECT_CATEGORIES` / `PATHWAY_RELATED_CATEGORIES`.
-  This is a transparent text-matching heuristic, not a curated ontology
-  mapping.
-* **GSR has a manually curated pathway-evidence fallback.** Automatic
-  Reactome/UniProt mapping does not reliably return a human pathway
-  annotation for GSR (glutathione reductase), so a manual biological
-  correction (`pipeline.config.PATHWAY_CURATED_OVERRIDES`) assigns it direct
-  pathway relevance, reflecting its well-established role in glutathione
-  recycling. This is explicitly labelled as curated in the `PATHWAY_REASON`
-  output column and only applies as a fallback (it never overrides a
-  better automatic result).
+* **Pathway evidence uses human Reactome pathway IDs.** Step 5 writes one
+  row per gene and domain. Step 6 takes the highest score across mapped genes
+  in the SNP's primary domain. See the [tier rules and pathway mappings](docs/biological_prioritization.md).
 * **`MAIN_REASON`** in the final ranked table (Step 6) is generated
   automatically from the evidence layers with the largest weighted
   contribution; it is a simplified heuristic summary, not a manual

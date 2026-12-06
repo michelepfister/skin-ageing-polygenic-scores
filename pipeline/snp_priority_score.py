@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline import config
-from pipeline.utils import ensure_parent_dir, get_logger, split_genes
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table, split_genes
 
 logger = get_logger(__name__)
 
@@ -67,7 +67,7 @@ def validate_snps(frame: pd.DataFrame) -> None:
 
 def _evidence_score(value) -> float:
     # Missing support contributes zero, without changing the original evidence.
-    if pd.isna(value):
+    if pd.isna(value) or value == "":
         return 0.0
     score = float(value)
     if not math.isfinite(score) or not 0 <= score <= 3:
@@ -120,14 +120,29 @@ def calculate_snp_priority_scores(
     validate_snps(eqtl_pqtl_evidence)
     skin_lookup = _gene_lookup(skin_expression, "SKIN_EXPRESSION_SCORE")
     literature_lookup = _gene_lookup(literature_evidence, "LITERATURE_SCORE")
-    pathway_lookup = _gene_lookup(pathway_evidence, "PATHWAY_SCORE")
+    legacy_pathways = "PRIMARY_DOMAIN" not in pathway_evidence
+    if legacy_pathways:
+        logger.warning("Using legacy gene-only pathway scores. Rerun Step 5 for domain-specific scores.")
+        pathway_lookups = {None: _gene_lookup(pathway_evidence, "PATHWAY_SCORE")}
+    else:
+        if "PRIMARY_DOMAIN" not in eqtl_pqtl_evidence or not eqtl_pqtl_evidence["PRIMARY_DOMAIN"].isin(
+            config.BIOLOGICAL_DOMAINS
+        ).all():
+            raise ValueError("Domain-specific pathway scoring requires a valid PRIMARY_DOMAIN for each SNP")
+        if not pathway_evidence["PRIMARY_DOMAIN"].isin(config.BIOLOGICAL_DOMAINS).all():
+            raise ValueError("Pathway evidence contains an unknown PRIMARY_DOMAIN")
+        pathway_lookups = {
+            domain: _gene_lookup(group, "PATHWAY_SCORE")
+            for domain, group in pathway_evidence.groupby("PRIMARY_DOMAIN")
+        }
 
     rows = []
     for _, record in eqtl_pqtl_evidence.iterrows():
         genes = split_genes(record["GENE(S)"])
+        pathway_domain = None if legacy_pathways else record["PRIMARY_DOMAIN"]
 
         scores = {
-            "pathway_score": _max_gene_score(genes, pathway_lookup),
+            "pathway_score": _max_gene_score(genes, pathway_lookups.get(pathway_domain, {})),
             "eqtl_score": _evidence_score(record["EQTL_SCORE"]),
             "pqtl_score": _evidence_score(record["PQTL_SCORE"]),
             "skin_expression_score": _max_gene_score(genes, skin_lookup),
@@ -170,7 +185,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP6_OUTPUT)
     args = parser.parse_args()
 
-    eqtl_pqtl_evidence = pd.read_csv(args.eqtl_pqtl_evidence, sep="\t", dtype={"SNP": str, "GENE(S)": str})
+    eqtl_pqtl_evidence = read_snp_table(args.eqtl_pqtl_evidence)
     skin_expression = pd.read_csv(args.skin_expression, sep="\t")
     literature_evidence = pd.read_csv(args.literature_evidence, sep="\t")
     pathway_evidence = pd.read_csv(args.pathway_evidence, sep="\t")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ from pipeline.final_candidate_panel import (
     build_final_candidate_panel,
     run_final_candidate_panel,
 )
-from pipeline.ld_clumping import LD_COLUMNS
+from pipeline.ld_clumping import LD_COLUMNS, ld_manifest_path
 
 
 def candidates():
@@ -51,6 +52,19 @@ def output_paths(tmp_path):
 
 def read_table(path):
     return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+
+
+def write_manifest(path, threshold=0.2, window=500):
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = {
+        "schema_version": 1, "output_sha256": digest, "input_sha256": "1" * 64,
+        "r2_threshold": threshold, "window_kb": window,
+        "reference_build_declared": "GRCh38", "reference_build_evidence": "synthetic reference",
+        "reference_files": {suffix: {"target": f"fixture{suffix}", "sha256": "2" * 64, "size": 100}
+                            for suffix in (".pgen", ".pvar", ".psam")},
+        "ld_sample_ids": [["0", "sample1"]],
+    }
+    ld_manifest_path(path).write_text(json.dumps(manifest))
 
 
 def test_classification_preservation_and_no_silent_loss():
@@ -230,10 +244,13 @@ def test_runner_writes_precise_reproducible_tables_and_qc(tmp_path, monkeypatch)
     input_path, output_path, audit_path, report_path = output_paths(tmp_path)
     source = candidates()
     source.to_csv(input_path, sep="\t", index=False)
+    write_manifest(input_path, threshold=0.15, window=750)
     before = input_path.read_bytes()
     for name, path in [("STEP8_OUTPUT", input_path), ("STEP9_OUTPUT", output_path),
                        ("STEP9_AUDIT", audit_path), ("STEP9_REPORT", report_path)]:
         monkeypatch.setattr(config, name, path)
+    monkeypatch.setattr(config, "LD_R2_THRESHOLD", 0.9)
+    monkeypatch.setattr(config, "LD_WINDOW_KB", 1)
     panel = run_final_candidate_panel()
     audit = read_table(audit_path)
     assert len(panel) == len(read_table(output_path)) == 4
@@ -249,13 +266,16 @@ def test_runner_writes_precise_reproducible_tables_and_qc(tmp_path, monkeypatch)
                      "Total Step 08 SNPs: 8", "Included SNPs: 4", "LD-redundant excluded SNPs: 1",
                      "Missing-reference unresolved SNPs: 1", "Ambiguous-reference unresolved SNPs: 1",
                      "Unevaluable-reference unresolved SNPs: 1", "Total unresolved SNPs: 3",
+                     "LD consistency checks: r2 >= 0.15, distance <= 750 kb",
                      "Output panel size: 4", "Audit rows: 8", "a\t7\t3\t1\t1\t1\t1\t3",
                      "b\t1\t1\t0\t0\t0\t0\t0", "Panel output:", "Audit output:", "Report output:"]:
         assert expected in report
     first = [path.read_bytes() for path in [output_path, audit_path, report_path]]
     run_final_candidate_panel()
     assert first == [path.read_bytes() for path in [output_path, audit_path, report_path]]
-    shuffled_panel, shuffled_audit = build_final_candidate_panel(source.sample(frac=1, random_state=9))
+    shuffled_panel, shuffled_audit = build_final_candidate_panel(
+        source.sample(frac=1, random_state=9), r2_threshold=0.15, window_kb=750,
+    )
     assert_frame_equal(panel, shuffled_panel)
     assert_frame_equal(read_table(audit_path), shuffled_audit.astype("string").fillna("").astype(str))
 
@@ -273,6 +293,7 @@ def test_invalid_input_does_not_write_outputs(tmp_path):
     source = candidates()
     source.loc[1, "LD_INDEX_SNP"] = ""
     source.to_csv(paths[0], sep="\t", index=False)
+    write_manifest(paths[0])
     with pytest.raises(ValueError, match="Clumped LD_INDEX_SNP"):
         run_final_candidate_panel(*paths)
     assert all(not path.exists() for path in paths[1:])
@@ -294,6 +315,7 @@ def test_missing_input_and_colliding_output_paths_fail_clearly(tmp_path):
 def test_standalone_cli_custom_paths_and_clear_error(tmp_path):
     paths = output_paths(tmp_path)
     candidates().to_csv(paths[0], sep="\t", index=False)
+    write_manifest(paths[0])
     command = [sys.executable, "-m", "pipeline.final_candidate_panel"]
     for option, path in zip(["--input", "--output", "--audit", "--report"], paths):
         command.extend([option, str(path)])
@@ -308,24 +330,33 @@ def test_standalone_cli_custom_paths_and_clear_error(tmp_path):
     assert "Traceback" not in result.stderr
 
 
-def test_current_step_eight_snapshot_regression(tmp_path):
+def test_current_step_eight_snapshot_regression():
     """Dataset counts are expectations here, never selection rules in production."""
     input_path = Path(__file__).resolve().parents[1] / "results" / "08_domain_ld_clumped_snps.tsv"
-    paths = output_paths(tmp_path)
-    run_final_candidate_panel(input_path, *paths[1:])
     source = read_table(input_path)
-    panel, audit = read_table(paths[1]), read_table(paths[2])
-    assert len(source) == len(audit) == 269
-    assert len(panel) == 145
+    panel, audit = build_final_candidate_panel(source)
+    assert len(source) == len(audit) == 267
+    assert len(panel) == 140
     assert audit.FINAL_PANEL_STATUS.value_counts().to_dict() == {
-        "included": 145, "excluded_ld_redundant": 87, "unresolved_missing_reference": 18,
+        "included": 140, "excluded_ld_redundant": 90, "unresolved_missing_reference": 18,
         "unresolved_ambiguous_reference": 12, "unresolved_unevaluable_reference": 7,
     }
     assert panel.groupby("PRIMARY_DOMAIN").size().to_dict() == {
-        "extracellular_matrix": 3, "genomic_stability": 52, "inflammation": 16,
-        "mitochondrial_function": 10, "oxidative_stress": 20, "pigmentation": 44,
+        "extracellular_matrix": 3, "genomic_stability": 50, "inflammation": 16,
+        "mitochondrial_function": 10, "oxidative_stress": 20, "pigmentation": 41,
     }
     assert_frame_equal(audit[source.columns].sort_values("SNP").reset_index(drop=True),
                        source.sort_values("SNP").reset_index(drop=True))
     assert panel.LD_STATUS.eq("retained").all()
     assert set(audit.FINAL_PANEL_STATUS) == set(STATUS_MAP.values())
+
+def test_stale_or_missing_manifest_prevents_panel_publication(tmp_path):
+    paths = output_paths(tmp_path)
+    candidates().to_csv(paths[0], sep="\t", index=False)
+    with pytest.raises(FileNotFoundError, match="Missing Step 08 manifest"):
+        run_final_candidate_panel(*paths)
+    write_manifest(paths[0])
+    paths[0].write_bytes(paths[0].read_bytes().replace(b"019.50", b"018.50"))
+    with pytest.raises(ValueError, match="output SHA256 does not match"):
+        run_final_candidate_panel(*paths)
+    assert all(not path.exists() for path in paths[1:])

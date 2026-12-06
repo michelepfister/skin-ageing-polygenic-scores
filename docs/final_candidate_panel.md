@@ -42,8 +42,8 @@ unresolved rows. Original `RANK`, `SNP_PRIORITY_SCORE`, `DOMAIN_RANK`,
 
 The panel sorts by `PRIMARY_DOMAIN`, `FINAL_DOMAIN_RANK`, then `SNP`, all ascending.
 The audit uses the Step 08 biological ordering. Fixed input bytes, paths and
-configuration produce identical output files on repeated runs; input row order
-does not change panel/audit classification or ordering.
+manifest produce identical output files on repeated runs. Input row order does
+not change panel or audit classification.
 
 ## Outputs and validation
 
@@ -63,11 +63,12 @@ the status: true for retained, clumped and unevaluable; false for missing and am
 
 Retained SNPs must identify themselves as `LD_INDEX_SNP`. Clumped rows must name a
 higher-priority retained SNP in the same primary domain, with finite r² between
-the configured `LD_R2_THRESHOLD` and 1 inclusive, and a nonnegative integer distance
-within `LD_WINDOW_KB`. Other rows must have empty r²/distance fields; unresolved
+the Step 08 run's threshold and 1 inclusive, and a nonnegative integer distance
+within that run's window. Other rows must have empty r²/distance fields. Unresolved
 rows must also have an empty index SNP. Inconsistent input is rejected, not repaired.
-These checks assume the current configuration matches the settings used for Step 08;
-archive the matching configuration when supplying outputs from a custom Step 08 run.
+Step 09 verifies the Step 08 table against the SHA256 in its companion manifest
+and uses that manifest's LD settings, reference fingerprints and sample list.
+For archived tables that predate this manifest, rerun Step 08 to establish provenance.
 
 The runner reads source fields as strings (including blank cells and literal `NA`
 annotations), and parses numeric copies only for ordering and validation. It hashes
@@ -81,17 +82,18 @@ included + excluded_ld_redundant + all unresolved statuses = total input SNPs
 panel SNP identifiers = Step 08 retained SNP identifiers
 ```
 
-The current committed Step 08 snapshot has 269 SNPs: 145 included, 87 LD-redundant,
+The current committed Step 08 snapshot has 267 SNPs: 140 included, 90 LD-redundant,
 18 missing-reference, 12 ambiguous-reference and 7 unevaluable-reference SNPs
 (37 unresolved). Included domain sizes are extracellular matrix 3, genomic
-stability 52, inflammation 16, mitochondrial function 10, oxidative stress 20 and
-pigmentation 44. These are regression expectations for this snapshot, never
+stability 50, inflammation 16, mitochondrial function 10, oxidative stress 20 and
+pigmentation 41. These are regression expectations for this snapshot, never
 hard-coded selection rules.
 
 ## Execution and scientific limits
 
 The pipeline now runs through Step 09 by default. Run it independently without
-PLINK, raw databases or network access when the Step 08 output already exists:
+PLINK, raw databases or network access when the Step 08 table and its matching
+`.manifest.json` file are available.
 
 ```bash
 python run_pipeline.py --start-from 9 --stop-after 9

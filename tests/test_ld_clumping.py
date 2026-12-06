@@ -352,6 +352,28 @@ def test_runner_batches_ld_preserves_tsv_fields_and_writes_report(tmp_path, smal
     assert not list(tmp_path.glob("*.vcor"))
 
 
+def test_step_nine_uses_actual_step_eight_settings_and_reference(tmp_path, small_panel, mock_plink):
+    import hashlib
+
+    from pipeline.final_candidate_panel import run_final_candidate_panel
+
+    paths = runner_paths(tmp_path, small_panel)
+    candidates(("rs1", "rs2"), ranks=[1, 2]).to_csv(paths["input_path"], sep="\t", index=False)
+    ld_clumping.run_ld_clumping(**paths, r2_threshold=0.75, window_kb=0.1)
+    table = paths["output_path"]
+    manifest = json.loads(ld_clumping.ld_manifest_path(table).read_text())
+    assert manifest["input_sha256"] == hashlib.sha256(paths["input_path"].read_bytes()).hexdigest()
+    assert manifest["ld_sample_ids"] == [["0", f"sample{i}"] for i in range(63)]
+    for suffix in (".pgen", ".pvar", ".psam"):
+        path = Path(f"{small_panel}{suffix}")
+        assert manifest["reference_files"][suffix]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    panel = run_final_candidate_panel(
+        table, tmp_path / "panel.tsv", tmp_path / "audit.tsv", tmp_path / "report.txt",
+    )
+    assert panel.SNP.tolist() == ["rs1"]
+    assert "r2 >= 0.75, distance <= 0.1 kb" in (tmp_path / "report.txt").read_text()
+
+
 def test_all_reference_missing_rows_remain_and_no_ld_call_is_made(tmp_path, small_panel, mock_plink):
     paths = runner_paths(tmp_path, small_panel)
     candidates(("rsMissing",)).to_csv(paths["input_path"], sep="\t", index=False)

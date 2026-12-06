@@ -14,7 +14,7 @@ def test_literature_score_bins():
     assert literature_score(101) == 3
 
 
-def _fake_get_literature_evidence(genes, cache_file=None, use_cache=True):
+def _fake_get_literature_evidence(genes, cache_file=None, use_cache=True, statuses=None):
     fake_counts = {"APOE": 3953, "GSTP1": 830, "GSTO1": 93, "CABIN1": 6, "NOHITS": 0}
     return {gene: (fake_counts.get(gene, 0), ["1234", "5678"]) for gene in genes}
 

@@ -1,0 +1,46 @@
+PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)
+Options in effect:
+  --ac-founders
+  --allow-extra-chr
+  --extract candidates.txt
+  --freq counts cols=chrom,ref,alt,reffreq,altfreq,nobs
+  --keep founders.keep
+  --ld-window 238
+  --ld-window-kb 500.0
+  --ld-window-r2 0
+  --out ld
+  --pfile /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/output/1000G_EUR_hg38
+  --r2-unphased cols=chrom,pos,id,maj,nonmaj
+  --threads 1
+  --write-snplist
+
+Hostname: Micheles-MacBook-Pro.local
+Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/corrected_multi_snp_records/intermediate/step08_ld/run_afa2eawt
+Start time: Sat Dec  5 17:36:51 2026
+
+Random number seed: 1796488611
+16384 MiB RAM detected; reserving 8192 MiB for main workspace.
+Using 1 compute thread.
+633 samples (328 females, 305 males; 525 founders) loaded from
+/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European
+GRCh38 reference panel/output/1000G_EUR_hg38.psam.
+Note: 2585 nonstandard chromosome codes present.
+75193455 variants loaded from
+/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European
+GRCh38 reference panel/output/1000G_EUR_hg38.pvar.
+2 categorical phenotypes loaded.
+--extract: 237 variants remaining.
+--keep: 525 samples remaining.
+525 samples (275 females, 250 males; 525 founders) remaining after main
+filters.
+Calculating allele frequencies... done.
+--freq counts: Allele counts (founders only) written to ld.acount .
+237 variants remaining after main filters.
+--write-snplist: Variant IDs written to ld.snplist .
+Running --r2-unphased with the following filters:
+  --ld-window: 238
+  --ld-window-kb: 500
+  --ld-window-r2: 0
+--r2-unphased: Results written to ld.vcor .
+
+End time: Sat Dec  5 17:36:56 2026

@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
+GCST90013407	Gamma glutamyltransferase	barrier_epidermal_maintenance	0	empty			skipped_empty
+GCST90013407	Gamma glutamyltransferase	cellular_senescence	0	empty			skipped_empty
+GCST90013407	Gamma glutamyltransferase	extracellular_matrix	0	empty			skipped_empty
+GCST90013407	Gamma glutamyltransferase	genomic_stability	0	empty			skipped_empty
+GCST90013407	Gamma glutamyltransferase	inflammation	0	empty			skipped_empty
+GCST90013407	Gamma glutamyltransferase	mitochondrial_function	0	empty			skipped_empty
+GCST90013407	Gamma glutamyltransferase	oxidative_stress	19	eligible	models/007.tsv	007	scored
+GCST90013407	Gamma glutamyltransferase	pigmentation	0	empty			skipped_empty

@@ -44,5 +44,13 @@ def test_map_genes_to_uniprot_handles_no_match(tmp_path, monkeypatch):
     fake_session = _FakeSession({})
     monkeypatch.setattr("pipeline.uniprot_mapping.requests.Session", lambda: fake_session)
 
-    result = map_genes_to_uniprot(["UNKNOWN_GENE"], cache_file=cache_file)
+    statuses = {}
+    result = map_genes_to_uniprot(["UNKNOWN_GENE"], cache_file=cache_file, statuses=statuses)
     assert result == {"UNKNOWN_GENE": None}
+    assert statuses == {"UNKNOWN_GENE": "confirmed_no_mapping"}
+    fake_session.responses["UNKNOWN_GENE"] = "Invalid server response"
+    map_genes_to_uniprot(["UNKNOWN_GENE"], cache_file=cache_file, use_cache=False, statuses=statuses)
+    assert statuses == {"UNKNOWN_GENE": "request_failed"}
+    map_genes_to_uniprot(["UNKNOWN_GENE"], cache_file=cache_file, statuses=statuses)
+    assert statuses == {"UNKNOWN_GENE": "confirmed_no_mapping"}
+    assert fake_session.calls == 2

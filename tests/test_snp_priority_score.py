@@ -85,6 +85,23 @@ def test_snp_priority_score_preserves_domain_columns():
     assert set(result["PRIMARY_DOMAIN"]) == {"oxidative_stress"}
 
 
+def test_snp_priority_score_uses_only_primary_domain_pathway_evidence():
+    qtl, skin, literature, _ = _evidence_tables()
+    qtl = qtl.iloc[:2].copy()
+    qtl.iloc[1, qtl.columns.get_loc("GENE(S)")] = "GSTM2, GSTM5"
+    qtl["PRIMARY_DOMAIN"] = ["oxidative_stress", "inflammation"]
+    qtl["DOMAIN_TAGS"] = "oxidative_stress; inflammation"
+    pathways = pd.DataFrame({
+        "GENE": ["GSTM2", "GSTM2", "GSTM5"],
+        "PRIMARY_DOMAIN": ["oxidative_stress", "inflammation", "inflammation"],
+        "PATHWAY_SCORE": [3, 0, 2],
+    })
+    result = calculate_snp_priority_scores(qtl, skin, literature, pathways).set_index("SNP")
+    assert result.loc["rs3754446", "PATHWAY_SCORE"] == 3
+    assert result.loc["rs_b", "PATHWAY_SCORE"] == 2
+    assert result.loc["rs_b", "SNP_PRIORITY_SCORE"] == 7
+
+
 def test_preservation_missing_evidence_and_determinism():
     from pandas.testing import assert_frame_equal
 

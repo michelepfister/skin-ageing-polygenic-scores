@@ -1,0 +1,195 @@
+{
+  "model_version": 1,
+  "models": {
+    "005": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "36365f6c436c6884fe460d02611f52c5caa26352a239e0a4d99c4bc6a59a9901",
+          "effect_manifest": "ad827ab8344c72658102ccc5ab367d47a8cdb183dc24197cd7bdca12e827c9ea",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "eb4f3839fdc16cd3a5693440cfe158209ab0d868dac4e391e1d6ad3b5e0b37d6"
+        },
+        "settings": {
+          "analysis_id": "GCST004131",
+          "ancestry": "European and ancestry not reported",
+          "build": "GRCh38",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "higher ibd risk",
+          "model": "additive_per_allele",
+          "original_source_md5": "46584bf329093ce9f2207e514c7e0144",
+          "original_source_sha256": "45298e9ddc7ed8272c8a150cd49e523dea0b9e821641ee662aadce797789b67e",
+          "phenotype": "Inflammatory bowel disease",
+          "source_file": "ibd_effects.tsv",
+          "source_sha256": "eced56340545fa16da8aca4f27170d2ad0b5e5efbae3ff4f4bb4cf584b6f062b",
+          "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST004001-GCST005000/GCST004131/harmonised/28067908-GCST004131-EFO_0003767.h.tsv.gz",
+          "units": "log_odds",
+          "verification_evidence": "de Lange et al. PMID 28067908, IBD case-control GWAS, 25,042 cases and 34,915 controls. Discovery population described in the GWAS Catalog as European and ancestry not reported. Positive beta means increased odds of IBD. Khera et al. used the earlier Liu et al. GCST003043 GWAS for PGS000017. Both IBD GWAS draw on the International IBD Genetics Consortium, so discovery sample overlap is possible. GWAS Catalog GRCh38 hm_rsid and hm_chrom/hm_pos must agree with Step 7. The extract preserves hm_beta, both harmonised alleles, strand code and original row and alleles. Step 11 checks eligible alleles against the frozen 1000 Genomes reference."
+        }
+      },
+      "analysis_id": "GCST004131",
+      "counted_allele_weight_sha256": "7bebdc57ab36a524c98ac2b2c04c8061a59d6d797bbf0e965d4b0d5de1b2017c",
+      "ddof": 0,
+      "eligible_set_sha256": "f9caa64559be5c2eee2ebd6d30fd0135af58b1e8222d71097cc24632eae97f2e",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs10169524",
+          "biological_weight": 0.0091,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.5428571428571428,
+          "imputation_dosage": 0.5428571428571429,
+          "variant_key": "GRCh38:2:112771295:A:G",
+          "weighted_weight": 0.0091
+        },
+        {
+          "SNP": "rs13126505",
+          "biological_weight": 0.1117,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.12571428571428572,
+          "imputation_dosage": 0.12571428571428567,
+          "variant_key": "GRCh38:4:101944147:G:A",
+          "weighted_weight": 0.1117
+        },
+        {
+          "SNP": "rs1341665",
+          "biological_weight": -0.00583,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.6419047619047619,
+          "imputation_dosage": 0.641904761904762,
+          "variant_key": "GRCh38:1:159721769:G:A",
+          "weighted_weight": -0.0053
+        },
+        {
+          "SNP": "rs2069835",
+          "biological_weight": -0.04055999999999999,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 0.1219047619047619,
+          "imputation_dosage": 0.12190476190476196,
+          "variant_key": "GRCh38:7:22728252:T:C",
+          "weighted_weight": -0.0338
+        },
+        {
+          "SNP": "rs2231884",
+          "biological_weight": 0.061930000000000006,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.3238095238095238,
+          "imputation_dosage": 0.32380952380952377,
+          "variant_key": "GRCh38:11:65889093:C:T",
+          "weighted_weight": 0.0563
+        },
+        {
+          "SNP": "rs3024493",
+          "biological_weight": 0.1911,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.32571428571428573,
+          "imputation_dosage": 0.3257142857142856,
+          "variant_key": "GRCh38:1:206770623:C:A",
+          "weighted_weight": 0.1911
+        },
+        {
+          "SNP": "rs3093664",
+          "biological_weight": -0.00564,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.1619047619047619,
+          "imputation_dosage": 0.161904761904762,
+          "variant_key": "GRCh38:6:31576865:A:G",
+          "weighted_weight": -0.0047
+        },
+        {
+          "SNP": "rs4648051",
+          "biological_weight": -0.00935,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.6095238095238096,
+          "imputation_dosage": 0.6095238095238096,
+          "variant_key": "GRCh38:4:102593836:A:G",
+          "weighted_weight": -0.0085
+        },
+        {
+          "SNP": "rs4986790",
+          "biological_weight": 0.08892,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.11047619047619048,
+          "imputation_dosage": 0.1104761904761904,
+          "variant_key": "GRCh38:9:117713024:A:G",
+          "weighted_weight": 0.0741
+        },
+        {
+          "SNP": "rs516286",
+          "biological_weight": 0.01969,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.36,
+          "imputation_dosage": 0.3600000000000001,
+          "variant_key": "GRCh38:11:105023444:T:G",
+          "weighted_weight": 0.0179
+        },
+        {
+          "SNP": "rs732072",
+          "biological_weight": -0.07175999999999999,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.15428571428571428,
+          "imputation_dosage": 0.15428571428571436,
+          "variant_key": "GRCh38:11:65660097:G:A",
+          "weighted_weight": -0.0598
+        },
+        {
+          "SNP": "rs744166",
+          "biological_weight": -0.12199000000000002,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.8342857142857143,
+          "imputation_dosage": 0.8342857142857143,
+          "variant_key": "GRCh38:17:42362183:A:G",
+          "weighted_weight": -0.1109
+        },
+        {
+          "SNP": "rs7696323",
+          "biological_weight": 0.00096,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.7333333333333333,
+          "imputation_dosage": 0.7333333333333334,
+          "variant_key": "GRCh38:4:153684593:C:T",
+          "weighted_weight": 0.0008
+        }
+      ],
+      "model_sha256": "e05334097306c4cc778b7cd8c8e21530e5cc5b5bb03e9925a350ab28251b37a2",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.009249257142857143,
+          "sd": 0.15073740828221321
+        },
+        "equal": {
+          "mean": -0.0019047619047619048,
+          "sd": 2.00047522698654
+        },
+        "weighted": {
+          "mean": -0.0005392380952380952,
+          "sd": 0.14380265201670847
+        }
+      },
+      "phenotype": "Inflammatory bowel disease",
+      "primary_domain": "inflammation",
+      "reference_count": 525,
+      "reference_sha256": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
+      "status": "standardized",
+      "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23"
+    }
+  }
+}

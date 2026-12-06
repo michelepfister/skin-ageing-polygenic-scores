@@ -10,7 +10,7 @@ The ranking rules are intentionally simple and explicit:
 * tied scores share the same DOMAIN_RANK (competition ranking);
 * the final tie-breaker is SNP ID ascending for deterministic ordering;
 * missing SNP_PRIORITY_SCORE values are treated as last and assigned a percentile of
-  0.0 (except singleton domains, which always receive 1.0);
+  0.0 in multi-SNP domains. A singleton has rank 1 and percentile 1.0;
 * DOMAIN_PERCENTILE is scaled to the interval [0.0, 1.0], with the best-scoring
   SNP(s) in a domain receiving 1.0.
 
@@ -29,7 +29,7 @@ import pandas as pd
 
 from pipeline import config
 from pipeline.snp_priority_score import validate_snps
-from pipeline.utils import ensure_parent_dir, get_logger
+from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table
 
 logger = get_logger(__name__)
 
@@ -41,33 +41,42 @@ DOMAIN_RANKING_COLUMNS = [
 
 
 def rank_snps_within_domain(
-    snp_priority_scores: pd.DataFrame,
+    final_scores: pd.DataFrame,
     domain_col: str = "PRIMARY_DOMAIN",
     score_col: str = "SNP_PRIORITY_SCORE",
     tie_breaker_col: str = "SNP",
 ) -> pd.DataFrame:
-    """Return a copy of the SNP priority score table with per-domain ranking metrics."""
-    validate_snps(snp_priority_scores)
-    for column in (domain_col, score_col, tie_breaker_col):
-        if column not in snp_priority_scores:
-            raise ValueError(f"Missing required column: {column}")
-    result = snp_priority_scores.copy().reset_index(drop=True)
-    if result[domain_col].isna().any() or result[domain_col].astype(str).str.strip().eq("").any():
-        raise ValueError("PRIMARY_DOMAIN must be present for every SNP; no domain is inferred")
-    scores = pd.to_numeric(result[score_col], errors="raise")
-    if scores.isin([float("inf"), -float("inf")]).any():
-        raise ValueError("Biological scores must be finite or missing")
-    groups = scores.groupby(result[domain_col], sort=False, observed=True)
-    size = groups.transform("size").astype("int64")
-    rank = groups.rank(method="min", ascending=False, na_option="bottom").astype("int64")
-    percentile = 1.0 - (rank - 1) / (size - 1).where(size > 1, 1)
-    percentile = percentile.mask(scores.isna(), 0.0).mask(size == 1, 1.0)
-    result["DOMAIN_RANK"] = rank
-    result["DOMAIN_PERCENTILE"] = percentile
-    result["DOMAIN_SIZE"] = size
-    return result.sort_values(
-        [domain_col, "DOMAIN_RANK", tie_breaker_col], kind="mergesort"
-    ).reset_index(drop=True)
+    """Return a copy of the final-score table with per-domain ranking metrics."""
+    if not final_scores.columns.is_unique:
+        raise ValueError("Ranking input column names must be unique")
+    validate_snps(final_scores)
+    for column in (domain_col, tie_breaker_col):
+        values = final_scores[column]
+        if values.isna().any() or values.astype(str).str.strip().eq("").any():
+            raise ValueError(f"{column} must contain nonempty identifiers")
+
+    numeric = pd.to_numeric(final_scores[score_col].replace("", None), errors="raise")
+    if numeric.isin([float("inf"), -float("inf")]).any():
+        raise ValueError(f"{score_col} must be finite or missing")
+
+    keys = pd.DataFrame({
+        "domain": final_scores[domain_col].astype(str).to_numpy(),
+        "score": numeric.to_numpy(),
+        "tie": final_scores[tie_breaker_col].astype(str).to_numpy(),
+        "snp": final_scores["SNP"].astype(str).to_numpy(),
+    })
+    keys = keys.sort_values(["domain", "score", "tie", "snp"], ascending=[True, False, True, True])
+    groups = keys.groupby("domain", sort=False)["score"]
+    rank = groups.rank(method="min", na_option="bottom", ascending=False).astype(int)
+    size = groups.transform("size")
+    percentile = 1 - (rank - 1) / (size - 1).clip(lower=1)
+    percentile = percentile.mask(keys["score"].isna() & size.gt(1), 0.0)
+
+    result = final_scores.iloc[keys.index].copy()
+    result["DOMAIN_RANK"] = rank.to_numpy()
+    result["DOMAIN_PERCENTILE"] = percentile.to_numpy()
+    result["DOMAIN_SIZE"] = size.to_numpy()
+    return result.reset_index(drop=True)
 
 
 def main() -> None:
@@ -76,8 +85,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=config.STEP7_OUTPUT)
     args = parser.parse_args()
 
-    snp_priority_scores = pd.read_csv(args.input, sep="\t", dtype={"SNP": str})
-    result = rank_snps_within_domain(snp_priority_scores)
+    final_scores = read_snp_table(args.input)
+    result = rank_snps_within_domain(final_scores)
 
     ensure_parent_dir(args.output)
     result.to_csv(args.output, sep="\t", index=False)

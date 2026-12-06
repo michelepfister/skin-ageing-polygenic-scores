@@ -78,8 +78,9 @@ Required pairs are computed among the remaining candidates. Any other missing
 or undefined LD for a relevant within-domain pair remains an error; no missing
 pair is treated as evidence of independence.
 
-The supplied panel retains pedigrees. PLINK's LD statistics use pedigree
-founders by default: 525 of the 633 EUR samples in this prepared panel.
+The supplied panel retains pedigrees. Step 8 derives an explicit keep list
+of pedigree founders from the PSAM for PLINK: 525 of the 633 EUR samples in
+this prepared panel.
 Founder status does not guarantee mutual unrelatedness. The local version
 used for initial preparation was `PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)`;
 each Step 8 report records the version actually used for that run.
@@ -153,9 +154,15 @@ retained + clumped + unevaluable. The logger reports the same core counts. Missi
 reference files or input; malformed records; duplicate Step 7 SNP IDs; and
 invalid required columns produce explicit errors.
 
-Provenance files are kept together in `results/intermediate/step08_ld/`:
-the candidate list, `.vcor` pair report, `.acount`, `.snplist`, PLINK `.log`,
-captured standard output and a JSON command record. The JSON manifest includes
+Step 8 saves `08_domain_ld_clumped_snps.manifest.json` beside the clumped table.
+It records the checksums of the parsed Step 7 input and published Step 8 table,
+the actual LD settings, founder IDs, and SHA256 fingerprints of the resolved
+PGEN, PVAR and PSAM files. Keep the manifest and table together for Step 9.
+
+Provenance files are kept together in `results/intermediate/step08_ld/`.
+They include the founder and candidate lists, `.vcor` pair report, `.acount`,
+`.snplist`, PLINK `.log`, captured output and a copy of the manifest.
+The manifest includes
 the duplicate-reference policy and every candidate record with an ambiguous ID
 (chromosome, position, REF and ALT). These record which variants,
 LD pairs and command generated the decisions. Unevaluable reference candidates
@@ -175,18 +182,18 @@ timestamps and environment-specific paths.
 The existing reference-matching audit identifies 12 candidate rsIDs that occur in multiple
 reference records with different alleles. The
 [reference-matching audit](../results/08_reference_matching_audit.tsv) records
-all 269 Step 7 SNPs, their primary domains, reference-record counts and
-allele-specific records. There are 251 present SNPs (93.31%): 239 uniquely
+all 267 Step 7 SNPs, their primary domains, reference-record counts and
+allele-specific records. There are 249 present SNPs (93.26%): 237 uniquely
 matched and 12 ambiguous; the other 18 SNPs are absent. Presence therefore
 does not imply an unambiguous match suitable for LD calculation.
 
-Step 8 extracts the 239 uniquely matched candidates while preserving
+Step 8 extracts the 237 uniquely matched candidates while preserving
 the 12 duplicates as `ambiguous_reference` and the 18 absent SNPs as
 `missing_reference`. Seven uniquely matched candidates are monomorphic among
-founders and remain `unevaluable_reference`; the remaining 232 enter greedy
+founders and remain `unevaluable_reference`; the remaining 230 enter greedy
 selection. The TSV and QC report record the resulting LD decisions;
-the verified run retained 145 candidates, clumped 87 and audited 1,599
-within-window same-domain pairs. All 269 original rows and evidence fields
+the verified run retained 140 candidates, clumped 90 and audited 1,582
+within-window same-domain pairs. All 267 original rows and evidence fields
 remain in the output.
 
 The matching audit alone does not establish retained or clumped counts.

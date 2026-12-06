@@ -1,0 +1,109 @@
+{
+  "agreement": [
+    {
+      "method": "weighted",
+      "primary_domain": "oxidative_stress",
+      "retained_snps": 19,
+      "sample_count": 525,
+      "spearman_rho": 0.04713995854725158,
+      "status": "defined"
+    },
+    {
+      "method": "equal",
+      "primary_domain": "oxidative_stress",
+      "retained_snps": 19,
+      "sample_count": 525,
+      "spearman_rho": 0.027907026252995192,
+      "status": "defined"
+    },
+    {
+      "method": "biological",
+      "primary_domain": "oxidative_stress",
+      "retained_snps": 19,
+      "sample_count": 525,
+      "spearman_rho": 0.047691599385390505,
+      "status": "defined"
+    }
+  ],
+  "comparison_direction": "higher_ggt",
+  "exclusion_counts": {
+    "duplicate_reference_id": 6919,
+    "missing_harmonised_position": 93,
+    "missing_reference_variant": 1234,
+    "reference_allele_mismatch": 128,
+    "unresolved_palindromic_strand": 110,
+    "unsupported_source_alleles": 213392
+  },
+  "imputation": "Mean dosage from the frozen Step 11 reference samples, including nonfounders",
+  "interpretation": "Agreement with the published score",
+  "method": "Spearman correlation with average ranks for ties",
+  "outputs_sha256": {
+    "individual_scores.tsv": "c9b6e4a4fd06e41f8b5105ef47592542a8b70226e061682195f550141226a73a",
+    "variant_audit.tsv.gz": "d3a142d56dc1f5b3109ab563e7b36646770384c1d94d7440acad8b42afd9b7ed"
+  },
+  "plink_commands": [
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pgen",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "--psam",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "--pvar",
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "--keep",
+      "scoring_samples.keep",
+      "--extract",
+      "eligible_variants.extract",
+      "--make-pgen",
+      "--no-psam-pheno",
+      "--out",
+      "subset"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--keep",
+      "reference_samples.keep",
+      "--nonfounders",
+      "--freq",
+      "cols=chrom,ref,alt,altfreq,nobs",
+      "--out",
+      "reference"
+    ],
+    [
+      "/opt/homebrew/Cellar/plink-ng/2.0.0-a.7.10/bin/plink2",
+      "--pfile",
+      "subset",
+      "--read-freq",
+      "frequencies.afreq",
+      "--error-on-freq-calc",
+      "--score",
+      "weights.tsv",
+      "1",
+      "2",
+      "3",
+      "header-read",
+      "list-variants",
+      "cols=fid,denom,scoresums",
+      "--out",
+      "benchmark"
+    ]
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "published_higher_score_means": "higher ggt",
+  "published_orientation_multiplier": 1,
+  "published_variant_count": 1059939,
+  "reference_count": 525,
+  "sample_count": 525,
+  "score_id": "PGS004336",
+  "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/oxidative_stress/PGS004336_hmPOS_GRCh38.txt.gz",
+  "score_sha256": "efb8a61ae2a700d5ff341330fbbe84196e16fc6acab052de5e7f615912f681be",
+  "status": "benchmark_complete",
+  "step11_manifest_sha256": "209df74f9de8bf00d75b61feff86a0692de88fc8d98edc73b292edae3786cc39",
+  "step13_manifest_sha256": "08062bbbbc2a35167dc69a28ea015b82eb9ad8f3f63b14d8592fb7bf03376a73",
+  "study_higher_score_means": "higher ggt",
+  "study_orientation_multiplier": 1,
+  "trait": "Gamma glutamyltransferase",
+  "used_variant_count": 838063
+}

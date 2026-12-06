@@ -1,0 +1,127 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "scallop_33067605_lox1": {
+      "input_hashes": {
+        "effect_associations": "664c46fa56ec65501f73cf607b0f2985623e063687bc5a65fa884567c7de6461",
+        "effect_manifest": "48fc65be6e9af1177ae4e025b54ce5ba95bce76eb6a7ba197fcaeb8c256bd9ad",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "1c043eeaffe6ea449dd94ea7107bc032900821500387cc76a36ef3eddd2047b0"
+      },
+      "settings": {
+        "analysis_id": "scallop_33067605_lox1",
+        "ancestry": "European",
+        "build": "GRCh38",
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "higher lox-1",
+        "mapping_chain_sha256": "14a712e8e147d9fc8e9d87d51977b46f6f8ddb93efbe5d0843d86b6205f587b1",
+        "model": "additive_per_allele",
+        "original_source_sha256": "a47f674d95393c61056fa4fd89c2d271084ee2fd079ed81ec0fd56df87fdb026",
+        "phenotype": "LOX-1 protein levels",
+        "source_file": "lox1_effects.tsv",
+        "source_sha256": "daedf6bc8d7178fc76527f4f6d5d72eb1bc2e54cd38ac935c64c000bf937a36f",
+        "source_url": "https://zenodo.org/records/2615265/files/LOX-1.txt.gz?download=1",
+        "units": "standardized_Olink_NPX",
+        "verification_evidence": "Folkersen et al. PMID 33067605, SCALLOP CVD-I LOX-1 Olink pQTL meta-analysis. Cohorts inverse-normal transformed and/or standardized log2 NPX. METAL Allele1 is the effect allele and Effect is its signed estimate. Match the GRCh38 candidate to the unique GRCh37 marker via UCSC hg38ToHg19, confirm the allele pair against 1000 Genomes GRCh38, and retain the original marker, alleles and line. Positive beta points toward higher LOX-1. This meta-analysis also supplied input data for the published LDpred benchmark, so the comparison shares discovery evidence."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "ld_clumped": 8,
+    "no_verified_effect": 236,
+    "unresolved_palindromic_strand": 4
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500.0
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 7,
+    "standardized": 1
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "gcat_36672889_ease_of_tanning": {
+      "input_hashes": {
+        "effect_associations": "4eca8d6b2920972c467468a427e58f5afcf91c39111476441ec6e6a0b69e6f30",
+        "effect_manifest": "f634ebd6cbfb987307437c913f8fcd014aba57a3feda83b22a9e5df924eb148e",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "a1b64483fa23f475cf2c37fe7f651a2b8af5a512d19b2b7e8c398e4eb3d3e4ce"
+      },
+      "settings": {
+        "analysis_id": "gcat_36672889_ease_of_tanning",
+        "ancestry": "Iberian",
+        "build": "GRCh37",
+        "catalog_match": {
+          "DISEASE/TRAIT": "Ease of skin tanning",
+          "INITIAL SAMPLE SIZE": "4,973 Iberian ancestry individuals",
+          "PUBMEDID": "36672889",
+          "STUDY": "Skin Phototype and Disease: A Comprehensive Genetic Approach to Pigmentary Traits Pleiotropy Using PRS in the GCAT Cohort."
+        },
+        "effect_type": "signed_beta",
+        "higher_phenotype_means": "tans more readily",
+        "model": "additive_per_allele",
+        "phenotype": "Ease of skin tanning",
+        "source_file": "gcat_ease_of_tanning_table_s6.tsv",
+        "source_sha256": "73eced78e4c5f4df9c42735f54b5f7689c6e4b512bfe08bd3a8db856033c860b",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859115/#s2-genes-14-00149",
+        "source_workbook_sha256": "4bd20d394470ee80befde7e6483084c7352516eb9ab1875395cbced8b986a476",
+        "units": "tanning_category",
+        "verification_evidence": "Farr\u00e9 et al. PMID 36672889, SupTables_Phototype.xlsx, Tables S1 and S6. Table S1 codes Ease suntan from 0 (never) through 3 (strongly), n=4973. Table S6 Ease suntan rows 80\u2013104 supply the tested variant in Indep sig SNP, effect allele A1, pair REF/ALT, BETA and P. The paper describes additive linear regression for continuous traits. Table S6 covers independent significant hits only."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "ld_clumped": 3,
+    "no_verified_effect": 254,
+    "unsupported_source_alleles": 2
+  }
+}

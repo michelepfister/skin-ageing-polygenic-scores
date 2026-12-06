@@ -1,9 +1,12 @@
 """Shared helper functions used across pipeline steps."""
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
 from pathlib import Path
+
+import pandas as pd
 
 RSID_PATTERN = re.compile(r"rs\d+")
 
@@ -50,3 +53,19 @@ def split_genes(gene_field: str) -> list[str]:
 
 def ensure_parent_dir(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def read_snp_table(source) -> pd.DataFrame:
+    """Read candidate annotations verbatim and leave numeric parsing to each stage."""
+    return pd.read_csv(source, sep="\t", dtype=str, keep_default_na=False)
+
+def sha256_file(handle) -> str:
+    """Hash a binary stream without loading large reference files into memory."""
+    digest = hashlib.sha256()
+    for block in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+        digest.update(block)
+    return digest.hexdigest()
+
+
+def file_identity(stat) -> tuple[int, ...]:
+    return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
