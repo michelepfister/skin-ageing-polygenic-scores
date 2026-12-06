@@ -96,7 +96,7 @@
     "GCST90018944": {
       "input_hashes": {
         "effect_associations": "5aa143d3d28e5de967b1207f3474c3d939ddf9116be307edbf9e2bc2079314de",
-        "effect_manifest": "8d759d268a04a92843bef776a8530fecc01a0e9516b75c35a1d0a99044dc7156",
+        "effect_manifest": "f82d12d24c8e7595ef012323984a2d92707858f5b6fc762add2b58ee77468690",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "55de9835aa8e7ec91cc975ee60db88345e69a243fdae3a49c1febc1e9102506e"
       },

@@ -20,7 +20,7 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs112401627								
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1126809															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs113136187															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs113374218															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs113394869															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs113394869															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs113818057															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs11418587															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs114616103															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -28,10 +28,10 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs114865682								
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs1149178								-0.0043	-1			bb41e0bae0c74a2453521bdab12af33296f9f2345076040074302e3de57dc72b	e9329b505f1eecb0beb9bfeb47fdca521ede249fba3c6e571f8aa5a41fa1dced	standardized_Olink_NPX	2	6825E-4			18.0	valid	1	0	GRCh38	1	109670378	A	T					unresolved_palindromic_strand	selected							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs115451758															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs115981497															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs117238689															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs117238689															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs117694005															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs117811540															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs117811540															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs11807	GRCh38:1:109718120:T:C	GRCh38	1	109718120	T	C	T	-0.0055	-1	0.8142857142857143	1050	975ffccfe247df854cadfccd72ccb781c53f05d93d4d9320ab4c695dfc587a1c	898eee50980e86170ceb885c96020296411b1d94ab12149aa33fcffa0d77a13f	standardized_Olink_NPX	2	6801E-4	direct		18.0	valid	1	1	GRCh38	1	109718120	T	C	525	525	1.0	1.0	ld_clumped	selected	rs77489340	2	4353E-4	GRCh38:1:109720988:T:C	0.303734513435334	2868	525
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1184030188															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs12068753															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -63,7 +63,7 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs145967304								
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs1474868															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs1481338															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1491276502															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs149579663															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs149579663															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs150763518															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	extracellular_matrix	rs1561220															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1667392															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -81,18 +81,18 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs1801673										
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1805005															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1805007															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1805009															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs181080831															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs181080831															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs1834640															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs183671															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs185146															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs185857822															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs187013287															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs187013287															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs188399318															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs190887884															19				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs190887884															21				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs192999400															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs200426972															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs202126943															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs202187871															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs202187871															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs2067350															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs2069835															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2075785															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -103,23 +103,23 @@ scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs2236055					
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs227080															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs2278007															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs2282326	GRCh38:10:104260640:A:C	GRCh38	10	104260640	A	C	A	-0.004	-1	0.6009523809523809	1050	5691d687fe13278a655ce335c9331f5c03c7ac69d49cadbd2ebf8b222f5146f9	a197f924ca70a94ca7b36f9f02242a43c6987ec0573d5990424809f2ef290137	standardized_Olink_NPX	2	7067E-4	direct		18.0	valid	1	1	GRCh38	10	104260640	A	C	525	525	1.0	1.0	retained	selected							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs228595															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs228595															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs2290758	GRCh38:6:52797355:G:A	GRCh38	6	52797355	G	A	A	-0.0047	-1	0.5742857142857143	1050	a37b3edd7a8917a9f0019410e1f3ae95d4971e4ade074fbd222835e950d4e535	90a247cdd540855510d77cf1d2cdb73bf8c810a9c73599b4aa1ed9a1a45441c8	standardized_Olink_NPX	13	6576E-4	direct		16.5	valid	1	1	GRCh38	6	52797355	A	G	525	525	1.0	1.0	retained	selected							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2293607															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2297439															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2297439															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs230495															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs2356552	GRCh38:1:45543644:T:C	GRCh38	1	45543644	T	C	T	0.0033	1	0.08285714285714285	1050	90a2b5fa797afc5c288b4e7fd6e6c57204089f2fdf0a6223948399c19886851f	09588448e8e98825d346d7be059c83b0af5e42ac8757575653eea8364df1daee	standardized_Olink_NPX	17	8642E-4	direct		15.0	valid	1	1	GRCh38	1	45543644	T	C	525	525	1.0	1.0	retained	selected							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2402751															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2402751															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs2470102															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs2536512	GRCh38:4:24799693:G:A	GRCh38	4	24799693	G	A	A	-0.0098	-1	0.6209523809523809	1050	acf689a05fb54300cff72a66d4b036b40b36e359ed0905350583fb22d5990f3b	9b2fff36c3c9937d00df36c1d4d66c6693a02b0e0b63a33c76b4d7ced3b42804	standardized_Olink_NPX	20	4361E-4	direct		14.0	valid	1	1	GRCh38	4	24799693	A	G	525	525	1.0	1.0	ld_clumped	selected	rs1405689	20	4443E-5	GRCh38:4:24782946:C:T	0.2288795224112983	16747	525
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs2608632	GRCh38:6:52762900:T:G	GRCh38	6	52762900	T	G	T	0.0067	1	0.3047619047619048	1050	8ec5356a846e207c8a13760f791af1fd12627b072a13b90042f40cc81a63f311	524c62a47e8634508204f7ef541491f824f4855358afe924d757348010cd3e3d	standardized_Olink_NPX	15	5498E-4	direct		16.0	valid	1	1	GRCh38	6	52762900	T	G	525	525	1.0	1.0	ld_clumped	selected	rs2290758	13	6576E-4	GRCh38:6:52797355:G:A	0.5842461919396417	34455	525
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs2675345															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2735846															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2736098															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2736100															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2735846															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2736098															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2736100															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs2762461															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs28117															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2853677															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2853677															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs2853687															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs28549287															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs28743105								0.0012	1			c0891a44b8f7078f6fbe8f1edff19f2e697de9fb12a04b31ee2edf6da8fcf909	e39160c9264ac28e190ede6a69e16815a6b5c92a669f282b00c7a38f26fbfbd4	standardized_Olink_NPX	27	9406E-4			13.5	valid	1	0	GRCh38	1	109711891	C	G					unresolved_palindromic_strand	selected							
@@ -136,8 +136,8 @@ scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs34022588														
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs34052286															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs34094720															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs34369918															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs34412639															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs34978822															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs34412639															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs34978822															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35063026															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35096708															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35395															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -148,10 +148,10 @@ scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35406															42
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35412															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35414															7				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs35553604								0.0341	1			a2834a1fb1004298bc0fa96caf085d4bab039fc6a5ca32dfa266da2bcb19e66b	28bd1b448dac332ab0c08e69670212997447e849cd1a6b29a06fe0cf84791ef1	standardized_Olink_NPX	20	3341E-4			14.0	valid	1	0	GRCh38	1	109703351	C	G					unresolved_palindromic_strand	selected							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs35640778															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs35640778															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35795965															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs35812074															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs35902944															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs35902944															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs35960920															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs36002710															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs36101328															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -167,21 +167,21 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs375723022								
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs3766744															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs3774937															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs3776546															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs3787089															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs3787089															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs3815026															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs4074658															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs41308088															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs41308090															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs41309367															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs41308088															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs41308090															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs41309367															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs4268748															71				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs429358	GRCh38:19:44908684:T:C	GRCh38	19	44908684	T	C	T	-0.0255	-1	0.8495238095238096	1050	fadf1eca24ce4add97918236801420085117db02e29c213ca5c7b8c74b996ced	51bf7fdfeb9e4772aa66fe4af1d001b0267c2a04550bbf5ee3a78710841bd176	standardized_Olink_NPX	32	7506E-5	direct		12.5	valid	1	1	GRCh38	19	44908684	T	C	525	525	1.0	1.0	ld_clumped	selected	rs483082	16	5501E-4	GRCh38:19:44912921:G:T	0.6249699932045968	4237	525
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs4397793															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs4449583															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs4635969															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs4635969															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs4648051															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs4708928															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs4733505	GRCh38:8:30695913:A:G	GRCh38	8	30695913	A	G	A	0.0047	1	0.3638095238095238	1050	ab9027ef552018eb1e329030b8b3bb41b6aaffe0bc7a62e454e745e5d468cca3	40e0d8358038ca4e7f082587c1d44917ad4a47e94617199cc6c3f0af0822ede3	standardized_Olink_NPX	20	6733E-4	direct		14.0	valid	1	1	GRCh38	8	30695913	A	G	525	525	1.0	1.0	retained	selected							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs4753834															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs4753834															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs4778137															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs4778138															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs4778219															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -204,16 +204,16 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs574093309								
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs57525174															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs578069621															9				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs58843292															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs59294613															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6010620															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs59294613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6010620															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs6059655															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6062496															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6062496															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs6088655	GRCh38:20:34940035:A:G	GRCh38	20	34940035	A	G	A	0.0004	1	0.43047619047619046	1050	01434699aa934c35a7459a35766ef24f79985ad4ab9d30d25d317de4bf93aa99	1d9bcf8a9eae1abf00960577dcd49d310874a297beb67ae589ce1b806d92b8f1	standardized_Olink_NPX	1	9677E-4	direct		18.5	valid	1	1	GRCh38	20	34940035	A	G	525	525	1.0	1.0	retained	selected							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6089763															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6089956															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6089763															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6089956															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs6142102															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs61748181															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs61753459															29				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs61753459															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs62007489															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs62328536															27				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs634013															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -223,12 +223,12 @@ scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs6451050															
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs6497263															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6897196															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs6927022															14				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6968500															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs7113443															8				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs6968500															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs7113443															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs7116973															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs71575544															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs7174027															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs720613															14				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs720613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs7224339															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs72620727															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs72714109															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -242,23 +242,23 @@ scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs74748720									
 scallop_33067605_lox1	LOX-1 protein levels	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs74933484															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs75130944															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs75358947															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs75358947															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs755407864															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs75691080															76				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs757820539															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs757820539															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs76617049															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs7696323															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs7705526															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs7726159															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs77489340	GRCh38:1:109720988:T:C	GRCh38	1	109720988	T	C	T	-0.0165	-1	0.9314285714285714	1050	e94092a19b1a9a62dcc7298eccf9a068bde7cac3d3fce43d5736b0ca33e4b298	d7642900ff2ddba55f1149c521f8eb87ced4715d8d135d05bc37a4edb0f5a9d9	standardized_Olink_NPX	2	4353E-4	direct		18.0	valid	1	1	GRCh38	1	109720988	T	C	525	525	1.0	1.0	retained	selected							
 scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs7776744															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs78340245															20				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs78340245															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	mitochondrial_function	rs78607199															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs7894367	GRCh38:10:119191128:A:G	GRCh38	10	119191128	A	G	A	-0.0038	-1	0.7019047619047619	1050	c58041d1617c417bc33b7f4252602f571d82516eb3219b7f52973f3761a0f111	5c676035ef58b34e8d406e97f893289fab7e91774f19fd69f0a2e5f44135ad1a	standardized_Olink_NPX	35	7321E-4	direct		9.5	valid	1	1	GRCh38	10	119191128	A	G	525	525	1.0	1.0	retained	selected							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs79314063															24				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs79981941															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs79314063															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs79981941															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	inflammation	rs8072566															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs8114049															2				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_lox1	LOX-1 protein levels	genomic_stability	rs8114049															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	oxidative_stress	rs8190955	GRCh38:8:30708107:G:A	GRCh38	8	30708107	G	A	A	-0.1528	-1	0.003809523809523818	1050	343575e19d2c59d5d5110c0cfb89fac7287fb1c52bed3e83180310671ce26e94	57592ede3bf65bfabc7ae36c9754d87e4859f4522549fb32f866cc5de21922e3	standardized_Olink_NPX	20	1163E-4	direct		14.0	valid	1	1	GRCh38	8	30708107	A	G	525	525	1.0	1.0	retained	selected							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs885479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 scallop_33067605_lox1	LOX-1 protein levels	pigmentation	rs895829															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							

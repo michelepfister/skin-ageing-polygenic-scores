@@ -96,7 +96,7 @@
     "FinnGen_R12_L12_ACTINKERA": {
       "input_hashes": {
         "effect_associations": "d6d06537da3de7e92c0baac812ad7ec7b7c8711e883fdc0653c4fede910bf13a",
-        "effect_manifest": "8bbe10c763df97c028a019d67b1675928cfcba3401710fcc7242f1b8193b0939",
+        "effect_manifest": "bed5b8e72c85613b616c8734912ae6c5125d3c0f9368f47256e820511936d578",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
       },

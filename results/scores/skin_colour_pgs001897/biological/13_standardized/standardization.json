@@ -5,7 +5,7 @@
       "analysis": {
         "input_hashes": {
           "effect_associations": "3a68c861f6d28b3f6fc036aee3c143b2c942f361781d4d1e1d32598313f7e5bc",
-          "effect_manifest": "2ffc184645d6043e2c04ee807e71513bf10509ea6a3bb73279765007bd6cd0f2",
+          "effect_manifest": "d9bd41d3a5515f0a665da2bb468c38606f5f96329b7fac44488748d14e7a1bff",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "2ed56a53f7a9454596e0e766b207ef9889349afad31e1d4a6a7b7d7332b8fe28"
         },
@@ -183,7 +183,7 @@
           "weighted_weight": -0.144741
         }
       ],
-      "model_sha256": "f71e97619e1aa6762dc39e969dbe05702ea2cda45e4fc6630ef87a21ab71462f",
+      "model_sha256": "3c1ba1b951d8b17f0c7b31254c6d1a72d73cc06b0d6bdb9645df5b5b47c2ff5e",
       "model_version": 1,
       "parameters": {
         "biological": {

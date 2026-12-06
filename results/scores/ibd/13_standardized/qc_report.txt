@@ -96,7 +96,7 @@
     "GCST004131": {
       "input_hashes": {
         "effect_associations": "36365f6c436c6884fe460d02611f52c5caa26352a239e0a4d99c4bc6a59a9901",
-        "effect_manifest": "6801204b6f21e85584383dbef4709eb06854561cf6c97a8f5ca7a931f8ceb96f",
+        "effect_manifest": "91aaf0841fc13b40a7412c12c58d06d6982108226004f78d723285febcf3b51d",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "eb4f3839fdc16cd3a5693440cfe158209ab0d868dac4e391e1d6ad3b5e0b37d6"
       },

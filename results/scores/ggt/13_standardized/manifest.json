@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "d74bca8c7729c5a2f14fdddec4924070a73625fae36efc885b3619c5d16c6089"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
     }
   },
   "dosage_export_command": [
@@ -15,13 +15,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-e-xjylcabg/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-e-_4_d6zhs/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-e-xjylcabg/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-e-_4_d6zhs/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-e-xjylcabg/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/.phase-e-_4_d6zhs/genotypes"
   ],
   "figures": [
     {
@@ -46,13 +46,13 @@
   },
   "model_version": 1,
   "outputs_sha256": {
-    "eligibility_audit.tsv": "9bc884c388112e8597a8b318b39736d37968251fd24ac9c8dc25bac7e7c137cb",
+    "eligibility_audit.tsv": "0ab8516f08273343d1e0e13e91f8713543bf40ee48eeab929b4ed47bdd0bb6ff",
     "eligible_variants.tsv": "fff86eda56898e7427a99b67a733133caf150be378d47136cab3f4a1bb299e75",
     "figures/paired_scores_007.pdf": "0dbebe8ed96da36a5616f85e68ec272f84e989419a4a82a1247ab9ebee4a28fe",
     "figures/snp_selection_001.pdf": "1a473c3a84dc75375f801d437ccc2d34aff3cebffb05dd147aa4d16e21345d16",
     "individual_scores.tsv": "b084b7862bce0fc9aa2bd035cbd3d8a38cdcb29645fcd3698539bd8a060af2c9",
     "locus_contributions.tsv": "50ef311199bb6ae934961fcf78f160f0473acd5d8eb943337a7c0bd21e2f6f77",
-    "qc_report.txt": "de081690926253362849ef13c196c6a8e7e527add51ab6eb72b9b18bea52fcd2",
+    "qc_report.txt": "6d9d1e1495de4fc9d837f9370c68338c5442eb16ecf55af4a957c8278f189b99",
     "reference_frequencies.afreq": "54c9d7cfa57b5544aeb2a5e1440fc1dc13e817b0c93dfa61773b36940821d9b9",
     "reference_samples.tsv": "9dc1edb4a88c01693fd1824e67e265470c24210e6d7cf3d6ec8ec6380ee9f0bf",
     "residual_ld.tsv": "f38076a5ee79344cda58d938aa3aa8753af2eb9ebe8afcc623d64f5b6d34df65",
@@ -60,13 +60,13 @@
     "selected_samples.tsv": "9dc1edb4a88c01693fd1824e67e265470c24210e6d7cf3d6ec8ec6380ee9f0bf",
     "sensitivity.tsv": "56f459e575f3452e1adbf3a606fed9b27877fedc3dcc7a8113f0b96c734d3682",
     "snp_selection_counts.tsv": "88a64f3902b3601d975abf86816a9343c50b87930cbf188261c3ceec4cfc5bd7",
-    "standardization.json": "1403f3142cf771329b219fab8e67854317d7e446fc26fa9388f419574da3d4c7"
+    "standardization.json": "05c07b677e95e873c9db1b78e99703bb92604bd473241330226a448b81023f95"
   },
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "status": "standardization_complete",
   "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/11_eligibility",
-  "step11_manifest_sha256": "6b165c833ccb85ecd09e20db23db259f4c918bbc291c5dd05520d955ccaf4958",
+  "step11_manifest_sha256": "f19dd876c75d22db51079839f6b3e374d51b17c3c297d357e27ad1d6d484db32",
   "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ggt/12_raw_scores",
-  "step12_manifest_sha256": "e0b780edc31c6e7de998c2c6e844cb9103652fd04e971274c5a40a63bf1b8a1b",
+  "step12_manifest_sha256": "d5618321020aa3bc79f4bdce0192faa510bf52d21546734b5e8927bd17c70959",
   "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
 }

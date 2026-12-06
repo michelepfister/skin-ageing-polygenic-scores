@@ -3,7 +3,7 @@
     "GCST90565845": {
       "input_hashes": {
         "effect_associations": "cd632b03550537c5d212f68577e5f49c83e26fa495fe075221be86ac514fefd0",
-        "effect_manifest": "89480227ae2538eec40407ca2756ce745fcac81dc21ed5e8d6187d85a76cfedc",
+        "effect_manifest": "ddfafd4bc3655af3503e333f61312972bfb0e7b9ba3d3494fe53d1fa927ffd3c",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "97b25b4c61b217f807517baa97527c058a95c185c9dfd7947c686fa3ef4fede0"
       },
@@ -33,7 +33,7 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "4a9e40b6b2eab5ef9a9427030606d6491b705bd5795f267427983164853c946c",
+    "eligibility_audit.tsv": "22568365a91db2e039f6de6ab3fd3ed74d71e565d3a960a2c321d9ab4bb5b2d1",
     "eligible_variants.tsv": "817a69d2fbffde2ef23f83f4c8a1f7f87b723bb01adbbc51239319daff345e78",
     "model_summary.tsv": "ff99b705904d79373f52c880e1af4785720ac2cdd376e399d7c5341d144075e5",
     "models/006.tsv": "817a69d2fbffde2ef23f83f4c8a1f7f87b723bb01adbbc51239319daff345e78",
@@ -54,13 +54,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-x79rt427/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-vitxym55/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-x79rt427/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-vitxym55/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-x79rt427/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/hand_grip_strength/.phase-c-vitxym55/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -120,5 +120,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
-  "step7_sha256": "d74bca8c7729c5a2f14fdddec4924070a73625fae36efc885b3619c5d16c6089"
+  "step7_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
 }

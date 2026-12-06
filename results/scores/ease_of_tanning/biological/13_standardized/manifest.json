@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "d74bca8c7729c5a2f14fdddec4924070a73625fae36efc885b3619c5d16c6089"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
     }
   },
   "dosage_export_command": [
@@ -15,13 +15,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/.phase-e-4m83t3lb/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/.phase-e-ms_rx6m4/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/.phase-e-4m83t3lb/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/.phase-e-ms_rx6m4/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/.phase-e-4m83t3lb/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/.phase-e-ms_rx6m4/genotypes"
   ],
   "figures": [
     {
@@ -46,13 +46,13 @@
   },
   "model_version": 1,
   "outputs_sha256": {
-    "eligibility_audit.tsv": "68eca7519ee884afd789679a24c3e71152519406a584a8b513bb48573be06eca",
+    "eligibility_audit.tsv": "bcc8ef8c03605f71b553be3a3e943a385a0a47594bd4711e4a66ea77f71407d7",
     "eligible_variants.tsv": "958815fa1d491986768a90aa8e9780401204e1d1af5d34249f13c53f97005c0d",
     "figures/paired_scores_008.pdf": "40d4d47c4545b96fc675cf96da289c6fd9edca96b98f72acc0f6c228acd68b76",
     "figures/snp_selection_001.pdf": "279eb7c5dab2901bf8461aeb307fd732042ea4e532d4703e71fe27861a64222b",
     "individual_scores.tsv": "27ffccd4ffba5e4835a667df3c2ab6c6d278e5a6f35747ddf4bd904c406df8fb",
     "locus_contributions.tsv": "95ca2494b511f3825b57887243d1f1956f77300c6e31e243684dc911de47e522",
-    "qc_report.txt": "dc3eccbe300313226fb4ea7a7d928854c1d18df7ca8d4720579e4ff0c981cc4f",
+    "qc_report.txt": "8c9de7cb1e858c5a95baceb177d900981bb554794b177733a1651227876748b5",
     "reference_frequencies.afreq": "ddef293d26354c212e0b05c9d6bd410dc1cd7b9b971192d8fd77881d4cbb47b0",
     "reference_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
     "residual_ld.tsv": "f9e77d8ac69bd143723089c411cd13b8c386f0f822b6b1fca76917994838fc18",
@@ -60,13 +60,13 @@
     "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
     "sensitivity.tsv": "88017958e29d5e278a59d464f036151f2cda83ce3debdc60ebd5f48ff453a9b5",
     "snp_selection_counts.tsv": "432173558b8cd2fa37ed1b94452c307a3a043afd44e2884607066a214285c631",
-    "standardization.json": "9de121cd2f5acfd85cd4ee9d3e129e5525198f4be23370af70c4a9427b3729a1"
+    "standardization.json": "bdfaf2c5ca32cc7230ef85f428e9b90d7e2aa6e2e51b25a3c77b90dd5a49f7ba"
   },
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "status": "standardization_complete",
   "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/11_eligibility",
-  "step11_manifest_sha256": "55d4f279604c588babf4a133e89d748dc9edc904afd15f36a96d13499401b53f",
+  "step11_manifest_sha256": "54275af529c218217aa051f480094ea8284498e6aaf2060f6fc8bd22fb5f915a",
   "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/biological/12_raw_scores",
-  "step12_manifest_sha256": "e9a30a1730967d904ad430c8d04df4219436ae89e3ecc27799c62ae3d8c8b40d",
+  "step12_manifest_sha256": "e7590f94cdb452161f45d25a0f8549b2b3e4643ed00832091c14fc268a214e63",
   "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
 }

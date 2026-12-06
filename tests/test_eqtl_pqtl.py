@@ -21,15 +21,18 @@ def _filtered_snps() -> pd.DataFrame:
         {
             "SNP": [
                 "rs3754446", "rs1695", "rs6088655", "rs3815026", "rs929166",
-                "rs500", "rs600", "rs700", "rs800",
+                "rs500", "rs600", "rs700", "rs800", "rs900", "rs901",
             ],
-            "GENE(S)": ["GSTM2", "GSTP1", "GSS", "GSTM2, GSTM1", "GSTM5", "GENEA", "GENEB", "GENEC", "GENED"],
-            "GWAS_P_VALUE": ["1E-145", "5E-15", "2E-14", "4E-305", "9E-40", "1E-9", "1E-9", "1E-9", "1E-9"],
-            "CHR_ID": ["1", "11", "20", "1", "1", "X", "2", "", "19"],
-            "CHR_POS": ["100", "200", "300", "400", "500", "600", "700", "", "900"],
+            "GENE(S)": [
+                "GSTM2", "GSTP1", "GSS", "GSTM2, GSTM1", "GSTM5", "GENEA", "GENEB", "GENEC", "GENED",
+                "GENEE", "GENEF",
+            ],
+            "GWAS_P_VALUE": ["1E-145", "5E-15", "2E-14", "4E-305", "9E-40"] + ["1E-9"] * 6,
+            "CHR_ID": ["1", "11", "20", "1", "1", "X", "2", "", "19", "17", "17"],
+            "CHR_POS": ["100", "200", "300", "400", "500", "600", "700", "", "900", "1001", "2000"],
             "STRONGEST_SNP_RISK_ALLELE": [
                 "rs3754446-A", "rs1695-G", "rs6088655-?", "rs3815026-T", "rs929166-C",
-                "rs500-?", "rs600-CA", "rs700-?", "rs800-C",
+                "rs500-?", "rs600-CA", "rs700-?", "rs800-C", "rs900-TA", "rs901-?",
             ],
         }
     )
@@ -74,6 +77,8 @@ def qtl_dirs(tmp_path: Path) -> tuple[Path, Path]:
             ("chr2_700_C_T_b38", "ENSG4.1", 1e-12),    # rs600 position, but risk allele CA is absent
             ("chr20_301_A_G_b38", "ENSG5.1", 1e-12),   # neighbouring position, not rs6088655
             ("chr19_900_T_G_b38", "ENSG6.1", 2e-7),    # rs800: risk allele C reported on the other strand
+            ("chr17_1000_TA_T_b38", "ENSG7.1", 7e-9),  # rs900: deletion anchored one base earlier
+            ("chr17_2000_CA_C_b38", "ENSG8.1", 1e-9),  # anchored at rs901's own position: different event
         ],
     }
     for filename, rows in pairs.items():
@@ -122,6 +127,12 @@ def test_eqtl_requires_same_position_and_a_matching_known_allele(result):
     assert result.loc["rs6088655", "EQTL_REASON"] == EQTL_NO_MATCH_REASON
     assert result.loc["rs700", "EQTL_REASON"] == EQTL_NO_POSITION_REASON
     assert result.loc["rs700", "EQTL_SCORE"] == 0
+
+
+def test_eqtl_matches_indels_at_their_vcf_anchor_position(result):
+    row = result.loc["rs900"]
+    assert (row["EQTL"], row["EQTL_SCORE"], row["EQTL_REASON"]) == ("Yes", 3, "Very strong eQTL evidence")
+    assert result.loc["rs901", "EQTL"] == "No"
 
 
 def test_eqtl_accepts_risk_allele_reported_on_the_opposite_strand(result):

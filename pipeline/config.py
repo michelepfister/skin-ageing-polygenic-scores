@@ -56,7 +56,7 @@ REACTOME_FILE = Path(
 # (2.3). They contain every variant-gene pair below GTEx's per-gene
 # significance threshold, not only each gene's lead variant. Variants are
 # identified as ``chr_pos_ref_alt_b38``, so SNPs are matched on their GRCh38
-# position and alleles.
+# position and alleles (GTEx indels sit one base before the GWAS coordinate).
 GTEX_EQTL_SIGNIF_PAIR_FILES = {
     "Sun-exposed skin (lower leg)": "Skin_Sun_Exposed_Lower_leg.v10.eQTLs.signif_pairs.parquet",
     "Non-sun-exposed skin (suprapubic)": "Skin_Not_Sun_Exposed_Suprapubic.v10.eQTLs.signif_pairs.parquet",

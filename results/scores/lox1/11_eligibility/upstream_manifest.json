@@ -3,7 +3,7 @@
     "scallop_33067605_lox1": {
       "input_hashes": {
         "effect_associations": "664c46fa56ec65501f73cf607b0f2985623e063687bc5a65fa884567c7de6461",
-        "effect_manifest": "092a70a178c0beb6ad48e028ca16ba6baf786d81aa4183b6ebf986f38937fbdf",
+        "effect_manifest": "68226f4a1e989219320ad0d28b4345c1b63139cd9d1342faa44f57738b782135",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "1c043eeaffe6ea449dd94ea7107bc032900821500387cc76a36ef3eddd2047b0"
       },
@@ -32,7 +32,7 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "b1ba6dbcec686c7388bbd347d8d3d9efa5d1ada20fb6f1d7dc4ea0911ded0584",
+    "eligibility_audit.tsv": "688a056e84e225b993cacddb58944cfab159567a5aa5ae92719d0aae2c317298",
     "eligible_variants.tsv": "783fce45d60dce33dfb3940f89d08cf2d41c00fd11d80de7488193c3c1e1d0a0",
     "model_summary.tsv": "d0174e28b066fa22f2c5c0193e99e881f658227a67753060d87452f146c37b9f",
     "models/007.tsv": "783fce45d60dce33dfb3940f89d08cf2d41c00fd11d80de7488193c3c1e1d0a0",
@@ -53,13 +53,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-mstmtc0e/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-tlk5dsmr/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-mstmtc0e/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-tlk5dsmr/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-mstmtc0e/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-tlk5dsmr/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -119,5 +119,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
-  "step7_sha256": "d74bca8c7729c5a2f14fdddec4924070a73625fae36efc885b3619c5d16c6089"
+  "step7_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
 }

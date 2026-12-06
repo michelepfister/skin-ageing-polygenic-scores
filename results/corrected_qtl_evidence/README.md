@@ -34,6 +34,18 @@ Steps 01, 02, 04 and 05 were not affected, so they were not rerun.
 3. **deCODE rows that list several rsIDs** (for example `rs11418587,rs148099896`)
    are now matched. Before, they were missed: 6 SNPs appeared to have no pQTL
    match at all. None of them reaches p < 5e-8.
+4. **Indels are matched at the VCF anchor base.** GTEx (like VCF and 1000
+   Genomes) places an insertion or deletion at the base before the event,
+   whereas the GWAS Catalog reports the first inserted or deleted base. GTEx
+   indel positions are therefore shifted by one before matching. This adds
+   eQTL evidence for two indels:
+   - rs757820539 (BRCA1/NBR2): eQTL in all three tissues, score 0 → 3. Its
+     domain rank rises from 24 to 1, but it is missing from the 1000G EUR
+     reference, so it stays unresolved and outside the panel (see
+     [Step 9 policy](../../docs/final_candidate_panel.md)).
+   - rs149579663 (RTEL1): eQTL in two tissues, score 0 → 3, rank 29 → 3. It
+     ties with other RTEL1 SNPs, loses the GWAS p-value tie-break to rs8114049
+     and is LD-redundant with it (r² = 0.21), so the panel is unchanged.
 
 Reading the parquet files requires `pyarrow`, which has been added to
 `requirements.txt` and `pyproject.toml`.
@@ -42,10 +54,10 @@ Reading the parquet files requires `pyarrow`, which has been added to
 
 | | Before | After |
 |---|---|---|
-| SNPs with eQTL evidence | 8 | 112 |
-| eQTL score 3 / 2 / 1 / 0 | 8 / 0 / 0 / 259 | 80 / 10 / 22 / 155 |
-| eQTL in ≥ 2 tissues | 1 | 76 |
-| eQTL target includes the SNP's mapped gene | 3 of 8 | 62 of 112 |
+| SNPs with eQTL evidence | 8 | 114 |
+| eQTL score 3 / 2 / 1 / 0 | 8 / 0 / 0 / 259 | 82 / 10 / 22 / 153 |
+| eQTL in ≥ 2 tissues | 1 | 78 |
+| eQTL target includes the SNP's mapped gene | 3 of 8 | 64 of 114 |
 | SNPs with pQTL support | 238 flagged "Yes" (any match) | 27 |
 | pQTL score 3 / 2 / 1 / 0 | 27 / 1 / 94 / 145 | 27 / 0 / 0 / 240 |
 
@@ -59,7 +71,7 @@ eQTL scores by domain after the correction (score 0 / 1 / 2 / 3):
 | Domain | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
 | extracellular_matrix | 2 | 1 | 0 | 1 |
-| genomic_stability | 62 | 13 | 2 | 24 |
+| genomic_stability | 60 | 13 | 2 | 26 |
 | inflammation | 12 | 0 | 0 | 16 |
 | mitochondrial_function | 5 | 1 | 2 | 7 |
 | oxidative_stress | 15 | 2 | 1 | 21 |
@@ -67,13 +79,13 @@ eQTL scores by domain after the correction (score 0 / 1 / 2 / 3):
 
 ## Effect on steps 06–09
 
-- **Priority scores:** 97 SNPs increased, 55 decreased and 115 are unchanged.
+- **Priority scores:** 99 SNPs increased, 55 decreased and 113 are unchanged.
 - **Within-domain ranks:** they changed noticeably. The Spearman correlation
   between old and new domain ranks is shown below:
 
   | Domain | Spearman correlation |
   |---|---|
-  | genomic stability | 0.78 |
+  | genomic stability | 0.77 |
   | mitochondrial function | 0.76 |
   | pigmentation | 0.71 |
   | inflammation | 0.63 |

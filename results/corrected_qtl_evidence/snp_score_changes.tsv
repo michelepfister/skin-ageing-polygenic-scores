@@ -4,46 +4,46 @@ rs1561220	MMP2	extracellular_matrix	0	1	1	0	12.0	12.0	2	2	included	included		Sun
 rs142375394	MMP2	extracellular_matrix	0	0	0	0	10.5	10.5	3	3	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
 rs17879749	MMP1, WTAPP1, WTAPP1	extracellular_matrix	0	0	0	0	7.5	7.5	4	4	included	included				
 rs13181	ERCC2	genomic_stability	3	3	1	0	14.5	13.0	1	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	KLC3; ERCC2; POLR1G; SNRPD2	
-rs2297439	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	2	included	included		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; HELZ2; STMN3; TNFRSF6B; SLC2A4RG	
-rs3787089	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; TNFRSF6B; LIME1; ARFRP1; ZGPAT	
-rs41309367	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	3	1	0	9.5	12.5	6	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
-rs6010620	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	1	0	9.5	12.5	6	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	MHENCR; STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
-rs79981941	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	3	0	0	8.0	12.5	33	2	unresolved_ambiguous_reference	unresolved_ambiguous_reference		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; HELZ2; MHENCR; STMN3; TNFRSF6B; SLC2A4RG	
-rs8114049	RTEL1, RTEL1-TNFRSF6B	genomic_stability	3	3	1	0	14.0	12.5	2	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
-rs228595	ATM	genomic_stability	0	3	0	0	7.5	12.0	45	8	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; NPAT; POGLUT3; ATM	
-rs2735846	TERT - MIR4457	genomic_stability	0	3	1	0	9.0	12.0	13	8	included	excluded_ld_redundant	left	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388	
-rs2736098	TERT	genomic_stability	0	3	0	0	7.5	12.0	45	8	excluded_ld_redundant	included	entered	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388	
-rs4635969	TERT - MIR4457	genomic_stability	0	3	0	0	7.5	12.0	45	8	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388; CLPTM1L	
-rs4753834	ATM	genomic_stability	3	3	0	0	12.0	12.0	3	8	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696	
-rs7113443	C11orf65, ATM	genomic_stability	0	3	1	0	9.0	12.0	13	8	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696; NPAT; POGLUT3; ATM	
-rs113394869	POT1	genomic_stability	0	1	0	0	8.5	10.0	24	14	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
-rs2402751	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	14	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
-rs59294613	POT1	genomic_stability	0	1	0	0	8.5	10.0	24	14	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
-rs6968500	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	14	included	included		Sun-exposed skin (lower leg)	POT1	
-rs720613	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	14	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
-rs190887884	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	1	0	0	8.0	9.5	33	19	included	included		Sun-exposed skin (lower leg)	PRPF6	
-rs2736100	TERT	genomic_stability	0	1	0	0	7.5	9.0	45	20	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic)	TERT	
-rs2853677	TERT	genomic_stability	0	1	0	0	7.5	9.0	45	20	included	included		Non-sun-exposed skin (suprapubic)	TERT	
-rs6062496	TNFRSF6B, RTEL1-TNFRSF6B	genomic_stability	3	3	1	0	10.5	9.0	4	20	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; LIME1; TNFRSF6B	
-rs78340245	TERT - MIR4457	genomic_stability	0	1	0	0	7.5	9.0	45	20	included	included		Cultured fibroblasts	ENSG00000286388	
-rs117811540	POT1, POT1-AS1	genomic_stability	0	0	0	0	8.5	8.5	24	24	included	included				
-rs202187871	POT1	genomic_stability	0	0	0	0	8.5	8.5	24	24	unresolved_missing_reference	unresolved_missing_reference				
-rs75358947	POT1	genomic_stability	0	0	1	0	10.0	8.5	5	24	included	included				
-rs757820539	BRCA1, NBR2	genomic_stability	0	0	0	0	8.5	8.5	24	24	unresolved_missing_reference	unresolved_missing_reference				
-rs79314063	POT1	genomic_stability	0	0	0	0	8.5	8.5	24	24	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
-rs117238689	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	29	included	included				
-rs149579663	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	29	excluded_ld_redundant	excluded_ld_redundant				
-rs181080831	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	29	included	included				
-rs187013287	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	29	included	included				
-rs34412639	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	29	excluded_ld_redundant	excluded_ld_redundant				
-rs34978822	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	29	included	excluded_ld_redundant	left			
-rs35640778	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	29	excluded_ld_redundant	included	entered			
-rs35902944	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	29	excluded_ld_redundant	excluded_ld_redundant				
-rs41308088	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	29	included	included				
-rs41308090	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	29	included	included				
-rs6089763	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	1	0	9.5	8.0	6	29	excluded_ld_redundant	excluded_ld_redundant				
-rs6089956	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	1	0	9.5	8.0	6	29	excluded_ld_redundant	excluded_ld_redundant				
-rs61753459	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	29	excluded_ld_redundant	excluded_ld_redundant				
+rs2297439	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	3	included	included		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; HELZ2; STMN3; TNFRSF6B; SLC2A4RG	
+rs3787089	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	3	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; TNFRSF6B; LIME1; ARFRP1; ZGPAT	
+rs41309367	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	3	1	0	9.5	12.5	6	3	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
+rs6010620	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	1	0	9.5	12.5	6	3	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	MHENCR; STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
+rs79981941	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	3	0	0	8.0	12.5	33	3	unresolved_ambiguous_reference	unresolved_ambiguous_reference		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; HELZ2; MHENCR; STMN3; TNFRSF6B; SLC2A4RG	
+rs8114049	RTEL1, RTEL1-TNFRSF6B	genomic_stability	3	3	1	0	14.0	12.5	2	3	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
+rs228595	ATM	genomic_stability	0	3	0	0	7.5	12.0	45	10	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; NPAT; POGLUT3; ATM	
+rs2735846	TERT - MIR4457	genomic_stability	0	3	1	0	9.0	12.0	13	10	included	excluded_ld_redundant	left	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388	
+rs2736098	TERT	genomic_stability	0	3	0	0	7.5	12.0	45	10	excluded_ld_redundant	included	entered	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388	
+rs4635969	TERT - MIR4457	genomic_stability	0	3	0	0	7.5	12.0	45	10	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388; CLPTM1L	
+rs4753834	ATM	genomic_stability	3	3	0	0	12.0	12.0	3	10	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696	
+rs7113443	C11orf65, ATM	genomic_stability	0	3	1	0	9.0	12.0	13	10	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696; NPAT; POGLUT3; ATM	
+rs113394869	POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs2402751	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs59294613	POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs6968500	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	included	included		Sun-exposed skin (lower leg)	POT1	
+rs720613	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs190887884	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	1	0	0	8.0	9.5	33	21	included	included		Sun-exposed skin (lower leg)	PRPF6	
+rs2736100	TERT	genomic_stability	0	1	0	0	7.5	9.0	45	22	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic)	TERT	
+rs2853677	TERT	genomic_stability	0	1	0	0	7.5	9.0	45	22	included	included		Non-sun-exposed skin (suprapubic)	TERT	
+rs6062496	TNFRSF6B, RTEL1-TNFRSF6B	genomic_stability	3	3	1	0	10.5	9.0	4	22	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; LIME1; TNFRSF6B	
+rs78340245	TERT - MIR4457	genomic_stability	0	1	0	0	7.5	9.0	45	22	included	included		Cultured fibroblasts	ENSG00000286388	
+rs117811540	POT1, POT1-AS1	genomic_stability	0	0	0	0	8.5	8.5	24	26	included	included				
+rs202187871	POT1	genomic_stability	0	0	0	0	8.5	8.5	24	26	unresolved_missing_reference	unresolved_missing_reference				
+rs75358947	POT1	genomic_stability	0	0	1	0	10.0	8.5	5	26	included	included				
+rs757820539	BRCA1, NBR2	genomic_stability	0	3	0	0	8.5	13.0	24	1	unresolved_missing_reference	unresolved_missing_reference		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	NBR2; NBR1; ENSG00000279602; LINC00910; ETV4	
+rs79314063	POT1	genomic_stability	0	0	0	0	8.5	8.5	24	26	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs117238689	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	30	included	included				
+rs149579663	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	3	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	LIME1; RTEL1	
+rs181080831	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs187013287	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs34412639	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	excluded_ld_redundant	excluded_ld_redundant				
+rs34978822	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	30	included	excluded_ld_redundant	left			
+rs35640778	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	30	excluded_ld_redundant	included	entered			
+rs35902944	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	30	excluded_ld_redundant	excluded_ld_redundant				
+rs41308088	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs41308090	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs6089763	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	1	0	9.5	8.0	6	30	excluded_ld_redundant	excluded_ld_redundant				
+rs6089956	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	1	0	9.5	8.0	6	30	excluded_ld_redundant	excluded_ld_redundant				
+rs61753459	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	excluded_ld_redundant	excluded_ld_redundant				
 rs112290073	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
 rs112333466	SLC6A18 - TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
 rs112401627	TERT - MIR4457	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	excluded_ld_redundant				

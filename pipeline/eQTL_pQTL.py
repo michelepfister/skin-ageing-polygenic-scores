@@ -11,8 +11,10 @@ to:
     Adult GTEx QTL download section. These files list every variant-gene pair
     that passes GTEx's per-gene significance threshold. GTEx identifies
     variants as ``chr_pos_ref_alt_b38``, so SNPs are matched on their GRCh38
-    position from the GWAS Catalog; when the GWAS risk allele is known it must
-    be the GTEx reference or alternative allele on either strand. The eGenes summary files are
+    position from the GWAS Catalog. GTEx anchors indels at the preceding base,
+    one position before the GWAS Catalog coordinate, so indels are shifted by
+    one before matching. When the GWAS risk allele is known it must be the GTEx
+    reference or alternative allele on either strand. The eGenes summary files are
     read only to translate GTEx gene IDs into gene symbols.
   * deCODE genetics pQTL summary statistic files, one per assayed protein
     (``pQTL/*.txt.gz``), matched by rsID. A deCODE row may list several
@@ -178,7 +180,11 @@ def match_eqtl_evidence(
 
         pairs = pd.read_parquet(file_path, columns=["variant_id", "gene_id", "pval_nominal"])
         parts = pairs["variant_id"].str.split("_", expand=True)
-        keys = parts[0] + "_" + parts[1]
+        # GTEx (VCF) places an indel at the base before the event, whereas the
+        # GWAS Catalog reports the first inserted/deleted base: shift indels by one.
+        indel = parts[2].str.len() != parts[3].str.len()
+        position = pd.to_numeric(parts[1], errors="coerce").astype("Int64") + indel.astype(int)
+        keys = parts[0] + "_" + position.astype(str)
         in_targets = keys.isin(snps_by_key)
         hits = pairs.loc[in_targets].assign(key=keys[in_targets], ref=parts.loc[in_targets, 2],
                                             alt=parts.loc[in_targets, 3])

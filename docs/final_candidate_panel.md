@@ -89,6 +89,19 @@ stability 51, inflammation 16, mitochondrial function 10, oxidative stress 20 an
 pigmentation 41. These are regression expectations for this snapshot, never
 hard-coded selection rules.
 
+Unresolved SNPs are excluded even when no included SNP from the same domain lies
+within the LD window, so a locus can be absent from the panel only because its
+candidates are missing from the reference. In this snapshot that applies to two
+loci, which are therefore not represented:
+
+| Locus | SNP | Domain | Lead trait | Status |
+|---|---|---|---|---|
+| BRCA1/NBR2 | rs757820539 | genomic_stability | Telomere length (principal component 1) | missing from the 1000G EUR reference |
+| GSTT2B/GSTT1 | rs140196 | oxidative_stress | GSTT1 protein level | missing from the 1000G EUR reference |
+
+Including them would bypass the LD and genotype-availability checks, so they
+remain excluded by design and should be named as a limitation.
+
 ## Execution and scientific limits
 
 The pipeline now runs through Step 09 by default. Run it independently without
