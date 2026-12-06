@@ -95,8 +95,8 @@
   "source_context": {
     "scallop_33067605_lox1": {
       "input_hashes": {
-        "effect_associations": "7aca74a9c6cb49b60672f259612cfafcb20324f84db65e14d8852ff68096527e",
-        "effect_manifest": "6a694f2d69135b0ecf217c7c6f7024047cc16b3cc7cce39f336a551caff8d094",
+        "effect_associations": "664c46fa56ec65501f73cf607b0f2985623e063687bc5a65fa884567c7de6461",
+        "effect_manifest": "48fc65be6e9af1177ae4e025b54ce5ba95bce76eb6a7ba197fcaeb8c256bd9ad",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "1c043eeaffe6ea449dd94ea7107bc032900821500387cc76a36ef3eddd2047b0"
       },
@@ -121,7 +121,7 @@
   "status": "standardization_complete",
   "variant_exclusion_counts": {
     "ld_clumped": 8,
-    "no_verified_effect": 238,
+    "no_verified_effect": 236,
     "unresolved_palindromic_strand": 4
   }
 }

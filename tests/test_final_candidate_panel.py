@@ -335,15 +335,15 @@ def test_current_step_eight_snapshot_regression():
     input_path = Path(__file__).resolve().parents[1] / "results" / "08_domain_ld_clumped_snps.tsv"
     source = read_table(input_path)
     panel, audit = build_final_candidate_panel(source)
-    assert len(source) == len(audit) == 269
-    assert len(panel) == 145
+    assert len(source) == len(audit) == 267
+    assert len(panel) == 140
     assert audit.FINAL_PANEL_STATUS.value_counts().to_dict() == {
-        "included": 145, "excluded_ld_redundant": 87, "unresolved_missing_reference": 18,
+        "included": 140, "excluded_ld_redundant": 90, "unresolved_missing_reference": 18,
         "unresolved_ambiguous_reference": 12, "unresolved_unevaluable_reference": 7,
     }
     assert panel.groupby("PRIMARY_DOMAIN").size().to_dict() == {
-        "extracellular_matrix": 3, "genomic_stability": 52, "inflammation": 16,
-        "mitochondrial_function": 10, "oxidative_stress": 20, "pigmentation": 44,
+        "extracellular_matrix": 3, "genomic_stability": 50, "inflammation": 16,
+        "mitochondrial_function": 10, "oxidative_stress": 20, "pigmentation": 41,
     }
     assert_frame_equal(audit[source.columns].sort_values("SNP").reset_index(drop=True),
                        source.sort_values("SNP").reset_index(drop=True))

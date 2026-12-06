@@ -4,10 +4,10 @@
     "008": {
       "analysis": {
         "input_hashes": {
-          "effect_associations": "0f66b6a65d035619f16548ad3c78b9669304ce0bbdccce456d7c375c454f8177",
-          "effect_manifest": "204c9a016cdbe85ef2134fadf849a455a1a3447a5e23b9e854ed9fd29ae33cb3",
+          "effect_associations": "4eca8d6b2920972c467468a427e58f5afcf91c39111476441ec6e6a0b69e6f30",
+          "effect_manifest": "f634ebd6cbfb987307437c913f8fcd014aba57a3feda83b22a9e5df924eb148e",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
-          "verified_effects": "40e8020bdba113c97aef70ded5d5020078d51566c7b76941ee5c4c2e0344e915"
+          "verified_effects": "a1b64483fa23f475cf2c37fe7f651a2b8af5a512d19b2b7e8c398e4eb3d3e4ce"
         },
         "settings": {
           "analysis_id": "gcat_36672889_ease_of_tanning",
@@ -123,7 +123,7 @@
           "weighted_weight": 0.434366
         }
       ],
-      "model_sha256": "9bf31856353b33da2a8bebc0ec979e9039353878be4d849f26e94ce0530f7b7f",
+      "model_sha256": "bba8b6473916c119f53ae1496e54f3b4fafa9602750640994f4d81f906d7342d",
       "model_version": 1,
       "parameters": {
         "biological": {

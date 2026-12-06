@@ -182,18 +182,18 @@ timestamps and environment-specific paths.
 The existing reference-matching audit identifies 12 candidate rsIDs that occur in multiple
 reference records with different alleles. The
 [reference-matching audit](../results/08_reference_matching_audit.tsv) records
-all 269 Step 7 SNPs, their primary domains, reference-record counts and
-allele-specific records. There are 251 present SNPs (93.31%): 239 uniquely
+all 267 Step 7 SNPs, their primary domains, reference-record counts and
+allele-specific records. There are 249 present SNPs (93.26%): 237 uniquely
 matched and 12 ambiguous; the other 18 SNPs are absent. Presence therefore
 does not imply an unambiguous match suitable for LD calculation.
 
-Step 8 extracts the 239 uniquely matched candidates while preserving
+Step 8 extracts the 237 uniquely matched candidates while preserving
 the 12 duplicates as `ambiguous_reference` and the 18 absent SNPs as
 `missing_reference`. Seven uniquely matched candidates are monomorphic among
-founders and remain `unevaluable_reference`; the remaining 232 enter greedy
+founders and remain `unevaluable_reference`; the remaining 230 enter greedy
 selection. The TSV and QC report record the resulting LD decisions;
-the verified run retained 145 candidates, clumped 87 and audited 1,599
-within-window same-domain pairs. All 269 original rows and evidence fields
+the verified run retained 140 candidates, clumped 90 and audited 1,582
+within-window same-domain pairs. All 267 original rows and evidence fields
 remain in the output.
 
 The matching audit alone does not establish retained or clumped counts.

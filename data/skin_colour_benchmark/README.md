@@ -32,14 +32,11 @@ study scores also point toward darker skin.
 [Author's phenotype coding](https://github.com/privefl/UKBB-PGS/blob/main/code/prepare-pheno-fields.R) ·
 [UK Biobank field 1717](https://biobank.ctsu.ox.ac.uk/ukb/field.cgi?id=1717)
 
-From the repository root, use a fresh output path. The command below uses the
-Step 7 pathway-comparison run and the Step 1 ledger that supplies its
-prioritisation lineage.
+From the repository root, use a fresh output path. The command below reads the
+Step 1 ledger and Step 7 ranking from the default `results/` directory.
 
 ```bash
 run=results/scores/skin_colour_pgs001897_run2
-GWAS_PIPELINE_RESULTS_DIR=results/domain_pathway_comparison \
-GWAS_PIPELINE_STEP1_ASSOCIATIONS=results/01_gwas_associations.tsv \
 python run_pipeline.py --start-from 10 --stop-after 13 \
   --score-config data/skin_colour_benchmark/gcat_skin_colour_settings.json \
   --effects-output "$run/10_effects" \
@@ -85,8 +82,6 @@ To run the tanning workflow into a fresh tree from the repository root:
 
 ```bash
 run=results/scores/ease_of_tanning
-GWAS_PIPELINE_RESULTS_DIR=results/domain_pathway_comparison \
-GWAS_PIPELINE_STEP1_ASSOCIATIONS=results/01_gwas_associations.tsv \
 python run_pipeline.py --start-from 10 --stop-after 13 \
   --score-config data/skin_colour_benchmark/gcat_ease_of_tanning_settings.json \
   --effects-output "$run/10_effects" \
@@ -125,8 +120,8 @@ for trait in skin_colour_pgs001897 ease_of_tanning; do
     --eligibility-input "$run/11_eligibility" \
     --scores-output "$run/biological/12_raw_scores" \
     --standardization-output "$run/biological/13_standardized" \
-    --biological-evidence results/domain_pathway_comparison/07_domain_normalized_ranked_snps.tsv \
-    results/domain_pathway_comparison/02_skin_expression_scores.tsv
+    --biological-evidence results/07_domain_normalized_ranked_snps.tsv \
+    results/02_skin_expression_scores.tsv
 done
 python -m pipeline.pgs001897_benchmark --summary-root results/scores
 ```

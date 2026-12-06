@@ -95,8 +95,8 @@
   "source_context": {
     "GCST004131": {
       "input_hashes": {
-        "effect_associations": "0aaf39b5dc8b6e9a02ffa6905ff3f9d7338fa18cabaca7525ebda4561caa2bed",
-        "effect_manifest": "bb529341a391810b4c70268e21539bb5e555399d5001e503f38f9a444063f47b",
+        "effect_associations": "36365f6c436c6884fe460d02611f52c5caa26352a239e0a4d99c4bc6a59a9901",
+        "effect_manifest": "ad827ab8344c72658102ccc5ab367d47a8cdb183dc24197cd7bdca12e827c9ea",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "eb4f3839fdc16cd3a5693440cfe158209ab0d868dac4e391e1d6ad3b5e0b37d6"
       },
@@ -121,7 +121,7 @@
   "status": "standardization_complete",
   "variant_exclusion_counts": {
     "ld_clumped": 10,
-    "no_verified_effect": 244,
+    "no_verified_effect": 242,
     "unresolved_palindromic_strand": 2
   }
 }

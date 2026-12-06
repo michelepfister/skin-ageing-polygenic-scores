@@ -10,10 +10,10 @@ Options in effect:
   --score-col-nums 3,4,5
 
 Hostname: Micheles-MacBook-Pro.local
-Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ibd/.phase-d-ecxz0e4q/checkpoint
-Start time: Fri Dec  4 21:02:25 2026
+Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ibd/.phase-d-ltv3mbo8/checkpoint
+Start time: Sun Dec  6 16:48:15 2026
 
-Random number seed: 1796414545
+Random number seed: 1796572095
 16384 MiB RAM detected; reserving 8192 MiB for main workspace.
 Using up to 10 threads (change this with --threads).
 525 samples (275 females, 250 males; 525 founders) loaded from subset.psam.
@@ -29,4 +29,4 @@ Calculating sample missingness rates... done.
 --score: Variant list written to models/005/plink.sscore.vars .
 --score: Results written to models/005/plink.sscore .
 
-End time: Fri Dec  4 21:02:25 2026
+End time: Sun Dec  6 16:48:15 2026

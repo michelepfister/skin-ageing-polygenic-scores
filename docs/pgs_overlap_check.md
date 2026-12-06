@@ -1,7 +1,11 @@
 # Overlap of published PGS with the prioritised SNP set
 
 Ad-hoc check run on 2026-12-05 (not part of the pipeline; computed with inline
-shell commands, no scripts added). Local working notes, not committed.
+shell commands, no scripts added).
+
+> **Snapshot note:** these counts use the earlier 269-SNP / 145-SNP results.
+> The current `results/` (after the step 01 corrections) has 267 prioritised
+> SNPs and a 140-SNP final panel, so the overlaps have not been recomputed.
 
 ## Method
 

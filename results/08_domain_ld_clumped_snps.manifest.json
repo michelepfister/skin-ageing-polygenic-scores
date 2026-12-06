@@ -262,7 +262,7 @@
     "--r2-unphased",
     "cols=chrom,pos,id,maj,nonmaj",
     "--ld-window",
-    "240",
+    "238",
     "--ld-window-kb",
     "500.0",
     "--ld-window-r2",
@@ -270,9 +270,9 @@
   ],
   "command_path_note": "--pfile is relative to project root; remaining paths are relative to this folder",
   "duplicate_reference_policy": "Exclude all records for duplicate candidate IDs; preserve unresolved rows",
-  "expected_same_domain_pairs": 1599,
+  "expected_same_domain_pairs": 1582,
   "gwas_build_compatibility": "not established; match by exact SNP ID",
-  "input_sha256": "080c2683a68206996b358f07ff453e325dd9c34a80c1efc265da9be406c508e7",
+  "input_sha256": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e",
   "ld_sample_ids": [
     [
       "0",
@@ -2376,7 +2376,7 @@
     ]
   ],
   "ld_statistic": "PLINK --r2-unphased",
-  "output_sha256": "22925c0cdc6a6363296f2a8e3514110a1452d027a426ff03b6ea57fd5681ed39",
+  "output_sha256": "3049d1852887322a43134ad8c99366120e93d208a420d9c9771a5d12ab220b2a",
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "r2_threshold": 0.2,
   "reference_build_declared": "GRCh38/hg38",

@@ -1,4 +1,5 @@
 {
+  "comparison_direction": "darker",
   "exclusion_counts": {
     "duplicate_reference_id": 107,
     "missing_reference_variant": 28
@@ -6,22 +7,10 @@
   "imputation": "Mean dosage from the frozen Step 11 reference samples, including nonfounders",
   "interpretation": "Agreement with the published score",
   "method": "Spearman correlation with average ranks for ties",
-  "orientation": "Higher scores indicate darker skin. GCAT z-scores multiplied by -1.",
   "outputs_sha256": {
     "agreement.tsv": "88d3f18cf4148df68b26fe7d4703884596bcd10b4f6dec97285ad5d6e9d9d03e",
-    "benchmark.log": "9f2052b76c9cb539e9f36f8533cd4d0282d332e71b901143f745ae919bf37b03",
-    "benchmark.sscore": "5ac237f88c4a8c6207f9fc120930edf7962f7e680e3d18029d18b39ce37b9078",
-    "benchmark.sscore.vars": "7583a48fe8c3ae5c735c95ff2dc13d341d8a801040787a7836c4fc38b268d453",
-    "eligible_variants.extract": "9e0976180d4ac0f3d5c5276baf53da4d799d35fc4eb00f71dc249e395e6a6283",
-    "frequencies.afreq": "0011d5fcb1054ab46a93d7a88eec8ce65f42dd63979350e59cf9d344b7abd4dd",
     "individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e",
-    "reference.afreq": "f8d8448eb082a84e8dfc61835b5fa655552001d5c9faf94294efc7488c1c6af9",
-    "reference.log": "3ed446ea49b72abff1a928318de28026f4fe59a50c52d8fceabc79efd1cceab4",
-    "reference_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
-    "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
-    "subset.log": "90f877abf1986466de69a541300de86f69c95c0d57ba03689108338afaca56f5",
-    "variant_audit.tsv": "2fe062adb1ead2ebfef8aa6d5c4586111931c67315efe6307b55d4e1d1b25665",
-    "weights.tsv": "39f8616191e7d2b4639dc79035b7cd157426c0bab68ad150e1d6aaca91394e55"
+    "variant_audit.tsv": "2fe062adb1ead2ebfef8aa6d5c4586111931c67315efe6307b55d4e1d1b25665"
   },
   "plink_commands": [
     [
@@ -73,14 +62,19 @@
     ]
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "published_higher_score_means": "darker skin",
+  "published_orientation_multiplier": 1,
   "published_variant_count": 15817,
   "reference_count": 525,
   "sample_count": 525,
   "score_id": "PGS001897",
-  "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/PGS001897_hmPOS_GRCh38.txt.gz",
+  "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/pigmentation/PGS001897_hmPOS_GRCh38.txt.gz",
   "score_sha256": "fa8d7f46521467ee97663aad05a8db56144001ed08d8b78a86d0a69340e43601",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "8fa96572a03d8499108982ec37d894f471bad0f212b4ae3508674fbe539bb817",
-  "step13_manifest_sha256": "ae6dc27a1a682084139707744e9887699213c7f661c9574d50e96ea832f31826",
+  "step11_manifest_sha256": "efb834ffbf4f44ab60a41d092b69a28c785f2b046d963b1bca7765e0d85052bd",
+  "step13_manifest_sha256": "d1cab63b533bef20005722d78c55cc2fbf226ba77f0a764031654775e3486c39",
+  "study_higher_score_means": "lighter skin",
+  "study_orientation_multiplier": -1,
+  "trait": "Skin color",
   "used_variant_count": 15682
 }

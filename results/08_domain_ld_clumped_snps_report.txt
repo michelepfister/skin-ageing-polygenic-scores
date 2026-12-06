@@ -12,10 +12,10 @@ Reference variant records: 75193455
 LD statistic: squared correlation of unphased genotype/dosage vectors (PLINK --r2-unphased)
 LD r2 threshold: 0.2 (inclusive)
 LD window kb: 500 (inclusive, same chromosome)
-Total input SNPs: 269
-Reference-matched SNPs: 239
+Total input SNPs: 267
+Reference-matched SNPs: 237
 Reference-missing SNPs: 18
-Percentage matched: 88.85%
+Percentage matched: 88.76%
 Reference-ambiguous SNPs: 12
 Ambiguous reference IDs: rs10565330, rs111372186, rs11418587, rs150763518, rs1667392, rs34369918, rs35812074, rs36101328, rs369896246, rs3776546, rs4397793, rs79981941
 Duplicate reference policy: all records for duplicate candidate IDs are excluded from LD;
@@ -24,19 +24,19 @@ Reference LD-unevaluable SNPs: 7
 LD-unevaluable reference IDs: rs142375394, rs1800414, rs192999400, rs527897586, rs634013, rs7224339, rs79314063
 Founder allele counts identify monomorphic/no-call variants as unevaluable_reference;
 these remain unresolved and do not enter greedy selection.
-Retained SNPs: 145
-Clumped SNPs: 87
-Audited within-window same-domain LD pairs: 1599
+Retained SNPs: 140
+Clumped SNPs: 90
+Audited within-window same-domain LD pairs: 1582
 Missing/ambiguous/unevaluable-reference SNPs remain unresolved for Step 09; no final panel is produced.
 Ordering: PRIMARY_DOMAIN asc, DOMAIN_RANK asc, DOMAIN_PERCENTILE desc, SNP_PRIORITY_SCORE desc,
 GWAS_P_VALUE asc, SNP asc; absent optional keys skipped, missing values last.
 Provenance: results/intermediate/step08_ld (candidate IDs, PLINK log/LD/frequency reports, command manifest)
-Step 07 SHA256: 080c2683a68206996b358f07ff453e325dd9c34a80c1efc265da9be406c508e7
+Step 07 SHA256: de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e
 
 PRIMARY_DOMAIN	input	matched	missing	ambiguous	unevaluable	retained	clumped
 extracellular_matrix	4	4	0	0	1	3	0
-genomic_stability	101	92	5	4	3	52	37
+genomic_stability	101	92	5	4	3	50	39
 inflammation	28	28	0	0	1	16	11
 mitochondrial_function	15	14	0	1	0	10	4
 oxidative_stress	39	32	7	0	1	20	11
-pigmentation	82	69	6	7	1	44	24
+pigmentation	80	67	6	7	1	41	25

@@ -1,105 +1,833 @@
-GENE	UNIPROT_ID	RELEVANT_REACTOME_PATHWAYS	PATHWAY_SCORE	PATHWAY_REASON	UNIPROT_LOOKUP_STATUS
-AKR1A1	P14550	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GPX1	P07203	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSR	P00390	Glutathione recycling (curated)	3	Manually curated (biological correction): automatic Reactome/UniProt mapping did not return a sufficient human pathway annotation for GSR, which has a direct, well-established role in glutathione recycling.	found
-GSS	P48637	Glutathione conjugation; Glutathione synthesis and recycling	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTA1	P08263	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTA2	P09210	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTM1	P09488	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTM2	P28161	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTM4	Q03013	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTM5	P46439	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTO1	P78417	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTP1	P09211	Detoxification of Reactive Oxygen Species; Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-GSTT2B	P0CG30	Glutathione conjugation	3	Direct oxidative stress/glutathione/ROS pathway	found
-NOX4	Q9NPH5	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
-PRDX1	Q06830	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
-PRDX3	P30048	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
-SOD3	P08294	Detoxification of Reactive Oxygen Species	3	Direct oxidative stress/glutathione/ROS pathway	found
-APOC1	P02654	Plasma lipoprotein assembly; Plasma lipoprotein assembly, remodeling, and clearance; Plasma lipoprotein clearance	2	Related detoxification or skin-aging pathway	found
-APOE	P02649	Plasma lipoprotein assembly; Plasma lipoprotein assembly, remodeling, and clearance; Plasma lipoprotein clearance; Plasma lipoprotein remodeling	2	Related detoxification or skin-aging pathway	found
-ATM	Q13315	Cellular Senescence; DNA Damage/Telomere Stress Induced Senescence	2	Related detoxification or skin-aging pathway	found
-BRCA1	P38398	Regulation of MITF-M-dependent genes involved in DNA replication, damage repair and senescence	2	Related detoxification or skin-aging pathway	found
-CASP1	P29466	Cell recruitment (pro-inflammatory response); Inflammasomes; The AIM2 inflammasome; The IPAF inflammasome; The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway	found
-CASP5	P51878	CASP5 inflammasome assembly; Non-canonical inflammasome activation	2	Related detoxification or skin-aging pathway	found
-COL7A1	Q02388	Assembly of collagen fibrils and other multimeric structures; Collagen biosynthesis and modifying enzymes; Collagen chain trimerization; Collagen degradation; Collagen formation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway	found
-IL10	P22301	Anti-inflammatory response favouring Leishmania parasite infection; CD163 mediating an anti-inflammatory response	2	Related detoxification or skin-aging pathway	found
-IL1A	P01583	Cell recruitment (pro-inflammatory response); Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
-IL6	P05231	ADORA2B mediated anti-inflammatory cytokines production; Anti-inflammatory response favouring Leishmania parasite infection; CD163 mediating an anti-inflammatory response; Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
-MMP1	P03956	Collagen degradation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway	found
-MMP2	P08253	Collagen degradation; Degradation of the extracellular matrix; Extracellular matrix organization	2	Related detoxification or skin-aging pathway	found
-NFKB1	P19838	CLEC7A/inflammasome pathway; Cell recruitment (pro-inflammatory response); Cellular Senescence; DEx/H-box helicases activate type I IFN and inflammatory cytokines production ; Inflammasomes; Senescence-Associated Secretory Phenotype (SASP); The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway	found
-POT1	Q9NUX5	Cellular Senescence; DNA Damage/Telomere Stress Induced Senescence; Packaging Of Telomere Ends	2	Related detoxification or skin-aging pathway	found
-RELA	Q04206	CLEC7A/inflammasome pathway; Cell recruitment (pro-inflammatory response); Cellular Senescence; DEx/H-box helicases activate type I IFN and inflammatory cytokines production ; Inflammasomes; Senescence-Associated Secretory Phenotype (SASP); The NLRP3 inflammasome	2	Related detoxification or skin-aging pathway	found
-STAT3	P40763	Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
-TERT	O14746	Regulation of MITF-M-dependent genes involved in DNA replication, damage repair and senescence	2	Related detoxification or skin-aging pathway	found
-UBE2D1	P51668	Cellular Senescence; Senescence-Associated Secretory Phenotype (SASP)	2	Related detoxification or skin-aging pathway	found
-CABP2	Q9NPB3		1	Indirect supporting pathway relevance	found
-CRP	P02741		1	Indirect supporting pathway relevance	found
-DCT	P40126		1	Indirect supporting pathway relevance	found
-EIF2S2	P20042		1	Indirect supporting pathway relevance	found
-ERCC2	P18074		1	Indirect supporting pathway relevance	found
-FANCI	Q9NVI1		1	Indirect supporting pathway relevance	found
-GABRG3	Q99928		1	Indirect supporting pathway relevance	found
-GRK5	P34947		1	Indirect supporting pathway relevance	found
-GRM5	P41594		1	Indirect supporting pathway relevance	found
-HERC2	O95714		1	Indirect supporting pathway relevance	found
-HLA-DQA1	P01909		1	Indirect supporting pathway relevance	found
-MC1R	Q01726		1	Indirect supporting pathway relevance	found
-MFN1	Q8IWA4		1	Indirect supporting pathway relevance	found
-MFN2	O95140		1	Indirect supporting pathway relevance	found
-OCA2	Q04671		1	Indirect supporting pathway relevance	found
-POLG	P54098		1	Indirect supporting pathway relevance	found
-PRKN	O60260		1	Indirect supporting pathway relevance	found
-RTEL1	Q9NZ71		1	Indirect supporting pathway relevance	found
-RXFP3	Q9NSD7		1	Indirect supporting pathway relevance	found
-SLC24A5	Q71RS6		1	Indirect supporting pathway relevance	found
-SLC45A2	Q9UMX9		1	Indirect supporting pathway relevance	found
-TFAM	Q00059		1	Indirect supporting pathway relevance	found
-TLR2	O60603		1	Indirect supporting pathway relevance	found
-TLR4	O00206		1	Indirect supporting pathway relevance	found
-TNF	P01375		1	Indirect supporting pathway relevance	found
-TNFRSF6B	O95407		1	Indirect supporting pathway relevance	found
-TWNK	Q96RR1		1	Indirect supporting pathway relevance	found
-TYR	P14679		1	Indirect supporting pathway relevance	found
-TYRP1	P17643		1	Indirect supporting pathway relevance	found
-USP4	Q13107		1	Indirect supporting pathway relevance	found
-BANK1	Q8NDB2		0	No Reactome pathway annotation found	found
-BICC1	Q9H694		0	No Reactome pathway annotation found	found
-C11orf65	Q8NCR3		0	No Reactome pathway annotation found	found
-CCDC85B	Q15834		0	No Reactome pathway annotation found	found
-CKAP2L	Q8IYA6		0	No Reactome pathway annotation found	found
-DEF8	Q6ZN54		0	No Reactome pathway annotation found	found
-DUSP23	Q9BVJ7		0	No Reactome pathway annotation found	found
-FIBP	O43427		0	No Reactome pathway annotation found	found
-HNRNPA1P65			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-KITLG	P21583		0	No Reactome pathway annotation found	found
-KLHL5P1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-LINC01491			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-LINC02458			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-LINC02830			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-LINC03043	A4D0Y5		0	No Reactome pathway annotation found	found
-LRRC34	Q8IZ02		0	No Reactome pathway annotation found	found
-LURAP1L-AS1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-MHENCR			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-MIR4457			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-MYEF2	Q9P2K5		0	No Reactome pathway annotation found	found
-MYNN	Q9NPC7		0	No Reactome pathway annotation found	found
-NBR2			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-NFKB1-AS1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-POT1-AS1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-RALY	Q9UKM9		0	No Reactome pathway annotation found	found
-RNU1-117P			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-RNU6-637P			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-RPS2P1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-RTEL1-TNFRSF6B			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-SLC6A18	Q96N87		0	No Reactome pathway annotation found	found
-SPATA33	Q96N06		0	No Reactome pathway annotation found	found
-SPIRE2	Q8WWL2		0	No Reactome pathway annotation found	found
-STMN3	Q9NZ72		0	No Reactome pathway annotation found	found
-TERC			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-TGDS	O95455		0	No Reactome pathway annotation found	found
-TPT1P9			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-WTAPP1			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-Y_RNA			0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
-ZBTB46	Q86UZ6		0	No Reactome pathway annotation found	found
+GENE	PRIMARY_DOMAIN	UNIPROT_ID	RELEVANT_REACTOME_PATHWAYS	RELEVANT_REACTOME_IDS	PATHWAY_SCORE	PATHWAY_REASON	UNIPROT_LOOKUP_STATUS
+AKR1A1	barrier_epidermal_maintenance	P14550			1	Other human Reactome annotation	found
+APOC1	barrier_epidermal_maintenance	P02654			1	Other human Reactome annotation	found
+APOE	barrier_epidermal_maintenance	P02649			1	Other human Reactome annotation	found
+ATM	barrier_epidermal_maintenance	Q13315			1	Other human Reactome annotation	found
+BRCA1	barrier_epidermal_maintenance	P38398			1	Other human Reactome annotation	found
+CABP2	barrier_epidermal_maintenance	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	barrier_epidermal_maintenance	P29466			1	Other human Reactome annotation	found
+CASP5	barrier_epidermal_maintenance	P51878			1	Other human Reactome annotation	found
+COL7A1	barrier_epidermal_maintenance	Q02388			1	Other human Reactome annotation	found
+CRP	barrier_epidermal_maintenance	P02741			1	Other human Reactome annotation	found
+DCT	barrier_epidermal_maintenance	P40126			1	Other human Reactome annotation	found
+EIF2S2	barrier_epidermal_maintenance	P20042			1	Other human Reactome annotation	found
+ERCC2	barrier_epidermal_maintenance	P18074			1	Other human Reactome annotation	found
+FANCI	barrier_epidermal_maintenance	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	barrier_epidermal_maintenance	Q99928			1	Other human Reactome annotation	found
+GPX1	barrier_epidermal_maintenance	P07203			1	Other human Reactome annotation	found
+GRK5	barrier_epidermal_maintenance	P34947			1	Other human Reactome annotation	found
+GRM5	barrier_epidermal_maintenance	P41594			1	Other human Reactome annotation	found
+GSR	barrier_epidermal_maintenance	P00390			1	Other human Reactome annotation	found
+GSS	barrier_epidermal_maintenance	P48637			1	Other human Reactome annotation	found
+GSTA1	barrier_epidermal_maintenance	P08263			1	Other human Reactome annotation	found
+GSTA2	barrier_epidermal_maintenance	P09210			1	Other human Reactome annotation	found
+GSTM1	barrier_epidermal_maintenance	P09488			1	Other human Reactome annotation	found
+GSTM2	barrier_epidermal_maintenance	P28161			1	Other human Reactome annotation	found
+GSTM4	barrier_epidermal_maintenance	Q03013			1	Other human Reactome annotation	found
+GSTM5	barrier_epidermal_maintenance	P46439			1	Other human Reactome annotation	found
+GSTO1	barrier_epidermal_maintenance	P78417			1	Other human Reactome annotation	found
+GSTP1	barrier_epidermal_maintenance	P09211			1	Other human Reactome annotation	found
+GSTT2B	barrier_epidermal_maintenance	P0CG30			1	Other human Reactome annotation	found
+HERC2	barrier_epidermal_maintenance	O95714			1	Other human Reactome annotation	found
+HLA-DQA1	barrier_epidermal_maintenance	P01909			1	Other human Reactome annotation	found
+IL10	barrier_epidermal_maintenance	P22301			1	Other human Reactome annotation	found
+IL1A	barrier_epidermal_maintenance	P01583			1	Other human Reactome annotation	found
+IL6	barrier_epidermal_maintenance	P05231			1	Other human Reactome annotation	found
+KITLG	barrier_epidermal_maintenance	P21583			1	Other human Reactome annotation	found
+MC1R	barrier_epidermal_maintenance	Q01726			1	Other human Reactome annotation	found
+MFN1	barrier_epidermal_maintenance	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	barrier_epidermal_maintenance	O95140			1	Other human Reactome annotation	found
+MMP1	barrier_epidermal_maintenance	P03956			1	Other human Reactome annotation	found
+MMP2	barrier_epidermal_maintenance	P08253			1	Other human Reactome annotation	found
+NFKB1	barrier_epidermal_maintenance	P19838			1	Other human Reactome annotation	found
+NOX4	barrier_epidermal_maintenance	Q9NPH5			1	Other human Reactome annotation	found
+OCA2	barrier_epidermal_maintenance	Q04671			1	Other human Reactome annotation	found
+POLG	barrier_epidermal_maintenance	P54098			1	Other human Reactome annotation	found
+POT1	barrier_epidermal_maintenance	Q9NUX5			1	Other human Reactome annotation	found
+PRDX1	barrier_epidermal_maintenance	Q06830			1	Other human Reactome annotation	found
+PRDX3	barrier_epidermal_maintenance	P30048			1	Other human Reactome annotation	found
+PRKN	barrier_epidermal_maintenance	O60260			1	Other human Reactome annotation	found
+RELA	barrier_epidermal_maintenance	Q04206			1	Other human Reactome annotation	found
+RTEL1	barrier_epidermal_maintenance	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	barrier_epidermal_maintenance	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	barrier_epidermal_maintenance	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	barrier_epidermal_maintenance	Q9UMX9			1	Other human Reactome annotation	found
+SOD3	barrier_epidermal_maintenance	P08294			1	Other human Reactome annotation	found
+STAT3	barrier_epidermal_maintenance	P40763			1	Other human Reactome annotation	found
+TERT	barrier_epidermal_maintenance	O14746			1	Other human Reactome annotation	found
+TFAM	barrier_epidermal_maintenance	Q00059			1	Other human Reactome annotation	found
+TLR2	barrier_epidermal_maintenance	O60603			1	Other human Reactome annotation	found
+TLR4	barrier_epidermal_maintenance	O00206			1	Other human Reactome annotation	found
+TNF	barrier_epidermal_maintenance	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	barrier_epidermal_maintenance	O95407			1	Other human Reactome annotation	found
+TWNK	barrier_epidermal_maintenance	Q96RR1			1	Other human Reactome annotation	found
+TYR	barrier_epidermal_maintenance	P14679			1	Other human Reactome annotation	found
+TYRP1	barrier_epidermal_maintenance	P17643			1	Other human Reactome annotation	found
+UBE2D1	barrier_epidermal_maintenance	P51668			1	Other human Reactome annotation	found
+USP4	barrier_epidermal_maintenance	Q13107			1	Other human Reactome annotation	found
+BANK1	barrier_epidermal_maintenance	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	barrier_epidermal_maintenance	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	barrier_epidermal_maintenance	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	barrier_epidermal_maintenance	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	barrier_epidermal_maintenance	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	barrier_epidermal_maintenance	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	barrier_epidermal_maintenance	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	barrier_epidermal_maintenance	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	barrier_epidermal_maintenance	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	barrier_epidermal_maintenance	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	barrier_epidermal_maintenance	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	barrier_epidermal_maintenance	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	barrier_epidermal_maintenance	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	barrier_epidermal_maintenance	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	barrier_epidermal_maintenance	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	barrier_epidermal_maintenance	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	barrier_epidermal_maintenance	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	barrier_epidermal_maintenance	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	barrier_epidermal_maintenance				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	barrier_epidermal_maintenance	Q86UZ6			0	No human Reactome pathway annotation found	found
+ATM	cellular_senescence	Q13315	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+IL1A	cellular_senescence	P01583	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+IL6	cellular_senescence	P05231	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+NFKB1	cellular_senescence	P19838	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+POT1	cellular_senescence	Q9NUX5	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+RELA	cellular_senescence	Q04206	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+STAT3	cellular_senescence	P40763	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+UBE2D1	cellular_senescence	P51668	Cellular Senescence	R-HSA-2559583	3	Direct Reactome pathway match for the domain	found
+BRCA1	cellular_senescence	P38398	Regulation of TP53 Activity; Cell Cycle Checkpoints	R-HSA-5633007; R-HSA-69620	2	Related Reactome pathway match for the domain	found
+HERC2	cellular_senescence	O95714	Cell Cycle Checkpoints	R-HSA-69620	2	Related Reactome pathway match for the domain	found
+AKR1A1	cellular_senescence	P14550			1	Other human Reactome annotation	found
+APOC1	cellular_senescence	P02654			1	Other human Reactome annotation	found
+APOE	cellular_senescence	P02649			1	Other human Reactome annotation	found
+CABP2	cellular_senescence	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	cellular_senescence	P29466			1	Other human Reactome annotation	found
+CASP5	cellular_senescence	P51878			1	Other human Reactome annotation	found
+COL7A1	cellular_senescence	Q02388			1	Other human Reactome annotation	found
+CRP	cellular_senescence	P02741			1	Other human Reactome annotation	found
+DCT	cellular_senescence	P40126			1	Other human Reactome annotation	found
+EIF2S2	cellular_senescence	P20042			1	Other human Reactome annotation	found
+ERCC2	cellular_senescence	P18074			1	Other human Reactome annotation	found
+FANCI	cellular_senescence	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	cellular_senescence	Q99928			1	Other human Reactome annotation	found
+GPX1	cellular_senescence	P07203			1	Other human Reactome annotation	found
+GRK5	cellular_senescence	P34947			1	Other human Reactome annotation	found
+GRM5	cellular_senescence	P41594			1	Other human Reactome annotation	found
+GSR	cellular_senescence	P00390			1	Other human Reactome annotation	found
+GSS	cellular_senescence	P48637			1	Other human Reactome annotation	found
+GSTA1	cellular_senescence	P08263			1	Other human Reactome annotation	found
+GSTA2	cellular_senescence	P09210			1	Other human Reactome annotation	found
+GSTM1	cellular_senescence	P09488			1	Other human Reactome annotation	found
+GSTM2	cellular_senescence	P28161			1	Other human Reactome annotation	found
+GSTM4	cellular_senescence	Q03013			1	Other human Reactome annotation	found
+GSTM5	cellular_senescence	P46439			1	Other human Reactome annotation	found
+GSTO1	cellular_senescence	P78417			1	Other human Reactome annotation	found
+GSTP1	cellular_senescence	P09211			1	Other human Reactome annotation	found
+GSTT2B	cellular_senescence	P0CG30			1	Other human Reactome annotation	found
+HLA-DQA1	cellular_senescence	P01909			1	Other human Reactome annotation	found
+IL10	cellular_senescence	P22301			1	Other human Reactome annotation	found
+KITLG	cellular_senescence	P21583			1	Other human Reactome annotation	found
+MC1R	cellular_senescence	Q01726			1	Other human Reactome annotation	found
+MFN1	cellular_senescence	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	cellular_senescence	O95140			1	Other human Reactome annotation	found
+MMP1	cellular_senescence	P03956			1	Other human Reactome annotation	found
+MMP2	cellular_senescence	P08253			1	Other human Reactome annotation	found
+NOX4	cellular_senescence	Q9NPH5			1	Other human Reactome annotation	found
+OCA2	cellular_senescence	Q04671			1	Other human Reactome annotation	found
+POLG	cellular_senescence	P54098			1	Other human Reactome annotation	found
+PRDX1	cellular_senescence	Q06830			1	Other human Reactome annotation	found
+PRDX3	cellular_senescence	P30048			1	Other human Reactome annotation	found
+PRKN	cellular_senescence	O60260			1	Other human Reactome annotation	found
+RTEL1	cellular_senescence	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	cellular_senescence	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	cellular_senescence	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	cellular_senescence	Q9UMX9			1	Other human Reactome annotation	found
+SOD3	cellular_senescence	P08294			1	Other human Reactome annotation	found
+TERT	cellular_senescence	O14746			1	Other human Reactome annotation	found
+TFAM	cellular_senescence	Q00059			1	Other human Reactome annotation	found
+TLR2	cellular_senescence	O60603			1	Other human Reactome annotation	found
+TLR4	cellular_senescence	O00206			1	Other human Reactome annotation	found
+TNF	cellular_senescence	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	cellular_senescence	O95407			1	Other human Reactome annotation	found
+TWNK	cellular_senescence	Q96RR1			1	Other human Reactome annotation	found
+TYR	cellular_senescence	P14679			1	Other human Reactome annotation	found
+TYRP1	cellular_senescence	P17643			1	Other human Reactome annotation	found
+USP4	cellular_senescence	Q13107			1	Other human Reactome annotation	found
+BANK1	cellular_senescence	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	cellular_senescence	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	cellular_senescence	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	cellular_senescence	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	cellular_senescence	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	cellular_senescence	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	cellular_senescence	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	cellular_senescence	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	cellular_senescence	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	cellular_senescence	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	cellular_senescence	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	cellular_senescence	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	cellular_senescence	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	cellular_senescence	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	cellular_senescence	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	cellular_senescence	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	cellular_senescence	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	cellular_senescence	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	cellular_senescence				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	cellular_senescence	Q86UZ6			0	No human Reactome pathway annotation found	found
+COL7A1	extracellular_matrix	Q02388	Degradation of the extracellular matrix; Extracellular matrix organization; Collagen formation	R-HSA-1474228; R-HSA-1474244; R-HSA-1474290	3	Direct Reactome pathway match for the domain	found
+MMP1	extracellular_matrix	P03956	Degradation of the extracellular matrix; Extracellular matrix organization	R-HSA-1474228; R-HSA-1474244	3	Direct Reactome pathway match for the domain	found
+MMP2	extracellular_matrix	P08253	Degradation of the extracellular matrix; Extracellular matrix organization	R-HSA-1474228; R-HSA-1474244	3	Direct Reactome pathway match for the domain	found
+IL6	extracellular_matrix	P05231	Cell junction organization	R-HSA-446728	2	Related Reactome pathway match for the domain	found
+NFKB1	extracellular_matrix	P19838	Cell junction organization	R-HSA-446728	2	Related Reactome pathway match for the domain	found
+RELA	extracellular_matrix	Q04206	Cell junction organization	R-HSA-446728	2	Related Reactome pathway match for the domain	found
+STAT3	extracellular_matrix	P40763	Cell junction organization	R-HSA-446728	2	Related Reactome pathway match for the domain	found
+AKR1A1	extracellular_matrix	P14550			1	Other human Reactome annotation	found
+APOC1	extracellular_matrix	P02654			1	Other human Reactome annotation	found
+APOE	extracellular_matrix	P02649			1	Other human Reactome annotation	found
+ATM	extracellular_matrix	Q13315			1	Other human Reactome annotation	found
+BRCA1	extracellular_matrix	P38398			1	Other human Reactome annotation	found
+CABP2	extracellular_matrix	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	extracellular_matrix	P29466			1	Other human Reactome annotation	found
+CASP5	extracellular_matrix	P51878			1	Other human Reactome annotation	found
+CRP	extracellular_matrix	P02741			1	Other human Reactome annotation	found
+DCT	extracellular_matrix	P40126			1	Other human Reactome annotation	found
+EIF2S2	extracellular_matrix	P20042			1	Other human Reactome annotation	found
+ERCC2	extracellular_matrix	P18074			1	Other human Reactome annotation	found
+FANCI	extracellular_matrix	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	extracellular_matrix	Q99928			1	Other human Reactome annotation	found
+GPX1	extracellular_matrix	P07203			1	Other human Reactome annotation	found
+GRK5	extracellular_matrix	P34947			1	Other human Reactome annotation	found
+GRM5	extracellular_matrix	P41594			1	Other human Reactome annotation	found
+GSR	extracellular_matrix	P00390			1	Other human Reactome annotation	found
+GSS	extracellular_matrix	P48637			1	Other human Reactome annotation	found
+GSTA1	extracellular_matrix	P08263			1	Other human Reactome annotation	found
+GSTA2	extracellular_matrix	P09210			1	Other human Reactome annotation	found
+GSTM1	extracellular_matrix	P09488			1	Other human Reactome annotation	found
+GSTM2	extracellular_matrix	P28161			1	Other human Reactome annotation	found
+GSTM4	extracellular_matrix	Q03013			1	Other human Reactome annotation	found
+GSTM5	extracellular_matrix	P46439			1	Other human Reactome annotation	found
+GSTO1	extracellular_matrix	P78417			1	Other human Reactome annotation	found
+GSTP1	extracellular_matrix	P09211			1	Other human Reactome annotation	found
+GSTT2B	extracellular_matrix	P0CG30			1	Other human Reactome annotation	found
+HERC2	extracellular_matrix	O95714			1	Other human Reactome annotation	found
+HLA-DQA1	extracellular_matrix	P01909			1	Other human Reactome annotation	found
+IL10	extracellular_matrix	P22301			1	Other human Reactome annotation	found
+IL1A	extracellular_matrix	P01583			1	Other human Reactome annotation	found
+KITLG	extracellular_matrix	P21583			1	Other human Reactome annotation	found
+MC1R	extracellular_matrix	Q01726			1	Other human Reactome annotation	found
+MFN1	extracellular_matrix	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	extracellular_matrix	O95140			1	Other human Reactome annotation	found
+NOX4	extracellular_matrix	Q9NPH5			1	Other human Reactome annotation	found
+OCA2	extracellular_matrix	Q04671			1	Other human Reactome annotation	found
+POLG	extracellular_matrix	P54098			1	Other human Reactome annotation	found
+POT1	extracellular_matrix	Q9NUX5			1	Other human Reactome annotation	found
+PRDX1	extracellular_matrix	Q06830			1	Other human Reactome annotation	found
+PRDX3	extracellular_matrix	P30048			1	Other human Reactome annotation	found
+PRKN	extracellular_matrix	O60260			1	Other human Reactome annotation	found
+RTEL1	extracellular_matrix	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	extracellular_matrix	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	extracellular_matrix	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	extracellular_matrix	Q9UMX9			1	Other human Reactome annotation	found
+SOD3	extracellular_matrix	P08294			1	Other human Reactome annotation	found
+TERT	extracellular_matrix	O14746			1	Other human Reactome annotation	found
+TFAM	extracellular_matrix	Q00059			1	Other human Reactome annotation	found
+TLR2	extracellular_matrix	O60603			1	Other human Reactome annotation	found
+TLR4	extracellular_matrix	O00206			1	Other human Reactome annotation	found
+TNF	extracellular_matrix	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	extracellular_matrix	O95407			1	Other human Reactome annotation	found
+TWNK	extracellular_matrix	Q96RR1			1	Other human Reactome annotation	found
+TYR	extracellular_matrix	P14679			1	Other human Reactome annotation	found
+TYRP1	extracellular_matrix	P17643			1	Other human Reactome annotation	found
+UBE2D1	extracellular_matrix	P51668			1	Other human Reactome annotation	found
+USP4	extracellular_matrix	Q13107			1	Other human Reactome annotation	found
+BANK1	extracellular_matrix	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	extracellular_matrix	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	extracellular_matrix	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	extracellular_matrix	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	extracellular_matrix	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	extracellular_matrix	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	extracellular_matrix	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	extracellular_matrix	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	extracellular_matrix	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	extracellular_matrix	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	extracellular_matrix	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	extracellular_matrix	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	extracellular_matrix	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	extracellular_matrix	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	extracellular_matrix	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	extracellular_matrix	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	extracellular_matrix	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	extracellular_matrix	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	extracellular_matrix				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	extracellular_matrix	Q86UZ6			0	No human Reactome pathway annotation found	found
+ATM	genomic_stability	Q13315	DNA Repair	R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+BRCA1	genomic_stability	P38398	DNA Repair	R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+ERCC2	genomic_stability	P18074	DNA Repair	R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+FANCI	genomic_stability	Q9NVI1	DNA Repair	R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+HERC2	genomic_stability	O95714	DNA Repair	R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+POT1	genomic_stability	Q9NUX5	Telomere Maintenance; DNA Repair	R-HSA-157579; R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+RTEL1	genomic_stability	Q9NZ71	Telomere Maintenance; DNA Repair	R-HSA-157579; R-HSA-73894	3	Direct Reactome pathway match for the domain	found
+TERT	genomic_stability	O14746	Telomere Maintenance	R-HSA-157579	3	Direct Reactome pathway match for the domain	found
+POLG	genomic_stability	P54098	DNA Replication	R-HSA-69306	2	Related Reactome pathway match for the domain	found
+TWNK	genomic_stability	Q96RR1	DNA Replication	R-HSA-69306	2	Related Reactome pathway match for the domain	found
+UBE2D1	genomic_stability	P51668	DNA Replication; Cell Cycle Checkpoints	R-HSA-69306; R-HSA-69620	2	Related Reactome pathway match for the domain	found
+AKR1A1	genomic_stability	P14550			1	Other human Reactome annotation	found
+APOC1	genomic_stability	P02654			1	Other human Reactome annotation	found
+APOE	genomic_stability	P02649			1	Other human Reactome annotation	found
+CABP2	genomic_stability	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	genomic_stability	P29466			1	Other human Reactome annotation	found
+CASP5	genomic_stability	P51878			1	Other human Reactome annotation	found
+COL7A1	genomic_stability	Q02388			1	Other human Reactome annotation	found
+CRP	genomic_stability	P02741			1	Other human Reactome annotation	found
+DCT	genomic_stability	P40126			1	Other human Reactome annotation	found
+EIF2S2	genomic_stability	P20042			1	Other human Reactome annotation	found
+GABRG3	genomic_stability	Q99928			1	Other human Reactome annotation	found
+GPX1	genomic_stability	P07203			1	Other human Reactome annotation	found
+GRK5	genomic_stability	P34947			1	Other human Reactome annotation	found
+GRM5	genomic_stability	P41594			1	Other human Reactome annotation	found
+GSR	genomic_stability	P00390			1	Other human Reactome annotation	found
+GSS	genomic_stability	P48637			1	Other human Reactome annotation	found
+GSTA1	genomic_stability	P08263			1	Other human Reactome annotation	found
+GSTA2	genomic_stability	P09210			1	Other human Reactome annotation	found
+GSTM1	genomic_stability	P09488			1	Other human Reactome annotation	found
+GSTM2	genomic_stability	P28161			1	Other human Reactome annotation	found
+GSTM4	genomic_stability	Q03013			1	Other human Reactome annotation	found
+GSTM5	genomic_stability	P46439			1	Other human Reactome annotation	found
+GSTO1	genomic_stability	P78417			1	Other human Reactome annotation	found
+GSTP1	genomic_stability	P09211			1	Other human Reactome annotation	found
+GSTT2B	genomic_stability	P0CG30			1	Other human Reactome annotation	found
+HLA-DQA1	genomic_stability	P01909			1	Other human Reactome annotation	found
+IL10	genomic_stability	P22301			1	Other human Reactome annotation	found
+IL1A	genomic_stability	P01583			1	Other human Reactome annotation	found
+IL6	genomic_stability	P05231			1	Other human Reactome annotation	found
+KITLG	genomic_stability	P21583			1	Other human Reactome annotation	found
+MC1R	genomic_stability	Q01726			1	Other human Reactome annotation	found
+MFN1	genomic_stability	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	genomic_stability	O95140			1	Other human Reactome annotation	found
+MMP1	genomic_stability	P03956			1	Other human Reactome annotation	found
+MMP2	genomic_stability	P08253			1	Other human Reactome annotation	found
+NFKB1	genomic_stability	P19838			1	Other human Reactome annotation	found
+NOX4	genomic_stability	Q9NPH5			1	Other human Reactome annotation	found
+OCA2	genomic_stability	Q04671			1	Other human Reactome annotation	found
+PRDX1	genomic_stability	Q06830			1	Other human Reactome annotation	found
+PRDX3	genomic_stability	P30048			1	Other human Reactome annotation	found
+PRKN	genomic_stability	O60260			1	Other human Reactome annotation	found
+RELA	genomic_stability	Q04206			1	Other human Reactome annotation	found
+RXFP3	genomic_stability	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	genomic_stability	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	genomic_stability	Q9UMX9			1	Other human Reactome annotation	found
+SOD3	genomic_stability	P08294			1	Other human Reactome annotation	found
+STAT3	genomic_stability	P40763			1	Other human Reactome annotation	found
+TFAM	genomic_stability	Q00059			1	Other human Reactome annotation	found
+TLR2	genomic_stability	O60603			1	Other human Reactome annotation	found
+TLR4	genomic_stability	O00206			1	Other human Reactome annotation	found
+TNF	genomic_stability	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	genomic_stability	O95407			1	Other human Reactome annotation	found
+TYR	genomic_stability	P14679			1	Other human Reactome annotation	found
+TYRP1	genomic_stability	P17643			1	Other human Reactome annotation	found
+USP4	genomic_stability	Q13107			1	Other human Reactome annotation	found
+BANK1	genomic_stability	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	genomic_stability	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	genomic_stability	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	genomic_stability	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	genomic_stability	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	genomic_stability	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	genomic_stability	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	genomic_stability	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	genomic_stability	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	genomic_stability	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	genomic_stability	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	genomic_stability	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	genomic_stability	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	genomic_stability	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	genomic_stability	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	genomic_stability	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	genomic_stability	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	genomic_stability	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	genomic_stability				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	genomic_stability	Q86UZ6			0	No human Reactome pathway annotation found	found
+CASP1	inflammation	P29466	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+GSTA2	inflammation	P09210	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+GSTO1	inflammation	P78417	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+IL10	inflammation	P22301	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+IL1A	inflammation	P01583	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+IL6	inflammation	P05231	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+MMP1	inflammation	P03956	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+MMP2	inflammation	P08253	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+NFKB1	inflammation	P19838	Toll-like Receptor Cascades; Signaling by Interleukins	R-HSA-168898; R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+RELA	inflammation	Q04206	Toll-like Receptor Cascades; Signaling by Interleukins	R-HSA-168898; R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+STAT3	inflammation	P40763	Signaling by Interleukins	R-HSA-449147	3	Direct Reactome pathway match for the domain	found
+TLR2	inflammation	O60603	Toll-like Receptor Cascades	R-HSA-168898	3	Direct Reactome pathway match for the domain	found
+TLR4	inflammation	O00206	Toll-like Receptor Cascades	R-HSA-168898	3	Direct Reactome pathway match for the domain	found
+TNF	inflammation	P01375	Signaling by Interleukins; TNFR1-induced NF-kappa-B signaling pathway	R-HSA-449147; R-HSA-5357956	3	Direct Reactome pathway match for the domain	found
+UBE2D1	inflammation	P51668	Toll-like Receptor Cascades	R-HSA-168898	3	Direct Reactome pathway match for the domain	found
+USP4	inflammation	Q13107	TNFR1-induced NF-kappa-B signaling pathway	R-HSA-5357956	3	Direct Reactome pathway match for the domain	found
+CRP	inflammation	P02741	Complement cascade	R-HSA-166658	2	Related Reactome pathway match for the domain	found
+EIF2S2	inflammation	P20042	Cytokine Signaling in Immune system	R-HSA-1280215	2	Related Reactome pathway match for the domain	found
+HLA-DQA1	inflammation	P01909	Cytokine Signaling in Immune system	R-HSA-1280215	2	Related Reactome pathway match for the domain	found
+TNFRSF6B	inflammation	O95407	Cytokine Signaling in Immune system	R-HSA-1280215	2	Related Reactome pathway match for the domain	found
+AKR1A1	inflammation	P14550			1	Other human Reactome annotation	found
+APOC1	inflammation	P02654			1	Other human Reactome annotation	found
+APOE	inflammation	P02649			1	Other human Reactome annotation	found
+ATM	inflammation	Q13315			1	Other human Reactome annotation	found
+BRCA1	inflammation	P38398			1	Other human Reactome annotation	found
+CABP2	inflammation	Q9NPB3			1	Other human Reactome annotation	found
+CASP5	inflammation	P51878			1	Other human Reactome annotation	found
+COL7A1	inflammation	Q02388			1	Other human Reactome annotation	found
+DCT	inflammation	P40126			1	Other human Reactome annotation	found
+ERCC2	inflammation	P18074			1	Other human Reactome annotation	found
+FANCI	inflammation	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	inflammation	Q99928			1	Other human Reactome annotation	found
+GPX1	inflammation	P07203			1	Other human Reactome annotation	found
+GRK5	inflammation	P34947			1	Other human Reactome annotation	found
+GRM5	inflammation	P41594			1	Other human Reactome annotation	found
+GSR	inflammation	P00390			1	Other human Reactome annotation	found
+GSS	inflammation	P48637			1	Other human Reactome annotation	found
+GSTA1	inflammation	P08263			1	Other human Reactome annotation	found
+GSTM1	inflammation	P09488			1	Other human Reactome annotation	found
+GSTM2	inflammation	P28161			1	Other human Reactome annotation	found
+GSTM4	inflammation	Q03013			1	Other human Reactome annotation	found
+GSTM5	inflammation	P46439			1	Other human Reactome annotation	found
+GSTP1	inflammation	P09211			1	Other human Reactome annotation	found
+GSTT2B	inflammation	P0CG30			1	Other human Reactome annotation	found
+HERC2	inflammation	O95714			1	Other human Reactome annotation	found
+KITLG	inflammation	P21583			1	Other human Reactome annotation	found
+MC1R	inflammation	Q01726			1	Other human Reactome annotation	found
+MFN1	inflammation	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	inflammation	O95140			1	Other human Reactome annotation	found
+NOX4	inflammation	Q9NPH5			1	Other human Reactome annotation	found
+OCA2	inflammation	Q04671			1	Other human Reactome annotation	found
+POLG	inflammation	P54098			1	Other human Reactome annotation	found
+POT1	inflammation	Q9NUX5			1	Other human Reactome annotation	found
+PRDX1	inflammation	Q06830			1	Other human Reactome annotation	found
+PRDX3	inflammation	P30048			1	Other human Reactome annotation	found
+PRKN	inflammation	O60260			1	Other human Reactome annotation	found
+RTEL1	inflammation	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	inflammation	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	inflammation	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	inflammation	Q9UMX9			1	Other human Reactome annotation	found
+SOD3	inflammation	P08294			1	Other human Reactome annotation	found
+TERT	inflammation	O14746			1	Other human Reactome annotation	found
+TFAM	inflammation	Q00059			1	Other human Reactome annotation	found
+TWNK	inflammation	Q96RR1			1	Other human Reactome annotation	found
+TYR	inflammation	P14679			1	Other human Reactome annotation	found
+TYRP1	inflammation	P17643			1	Other human Reactome annotation	found
+BANK1	inflammation	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	inflammation	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	inflammation	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	inflammation	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	inflammation	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	inflammation	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	inflammation	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	inflammation	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	inflammation	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	inflammation	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	inflammation	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	inflammation	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	inflammation	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	inflammation	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	inflammation	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	inflammation	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	inflammation	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	inflammation	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	inflammation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	inflammation	Q86UZ6			0	No human Reactome pathway annotation found	found
+MFN1	mitochondrial_function	Q8IWA4	Mitophagy	R-HSA-5205647	3	Direct Reactome pathway match for the domain	found
+MFN2	mitochondrial_function	O95140	Mitophagy	R-HSA-5205647	3	Direct Reactome pathway match for the domain	found
+PRKN	mitochondrial_function	O60260	Mitophagy	R-HSA-5205647	3	Direct Reactome pathway match for the domain	found
+TFAM	mitochondrial_function	Q00059	Mitochondrial biogenesis	R-HSA-1592230	3	Direct Reactome pathway match for the domain	found
+TWNK	mitochondrial_function	Q96RR1	Mitochondrial biogenesis	R-HSA-1592230	3	Direct Reactome pathway match for the domain	found
+ATM	mitochondrial_function	Q13315	Selective autophagy	R-HSA-9663891	2	Related Reactome pathway match for the domain	found
+AKR1A1	mitochondrial_function	P14550			1	Other human Reactome annotation	found
+APOC1	mitochondrial_function	P02654			1	Other human Reactome annotation	found
+APOE	mitochondrial_function	P02649			1	Other human Reactome annotation	found
+BRCA1	mitochondrial_function	P38398			1	Other human Reactome annotation	found
+CABP2	mitochondrial_function	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	mitochondrial_function	P29466			1	Other human Reactome annotation	found
+CASP5	mitochondrial_function	P51878			1	Other human Reactome annotation	found
+COL7A1	mitochondrial_function	Q02388			1	Other human Reactome annotation	found
+CRP	mitochondrial_function	P02741			1	Other human Reactome annotation	found
+DCT	mitochondrial_function	P40126			1	Other human Reactome annotation	found
+EIF2S2	mitochondrial_function	P20042			1	Other human Reactome annotation	found
+ERCC2	mitochondrial_function	P18074			1	Other human Reactome annotation	found
+FANCI	mitochondrial_function	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	mitochondrial_function	Q99928			1	Other human Reactome annotation	found
+GPX1	mitochondrial_function	P07203			1	Other human Reactome annotation	found
+GRK5	mitochondrial_function	P34947			1	Other human Reactome annotation	found
+GRM5	mitochondrial_function	P41594			1	Other human Reactome annotation	found
+GSR	mitochondrial_function	P00390			1	Other human Reactome annotation	found
+GSS	mitochondrial_function	P48637			1	Other human Reactome annotation	found
+GSTA1	mitochondrial_function	P08263			1	Other human Reactome annotation	found
+GSTA2	mitochondrial_function	P09210			1	Other human Reactome annotation	found
+GSTM1	mitochondrial_function	P09488			1	Other human Reactome annotation	found
+GSTM2	mitochondrial_function	P28161			1	Other human Reactome annotation	found
+GSTM4	mitochondrial_function	Q03013			1	Other human Reactome annotation	found
+GSTM5	mitochondrial_function	P46439			1	Other human Reactome annotation	found
+GSTO1	mitochondrial_function	P78417			1	Other human Reactome annotation	found
+GSTP1	mitochondrial_function	P09211			1	Other human Reactome annotation	found
+GSTT2B	mitochondrial_function	P0CG30			1	Other human Reactome annotation	found
+HERC2	mitochondrial_function	O95714			1	Other human Reactome annotation	found
+HLA-DQA1	mitochondrial_function	P01909			1	Other human Reactome annotation	found
+IL10	mitochondrial_function	P22301			1	Other human Reactome annotation	found
+IL1A	mitochondrial_function	P01583			1	Other human Reactome annotation	found
+IL6	mitochondrial_function	P05231			1	Other human Reactome annotation	found
+KITLG	mitochondrial_function	P21583			1	Other human Reactome annotation	found
+MC1R	mitochondrial_function	Q01726			1	Other human Reactome annotation	found
+MMP1	mitochondrial_function	P03956			1	Other human Reactome annotation	found
+MMP2	mitochondrial_function	P08253			1	Other human Reactome annotation	found
+NFKB1	mitochondrial_function	P19838			1	Other human Reactome annotation	found
+NOX4	mitochondrial_function	Q9NPH5			1	Other human Reactome annotation	found
+OCA2	mitochondrial_function	Q04671			1	Other human Reactome annotation	found
+POLG	mitochondrial_function	P54098			1	Other human Reactome annotation	found
+POT1	mitochondrial_function	Q9NUX5			1	Other human Reactome annotation	found
+PRDX1	mitochondrial_function	Q06830			1	Other human Reactome annotation	found
+PRDX3	mitochondrial_function	P30048			1	Other human Reactome annotation	found
+RELA	mitochondrial_function	Q04206			1	Other human Reactome annotation	found
+RTEL1	mitochondrial_function	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	mitochondrial_function	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	mitochondrial_function	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	mitochondrial_function	Q9UMX9			1	Other human Reactome annotation	found
+SOD3	mitochondrial_function	P08294			1	Other human Reactome annotation	found
+STAT3	mitochondrial_function	P40763			1	Other human Reactome annotation	found
+TERT	mitochondrial_function	O14746			1	Other human Reactome annotation	found
+TLR2	mitochondrial_function	O60603			1	Other human Reactome annotation	found
+TLR4	mitochondrial_function	O00206			1	Other human Reactome annotation	found
+TNF	mitochondrial_function	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	mitochondrial_function	O95407			1	Other human Reactome annotation	found
+TYR	mitochondrial_function	P14679			1	Other human Reactome annotation	found
+TYRP1	mitochondrial_function	P17643			1	Other human Reactome annotation	found
+UBE2D1	mitochondrial_function	P51668			1	Other human Reactome annotation	found
+USP4	mitochondrial_function	Q13107			1	Other human Reactome annotation	found
+BANK1	mitochondrial_function	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	mitochondrial_function	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	mitochondrial_function	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	mitochondrial_function	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	mitochondrial_function	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	mitochondrial_function	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	mitochondrial_function	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	mitochondrial_function	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	mitochondrial_function	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	mitochondrial_function	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	mitochondrial_function	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	mitochondrial_function	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	mitochondrial_function	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	mitochondrial_function	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	mitochondrial_function	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	mitochondrial_function	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	mitochondrial_function	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	mitochondrial_function	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	mitochondrial_function				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	mitochondrial_function	Q86UZ6			0	No human Reactome pathway annotation found	found
+AKR1A1	oxidative_stress	P14550	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GPX1	oxidative_stress	P07203	Detoxification of Reactive Oxygen Species	R-HSA-3299685	3	Direct Reactome pathway match for the domain	found
+GSR	oxidative_stress	P00390	Detoxification of Reactive Oxygen Species; NFE2L2 regulating anti-oxidant/detoxification enzymes	R-HSA-3299685; R-HSA-9818027	3	Direct Reactome pathway match for the domain	found
+GSS	oxidative_stress	P48637	Glutathione conjugation; Glutathione synthesis and recycling	R-HSA-156590; R-HSA-174403	3	Direct Reactome pathway match for the domain	found
+GSTA1	oxidative_stress	P08263	Glutathione conjugation; NFE2L2 regulating anti-oxidant/detoxification enzymes	R-HSA-156590; R-HSA-9818027	3	Direct Reactome pathway match for the domain	found
+GSTA2	oxidative_stress	P09210	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GSTM1	oxidative_stress	P09488	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GSTM2	oxidative_stress	P28161	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GSTM4	oxidative_stress	Q03013	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GSTM5	oxidative_stress	P46439	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GSTO1	oxidative_stress	P78417	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+GSTP1	oxidative_stress	P09211	Glutathione conjugation; Detoxification of Reactive Oxygen Species	R-HSA-156590; R-HSA-3299685	3	Direct Reactome pathway match for the domain	found
+GSTT2B	oxidative_stress	P0CG30	Glutathione conjugation	R-HSA-156590	3	Direct Reactome pathway match for the domain	found
+NOX4	oxidative_stress	Q9NPH5	Detoxification of Reactive Oxygen Species	R-HSA-3299685	3	Direct Reactome pathway match for the domain	found
+PRDX1	oxidative_stress	Q06830	Detoxification of Reactive Oxygen Species; NFE2L2 regulating anti-oxidant/detoxification enzymes	R-HSA-3299685; R-HSA-9818027	3	Direct Reactome pathway match for the domain	found
+PRDX3	oxidative_stress	P30048	Detoxification of Reactive Oxygen Species	R-HSA-3299685	3	Direct Reactome pathway match for the domain	found
+SOD3	oxidative_stress	P08294	Detoxification of Reactive Oxygen Species; NFE2L2 regulating anti-oxidant/detoxification enzymes	R-HSA-3299685; R-HSA-9818027	3	Direct Reactome pathway match for the domain	found
+BRCA1	oxidative_stress	P38398	Cellular response to chemical stress; KEAP1-NFE2L2 pathway	R-HSA-9711123; R-HSA-9755511	2	Related Reactome pathway match for the domain	found
+NFKB1	oxidative_stress	P19838	Cellular response to chemical stress; KEAP1-NFE2L2 pathway	R-HSA-9711123; R-HSA-9755511	2	Related Reactome pathway match for the domain	found
+RELA	oxidative_stress	Q04206	Cellular response to chemical stress; KEAP1-NFE2L2 pathway	R-HSA-9711123; R-HSA-9755511	2	Related Reactome pathway match for the domain	found
+STAT3	oxidative_stress	P40763	Cellular response to chemical stress	R-HSA-9711123	2	Related Reactome pathway match for the domain	found
+APOC1	oxidative_stress	P02654			1	Other human Reactome annotation	found
+APOE	oxidative_stress	P02649			1	Other human Reactome annotation	found
+ATM	oxidative_stress	Q13315			1	Other human Reactome annotation	found
+CABP2	oxidative_stress	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	oxidative_stress	P29466			1	Other human Reactome annotation	found
+CASP5	oxidative_stress	P51878			1	Other human Reactome annotation	found
+COL7A1	oxidative_stress	Q02388			1	Other human Reactome annotation	found
+CRP	oxidative_stress	P02741			1	Other human Reactome annotation	found
+DCT	oxidative_stress	P40126			1	Other human Reactome annotation	found
+EIF2S2	oxidative_stress	P20042			1	Other human Reactome annotation	found
+ERCC2	oxidative_stress	P18074			1	Other human Reactome annotation	found
+FANCI	oxidative_stress	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	oxidative_stress	Q99928			1	Other human Reactome annotation	found
+GRK5	oxidative_stress	P34947			1	Other human Reactome annotation	found
+GRM5	oxidative_stress	P41594			1	Other human Reactome annotation	found
+HERC2	oxidative_stress	O95714			1	Other human Reactome annotation	found
+HLA-DQA1	oxidative_stress	P01909			1	Other human Reactome annotation	found
+IL10	oxidative_stress	P22301			1	Other human Reactome annotation	found
+IL1A	oxidative_stress	P01583			1	Other human Reactome annotation	found
+IL6	oxidative_stress	P05231			1	Other human Reactome annotation	found
+KITLG	oxidative_stress	P21583			1	Other human Reactome annotation	found
+MC1R	oxidative_stress	Q01726			1	Other human Reactome annotation	found
+MFN1	oxidative_stress	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	oxidative_stress	O95140			1	Other human Reactome annotation	found
+MMP1	oxidative_stress	P03956			1	Other human Reactome annotation	found
+MMP2	oxidative_stress	P08253			1	Other human Reactome annotation	found
+OCA2	oxidative_stress	Q04671			1	Other human Reactome annotation	found
+POLG	oxidative_stress	P54098			1	Other human Reactome annotation	found
+POT1	oxidative_stress	Q9NUX5			1	Other human Reactome annotation	found
+PRKN	oxidative_stress	O60260			1	Other human Reactome annotation	found
+RTEL1	oxidative_stress	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	oxidative_stress	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	oxidative_stress	Q71RS6			1	Other human Reactome annotation	found
+SLC45A2	oxidative_stress	Q9UMX9			1	Other human Reactome annotation	found
+TERT	oxidative_stress	O14746			1	Other human Reactome annotation	found
+TFAM	oxidative_stress	Q00059			1	Other human Reactome annotation	found
+TLR2	oxidative_stress	O60603			1	Other human Reactome annotation	found
+TLR4	oxidative_stress	O00206			1	Other human Reactome annotation	found
+TNF	oxidative_stress	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	oxidative_stress	O95407			1	Other human Reactome annotation	found
+TWNK	oxidative_stress	Q96RR1			1	Other human Reactome annotation	found
+TYR	oxidative_stress	P14679			1	Other human Reactome annotation	found
+TYRP1	oxidative_stress	P17643			1	Other human Reactome annotation	found
+UBE2D1	oxidative_stress	P51668			1	Other human Reactome annotation	found
+USP4	oxidative_stress	Q13107			1	Other human Reactome annotation	found
+BANK1	oxidative_stress	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	oxidative_stress	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	oxidative_stress	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	oxidative_stress	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	oxidative_stress	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	oxidative_stress	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	oxidative_stress	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	oxidative_stress	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	oxidative_stress	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	oxidative_stress	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	oxidative_stress	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	oxidative_stress	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	oxidative_stress	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	oxidative_stress	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	oxidative_stress	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	oxidative_stress	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	oxidative_stress	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	oxidative_stress	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	oxidative_stress				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	oxidative_stress	Q86UZ6			0	No human Reactome pathway annotation found	found
+BRCA1	pigmentation	P38398	MITF-M-regulated melanocyte development	R-HSA-9730414	3	Direct Reactome pathway match for the domain	found
+DCT	pigmentation	P40126	Melanin biosynthesis; MITF-M-regulated melanocyte development; Regulation of MITF-M-dependent genes involved in pigmentation	R-HSA-5662702; R-HSA-9730414; R-HSA-9824585	3	Direct Reactome pathway match for the domain	found
+KITLG	pigmentation	P21583	MITF-M-regulated melanocyte development	R-HSA-9730414	3	Direct Reactome pathway match for the domain	found
+MC1R	pigmentation	Q01726	MITF-M-regulated melanocyte development	R-HSA-9730414	3	Direct Reactome pathway match for the domain	found
+OCA2	pigmentation	Q04671	Melanin biosynthesis	R-HSA-5662702	3	Direct Reactome pathway match for the domain	found
+SLC45A2	pigmentation	Q9UMX9	Melanin biosynthesis	R-HSA-5662702	3	Direct Reactome pathway match for the domain	found
+TERT	pigmentation	O14746	MITF-M-regulated melanocyte development	R-HSA-9730414	3	Direct Reactome pathway match for the domain	found
+TYR	pigmentation	P14679	Melanin biosynthesis; MITF-M-regulated melanocyte development; Regulation of MITF-M-dependent genes involved in pigmentation	R-HSA-5662702; R-HSA-9730414; R-HSA-9824585	3	Direct Reactome pathway match for the domain	found
+TYRP1	pigmentation	P17643	Melanin biosynthesis; MITF-M-regulated melanocyte development; Regulation of MITF-M-dependent genes involved in pigmentation	R-HSA-5662702; R-HSA-9730414; R-HSA-9824585	3	Direct Reactome pathway match for the domain	found
+AKR1A1	pigmentation	P14550			1	Other human Reactome annotation	found
+APOC1	pigmentation	P02654			1	Other human Reactome annotation	found
+APOE	pigmentation	P02649			1	Other human Reactome annotation	found
+ATM	pigmentation	Q13315			1	Other human Reactome annotation	found
+CABP2	pigmentation	Q9NPB3			1	Other human Reactome annotation	found
+CASP1	pigmentation	P29466			1	Other human Reactome annotation	found
+CASP5	pigmentation	P51878			1	Other human Reactome annotation	found
+COL7A1	pigmentation	Q02388			1	Other human Reactome annotation	found
+CRP	pigmentation	P02741			1	Other human Reactome annotation	found
+EIF2S2	pigmentation	P20042			1	Other human Reactome annotation	found
+ERCC2	pigmentation	P18074			1	Other human Reactome annotation	found
+FANCI	pigmentation	Q9NVI1			1	Other human Reactome annotation	found
+GABRG3	pigmentation	Q99928			1	Other human Reactome annotation	found
+GPX1	pigmentation	P07203			1	Other human Reactome annotation	found
+GRK5	pigmentation	P34947			1	Other human Reactome annotation	found
+GRM5	pigmentation	P41594			1	Other human Reactome annotation	found
+GSR	pigmentation	P00390			1	Other human Reactome annotation	found
+GSS	pigmentation	P48637			1	Other human Reactome annotation	found
+GSTA1	pigmentation	P08263			1	Other human Reactome annotation	found
+GSTA2	pigmentation	P09210			1	Other human Reactome annotation	found
+GSTM1	pigmentation	P09488			1	Other human Reactome annotation	found
+GSTM2	pigmentation	P28161			1	Other human Reactome annotation	found
+GSTM4	pigmentation	Q03013			1	Other human Reactome annotation	found
+GSTM5	pigmentation	P46439			1	Other human Reactome annotation	found
+GSTO1	pigmentation	P78417			1	Other human Reactome annotation	found
+GSTP1	pigmentation	P09211			1	Other human Reactome annotation	found
+GSTT2B	pigmentation	P0CG30			1	Other human Reactome annotation	found
+HERC2	pigmentation	O95714			1	Other human Reactome annotation	found
+HLA-DQA1	pigmentation	P01909			1	Other human Reactome annotation	found
+IL10	pigmentation	P22301			1	Other human Reactome annotation	found
+IL1A	pigmentation	P01583			1	Other human Reactome annotation	found
+IL6	pigmentation	P05231			1	Other human Reactome annotation	found
+MFN1	pigmentation	Q8IWA4			1	Other human Reactome annotation	found
+MFN2	pigmentation	O95140			1	Other human Reactome annotation	found
+MMP1	pigmentation	P03956			1	Other human Reactome annotation	found
+MMP2	pigmentation	P08253			1	Other human Reactome annotation	found
+NFKB1	pigmentation	P19838			1	Other human Reactome annotation	found
+NOX4	pigmentation	Q9NPH5			1	Other human Reactome annotation	found
+POLG	pigmentation	P54098			1	Other human Reactome annotation	found
+POT1	pigmentation	Q9NUX5			1	Other human Reactome annotation	found
+PRDX1	pigmentation	Q06830			1	Other human Reactome annotation	found
+PRDX3	pigmentation	P30048			1	Other human Reactome annotation	found
+PRKN	pigmentation	O60260			1	Other human Reactome annotation	found
+RELA	pigmentation	Q04206			1	Other human Reactome annotation	found
+RTEL1	pigmentation	Q9NZ71			1	Other human Reactome annotation	found
+RXFP3	pigmentation	Q9NSD7			1	Other human Reactome annotation	found
+SLC24A5	pigmentation	Q71RS6			1	Other human Reactome annotation	found
+SOD3	pigmentation	P08294			1	Other human Reactome annotation	found
+STAT3	pigmentation	P40763			1	Other human Reactome annotation	found
+TFAM	pigmentation	Q00059			1	Other human Reactome annotation	found
+TLR2	pigmentation	O60603			1	Other human Reactome annotation	found
+TLR4	pigmentation	O00206			1	Other human Reactome annotation	found
+TNF	pigmentation	P01375			1	Other human Reactome annotation	found
+TNFRSF6B	pigmentation	O95407			1	Other human Reactome annotation	found
+TWNK	pigmentation	Q96RR1			1	Other human Reactome annotation	found
+UBE2D1	pigmentation	P51668			1	Other human Reactome annotation	found
+USP4	pigmentation	Q13107			1	Other human Reactome annotation	found
+BANK1	pigmentation	Q8NDB2			0	No human Reactome pathway annotation found	found
+BICC1	pigmentation	Q9H694			0	No human Reactome pathway annotation found	found
+C11orf65	pigmentation	Q8NCR3			0	No human Reactome pathway annotation found	found
+CCDC85B	pigmentation	Q15834			0	No human Reactome pathway annotation found	found
+CKAP2L	pigmentation	Q8IYA6			0	No human Reactome pathway annotation found	found
+DEF8	pigmentation	Q6ZN54			0	No human Reactome pathway annotation found	found
+DUSP23	pigmentation	Q9BVJ7			0	No human Reactome pathway annotation found	found
+FIBP	pigmentation	O43427			0	No human Reactome pathway annotation found	found
+HNRNPA1P65	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+KLHL5P1	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC01491	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02458	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC02830	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+LINC03043	pigmentation	A4D0Y5			0	No human Reactome pathway annotation found	found
+LRRC34	pigmentation	Q8IZ02			0	No human Reactome pathway annotation found	found
+LURAP1L-AS1	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MHENCR	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MIR4457	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+MYEF2	pigmentation	Q9P2K5			0	No human Reactome pathway annotation found	found
+MYNN	pigmentation	Q9NPC7			0	No human Reactome pathway annotation found	found
+NBR2	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+NFKB1-AS1	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+POT1-AS1	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RALY	pigmentation	Q9UKM9			0	No human Reactome pathway annotation found	found
+RNU1-117P	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RNU6-637P	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RPS2P1	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+RTEL1-TNFRSF6B	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+SLC6A18	pigmentation	Q96N87			0	No human Reactome pathway annotation found	found
+SPATA33	pigmentation	Q96N06			0	No human Reactome pathway annotation found	found
+SPIRE2	pigmentation	Q8WWL2			0	No human Reactome pathway annotation found	found
+STMN3	pigmentation	Q9NZ72			0	No human Reactome pathway annotation found	found
+TERC	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+TGDS	pigmentation	O95455			0	No human Reactome pathway annotation found	found
+TPT1P9	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+WTAPP1	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+Y_RNA	pigmentation				0	Gene was not mapped to a UniProt ID	confirmed_no_mapping
+ZBTB46	pigmentation	Q86UZ6			0	No human Reactome pathway annotation found	found

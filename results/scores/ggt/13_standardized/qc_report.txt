@@ -95,8 +95,8 @@
   "source_context": {
     "GCST90013407": {
       "input_hashes": {
-        "effect_associations": "dc0a13b8a6e6f5583e74ca655e00f5de8544ff41ca6d459c969191ec88390590",
-        "effect_manifest": "4214a3a4a4736a91dfc698c8598856670148f2cff60d1bfd5142dbfdde49f03a",
+        "effect_associations": "81138232c3f7c96937adc9547e0fd09fb300cd0aed0667393c9297db69ca5d1b",
+        "effect_manifest": "5c37585e5a42b4d44a629a12c6beb670755043b3dbbb89c27fb052eff4035af0",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "38b7089b620c303b6d8d231fb5b76a6640ab0a441e22314d908850eefc215855"
       },
@@ -122,7 +122,7 @@
     "ld_clumped": 8,
     "missing_reference_variant": 3,
     "no_dosage_variation_in_reference": 1,
-    "no_verified_effect": 231,
+    "no_verified_effect": 229,
     "unresolved_palindromic_strand": 7
   }
 }

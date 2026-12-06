@@ -95,10 +95,10 @@
   "source_context": {
     "gcat_36672889_skin_color": {
       "input_hashes": {
-        "effect_associations": "2c34c10191e904cdc5a13d8995f27c6aedb04881da88af1c79dc428883d88dbb",
-        "effect_manifest": "bd2ce12fe8a291f5d4b97fb930fad9d67c98672c9b2572024769584a3993ad66",
+        "effect_associations": "3a68c861f6d28b3f6fc036aee3c143b2c942f361781d4d1e1d32598313f7e5bc",
+        "effect_manifest": "8bbc54b416d21ca96fd3fb3324971a8f5904ab052d61f741d366d435e1cac324",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
-        "verified_effects": "f37b16a96380bbb0e378762186ba354f8c657803aad3b3dd76747583b792b4b4"
+        "verified_effects": "2ed56a53f7a9454596e0e766b207ef9889349afad31e1d4a6a7b7d7332b8fe28"
       },
       "settings": {
         "analysis_id": "gcat_36672889_skin_color",
@@ -127,7 +127,7 @@
   "variant_exclusion_counts": {
     "duplicate_reference_id": 1,
     "ld_clumped": 7,
-    "no_verified_effect": 237,
+    "no_verified_effect": 235,
     "unsupported_source_alleles": 10
   }
 }

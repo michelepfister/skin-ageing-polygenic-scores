@@ -1,15 +1,15 @@
 Step 09: final candidate-panel assembly and QC after domain-specific LD clumping
 Input file: results/08_domain_ld_clumped_snps.tsv
-Input SHA256: 22925c0cdc6a6363296f2a8e3514110a1452d027a426ff03b6ea57fd5681ed39
-Total Step 08 SNPs: 269
-Included SNPs: 145
-LD-redundant excluded SNPs: 87
+Input SHA256: 3049d1852887322a43134ad8c99366120e93d208a420d9c9771a5d12ab220b2a
+Total Step 08 SNPs: 267
+Included SNPs: 140
+LD-redundant excluded SNPs: 90
 Missing-reference unresolved SNPs: 18
 Ambiguous-reference unresolved SNPs: 12
 Unevaluable-reference unresolved SNPs: 7
 Total unresolved SNPs: 37
-Output panel size: 145
-Audit rows: 269
+Output panel size: 140
+Audit rows: 267
 Row-count invariants: passed (audit = input; included + LD excluded + unresolved = input)
 Panel output: results/09_final_candidate_panel.tsv
 Audit output: results/09_final_candidate_panel_audit.tsv
@@ -39,8 +39,8 @@ downstream PRS development requires effect-allele and effect-size harmonization 
 
 PRIMARY_DOMAIN	input	included	excluded_ld_redundant	unresolved_missing_reference	unresolved_ambiguous_reference	unresolved_unevaluable_reference	unresolved
 extracellular_matrix	4	3	0	0	0	1	1
-genomic_stability	101	52	37	5	4	3	12
+genomic_stability	101	50	39	5	4	3	12
 inflammation	28	16	11	0	0	1	1
 mitochondrial_function	15	10	4	0	1	0	1
 oxidative_stress	39	20	11	7	0	1	8
-pigmentation	82	44	24	6	7	1	14
+pigmentation	80	41	25	6	7	1	14

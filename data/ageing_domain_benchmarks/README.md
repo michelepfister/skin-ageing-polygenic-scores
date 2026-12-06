@@ -18,8 +18,6 @@ Run from the repository root with a fresh output directory.
 trait=actinic_keratosis
 pgs=PGS020001
 run="results/scores/$trait"
-GWAS_PIPELINE_RESULTS_DIR=results/domain_pathway_comparison \
-GWAS_PIPELINE_STEP1_ASSOCIATIONS=results/01_gwas_associations.tsv \
 python run_pipeline.py --start-from 10 --stop-after 13 \
   --score-config "data/ageing_domain_benchmarks/${trait}_settings.json" \
   --effects-output "$run/10_effects" \
@@ -27,8 +25,8 @@ python run_pipeline.py --start-from 10 --stop-after 13 \
   --eligibility-output "$run/11_eligibility" \
   --scores-output "$run/12_raw_scores" \
   --standardization-output "$run/13_standardized" \
-  --biological-evidence results/domain_pathway_comparison/07_domain_normalized_ranked_snps.tsv \
-    results/domain_pathway_comparison/02_skin_expression_scores.tsv
+  --biological-evidence results/07_domain_normalized_ranked_snps.tsv \
+    results/02_skin_expression_scores.tsv
 python -m pipeline.pgs001897_benchmark --score-id "$pgs" \
   --standardized-input "$run/13_standardized" --output "$run/benchmarks/$pgs"
 python -m pipeline.pgs001897_benchmark --summary-root results/scores

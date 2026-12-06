@@ -4,8 +4,8 @@
     "003": {
       "analysis": {
         "input_hashes": {
-          "effect_associations": "430d65eaffe91f4f9eb36d63b6d06e1e609c0603a836602ba0b3dfaf1500bccd",
-          "effect_manifest": "69fdb9c8dd2235040a906521aca3dc90f56fae681f8b6fe7d43f0d884bfdfe25",
+          "effect_associations": "d6d06537da3de7e92c0baac812ad7ec7b7c8711e883fdc0653c4fede910bf13a",
+          "effect_manifest": "33b59d1b7016ed16780377216f2f2330beb264798a7da1f786315026080d6e0a",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
         },
@@ -57,7 +57,7 @@
           "weighted_weight": 0.0157188
         }
       ],
-      "model_sha256": "d27350e2ec8c715b322c198fc47e1dd7877465c532a70a17f46af775ced27659",
+      "model_sha256": "37ef7bbf0096f93d8e7916309fb98ab83f6785cab8f7ac35d4661e3f79a373c1",
       "model_version": 1,
       "parameters": {
         "biological": {
@@ -83,8 +83,8 @@
     "004": {
       "analysis": {
         "input_hashes": {
-          "effect_associations": "430d65eaffe91f4f9eb36d63b6d06e1e609c0603a836602ba0b3dfaf1500bccd",
-          "effect_manifest": "69fdb9c8dd2235040a906521aca3dc90f56fae681f8b6fe7d43f0d884bfdfe25",
+          "effect_associations": "d6d06537da3de7e92c0baac812ad7ec7b7c8711e883fdc0653c4fede910bf13a",
+          "effect_manifest": "33b59d1b7016ed16780377216f2f2330beb264798a7da1f786315026080d6e0a",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
         },
@@ -516,7 +516,7 @@
           "weighted_weight": -0.0191177
         }
       ],
-      "model_sha256": "d796561fcffda26d791aad2b89dcab14c9ff02cf5f2f26c04621097166f57354",
+      "model_sha256": "0d2f2a9b0ebfec33b9d4665b449d70ef0fc24c7f7e5609fa4c96e31f0601007d",
       "model_version": 1,
       "parameters": {
         "biological": {
