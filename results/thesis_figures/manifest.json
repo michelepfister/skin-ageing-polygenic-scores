@@ -1,0 +1,48 @@
+{
+  "generator": "thesis_figures.py",
+  "documentation": "docs/benchmark_confidence_intervals.md",
+  "scores_root": "results/scores",
+  "confidence_level": 0.95,
+  "rho_ci_method": "Fisher z, Bonett-Wright (2000) variance for Spearman",
+  "rho_bootstrap_ci_method": "percentile bootstrap over individuals (sensitivity)",
+  "delta_ci_method": "paired percentile bootstrap over individuals",
+  "bootstrap_replicates": 10000,
+  "seed": 20261207,
+  "undefined_bootstrap_replicates": {},
+  "multiple_comparison_adjustment": "none",
+  "software": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2"
+  },
+  "inputs_sha256": {
+    "actinic_keratosis/13_standardized/snp_selection_counts.tsv": "b4a54a7df339b269bdb73d29a1798a5548aab054c147a89d5bce2b219388a6c8",
+    "actinic_keratosis/benchmarks/PGS020001/individual_scores.tsv": "4fd85db21858b69020ffd001f9ac15fb63224299e814ff54b03c447ac46edc3a",
+    "ast/13_standardized/snp_selection_counts.tsv": "f202d67b4e5a3a9ae2eec7855255bac36e42046c673a20d4513234c6cb24d354",
+    "ast/benchmarks/PGS004721/individual_scores.tsv": "13aa3788bad13b7b5e27c58111b80a275288ff24c5680c5fd3f624f9cf366579",
+    "benchmark_summary.tsv": "82218ab9a3b7d929fc245260e466594777e9ebc951c543b216a5552b9fe3e933",
+    "crp/13_standardized/snp_selection_counts.tsv": "5f3669df6a695e46ec3255a583dab17cfb5d112c4a74258793a5b1fb504a6bb4",
+    "crp/benchmarks/PGS004335/individual_scores.tsv": "18895f0c2858d4c23df37554771d4802ed28d028ab78af405387454bcdfe203d",
+    "ease_of_tanning/13_standardized/snp_selection_counts.tsv": "432173558b8cd2fa37ed1b94452c307a3a043afd44e2884607066a214285c631",
+    "ease_of_tanning/benchmarks/PGS001937/individual_scores.tsv": "1e7facca3190b153541ab71a66191fdb3d871625353056b8250a3d0dad013f1b",
+    "ease_of_tanning/biological/13_standardized/individual_scores.tsv": "27ffccd4ffba5e4835a667df3c2ab6c6d278e5a6f35747ddf4bd904c406df8fb",
+    "ggt/13_standardized/snp_selection_counts.tsv": "88a64f3902b3601d975abf86816a9343c50b87930cbf188261c3ceec4cfc5bd7",
+    "ggt/benchmarks/PGS004336/individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
+    "hand_grip_strength/13_standardized/snp_selection_counts.tsv": "cb6d624bf51fa629a118381653a35dbbf9d73277c491cbba778f6aa2645d6910",
+    "hand_grip_strength/benchmarks/PGS002143/individual_scores.tsv": "f55c7cbdc3f0cf7556bb893654729519370cad53f042f8051122ea84679b376a",
+    "ibd/13_standardized/snp_selection_counts.tsv": "d88a9b66f55fdd10890ca6e190059ead99200c3362a59d9d2d62383a8a72e44b",
+    "ibd/benchmarks/PGS000017/individual_scores.tsv": "93a846b27afcc325efbbd7773ad9ad062b36b3836878d44740ad654936fe9a53",
+    "lox1/13_standardized/snp_selection_counts.tsv": "6bff9d17a6884aea0b5408dd899b457c38f4baed48b2de84b2ad7a251432b55d",
+    "lox1/benchmarks/PGS000260/individual_scores.tsv": "7bbdf962c9d5eed375250704173aa78dc7a81c5e0e8a945bb73bd608b45a8486",
+    "skin_colour_pgs001897/13_standardized/snp_selection_counts.tsv": "1d5368921c00b6e506208d9347a639a57e761e16d5173bb14f797c907ee680f4",
+    "skin_colour_pgs001897/biological/13_standardized/individual_scores.tsv": "da87098dfafa362a8e6a3769c9335600b436665a2a7e7384f89e7df26107c513",
+    "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
+  },
+  "outputs_sha256": {
+    "benchmark_agreement_forest.pdf": "6bed8ecc9b7e866d9900dd5ad37d09d73eb518496966088c0ccdf12004ac1657",
+    "benchmark_agreement_forest.png": "559b21ce57647dd30f136b6ee49d80a6532ec616ac6d52306996d97fd7719ebe",
+    "benchmark_summary_ci.tsv": "706969532f7b74a742742a442353c899b0e58841c6a5aeb8ff0457f9bdc9f5ea",
+    "snp_selection_funnel.pdf": "a89d6af0f381950d55af1f5e845ad479ae36b1ca3b4cf9fa8d001bc76bc4b62b",
+    "snp_selection_funnel.png": "7fa8b64d74f5b79067ce2d4821887d7f0e16a0eb3fadd08d1c4dee4651455c38"
+  }
+}

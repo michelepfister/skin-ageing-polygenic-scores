@@ -1,10 +1,10 @@
 ID	COUNTED_ALLELE	WEIGHTED_WEIGHT	EQUAL_WEIGHT	BIOLOGICAL_WEIGHT	EQTL_SUPPORT	PQTL_SUPPORT	SKIN_EXPRESSION_SUPPORT	BIOLOGICAL_MULTIPLIER
-rs12247015	G	-0.00284837	-1	-0.003418044	no_support	supported	supported	1.2
-rs13089906	C	-0.000351263	-1	-0.00042151559999999995	no_support	supported	supported	1.2
-rs16912229	C	0.00670296	1	0.007373256000000001	no_support	no_support	supported	1.1
-rs2236055	G	0.000109851	1	0.0001318212	no_support	supported	supported	1.2
-rs3087374	A	0.00131747	1	0.001580964	no_support	supported	supported	1.2
+rs12247015	G	-0.00284837	-1	-0.003418044	supported	no_support	supported	1.2
+rs13089906	C	-0.000351263	-1	-0.00042151559999999995	supported	no_support	supported	1.2
+rs2236055	G	0.000109851	1	0.0001318212	supported	no_support	supported	1.2
+rs3087374	A	0.00131747	1	0.001580964	supported	no_support	supported	1.2
 rs4708928	G	0.00232297	1	0.0025552670000000004	no_support	no_support	supported	1.1
-rs57066921	G	0.00813286	1	0.009759432	no_support	supported	supported	1.2
+rs57066921	G	0.00813286	1	0.008946146000000002	no_support	no_support	supported	1.1
+rs578069621	C	0.00677519	1	0.008130228	supported	no_support	supported	1.2
 rs76617049	T	-0.00302335	-1	-0.0033256850000000005	no_support	no_support	supported	1.1
-rs78607199	C	-0.00221016	-1	-0.002652192	no_support	supported	supported	1.2
+rs78607199	C	-0.00221016	-1	-0.002652192	supported	no_support	supported	1.2

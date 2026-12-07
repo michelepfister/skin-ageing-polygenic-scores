@@ -5,7 +5,7 @@
       "analysis": {
         "input_hashes": {
           "effect_associations": "3a68c861f6d28b3f6fc036aee3c143b2c942f361781d4d1e1d32598313f7e5bc",
-          "effect_manifest": "8bbc54b416d21ca96fd3fb3324971a8f5904ab052d61f741d366d435e1cac324",
+          "effect_manifest": "d9bd41d3a5515f0a665da2bb468c38606f5f96329b7fac44488748d14e7a1bff",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "2ed56a53f7a9454596e0e766b207ef9889349afad31e1d4a6a7b7d7332b8fe28"
         },
@@ -54,7 +54,7 @@
         },
         {
           "SNP": "rs16891982",
-          "biological_weight": -0.6033016000000001,
+          "biological_weight": -0.548456,
           "counted_allele": "C",
           "equal_weight": -1.0,
           "gbar": 0.12,
@@ -104,7 +104,7 @@
         },
         {
           "SNP": "rs2278007",
-          "biological_weight": -0.6799067000000001,
+          "biological_weight": -0.618097,
           "counted_allele": "G",
           "equal_weight": -1.0,
           "gbar": 0.017142857142857144,
@@ -124,7 +124,7 @@
         },
         {
           "SNP": "rs35414",
-          "biological_weight": -0.16084,
+          "biological_weight": -0.17692400000000003,
           "counted_allele": "T",
           "equal_weight": -1.0,
           "gbar": 0.7123809523809523,
@@ -134,7 +134,7 @@
         },
         {
           "SNP": "rs4778138",
-          "biological_weight": -0.14122079999999998,
+          "biological_weight": -0.1294524,
           "counted_allele": "G",
           "equal_weight": -1.0,
           "gbar": 0.32571428571428573,
@@ -164,7 +164,7 @@
         },
         {
           "SNP": "rs6497263",
-          "biological_weight": -0.1673604,
+          "biological_weight": -0.15341370000000001,
           "counted_allele": "A",
           "equal_weight": -1.0,
           "gbar": 0.1657142857142857,
@@ -174,7 +174,7 @@
         },
         {
           "SNP": "rs7116973",
-          "biological_weight": -0.17368920000000002,
+          "biological_weight": -0.15921510000000003,
           "counted_allele": "A",
           "equal_weight": -1.0,
           "gbar": 0.25333333333333335,
@@ -183,12 +183,12 @@
           "weighted_weight": -0.144741
         }
       ],
-      "model_sha256": "9d8f55853b4d3743c9c0a3dd5b5cf290c515c4c434cf70cd8dfb63f0cc531550",
+      "model_sha256": "3c1ba1b951d8b17f0c7b31254c6d1a72d73cc06b0d6bdb9645df5b5b47c2ff5e",
       "model_version": 1,
       "parameters": {
         "biological": {
-          "mean": -0.5001591547047619,
-          "sd": 0.4097943060964888
+          "mean": -0.4941648358095238,
+          "sd": 0.39189032778696675
         },
         "equal": {
           "mean": -2.455238095238095,

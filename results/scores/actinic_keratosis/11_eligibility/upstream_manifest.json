@@ -3,7 +3,7 @@
     "FinnGen_R12_L12_ACTINKERA": {
       "input_hashes": {
         "effect_associations": "d6d06537da3de7e92c0baac812ad7ec7b7c8711e883fdc0653c4fede910bf13a",
-        "effect_manifest": "33b59d1b7016ed16780377216f2f2330beb264798a7da1f786315026080d6e0a",
+        "effect_manifest": "bed5b8e72c85613b616c8734912ae6c5125d3c0f9368f47256e820511936d578",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "286adb9ab535f75cb1583e2ae2139139bdffc522218d72b80f9dd4d0d1c936f4"
       },
@@ -31,14 +31,14 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "8b607f70c06c8e8ea48c70efa4e5c8acd92bc63afda0b0657cfe77ddf3fb4593",
-    "eligible_variants.tsv": "6d4e8b63b7bd539fb225dba5b377d2fe39e3dd40524e9e5953bcd2b01f362ad2",
+    "eligibility_audit.tsv": "d5eb0711da07182254fb63726642d1bd651421c0b3db2b9b3d0b12db39b68467",
+    "eligible_variants.tsv": "fc3fe80f7175cd978a340af5b5f5382cbf4d61a2cf8ef90a9d1e3557915fa55a",
     "model_summary.tsv": "edbb414da604257c8711d8ce2bfb10356e4ba11e05949665dd46bf23527a938b",
     "models/003.tsv": "120d93af08487965bf38ad2f4805a3fee48466914ba4958a500cbde10a3fa72e",
-    "models/004.tsv": "87eb64f40d404751e3fa2f1bede1812e0da60c5b64393b3b4d4b1343847f03e2",
-    "reference_frequencies.afreq": "a7a7201c06bf170b43a5e8178479af4eec37a63c1a18638c720b772c48640649",
+    "models/004.tsv": "fe356368511fddd8b0f5db2d4de232abd0921e5d03b79877bdca6b6dd2ace61e",
+    "reference_frequencies.afreq": "0fb4b49b51737a40515bf2fbbf9a3064aa53ac892a373d33cf41c32e6579e4af",
     "reference_samples.tsv": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
-    "residual_ld.tsv": "fb881ae69f0c654c6ea577919029de4d9b5c0c93e5c95db86facb562c4cd8d95",
+    "residual_ld.tsv": "80ac699eb0db49924a2ed7c9d24427b51d4fa0d875856e7dabf26ba32a0b5bac",
     "sample_qc_audit.tsv": "32d37325745ca7427102c9e1ede9075541afd71c9aafd2acc96b63de5bc5d2a2",
     "sample_qc_pool.tsv": "09c6851214b812f83a732ef38ae3bdee9bd920eb7f9321a90e5a4ef8fe6806b5",
     "selected_samples.tsv": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
@@ -53,13 +53,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-y04kq42b/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-miow6anv/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-y04kq42b/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-miow6anv/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-y04kq42b/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-c-miow6anv/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -120,5 +120,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
-  "step7_sha256": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+  "step7_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
 }

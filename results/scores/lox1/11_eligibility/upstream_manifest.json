@@ -3,7 +3,7 @@
     "scallop_33067605_lox1": {
       "input_hashes": {
         "effect_associations": "664c46fa56ec65501f73cf607b0f2985623e063687bc5a65fa884567c7de6461",
-        "effect_manifest": "48fc65be6e9af1177ae4e025b54ce5ba95bce76eb6a7ba197fcaeb8c256bd9ad",
+        "effect_manifest": "68226f4a1e989219320ad0d28b4345c1b63139cd9d1342faa44f57738b782135",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "1c043eeaffe6ea449dd94ea7107bc032900821500387cc76a36ef3eddd2047b0"
       },
@@ -32,13 +32,13 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "06ef9d02eb3f55d1647c127d0581d296ddbd0a9c54631bee1bfa3899a70c0eab",
-    "eligible_variants.tsv": "aa4aa85c04f537a6388a957cd1d1430cc0980d6abec9a32608c00a9ea48b93f8",
+    "eligibility_audit.tsv": "688a056e84e225b993cacddb58944cfab159567a5aa5ae92719d0aae2c317298",
+    "eligible_variants.tsv": "783fce45d60dce33dfb3940f89d08cf2d41c00fd11d80de7488193c3c1e1d0a0",
     "model_summary.tsv": "d0174e28b066fa22f2c5c0193e99e881f658227a67753060d87452f146c37b9f",
-    "models/007.tsv": "aa4aa85c04f537a6388a957cd1d1430cc0980d6abec9a32608c00a9ea48b93f8",
-    "reference_frequencies.afreq": "fccf7a64f7684a426c1d4cc3b9af1a4bddcc57619e4bd5550bad6d5f4d3b67d7",
+    "models/007.tsv": "783fce45d60dce33dfb3940f89d08cf2d41c00fd11d80de7488193c3c1e1d0a0",
+    "reference_frequencies.afreq": "3581acc9d79670021989301c36255812cc3d8bccf0903d770685c8858085af96",
     "reference_samples.tsv": "5ac44745f97d7c2902e60136c5d0ae3ec9af2387cfac4679920f62ec5f50b98d",
-    "residual_ld.tsv": "4c662eb6cba33c66a213b8882cb34dd0151c8ecc72655534c88510f2ed03cc42",
+    "residual_ld.tsv": "be0082ce302ea8439313e6e67e376cd0251c386751f393b2230f2152d708f56c",
     "sample_qc_audit.tsv": "3d282f9f9133ff2b31b88c3ab95078a245dcb1284a9cb706d1df7b5034e6bbc9",
     "sample_qc_pool.tsv": "f75bcf5056029e2fe05638aaa2c27bd4e9bd20aafe5b4543d2738962e664cc80",
     "selected_samples.tsv": "5ac44745f97d7c2902e60136c5d0ae3ec9af2387cfac4679920f62ec5f50b98d",
@@ -53,13 +53,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-d_j9c73i/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-tlk5dsmr/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-d_j9c73i/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-tlk5dsmr/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-d_j9c73i/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/lox1/.phase-c-tlk5dsmr/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -119,5 +119,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23",
-  "step7_sha256": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+  "step7_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
 }

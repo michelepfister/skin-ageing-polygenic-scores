@@ -5,7 +5,7 @@
       "analysis": {
         "input_hashes": {
           "effect_associations": "81138232c3f7c96937adc9547e0fd09fb300cd0aed0667393c9297db69ca5d1b",
-          "effect_manifest": "5c37585e5a42b4d44a629a12c6beb670755043b3dbbb89c27fb052eff4035af0",
+          "effect_manifest": "e43f95cafcd60dace691da31c76df073f95d25289fb59e0e27112ef5867a4cd1",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "38b7089b620c303b6d8d231fb5b76a6640ab0a441e22314d908850eefc215855"
         },
@@ -26,9 +26,9 @@
         }
       },
       "analysis_id": "GCST90013407",
-      "counted_allele_weight_sha256": "a220884d1fd7eb1a655c6df938ad5905a96b6debae7887dd52d61ae46cf0e55c",
+      "counted_allele_weight_sha256": "9c1cdb0dc17bc7aeb6f08bce708c9659bc76b3da8f169ba46d46fc68c02f25d6",
       "ddof": 0,
-      "eligible_set_sha256": "4f713846a1346cd275f57bcb11b4b37cbc737bc233d39ff1f28e9c83d3035378",
+      "eligible_set_sha256": "a5c0ba900e35268e5da79c3a70646cfbfd6f2a7bfdc304f528245813ef351870",
       "genotype_sha256": {
         "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
         "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
@@ -38,7 +38,7 @@
       "loci": [
         {
           "SNP": "rs11101981",
-          "biological_weight": 0.0006810156,
+          "biological_weight": 0.0007377668999999999,
           "counted_allele": "C",
           "equal_weight": 1.0,
           "gbar": 0.7047619047619048,
@@ -48,7 +48,7 @@
         },
         {
           "SNP": "rs11101993",
-          "biological_weight": -0.001000374,
+          "biological_weight": -0.0010837385,
           "counted_allele": "T",
           "equal_weight": -1.0,
           "gbar": 0.10857142857142857,
@@ -58,7 +58,7 @@
         },
         {
           "SNP": "rs111812549",
-          "biological_weight": -0.0014183730000000001,
+          "biological_weight": -0.001547316,
           "counted_allele": "T",
           "equal_weight": -1.0,
           "gbar": 0.045714285714285714,
@@ -68,7 +68,7 @@
         },
         {
           "SNP": "rs11211133",
-          "biological_weight": 0.0018465040000000001,
+          "biological_weight": 0.002014368,
           "counted_allele": "A",
           "equal_weight": 1.0,
           "gbar": 0.4380952380952381,
@@ -78,7 +78,7 @@
         },
         {
           "SNP": "rs12731384",
-          "biological_weight": 0.00047857559999999995,
+          "biological_weight": 0.0005184569,
           "counted_allele": "T",
           "equal_weight": 1.0,
           "gbar": 0.15047619047619049,
@@ -88,7 +88,7 @@
         },
         {
           "SNP": "rs1695",
-          "biological_weight": 0.001101584,
+          "biological_weight": 0.0012017279999999998,
           "counted_allele": "G",
           "equal_weight": 1.0,
           "gbar": 0.6666666666666666,
@@ -98,7 +98,7 @@
         },
         {
           "SNP": "rs2282326",
-          "biological_weight": -0.0007056336,
+          "biological_weight": -0.0007644364,
           "counted_allele": "C",
           "equal_weight": -1.0,
           "gbar": 0.7980952380952381,
@@ -108,7 +108,7 @@
         },
         {
           "SNP": "rs2290758",
-          "biological_weight": -0.001881726,
+          "biological_weight": -0.002052792,
           "counted_allele": "A",
           "equal_weight": -1.0,
           "gbar": 1.1485714285714286,
@@ -147,16 +147,6 @@
           "weighted_weight": 0.000345389
         },
         {
-          "SNP": "rs429358",
-          "biological_weight": -0.0063430679999999994,
-          "counted_allele": "C",
-          "equal_weight": -1.0,
-          "gbar": 0.30095238095238097,
-          "imputation_dosage": 0.30095238095238086,
-          "variant_key": "GRCh38:19:44908684:T:C",
-          "weighted_weight": -0.00528589
-        },
-        {
           "SNP": "rs4733505",
           "biological_weight": 0.003061716,
           "counted_allele": "G",
@@ -167,8 +157,18 @@
           "weighted_weight": 0.00255143
         },
         {
+          "SNP": "rs483082",
+          "biological_weight": -0.0057502510000000005,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.4361904761904762,
+          "imputation_dosage": 0.43619047619047624,
+          "variant_key": "GRCh38:19:44912921:G:T",
+          "weighted_weight": -0.00442327
+        },
+        {
           "SNP": "rs557649357",
-          "biological_weight": 0.0005438976,
+          "biological_weight": 0.0005892224000000001,
           "counted_allele": "G",
           "equal_weight": 1.0,
           "gbar": 0.07428571428571429,
@@ -178,7 +178,7 @@
         },
         {
           "SNP": "rs560018",
-          "biological_weight": 0.00032750159999999994,
+          "biological_weight": 0.0003547934,
           "counted_allele": "C",
           "equal_weight": 1.0,
           "gbar": 0.6780952380952381,
@@ -188,7 +188,7 @@
         },
         {
           "SNP": "rs6088655",
-          "biological_weight": -0.00128682,
+          "biological_weight": -0.001394055,
           "counted_allele": "G",
           "equal_weight": -1.0,
           "gbar": 1.139047619047619,
@@ -198,7 +198,7 @@
         },
         {
           "SNP": "rs77489340",
-          "biological_weight": 0.0001708848,
+          "biological_weight": 0.0001851252,
           "counted_allele": "C",
           "equal_weight": 1.0,
           "gbar": 0.13714285714285715,
@@ -227,20 +227,20 @@
           "weighted_weight": -0.0027483
         }
       ],
-      "model_sha256": "f4f873cca53246b492a1e3957fe36626382c3d61863fed7f061d69ab547940aa",
+      "model_sha256": "e2e930fb4d8b828883eae35cf81aecfe793be3d878cd7722793a14e52dbf637a",
       "model_version": 1,
       "parameters": {
         "biological": {
-          "mean": 0.002687960116,
-          "sd": 0.004454093763049729
+          "mean": 0.001918340623047619,
+          "sd": 0.004670307823763815
         },
         "equal": {
-          "mean": 3.7276190476190476,
-          "sd": 2.2995028546807257
+          "mean": 3.5923809523809522,
+          "sd": 2.3080684663483173
         },
         "weighted": {
-          "mean": 0.0021595931904761904,
-          "sd": 0.003774832538574258
+          "mean": 0.0018210060780952382,
+          "sd": 0.0037202557783899315
         }
       },
       "phenotype": "Gamma glutamyltransferase",

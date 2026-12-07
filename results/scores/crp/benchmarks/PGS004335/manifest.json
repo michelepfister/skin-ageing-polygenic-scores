@@ -5,7 +5,7 @@
       "primary_domain": "inflammation",
       "retained_snps": 12,
       "sample_count": 525,
-      "spearman_rho": 0.16888992624125104,
+      "spearman_rho": 0.17317859455064363,
       "status": "defined"
     },
     {
@@ -13,7 +13,7 @@
       "primary_domain": "inflammation",
       "retained_snps": 12,
       "sample_count": 525,
-      "spearman_rho": 0.045071167653175245,
+      "spearman_rho": 0.053472453510401974,
       "status": "defined"
     },
     {
@@ -21,7 +21,7 @@
       "primary_domain": "inflammation",
       "retained_snps": 12,
       "sample_count": 525,
-      "spearman_rho": 0.16934556270376805,
+      "spearman_rho": 0.17316104140293023,
       "status": "defined"
     }
   ],
@@ -38,8 +38,8 @@
   "interpretation": "Agreement with the published score",
   "method": "Spearman correlation with average ranks for ties",
   "outputs_sha256": {
-    "individual_scores.tsv": "e8cc93aaafc4fe10e511feec39d78035d191ee69d121bacb759e85aff2a0229f",
-    "variant_audit.tsv.gz": "5a7db3f32c932d3c10706e71cbd9144c492edb097fef5a3456d10a3dc735b744"
+    "individual_scores.tsv": "18895f0c2858d4c23df37554771d4802ed28d028ab78af405387454bcdfe203d",
+    "variant_audit.tsv.gz": "f64c643a8aa7a4e33050a4d87ddf314afc79ff2bd42e49c05ddaa3477717715e"
   },
   "plink_commands": [
     [
@@ -100,8 +100,8 @@
   "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/inflammation/PGS004335_hmPOS_GRCh38.txt.gz",
   "score_sha256": "11c5170af6436d54f33e0a58b84662781eb7d7cd994169c4f5c9a76c1df5a630",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "71685f5bf9f73ca4bd2ea7b9e4635b1756dba2f75326c7397f0fff05227f0694",
-  "step13_manifest_sha256": "b2a0af6b7e976bf6eea6a75ca3e1e117578f15bbeae490503b898d2aadf6fd18",
+  "step11_manifest_sha256": "16bfd1e4df3fe5b869743c96ca2922955912c9c0bf32409de87d07aa59be82de",
+  "step13_manifest_sha256": "e0509c0cc06886b16572cb588654b5034b6137d6d990426cc700ba33542016d3",
   "study_higher_score_means": "higher crp",
   "study_orientation_multiplier": 1,
   "trait": "C-reactive protein",

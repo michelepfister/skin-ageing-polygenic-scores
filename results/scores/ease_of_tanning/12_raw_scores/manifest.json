@@ -7,7 +7,7 @@
     "eligible_variants.extract": "321a990c6326ccebc47e64a60cda66f879ffe561583bfb4df0ea5338c878f205",
     "individual_scores.tsv": "57910623978ba8a6c0b83dece064ceb98bf7823295b6774ef99ecb4c64fee6c7",
     "model_summary.tsv": "40de07cbd85c34913c89f8288d268ef48d2a9ea59cb34f9251e5d71a03c16f4c",
-    "models/008/plink.log": "0880437cef285fede7a3279f8f8bcba770ed059dd079a7ac2273ddd89c141a0b",
+    "models/008/plink.log": "ed1633667e6e2dfb5e764065755f85fde112d12c1fcce51cf4f8a02e5b0ab8fb",
     "models/008/plink.smiss": "b0498982fd1b3f48f808794b7914345cd516551a7991d9b6e689b33ecec979eb",
     "models/008/plink.sscore": "e2b02bfba33567d7ce0563820e95c190313161e001b4dd3b6a45ad67112687da",
     "models/008/plink.sscore.vars": "321a990c6326ccebc47e64a60cda66f879ffe561583bfb4df0ea5338c878f205",
@@ -18,7 +18,7 @@
     "reference_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
     "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
     "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
-    "subset.log": "e5e01a63520d6310baf63b0976c74c101db76bda1e6d84460d31a61b169416a3"
+    "subset.log": "ac8bf21798caf898b42b25a105af7093808d9ac2189feccde846af294ec75a44"
   },
   "plink_commands": [
     [
@@ -86,14 +86,14 @@
   "skipped_empty_model_count": 7,
   "status": "raw_scores_complete",
   "step11_inputs_sha256": {
-    "eligible_variants.tsv": "cc70c804eb21870cf14ab5af5970f6c21202a80c7cf7cb1ab9c8bb0740e846b1",
+    "eligible_variants.tsv": "961a771c7f9dac7bab46fe0cadab9151c97051cd7840d3db4d19e90258b381b3",
     "model_summary.tsv": "8454c8a782d7c41fc6bc7eac405796fc4ad27368640c49ee5f9beba982ccd196",
-    "models/008.tsv": "cc70c804eb21870cf14ab5af5970f6c21202a80c7cf7cb1ab9c8bb0740e846b1",
+    "models/008.tsv": "961a771c7f9dac7bab46fe0cadab9151c97051cd7840d3db4d19e90258b381b3",
     "reference_frequencies.afreq": "ddef293d26354c212e0b05c9d6bd410dc1cd7b9b971192d8fd77881d4cbb47b0",
     "reference_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
     "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221"
   },
   "step11_manifest_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/11_eligibility/upstream_manifest.json",
-  "step11_manifest_sha256": "397292661bf6c2b5aaabcd3a39aff3ea1d19622acf1eb04f26c5ba7d621ec623",
+  "step11_manifest_sha256": "54275af529c218217aa051f480094ea8284498e6aaf2060f6fc8bd22fb5f915a",
   "step11_status": "eligibility_complete"
 }

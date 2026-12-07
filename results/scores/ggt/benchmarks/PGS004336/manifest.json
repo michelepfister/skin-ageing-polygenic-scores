@@ -5,7 +5,7 @@
       "primary_domain": "oxidative_stress",
       "retained_snps": 19,
       "sample_count": 525,
-      "spearman_rho": 0.04713995854725158,
+      "spearman_rho": 0.056391774151609245,
       "status": "defined"
     },
     {
@@ -13,7 +13,7 @@
       "primary_domain": "oxidative_stress",
       "retained_snps": 19,
       "sample_count": 525,
-      "spearman_rho": 0.027907026252995192,
+      "spearman_rho": 0.0315962437696886,
       "status": "defined"
     },
     {
@@ -21,7 +21,7 @@
       "primary_domain": "oxidative_stress",
       "retained_snps": 19,
       "sample_count": 525,
-      "spearman_rho": 0.047691599385390505,
+      "spearman_rho": 0.05631688952307245,
       "status": "defined"
     }
   ],
@@ -38,8 +38,8 @@
   "interpretation": "Agreement with the published score",
   "method": "Spearman correlation with average ranks for ties",
   "outputs_sha256": {
-    "individual_scores.tsv": "c9b6e4a4fd06e41f8b5105ef47592542a8b70226e061682195f550141226a73a",
-    "variant_audit.tsv.gz": "d3a142d56dc1f5b3109ab563e7b36646770384c1d94d7440acad8b42afd9b7ed"
+    "individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
+    "variant_audit.tsv.gz": "eba9c1d0ac3bf5f221393ccfd31d440360155d7d62f472eee8f1bf64206d6634"
   },
   "plink_commands": [
     [
@@ -100,8 +100,8 @@
   "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/oxidative_stress/PGS004336_hmPOS_GRCh38.txt.gz",
   "score_sha256": "efb8a61ae2a700d5ff341330fbbe84196e16fc6acab052de5e7f615912f681be",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "209df74f9de8bf00d75b61feff86a0692de88fc8d98edc73b292edae3786cc39",
-  "step13_manifest_sha256": "08062bbbbc2a35167dc69a28ea015b82eb9ad8f3f63b14d8592fb7bf03376a73",
+  "step11_manifest_sha256": "f19dd876c75d22db51079839f6b3e374d51b17c3c297d357e27ad1d6d484db32",
+  "step13_manifest_sha256": "ef150b10cd73d9421f596ba03b1ba93db11420441177c95e48ff0489651a5e44",
   "study_higher_score_means": "higher ggt",
   "study_orientation_multiplier": 1,
   "trait": "Gamma glutamyltransferase",

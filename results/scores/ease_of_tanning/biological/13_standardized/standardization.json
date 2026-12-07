@@ -5,7 +5,7 @@
       "analysis": {
         "input_hashes": {
           "effect_associations": "4eca8d6b2920972c467468a427e58f5afcf91c39111476441ec6e6a0b69e6f30",
-          "effect_manifest": "f634ebd6cbfb987307437c913f8fcd014aba57a3feda83b22a9e5df924eb148e",
+          "effect_manifest": "2a233a5334094c28610df4cf35027aa68d18bdf90d906bc802ecae95d8e55104",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "a1b64483fa23f475cf2c37fe7f651a2b8af5a512d19b2b7e8c398e4eb3d3e4ce"
         },
@@ -44,7 +44,7 @@
       "loci": [
         {
           "SNP": "rs12913832",
-          "biological_weight": -0.11990110000000001,
+          "biological_weight": -0.1308012,
           "counted_allele": "G",
           "equal_weight": -1.0,
           "gbar": 1.2952380952380953,
@@ -54,7 +54,7 @@
         },
         {
           "SNP": "rs16891982",
-          "biological_weight": 0.40865110000000004,
+          "biological_weight": 0.371501,
           "counted_allele": "C",
           "equal_weight": 1.0,
           "gbar": 0.12,
@@ -64,7 +64,7 @@
         },
         {
           "SNP": "rs1805007",
-          "biological_weight": -0.5675153000000001,
+          "biological_weight": -0.6191076,
           "counted_allele": "T",
           "equal_weight": -1.0,
           "gbar": 0.14666666666666667,
@@ -84,7 +84,7 @@
         },
         {
           "SNP": "rs2278007",
-          "biological_weight": 0.4907771,
+          "biological_weight": 0.446161,
           "counted_allele": "G",
           "equal_weight": 1.0,
           "gbar": 0.017142857142857144,
@@ -104,7 +104,7 @@
         },
         {
           "SNP": "rs35414",
-          "biological_weight": 0.113707,
+          "biological_weight": 0.1250777,
           "counted_allele": "T",
           "equal_weight": 1.0,
           "gbar": 0.7123809523809523,
@@ -123,12 +123,12 @@
           "weighted_weight": 0.434366
         }
       ],
-      "model_sha256": "bba8b6473916c119f53ae1496e54f3b4fafa9602750640994f4d81f906d7342d",
+      "model_sha256": "d7aa66e325bda3b3fa799ace01ed17866b0780874d199983dc84185690ed0993",
       "model_version": 1,
       "parameters": {
         "biological": {
-          "mean": -0.0956608260952381,
-          "sd": 0.3516418713889868
+          "mean": -0.11446855371428571,
+          "sd": 0.3605580057217984
         },
         "equal": {
           "mean": -0.5828571428571429,

@@ -1,12 +1,12 @@
 analysis_id	phenotype	snp_a	snp_b	domain_a	domain_b	distance_bp	r2	joint_observed	status
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs2278007	pigmentation	pigmentation	142	0.11177747148010207	525	below_threshold
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs35414	pigmentation	pigmentation	17935	0.0830682626970636	525	below_threshold
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs35404	pigmentation	pigmentation	7181	0.03949617064371163	525	below_threshold
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs6451047	pigmentation	pigmentation	5323	0.18219572997835098	525	below_threshold
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs2278007	rs35414	pigmentation	pigmentation	18077	0.01426170743987796	525	below_threshold
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs2278007	rs35404	pigmentation	pigmentation	7039	0.057851456107270056	525	below_threshold
-gcat_36672889_ease_of_tanning	Ease of skin tanning	rs2278007	rs6451047	pigmentation	pigmentation	5465	0.0002016400053770668	525	below_threshold
 gcat_36672889_ease_of_tanning	Ease of skin tanning	rs1805007	rs1805009	pigmentation	pigmentation	429	0.0023709086430396898	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs35414	rs16891982	pigmentation	pigmentation	17935	0.0830682626970636	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs35414	rs2278007	pigmentation	pigmentation	18077	0.01426170743987796	525	below_threshold
 gcat_36672889_ease_of_tanning	Ease of skin tanning	rs35414	rs35404	pigmentation	pigmentation	25116	0.0023706404482559712	525	below_threshold
 gcat_36672889_ease_of_tanning	Ease of skin tanning	rs35414	rs6451047	pigmentation	pigmentation	12612	0.0094528465497457	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs2278007	pigmentation	pigmentation	142	0.11177747148010207	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs35404	pigmentation	pigmentation	7181	0.03949617064371163	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs16891982	rs6451047	pigmentation	pigmentation	5323	0.18219572997835098	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs2278007	rs35404	pigmentation	pigmentation	7039	0.057851456107270056	525	below_threshold
+gcat_36672889_ease_of_tanning	Ease of skin tanning	rs2278007	rs6451047	pigmentation	pigmentation	5465	0.0002016400053770668	525	below_threshold
 gcat_36672889_ease_of_tanning	Ease of skin tanning	rs35404	rs6451047	pigmentation	pigmentation	12504	0.00015622558975160136	525	below_threshold

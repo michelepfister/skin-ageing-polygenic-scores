@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
     }
   },
   "dosage_export_command": [
@@ -15,13 +15,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-gya49yob/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-jw15j3a1/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-gya49yob/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-jw15j3a1/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-gya49yob/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/.phase-e-jw15j3a1/genotypes"
   ],
   "figures": [
     {
@@ -46,27 +46,27 @@
   },
   "model_version": 1,
   "outputs_sha256": {
-    "eligibility_audit.tsv": "a0f4b1c6a12259e49f912ea0811d1f2e6a1c49ae60833d216d082c1c1c9dfe03",
-    "eligible_variants.tsv": "bdc2826611c015633f5c25db0777b46f486dced227f711d04872f80f0261083a",
-    "figures/paired_scores_006.pdf": "306c57f4956933e10ebd29de052aca0acdeb8fb51572ea12ee876841c02501ff",
+    "eligibility_audit.tsv": "53f595a2f33b8a78548345257e698aa86477dd04889e2c54bcbfb644f618571e",
+    "eligible_variants.tsv": "e31faf1b8ad3c353fe4d1166fb087b8c6d10e542b9609182234bf771a2e3bb5d",
+    "figures/paired_scores_006.pdf": "aa74fb3663b0189104a7dfae0488582696fbe69163c6fd994358187c03c05ce2",
     "figures/snp_selection_001.pdf": "28a7c5e2baa4e85787101b1e5f58064f5d7b40304209e8e75adc1e502706975e",
-    "individual_scores.tsv": "1a743c42df248295e6077e61861d7e48780ade7a020030c2ad7e8b28bcfce51a",
-    "locus_contributions.tsv": "a0be7054a15b3ca9d06bb5956ee34b509dd4c0320a234d87b309405080049d02",
-    "qc_report.txt": "8228491b9013b346edba111db2aec80411bc23508c67acbdef9dfb6f60eb8c4a",
-    "reference_frequencies.afreq": "051043b3daacd9688a7087ed7edd76c233c02558a39af100b57c39743f6b2b73",
+    "individual_scores.tsv": "0fbe9c6a9d28804efea082e08b4d0686c2f81f6c1acc003b3f4c3ff96c642a07",
+    "locus_contributions.tsv": "f046a021b99289534187b105c1c66e6b41473fbf073115c3e86089ac85d44726",
+    "qc_report.txt": "a0986ccdd2636affc9804e7c89785a04fdd82abd3867d910d7df0090c20c5201",
+    "reference_frequencies.afreq": "75d04368a2b7a1e19b5193c31ff65b0ec31a71030ac24b7a93a45ca7bd05cf27",
     "reference_samples.tsv": "a99f34cdd65327859899d08097cb33f570086d185206e412bf2a1be8a2147a22",
-    "residual_ld.tsv": "6230bfc2d1d315b2d423d58b7d4375a4129028ec2d50601065fcb01704d7d2ea",
+    "residual_ld.tsv": "4cd9180793f228f9f8fb5be37ee53b91d0a97249aa83d7a4d3261f2ab09461d1",
     "sample_qc_audit.tsv": "9514854bbe55cf0fbf2fe3460beff32883aa74e26d93ec42d8f7f236b5d1e5e2",
     "selected_samples.tsv": "a99f34cdd65327859899d08097cb33f570086d185206e412bf2a1be8a2147a22",
-    "sensitivity.tsv": "54d84a863bfcaf17a3c4ace9f340d5c334dccb57e6e0bfa329da56e24579a3f3",
+    "sensitivity.tsv": "d9087937106b9b38d5cd307323aaff9744e043d9642feec7aaa89a927d8bc3bd",
     "snp_selection_counts.tsv": "f202d67b4e5a3a9ae2eec7855255bac36e42046c673a20d4513234c6cb24d354",
-    "standardization.json": "f739eba7ff18166edd6908593cbf07ac3b518577338936687f513836130c17e2"
+    "standardization.json": "2deaf6e6962cff0437a3dfbd729ff8e2650047a7adf758b557094d00612d98dc"
   },
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "status": "standardization_complete",
   "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/11_eligibility",
-  "step11_manifest_sha256": "d63174a003eca86b64ab899ab5f442b1dceaf94da5159a6a2becd60e3da08ff1",
+  "step11_manifest_sha256": "0712a26f56fcba2bfe357b926b8884224ab70cb854a07bc56957a254cba703e0",
   "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ast/12_raw_scores",
-  "step12_manifest_sha256": "340a98688dc92b7ea120f21ffe0792271afb5832bbe77947a5ddfc64eb6bb42f",
+  "step12_manifest_sha256": "973669b90e5c1692e531878403e31039d26bfccfdbb293ea96eda7711d8fe7b8",
   "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
 }

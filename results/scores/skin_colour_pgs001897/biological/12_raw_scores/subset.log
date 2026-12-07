@@ -10,10 +10,10 @@ Options in effect:
   --pvar /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar
 
 Hostname: Micheles-MacBook-Pro.local
-Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/biological/.phase-d-ksjr53ev/checkpoint
-Start time: Sun Dec  6 17:03:26 2026
+Working directory: /Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/biological/.phase-d-z8axianz/checkpoint
+Start time: Sun Dec  6 21:49:19 2026
 
-Random number seed: 1796573006
+Random number seed: 1796590159
 16384 MiB RAM detected; reserving 8192 MiB for main workspace.
 Using up to 10 threads (change this with --threads).
 633 samples (328 females, 305 males; 525 founders) loaded from
@@ -33,4 +33,4 @@ Writing subset.psam ... done.
 Writing subset.pvar ... done.
 Writing subset.pgen ... done.
 
-End time: Sun Dec  6 17:03:31 2026
+End time: Sun Dec  6 21:49:23 2026

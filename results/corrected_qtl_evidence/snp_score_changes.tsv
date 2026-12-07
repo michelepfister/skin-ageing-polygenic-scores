@@ -1,0 +1,268 @@
+SNP	GENE(S)	PRIMARY_DOMAIN	EQTL_SCORE_OLD	EQTL_SCORE_NEW	PQTL_SCORE_OLD	PQTL_SCORE_NEW	SNP_PRIORITY_SCORE_OLD	SNP_PRIORITY_SCORE_NEW	DOMAIN_RANK_OLD	DOMAIN_RANK_NEW	PANEL_STATUS_OLD	PANEL_STATUS_NEW	PANEL_CHANGE	EQTL_MATCHED_TISSUES	EQTL_GENES	PQTL_SIGNIFICANT_FILES
+rs74780677	COL7A1	extracellular_matrix	3	3	0	0	13.5	13.5	1	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic)	UCN2	
+rs1561220	MMP2	extracellular_matrix	0	1	1	0	12.0	12.0	2	2	included	included		Sun-exposed skin (lower leg)	MMP2-AS1	
+rs142375394	MMP2	extracellular_matrix	0	0	0	0	10.5	10.5	3	3	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs17879749	MMP1, WTAPP1, WTAPP1	extracellular_matrix	0	0	0	0	7.5	7.5	4	4	included	included				
+rs13181	ERCC2	genomic_stability	3	3	1	0	14.5	13.0	1	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	KLC3; ERCC2; POLR1G; SNRPD2	
+rs2297439	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	3	included	included		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; HELZ2; STMN3; TNFRSF6B; SLC2A4RG	
+rs3787089	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	3	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; TNFRSF6B; LIME1; ARFRP1; ZGPAT	
+rs41309367	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	3	1	0	9.5	12.5	6	3	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
+rs6010620	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	1	0	9.5	12.5	6	3	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	MHENCR; STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
+rs79981941	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	3	0	0	8.0	12.5	33	3	unresolved_ambiguous_reference	unresolved_ambiguous_reference		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; HELZ2; MHENCR; STMN3; TNFRSF6B; SLC2A4RG	
+rs8114049	RTEL1, RTEL1-TNFRSF6B	genomic_stability	3	3	1	0	14.0	12.5	2	3	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STMN3; RTEL1; LIME1; TNFRSF6B; ARFRP1; ZGPAT	
+rs228595	ATM	genomic_stability	0	3	0	0	7.5	12.0	45	10	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; NPAT; POGLUT3; ATM	
+rs2735846	TERT - MIR4457	genomic_stability	0	3	1	0	9.0	12.0	13	10	included	excluded_ld_redundant	left	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388	
+rs2736098	TERT	genomic_stability	0	3	0	0	7.5	12.0	45	10	excluded_ld_redundant	included	entered	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388	
+rs4635969	TERT - MIR4457	genomic_stability	0	3	0	0	7.5	12.0	45	10	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000286388; CLPTM1L	
+rs4753834	ATM	genomic_stability	3	3	0	0	12.0	12.0	3	10	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696	
+rs7113443	C11orf65, ATM	genomic_stability	0	3	1	0	9.0	12.0	13	10	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696; NPAT; POGLUT3; ATM	
+rs113394869	POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs2402751	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs59294613	POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs6968500	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	included	included		Sun-exposed skin (lower leg)	POT1	
+rs720613	LINC03043 - POT1	genomic_stability	0	1	0	0	8.5	10.0	24	16	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg)	POT1	
+rs190887884	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	1	0	0	8.0	9.5	33	21	included	included		Sun-exposed skin (lower leg)	PRPF6	
+rs2736100	TERT	genomic_stability	0	1	0	0	7.5	9.0	45	22	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic)	TERT	
+rs2853677	TERT	genomic_stability	0	1	0	0	7.5	9.0	45	22	included	included		Non-sun-exposed skin (suprapubic)	TERT	
+rs6062496	TNFRSF6B, RTEL1-TNFRSF6B	genomic_stability	3	3	1	0	10.5	9.0	4	22	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RTEL1; LIME1; TNFRSF6B	
+rs78340245	TERT - MIR4457	genomic_stability	0	1	0	0	7.5	9.0	45	22	included	included		Cultured fibroblasts	ENSG00000286388	
+rs117811540	POT1, POT1-AS1	genomic_stability	0	0	0	0	8.5	8.5	24	26	included	included				
+rs202187871	POT1	genomic_stability	0	0	0	0	8.5	8.5	24	26	unresolved_missing_reference	unresolved_missing_reference				
+rs75358947	POT1	genomic_stability	0	0	1	0	10.0	8.5	5	26	included	included				
+rs757820539	BRCA1, NBR2	genomic_stability	0	3	0	0	8.5	13.0	24	1	unresolved_missing_reference	unresolved_missing_reference		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	NBR2; NBR1; ENSG00000279602; LINC00910; ETV4	
+rs79314063	POT1	genomic_stability	0	0	0	0	8.5	8.5	24	26	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs117238689	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	30	included	included				
+rs149579663	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	3	0	0	8.0	12.5	33	3	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	LIME1; RTEL1	
+rs181080831	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs187013287	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs34412639	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	excluded_ld_redundant	excluded_ld_redundant				
+rs34978822	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	30	included	excluded_ld_redundant	left			
+rs35640778	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	0	0	8.0	8.0	33	30	excluded_ld_redundant	included	entered			
+rs35902944	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	1	0	9.5	8.0	6	30	excluded_ld_redundant	excluded_ld_redundant				
+rs41308088	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs41308090	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	included	included				
+rs6089763	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	1	0	9.5	8.0	6	30	excluded_ld_redundant	excluded_ld_redundant				
+rs6089956	RTEL1-TNFRSF6B, RTEL1	genomic_stability	0	0	1	0	9.5	8.0	6	30	excluded_ld_redundant	excluded_ld_redundant				
+rs61753459	RTEL1, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	8.0	8.0	33	30	excluded_ld_redundant	excluded_ld_redundant				
+rs112290073	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs112333466	SLC6A18 - TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs112401627	TERT - MIR4457	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	excluded_ld_redundant				
+rs113136187	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	unresolved_missing_reference	unresolved_missing_reference				
+rs11418587	ATM	genomic_stability	0	0	0	0	7.5	7.5	45	42	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs114616103	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	excluded_ld_redundant				
+rs115451758	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs13156167	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs13167280	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs138895564	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs145127539	TERT - MIR4457	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs1801673	ATM	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs185857822	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	excluded_ld_redundant				
+rs188399318	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	unresolved_missing_reference	unresolved_missing_reference				
+rs192999400	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs2075785	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs2853687	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs33961405	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	included	entered			
+rs33987166	TERT - MIR4457	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs34052286	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs34094720	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs35812074	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs36002710	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs4449583	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	excluded_ld_redundant				
+rs527897586	TERT - MIR4457	genomic_stability	0	0	0	0	7.5	7.5	45	42	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs540821244	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs570902013	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs574093309	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs61748181	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	included	included				
+rs6420020	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	included				
+rs6897196	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	excluded_ld_redundant				
+rs71575544	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	unresolved_missing_reference	unresolved_missing_reference				
+rs7705526	TERT	genomic_stability	0	0	0	0	7.5	7.5	45	42	excluded_ld_redundant	included	entered			
+rs7726159	TERT	genomic_stability	0	0	1	0	9.0	7.5	13	42	included	excluded_ld_redundant	left			
+rs75691080	MHENCR - STMN3	genomic_stability	0	3	0	0	2.5	7.0	87	76	excluded_ld_redundant	excluded_ld_redundant		Cultured fibroblasts	STMN3; TNFRSF6B; SLC2A4RG	
+rs10936599	MYNN	genomic_stability	0	3	1	0	3.0	6.0	77	77	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984	
+rs12638862	RNU6-637P - TERC	genomic_stability	0	3	1	0	3.0	6.0	77	77	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984; ENSG00000270096	
+rs12696304	RNU6-637P - TERC	genomic_stability	0	3	1	0	3.0	6.0	77	77	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984; ENSG00000270096; LRRIQ4	
+rs1317082	MYNN	genomic_stability	0	3	1	0	3.0	6.0	77	77	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984	
+rs2293607	RNU6-637P - TERC	genomic_stability	0	3	1	0	3.0	6.0	77	77	included	included		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984	
+rs10936600	LRRC34	genomic_stability	0	3	1	0	2.0	5.0	88	82	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984	
+rs10936601	LRRC34	genomic_stability	0	3	1	0	2.0	5.0	88	82	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	LRRC34; ACTRT3; ENSG00000269984; ENSG00000270096	
+rs113818057	RNU6-637P - TERC	genomic_stability	0	2	0	0	1.5	4.5	90	84	included	included		Cultured fibroblasts	LRRC34	
+rs227080	C11orf65	genomic_stability	0	3	1	0	1.5	4.5	90	84	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ACAT1; ENSG00000285696; NPAT; POGLUT3; ATM	
+rs73624724	ZBTB46	genomic_stability	0	2	0	0	1.5	4.5	90	84	included	included		Non-sun-exposed skin (suprapubic)	LIME1	
+rs74748720	TNFRSF6B, RTEL1-TNFRSF6B	genomic_stability	0	0	0	0	4.5	4.5	76	84	excluded_ld_redundant	excluded_ld_redundant				
+rs7776744	POT1-AS1	genomic_stability	0	3	0	0	0.0	4.5	99	84	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Cultured fibroblasts	POT1	
+rs9681784	RNU6-637P - TERC	genomic_stability	0	1	1	0	3.0	3.0	77	89	included	included		Cultured fibroblasts	LRRC34	
+rs114865682	RNU6-637P - TERC	genomic_stability	0	0	0	0	1.5	1.5	90	90	included	included				
+rs117630647	POT1-AS1	genomic_stability	0	1	1	0	1.5	1.5	90	90	excluded_ld_redundant	excluded_ld_redundant		Cultured fibroblasts	POT1	
+rs1481338	POT1-AS1	genomic_stability	0	1	0	0	0.0	1.5	99	90	excluded_ld_redundant	excluded_ld_redundant		Cultured fibroblasts	POT1	
+rs368690906	RNU6-637P - TERC	genomic_stability	0	0	1	0	3.0	1.5	77	90	included	included				
+rs375723022	RNU6-637P - TERC	genomic_stability	0	0	1	0	3.0	1.5	77	90	excluded_ld_redundant	excluded_ld_redundant				
+rs55981864	RNU6-637P - TERC	genomic_stability	0	0	1	0	3.0	1.5	77	90	included	included				
+rs565783711	POT1-AS1, LINC02830	genomic_stability	0	1	1	0	1.5	1.5	90	90	excluded_ld_redundant	excluded_ld_redundant		Cultured fibroblasts	POT1	
+rs75130944	RNU6-637P - TERC	genomic_stability	0	0	1	0	3.0	1.5	77	90	included	included				
+rs113374218	POT1-AS1	genomic_stability	0	0	1	0	1.5	0.0	90	98	included	included				
+rs117694005	POT1-AS1	genomic_stability	0	0	0	0	0.0	0.0	99	98	included	included				
+rs145967304	POT1-AS1	genomic_stability	0	0	1	0	1.5	0.0	90	98	included	included				
+rs36101328	POT1-AS1	genomic_stability	0	0	1	0	1.5	0.0	90	98	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs12601611	STAT3	inflammation	0	3	0	0	9.5	14.0	7	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STAT3; ENSG00000289579; CAVIN1; RND2	
+rs12942547	STAT3	inflammation	0	3	0	0	9.5	14.0	7	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000289579; HSD17B1-AS1; TUBG2	
+rs230495	NFKB1	inflammation	0	3	0	0	9.5	14.0	7	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	BDH2; NFKB1	
+rs3736164	STAT3	inflammation	0	3	0	0	9.5	14.0	7	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STAT3; ENSG00000289579; CAVIN1	
+rs3774937	NFKB1	inflammation	0	3	0	0	9.5	14.0	7	1	included	included		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	KRT8P46; NFKB1; MANBA	
+rs4648051	NFKB1	inflammation	0	3	0	0	9.5	14.0	7	1	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	KRT8P46; NFKB1; MANBA	
+rs516286	CASP5 - CASP1	inflammation	0	3	0	0	9.5	14.0	7	1	included	included		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	CARD17; CARD18; CASP1; CARD16	
+rs732072	RELA	inflammation	0	3	1	0	11.0	14.0	1	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	MAP3K11; SIPA1; RNASEH2C	
+rs744166	STAT3	inflammation	0	3	0	0	9.5	14.0	7	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000289579; NAGLU; HSD17B1-AS1; TUBG2	
+rs9897389	STAT3	inflammation	0	3	0	0	9.5	14.0	7	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000289579; HSD17B1-AS1; TUBG2	
+rs3093664	TNF	inflammation	0	3	1	0	10.0	13.0	2	11	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	CDSN; ENSG00000272221; MICB; ATP6V1G2; LST1	
+rs7696323	TLR2	inflammation	0	3	1	0	10.0	13.0	2	11	included	included		Cultured fibroblasts	TLR2; RNF175	
+rs10169524	CKAP2L - IL1A	inflammation	0	3	0	0	7.5	12.0	20	13	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	IL1A; IL1B	
+rs6927022	HLA-DQA1	inflammation	0	3	1	0	8.5	11.5	19	14	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	C4A; C4B; CYP21A2; AGER; NOTCH4; HLA-DRB6; HLA-DRB1; HLA-DQA1; HLA-DQB1-AS1; HLA-DQB1; HLA-DQA2; CYP21A1P; HLA-DRB5; TSBP1-AS1	
+rs7224339	STAT3	inflammation	0	0	0	0	9.5	9.5	7	15	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs8072566	STAT3	inflammation	0	0	0	0	9.5	9.5	7	15	excluded_ld_redundant	excluded_ld_redundant				
+rs115981497	TLR4 - TPT1P9	inflammation	0	0	1	0	10.0	8.5	2	17	included	included				
+rs2069835	IL6	inflammation	0	0	1	0	10.0	8.5	2	17	included	included				
+rs4986790	TLR4	inflammation	0	0	1	0	10.0	8.5	2	17	included	included				
+rs12068753	CRP - DUSP23	inflammation	0	0	1	0	9.0	7.5	18	20	included	included				
+rs1341665	CRP - DUSP23	inflammation	0	0	0	0	7.5	7.5	20	20	included	included				
+rs3024493	IL10	inflammation	0	0	0	0	7.5	7.5	20	20	excluded_ld_redundant	excluded_ld_redundant				
+rs3024495	IL10	inflammation	0	0	0	0	7.5	7.5	20	20	included	included				
+rs3024505	Y_RNA - IL10	inflammation	0	0	0	0	7.5	7.5	20	20	excluded_ld_redundant	excluded_ld_redundant				
+rs55705316	Y_RNA - IL10	inflammation	0	0	0	0	7.5	7.5	20	20	excluded_ld_redundant	excluded_ld_redundant				
+rs2231884	FIBP - CCDC85B	inflammation	0	3	0	0	2.0	6.5	26	26	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RNASEH2C; SNX32; EFEMP2; CTSW; FIBP; EIF1AD; BANF1; RELA-DT; MUS81; CFL1	
+rs62328536	NFKB1-AS1	inflammation	0	3	1	0	1.5	4.5	27	27	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic); Cultured fibroblasts	KRT8P46; NFKB1; MANBA	
+rs13126505	BANK1	inflammation	0	0	0	0	0.5	0.5	28	28	included	included				
+rs13089906	MFN1	mitochondrial_function	0	3	1	0	11.0	14.0	1	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	MFN1; ENSG00000289574	
+rs1474868	MFN2	mitochondrial_function	0	3	1	0	11.0	14.0	1	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000287384; MFN2	
+rs2236055	MFN2	mitochondrial_function	0	3	1	0	11.0	14.0	1	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000287384; MFN2; KIAA2013	
+rs3766744	MFN2	mitochondrial_function	0	3	1	0	11.0	14.0	1	1	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000287384; MFN2	
+rs11006132	TFAM	mitochondrial_function	0	3	0	0	8.5	13.0	10	5	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	TFAM	
+rs12247015	UBE2D1 - TFAM	mitochondrial_function	0	3	1	0	10.0	13.0	5	5	included	included		Cultured fibroblasts	TFAM	
+rs4397793	TFAM	mitochondrial_function	0	3	1	0	10.0	13.0	5	5	unresolved_ambiguous_reference	unresolved_ambiguous_reference		Cultured fibroblasts	TFAM	
+rs78607199	TFAM - BICC1	mitochondrial_function	0	2	1	0	10.0	11.5	5	8	included	included		Cultured fibroblasts	TFAM	
+rs578069621	TFAM	mitochondrial_function	0	1	0	0	8.5	10.0	10	9	included	included		Cultured fibroblasts	IPMK	
+rs16912229	TFAM - BICC1	mitochondrial_function	0	0	0	0	8.5	8.5	10	10	excluded_ld_redundant	excluded_ld_redundant				
+rs3087374	FANCI, POLG	mitochondrial_function	0	2	1	0	7.0	8.5	15	10	included	included		Sun-exposed skin (lower leg)	POLG	
+rs4708928	PRKN	mitochondrial_function	0	0	0	0	8.5	8.5	10	10	included	included				
+rs74933484	UBE2D1 - TFAM	mitochondrial_function	0	0	1	0	10.0	8.5	5	10	included	included				
+rs76617049	TFAM - BICC1	mitochondrial_function	0	0	0	0	8.5	8.5	10	10	included	included				
+rs57066921	TWNK	mitochondrial_function	0	0	1	0	9.5	8.0	9	15	included	included				
+rs6088655	GSS	oxidative_stress	0	3	3	3	14.0	18.5	2	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ITCH; MAP1LC3A; TP53INP2; GGT7; GSS; MMP24OS; FAM83C; UQCC1; PIGU; EIF6; ACSS2	GSS:GSHB
+rs11101981	GSTM4	oxidative_stress	0	3	3	3	13.5	18.0	7	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	AMIGO1; GSTM4; GSTM1; GSTM5; GSTM3	GSTM1:GST M1 1; GSTM4:GSTM4
+rs11101993	GSTM5	oxidative_stress	0	3	3	3	13.5	18.0	7	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM3; GSTM5	GSTM1:GST M1 1; GSTM4:GSTM4
+rs1149178	GSTM2	oxidative_stress	0	3	3	3	13.5	18.0	7	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	AMIGO1; GSTM4; GSTM1; GSTM5; GSTM2	GSTM1:GST M1 1; GSTM4:GSTM4
+rs11807	GSTM5	oxidative_stress	0	3	3	3	13.5	18.0	7	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM4; GSTM1; GSTM5; ENSG00000241720; GSTM3; GSTM2	GSTM1:GST M1 1; GSTM4:GSTM4
+rs1292096	GSTM2 - GSTM5	oxidative_stress	0	3	3	3	13.5	18.0	7	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM4; GSTM1; GSTM5; ENSG00000241720; GSTM3; GSTM2	GSTM1:GST M1 1; GSTM4:GSTM4
+rs2282326	GSTO1	oxidative_stress	0	3	3	3	13.5	18.0	7	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	STN1; CFAP43; GSTO1; GSTO2	GSTO1:GST omega 1
+rs3754446	GSTM2 - GSTM5	oxidative_stress	3	3	3	3	18.0	18.0	1	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM1; GSTM5; SYPL2; GSTM4; GSTM2; GSTM3	GSTM1:GST M1 1; GSTM4:GSTM4
+rs557649357	GSTM5	oxidative_stress	0	3	3	3	13.5	18.0	7	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM1; ENSG00000241720; GSTM3; GSTM4	GSTM1:GST M1 1; GSTM4:GSTM4
+rs560018	GSTM4	oxidative_stress	0	3	3	3	13.5	18.0	7	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	AMIGO1; AMPD2; GSTM4; GSTM2	GSTM1:GST M1 1; GSTM4:GSTM4
+rs77489340	GSTM5	oxidative_stress	0	3	3	3	13.5	18.0	7	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM1; GSTM5; GSTM3; GSTM4	GSTM1:GST M1 1; GSTM4:GSTM4
+rs929166	GSTM5	oxidative_stress	0	3	3	3	13.5	18.0	7	2	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM2; GSTM1; GSTM5; GSTM3	GSTM1:GST M1 1; GSTM4:GSTM4
+rs12731384	GSTM5	oxidative_stress	0	2	3	3	13.5	16.5	7	13	included	included		Cultured fibroblasts	GSTM1	GSTM1:GST M1 1; GSTM4:GSTM4
+rs2290758	GSTA1	oxidative_stress	0	3	3	3	12.0	16.5	23	13	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic)	GSTA1	GSTA1:GST A1 1
+rs2608632	GSTA2	oxidative_stress	0	3	3	3	11.5	16.0	25	15	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic)	GSTA1	GSTA1:GST A1 1
+rs483082	APOE - APOC1	oxidative_stress	0	3	3	3	11.0	15.5	26	16	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic)	APOE; APOC1	APOC1:Apo C I; APOE:Apo E
+rs11211133	PRDX1	oxidative_stress	0	3	0	0	10.5	15.0	31	17	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	CCDC163; ENSG00000289407; CCDC17; TMEM69; FAAH; ENSG00000234329; MAST2; MMACHC; PIK3R3	
+rs1695	GSTP1	oxidative_stress	0	3	0	0	10.5	15.0	31	17	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RPS6KB2; AIP; NDUFV1; DOC2GP	
+rs2356552	PRDX1 - AKR1A1	oxidative_stress	0	3	1	0	12.0	15.0	23	17	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	CCDC163; ENSG00000289407; CCDC17; MAST2	
+rs1405689	HNRNPA1P65 - SOD3	oxidative_stress	0	3	0	0	9.5	14.0	35	20	excluded_ld_redundant	included	entered	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic)	SOD3	
+rs2536512	SOD3	oxidative_stress	0	3	1	0	11.0	14.0	26	20	included	excluded_ld_redundant	left	Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic)	SOD3	
+rs28549287	GSTM2, GSTM1	oxidative_stress	0	0	3	3	14.0	14.0	2	20	unresolved_missing_reference	unresolved_missing_reference				GSTM1:GST M1 1; GSTM4:GSTM4
+rs35553604	GSTM2, GSTM1	oxidative_stress	0	3	1	0	11.0	14.0	26	20	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	GSTM4; GSTM1	
+rs3815026	GSTM2, GSTM1	oxidative_stress	0	0	3	3	14.0	14.0	2	20	unresolved_missing_reference	unresolved_missing_reference				GSTM1:GST M1 1; GSTM4:GSTM4
+rs4733505	GSR	oxidative_stress	0	0	3	3	14.0	14.0	2	20	included	included				GSR:Glutathione reductase
+rs8190955	GSR	oxidative_stress	0	0	3	3	14.0	14.0	2	20	included	included				GSR:Glutathione reductase
+rs28743105	GSTM5	oxidative_stress	0	0	3	3	13.5	13.5	7	27	excluded_ld_redundant	excluded_ld_redundant				GSTM1:GST M1 1; GSTM4:GSTM4
+rs36209093	GSTM2	oxidative_stress	0	0	3	3	13.5	13.5	7	27	unresolved_missing_reference	unresolved_missing_reference				GSTM1:GST M1 1; GSTM4:GSTM4
+rs36210087	GSTM2	oxidative_stress	0	0	3	3	13.5	13.5	7	27	unresolved_missing_reference	unresolved_missing_reference				GSTM1:GST M1 1; GSTM4:GSTM4
+rs366732	GSTM2	oxidative_stress	0	0	3	3	13.5	13.5	7	27	excluded_ld_redundant	excluded_ld_redundant				GSTM1:GST M1 1; GSTM4:GSTM4
+rs140196	KLHL5P1 - GSTT2B	oxidative_stress	0	0	3	3	13.0	13.0	22	31	unresolved_missing_reference	unresolved_missing_reference				GSTT2B:GSTT2; GSTT1:GSTT1
+rs429358	APOE	oxidative_stress	0	1	3	3	11.0	12.5	26	32	excluded_ld_redundant	excluded_ld_redundant		Non-sun-exposed skin (suprapubic)	APOE	APOE:Apo E
+rs111812549	USP4 - GPX1	oxidative_stress	0	1	0	0	10.5	12.0	31	33	included	included		Cultured fibroblasts	RBM5	
+rs11227841	CABP2 - GSTP1	oxidative_stress	0	0	0	0	10.5	10.5	31	34	excluded_ld_redundant	excluded_ld_redundant				
+rs1799895	SOD3	oxidative_stress	0	0	1	0	11.0	9.5	26	35	included	included				
+rs553240214	GSTM2, GSTM1	oxidative_stress	0	0	0	0	9.5	9.5	35	35	unresolved_missing_reference	unresolved_missing_reference				
+rs7894367	PRDX3 - GRK5	oxidative_stress	0	0	0	0	9.5	9.5	35	35	included	included				
+rs369636044	GSTO1	oxidative_stress	0	0	0	0	9.0	9.0	38	38	unresolved_missing_reference	unresolved_missing_reference				
+rs634013	GSTO1	oxidative_stress	0	0	0	0	9.0	9.0	38	38	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs6142102	EIF2S2 - RPS2P1	pigmentation	0	3	3	3	9.0	13.5	22	1	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RALY-AS1; ENSG00000287853; XPOTP1; ITCH; MAP1LC3A	GSS:GSHB
+rs1805005	MC1R	pigmentation	0	3	1	0	10.0	13.0	2	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RPL13; ENSG00000275734; CDK10; SPATA2L; GAS8; GAS8-AS1	
+rs1805007	MC1R	pigmentation	0	3	0	0	8.5	13.0	33	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	CHMP1A; ENSG00000275734; FANCA; SPIRE2; GAS8; DBNDD1; GAS8-AS1; CDK10; CPNE7; VPS9D1	
+rs2228479	MC1R	pigmentation	0	3	1	0	10.0	13.0	2	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	CPNE7; SPIRE2; MC1R; DEF8; AFG3L1P; DBNDD1; GAS8-AS1; ZNF276; GAS8	
+rs885479	MC1R	pigmentation	0	3	1	0	10.0	13.0	2	2	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000260279; GAS8-AS1; DEF8; GAS8; CDK10; MC1R	
+rs9561585	DCT - TGDS	pigmentation	0	2	0	0	9.5	12.5	19	6	included	included		Cultured fibroblasts	DCT	
+rs35414	SLC45A2	pigmentation	0	3	0	0	7.5	12.0	51	7	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	AMACR	
+rs1448484	OCA2	pigmentation	0	2	1	0	10.0	11.5	2	8	included	included		Non-sun-exposed skin (suprapubic)	HERC2P9	
+rs62007489	OCA2	pigmentation	0	2	0	0	8.5	11.5	33	8	included	included		Cultured fibroblasts	GOLGA8M; WHAMMP2	
+rs17423182	Y_RNA - KITLG	pigmentation	0	2	1	0	9.5	11.0	19	10	included	included		Cultured fibroblasts	ENSG00000289384	
+rs1042602	TYR	pigmentation	0	1	1	0	10.0	10.0	2	11	included	included		Sun-exposed skin (lower leg)	CBX3P7	
+rs1126809	TYR	pigmentation	0	1	1	0	10.0	10.0	2	11	included	included		Sun-exposed skin (lower leg)	CTSC	
+rs1800404	OCA2	pigmentation	0	1	0	0	8.5	10.0	33	11	included	included		Cultured fibroblasts	WHAMMP2	
+rs895829	OCA2	pigmentation	0	1	1	0	10.0	10.0	2	11	excluded_ld_redundant	included	entered	Cultured fibroblasts	GOLGA8M	
+rs2762461	LURAP1L-AS1, TYRP1	pigmentation	0	0	0	0	9.5	9.5	19	15	included	included				
+rs150763518	OCA2 - HERC2	pigmentation	0	0	0	0	8.5	8.5	33	16	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs17652091	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	included	included				
+rs1800407	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	excluded_ld_redundant	excluded_ld_redundant				
+rs1800414	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	unresolved_unevaluable_reference	unresolved_unevaluable_reference				
+rs1805009	MC1R	pigmentation	0	0	0	0	8.5	8.5	33	16	included	included				
+rs200426972	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	unresolved_missing_reference	unresolved_missing_reference				
+rs202126943	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	unresolved_missing_reference	unresolved_missing_reference				
+rs2187128	GRM5 - TYR	pigmentation	0	0	0	0	8.5	8.5	33	16	included	included				
+rs3098576	GABRG3 - OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	included	included				
+rs34022588	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	excluded_ld_redundant	excluded_ld_redundant				
+rs34369918	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs35795965	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	excluded_ld_redundant	included	entered			
+rs369896246	TYR - NOX4	pigmentation	0	0	0	0	8.5	8.5	33	16	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs4074658	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	included	excluded_ld_redundant	left			
+rs4778137	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	excluded_ld_redundant	excluded_ld_redundant				
+rs4778138	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	included	excluded_ld_redundant	left			
+rs4778219	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	included	included				
+rs4778241	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	excluded_ld_redundant	included	entered			
+rs58843292	OCA2 - HERC2	pigmentation	0	0	1	0	10.0	8.5	2	16	excluded_ld_redundant	excluded_ld_redundant				
+rs6059655	RALY	pigmentation	3	3	2	0	11.5	8.5	1	16	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RALY-AS1; ENSG00000287853; ASIP; NCOA6; TP53INP2	
+rs6497263	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	included	excluded_ld_redundant	left			
+rs7116973	TYR	pigmentation	0	0	1	0	10.0	8.5	2	16	included	included				
+rs7174027	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	excluded_ld_redundant	excluded_ld_redundant				
+rs72714109	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	excluded_ld_redundant	excluded_ld_redundant				
+rs74653330	OCA2	pigmentation	0	0	0	0	8.5	8.5	33	16	included	included				
+rs755407864	OCA2	pigmentation	0	0	1	0	10.0	8.5	2	16	unresolved_missing_reference	unresolved_missing_reference				
+rs10080040	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	excluded_ld_redundant	excluded_ld_redundant				
+rs10461708	RXFP3 - SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs10565330	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs111372186	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs1184030188	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	unresolved_missing_reference	unresolved_missing_reference				
+rs1214023646	RXFP3 - SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	unresolved_missing_reference	unresolved_missing_reference				
+rs12913832	HERC2	pigmentation	0	2	0	0	4.5	7.5	73	42	excluded_ld_redundant	excluded_ld_redundant		Cultured fibroblasts	GOLGA8M; WHAMMP2	
+rs1491276502	RXFP3 - SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	unresolved_missing_reference	unresolved_missing_reference				
+rs16891982	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	included	included				
+rs183671	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs185146	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs2067350	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs2278007	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	included	included				
+rs28117	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs28777	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs35395	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs35397	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	excluded_ld_redundant	excluded_ld_redundant				
+rs35400	RXFP3 - SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	excluded_ld_redundant	excluded_ld_redundant				
+rs35404	RXFP3 - SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs35406	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs35412	SLC45A2	pigmentation	0	0	1	0	9.0	7.5	22	42	excluded_ld_redundant	excluded_ld_redundant				
+rs35960920	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs3776546	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	unresolved_ambiguous_reference	unresolved_ambiguous_reference				
+rs560973795	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs57525174	RXFP3 - SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs6451047	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs6451050	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	included	included				
+rs73077127	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	excluded_ld_redundant	excluded_ld_redundant				
+rs7380538	SLC45A2	pigmentation	0	0	0	0	7.5	7.5	51	42	excluded_ld_redundant	excluded_ld_redundant				
+rs4268748	DEF8	pigmentation	0	3	0	0	2.5	7.0	78	71	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000275734; CDK10; GAS8; DBNDD1; DEF8; CPNE7; SPATA2L; MC1R	
+rs1667392	HERC2	pigmentation	0	1	0	0	4.5	6.0	73	72	unresolved_ambiguous_reference	unresolved_ambiguous_reference		Cultured fibroblasts	GOLGA8M; WHAMMP2	
+rs35063026	SPATA33	pigmentation	0	3	0	0	1.5	6.0	79	72	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	RNF166; CHMP1A; ENSG00000275734; VPS9D1; FANCA; SPIRE2; TUBB3; GAS8; DBNDD1; GAS8-AS1; SPATA33; CDK10; CPNE7	
+rs35096708	SPIRE2	pigmentation	3	3	0	0	6.0	6.0	70	72	excluded_ld_redundant	excluded_ld_redundant		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	ENSG00000275734; CDK10; VPS9D1; FANCA; SPIRE2; DBNDD1; CPNE7; ZNF276; CENPBD1; GAS8; LINC02166; MC1R; TUBB3	
+rs1426654	SLC24A5	pigmentation	0	0	1	0	6.0	4.5	70	75	included	included				
+rs1453858	LINC01491 - SLC24A5	pigmentation	0	0	0	0	4.5	4.5	73	75	included	included				
+rs1834640	LINC01491 - SLC24A5	pigmentation	0	0	0	0	4.5	4.5	73	75	included	included				
+rs2470102	MYEF2, SLC24A5	pigmentation	0	0	1	0	6.0	4.5	70	75	included	included				
+rs2675345	LINC01491 - SLC24A5	pigmentation	0	0	0	0	4.5	4.5	73	75	included	included				
+rs72620727	RNU1-117P - LINC02458	pigmentation	0	3	0	0	0.0	4.5	80	75	included	included		Sun-exposed skin (lower leg); Non-sun-exposed skin (suprapubic); Cultured fibroblasts	TMTC3	

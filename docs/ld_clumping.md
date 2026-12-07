@@ -192,7 +192,7 @@ the 12 duplicates as `ambiguous_reference` and the 18 absent SNPs as
 `missing_reference`. Seven uniquely matched candidates are monomorphic among
 founders and remain `unevaluable_reference`; the remaining 230 enter greedy
 selection. The TSV and QC report record the resulting LD decisions;
-the verified run retained 140 candidates, clumped 90 and audited 1,582
+the verified run retained 141 candidates, clumped 89 and audited 1,582
 within-window same-domain pairs. All 267 original rows and evidence fields
 remain in the output.
 

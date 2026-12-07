@@ -96,7 +96,7 @@
     "gcat_36672889_ease_of_tanning": {
       "input_hashes": {
         "effect_associations": "4eca8d6b2920972c467468a427e58f5afcf91c39111476441ec6e6a0b69e6f30",
-        "effect_manifest": "f634ebd6cbfb987307437c913f8fcd014aba57a3feda83b22a9e5df924eb148e",
+        "effect_manifest": "2a233a5334094c28610df4cf35027aa68d18bdf90d906bc802ecae95d8e55104",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "a1b64483fa23f475cf2c37fe7f651a2b8af5a512d19b2b7e8c398e4eb3d3e4ce"
       },

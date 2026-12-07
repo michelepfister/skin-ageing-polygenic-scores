@@ -272,7 +272,7 @@
   "duplicate_reference_policy": "Exclude all records for duplicate candidate IDs; preserve unresolved rows",
   "expected_same_domain_pairs": 1582,
   "gwas_build_compatibility": "not established; match by exact SNP ID",
-  "input_sha256": "de5bad49e449cb067d9a50eb6472a217122952203c90b2ff579c269bb6aefe0e",
+  "input_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d",
   "ld_sample_ids": [
     [
       "0",
@@ -2376,7 +2376,7 @@
     ]
   ],
   "ld_statistic": "PLINK --r2-unphased",
-  "output_sha256": "3049d1852887322a43134ad8c99366120e93d208a420d9c9771a5d12ab220b2a",
+  "output_sha256": "b2e09bb22ed826a7bb004d7a2e35395af2608ecd067afb76f1cc1ee3fd796f23",
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "r2_threshold": 0.2,
   "reference_build_declared": "GRCh38/hg38",
