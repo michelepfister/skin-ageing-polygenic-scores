@@ -1,14 +1,14 @@
 # Skin Aging and Longevity SNP Prioritization Pipeline
 
-An integrative pipeline for prioritizing variants across the major mechanisms
-of skin aging and longevity. Oxidative stress and redox homeostasis remain
-important, but are evaluated as one biological domain among several rather
-than defining the model. The pipeline writes a TSV file after every step.
+An integrative pipeline for prioritizing variants across eight biological
+domains related to skin aging and longevity. The default run builds a candidate
+panel in Steps 1–9. Optional Steps 10–13 build and compare trait-specific genetic
+scores.
 
 ## Pipeline steps
 
 | # | Methods section                          | Script                                                                    | Output                                           |
-|---|------------------------------------------|---------------------------------------------------------------------------|--------------------------------------------------|
+| - | ---------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------ |
 | 1 | 2.1 Filter GWAS Catalog                  | [`pipeline/filter_gwas_catalog.py`](pipeline/filter_gwas_catalog.py)     | `results/01_filtered_gwas_snps.tsv`            |
 | 2 | 2.2 Skin expression evidence             | [`pipeline/skin_expression.py`](pipeline/skin_expression.py)             | `results/02_skin_expression_scores.tsv`        |
 | 3 | 2.3 GTEx eQTL / deCODE pQTL evidence     | [`pipeline/eQTL_pQTL.py`](pipeline/eQTL_pQTL.py)                         | `results/03_eqtl_pqtl_evidence.tsv`            |
@@ -45,26 +45,28 @@ See [Step 9 policy, validation and outputs](docs/final_candidate_panel.md).
 This candidate panel supports downstream PRS development; it is not a finished PRS.
 `SNP_PRIORITY_SCORE` is not a PRS effect-size weight.
 
-See the [paired genetic-score implementation plan](docs/paired_genetic_scores_plan.md)
-for the pipeline review, prerequisite repairs, phenotype/effect harmonization,
-shared SNP/sample selection, and separate reference standardization needed to
-compare weighted and direction-preserving equal-weight scores. This is a plan;
-the genetic-score stages are not implemented.
+Trait-specific scoring starts from the full Step 7 ranked SNP table. It
+verifies phenotype-specific effects and applies its own eligibility checks and
+LD clumping for each trait. See the [scoring and benchmark workflow](#trait-specific-genetic-scores-and-benchmarks).
 
-All gene lists, keyword lists, scoring thresholds and the SNP priority score weights
-are defined in one place: [`pipeline/config.py`](pipeline/config.py).
+The domain gene and keyword lists, SNP priority weights and default LD
+thresholds are defined in [`pipeline/config.py`](pipeline/config.py).
 
 ## Requirements
 
 * Python 3.10+
-* [PLINK 2](https://www.cog-genomics.org/plink/2.0/) on `PATH` for Step 8
-  (`plink2 --version` must succeed; override its executable using `PLINK2`).
-* The prepared EUR GRCh38 reference files described below for Step 8.
+* [PLINK 2](https://www.cog-genomics.org/plink/2.0/) for Steps 8, 11 and 12 and
+  for running published-PGS benchmarks. Check `plink2 --version` or set
+  `GWAS_PIPELINE_PLINK2` (or `PLINK2`) to the executable path.
+* The prepared EUR GRCh38 reference files described below for LD and genotype scoring.
 * The raw input databases (see below) - **not included in this repository**
   because they are far too large and/or subject to third-party redistribution
   terms.
 
 ## Setup
+
+Check `python3 --version` before creating the environment. Use Python 3.10 or
+newer.
 
 ```bash
 python3 -m venv .venv
@@ -127,8 +129,8 @@ access. Results are cached under `.cache/` so repeated runs do not
 re-query the same gene twice. An optional `NCBI_API_KEY` environment
 variable raises the PubMed rate limit from 3 to 10 requests/second.
 
-Step 8 expects these local reference files (large genotype files are ignored
-by Git and must be prepared separately on another machine):
+Step 8 and the scoring workflow use the EUR GRCh38 reference. Prepare these
+local files separately from the Git checkout:
 
 ```text
 European GRCh38 reference panel/output/1000G_EUR_hg38.pgen
@@ -152,7 +154,7 @@ export GWAS_PIPELINE_LD_REFERENCE_PREFIX=/path/to/1000G_EUR_hg38
 
 ## Running the pipeline
 
-Run everything end to end:
+Run Steps 1–9 to build the candidate panel:
 
 ```bash
 python run_pipeline.py
@@ -179,14 +181,15 @@ python run_pipeline.py --start-from 8 --stop-after 8
 python -m pipeline.ld_clumping --help
 ```
 
-Run Step 9 alone when you have a Step 8 table and its matching manifest.
-For the historical checked-in table, regenerate Steps 8–9 first.
+Run Step 9 directly from the checked-in Step 8 table and its matching manifest.
 
 ```bash
-python run_pipeline.py --start-from 8
 python run_pipeline.py --start-from 9 --stop-after 9
 python -m pipeline.final_candidate_panel --help
 ```
+
+To rebuild both the LD clumps and the candidate panel from Step 7, run
+`python run_pipeline.py --start-from 8 --stop-after 9`.
 
 Step 9 also writes `results/09_final_candidate_panel_audit.tsv` and
 `results/09_final_candidate_panel_report.txt`, with all input SNPs, final decisions,
@@ -196,7 +199,7 @@ the standalone CLI supports `--input`, `--manifest`, `--output`, `--audit` and
 The current snapshot yields 141 included SNPs, 89 LD exclusions and 37 unresolved
 SNPs, with all 267 SNPs preserved in the audit.
 
-On successful completion, it also writes
+Step 8 writes
 `results/08_domain_ld_clumped_snps_report.txt` with match rates, parameters and
 per-domain counts. The `08_domain_ld_clumped_snps.manifest.json` sidecar binds the
 clumped table to the Step 7 snapshot, LD settings, exact founder IDs and
@@ -220,11 +223,12 @@ python -m pipeline.filter_gwas_catalog --output results/01_filtered_gwas_snps.ts
   --ledger results/01_gwas_associations.tsv
 ```
 
-Step 1 records every matching Catalog association in the ledger before selecting
-one per SNP. It ranks exact decimal p-values first and keeps the original fields
-for tracing each selection. The runner's `--no-cache` option refreshes the
-PubMed and UniProt lookups. The evidence tables flag failed lookups separately
-from successful searches with no results.
+Step 1 records every matching Catalog association in the ledger. It ranks
+single-SNP associations by exact decimal p-value and keeps the original fields
+for tracing each selection. It writes haplotype and SNP–SNP interaction records
+to `results/01_multi_snp_associations.tsv` for audit. The runner's `--no-cache`
+option refreshes the PubMed and UniProt lookups. The evidence tables flag
+failed lookups separately from successful searches with no results.
 
 Runtime note: Step 3 streams the full deCODE pQTL summary statistic files
 (tens of millions of rows each), which can take several minutes depending on
@@ -240,6 +244,61 @@ unevaluable variants remain explicitly unresolved and do not enter LD selection.
 The run retained 141 SNPs and marked 89 as within-domain LD-redundant. See the
 [Step 8 report](results/08_domain_ld_clumped_snps_report.txt) and
 [validation details](docs/ld_clumping.md#current-real-data-validation).
+
+### Trait-specific genetic scores and benchmarks
+
+| Step | What it does                                                                                                                       | Main output                                                |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 10   | [Curate signed GWAS effects](pipeline/gwas_effects.py) for a documented discovery analysis                                          | `verified_effects.tsv`                                   |
+| 11   | [Harmonize alleles, check genotype quality and clump LD](pipeline/score_eligibility.py) to select shared variants and samples       | `eligible_variants.tsv` and sample lists                 |
+| 12   | [Calculate raw genetic scores](pipeline/paired_scores.py) on the same variants and samples                                          | `individual_scores.tsv`                                  |
+| 13   | [Standardize each score against its reference distribution](pipeline/score_standardization.py) and report agreement and sensitivity | `individual_scores.tsv`, `sensitivity.tsv` and figures |
+
+Step 12 compares GWAS effect-size weighting with direction-preserving equal
+weighting. Use `--biological-evidence` with the Step 7 and Step 2 tables to add
+the exploratory biologically weighted score.
+
+To run Steps 10–13, use a study settings JSON and a fresh run directory. Step 10
+reads the GWAS Catalog, the Step 1 association ledger and the Step 7 ranking.
+The bundled skin-colour eligibility JSON points to
+`European GRCh38 reference panel/input/1000G_EUR_hg38`. If you prepared the
+reference under `output/`, copy the JSON alongside the original, set
+`reference_prefix` to `../../European GRCh38 reference panel/output/1000G_EUR_hg38`,
+and use that copy with `--eligibility-config`.
+
+Run the following from the repository root to calculate skin-colour scores and
+benchmark them against PGS001897.
+
+```bash
+run=results/scores/skin_colour_example
+python run_pipeline.py --start-from 10 --stop-after 13 \
+  --score-config data/skin_colour_benchmark/gcat_skin_colour_settings.json \
+  --effects-output "$run/10_effects" \
+  --eligibility-config data/skin_colour_benchmark/gcat_skin_colour_eligibility.json \
+  --eligibility-output "$run/11_eligibility" \
+  --scores-output "$run/12_raw_scores" \
+  --standardization-output "$run/13_standardized" \
+  --pgs001897-output "$run/pgs001897"
+```
+
+Use `python run_pipeline.py --help` for checkpoint and scoring options.
+The runner also offers `--pgs001937-output` for ease of skin tanning. Use
+`python -m pipeline.pgs001897_benchmark --help` to benchmark an existing
+Step 13 checkpoint. Published PGS scoring files default to
+`published_PGS/<domain>/<PGS_ID>_hmPOS_GRCh38.txt.gz`. The standalone CLI
+accepts a different file through `--score-file`.
+
+The checked-in results cover nine traits and report Spearman agreement with
+published scores in the shared reference samples. See the
+[benchmark summary](results/scores/benchmark_summary.tsv).
+
+For study-specific inputs and commands, see the benchmark guides for
+[pigmentation](data/skin_colour_benchmark/README.md),
+[inflammation](data/inflammation_benchmark/README.md),
+[oxidative stress](data/oxidative_stress_benchmark/README.md) and
+[other ageing domains](data/ageing_domain_benchmarks/README.md).
+The [original scoring design](docs/paired_genetic_scores_plan.md) describes the
+methodology and rationale.
 
 ### Thesis figures and benchmark confidence intervals
 
@@ -258,10 +317,9 @@ the agreement and a SNP-selection funnel. See
 
 ## Tests
 
-Unit tests run against small synthetic fixtures in `tests/fixtures/` (not the
-full raw databases), and mock the PubMed/UniProt network calls, so they run
-quickly and without internet access. Step 8 tests use tiny reference fixtures
-and mocked PLINK execution rather than the full reference panel:
+Tests use small synthetic fixtures and mock PubMed and UniProt calls. Tests
+that invoke PLINK 2 use tiny reference datasets and skip when `plink2` is
+unavailable.
 
 ```bash
 make test
@@ -271,8 +329,9 @@ pytest -v
 
 ## Continuous Integration
 
-[`\.github/workflows/ci.yml`](.github/workflows/ci.yml) installs dependencies,
-lints with `ruff`, and runs the fixture-based test suite on every push/PR.
+The CI workflow installs dependencies, lints with `ruff` and runs the
+fixture-based test suite on pushes to `main` and pull requests targeting `main`.
+See [the GitHub Actions workflow](.github/workflows/ci.yml).
 It intentionally does not download or process the real databases (the GWAS
 Catalog file alone is ~550 MB, and the deCODE pQTL files are several GB each,
 some behind a data-access agreement).
