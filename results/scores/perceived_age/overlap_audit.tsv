@@ -1,0 +1,10 @@
+panel	domain	benchmark_snp	domain_snp	reason	distance_bp	r2
+step7	inflammation	rs13107325	rs13126505	proxy	323405	0.49943216652286626
+step7	pigmentation	rs1022034	rs17423182	proxy	66719	0.43851078874587973
+step7	pigmentation	rs1805007	rs1805007	direct	0	1
+step7	pigmentation	rs6059655	rs6059655	direct	0	1
+step7	pigmentation	rs183671	rs183671	direct	0	1
+step9	inflammation	rs13107325	rs13126505	proxy	323405	0.49943216652286626
+step9	pigmentation	rs1022034	rs17423182	proxy	66719	0.43851078874587973
+step9	pigmentation	rs1805007	rs1805007	direct	0	1
+step9	pigmentation	rs6059655	rs6059655	direct	0	1

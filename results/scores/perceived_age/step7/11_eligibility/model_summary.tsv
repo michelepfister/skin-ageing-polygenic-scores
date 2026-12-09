@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained	status	model_file
+haworth_32339537	Youthful appearance (self-reported)	barrier_epidermal_maintenance	0	0	0	0	empty	
+haworth_32339537	Youthful appearance (self-reported)	cellular_senescence	0	0	0	0	empty	
+haworth_32339537	Youthful appearance (self-reported)	extracellular_matrix	4	2	2	2	eligible	models/003.tsv
+haworth_32339537	Youthful appearance (self-reported)	genomic_stability	101	64	63	36	eligible	models/004.tsv
+haworth_32339537	Youthful appearance (self-reported)	inflammation	28	24	24	14	eligible	models/005.tsv
+haworth_32339537	Youthful appearance (self-reported)	mitochondrial_function	15	13	13	9	eligible	models/006.tsv
+haworth_32339537	Youthful appearance (self-reported)	oxidative_stress	39	23	22	16	eligible	models/007.tsv
+haworth_32339537	Youthful appearance (self-reported)	pigmentation	80	47	47	30	eligible	models/008.tsv

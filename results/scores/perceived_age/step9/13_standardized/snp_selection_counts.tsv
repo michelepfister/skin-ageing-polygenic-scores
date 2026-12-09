@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	candidates	verified	qc_passing	retained
+haworth_32339537	Youthful appearance (self-reported)	barrier_epidermal_maintenance	0	0	0	0
+haworth_32339537	Youthful appearance (self-reported)	cellular_senescence	0	0	0	0
+haworth_32339537	Youthful appearance (self-reported)	extracellular_matrix	3	2	2	2
+haworth_32339537	Youthful appearance (self-reported)	genomic_stability	51	36	36	36
+haworth_32339537	Youthful appearance (self-reported)	inflammation	16	14	14	14
+haworth_32339537	Youthful appearance (self-reported)	mitochondrial_function	10	9	9	9
+haworth_32339537	Youthful appearance (self-reported)	oxidative_stress	20	16	16	16
+haworth_32339537	Youthful appearance (self-reported)	pigmentation	41	29	29	29

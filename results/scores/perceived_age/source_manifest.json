@@ -1,0 +1,28 @@
+{
+  "chain_sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+  "exact_matches": {
+    "step7": {
+      "extracellular_matrix": 2,
+      "genomic_stability": 74,
+      "inflammation": 26,
+      "mitochondrial_function": 14,
+      "oxidative_stress": 26,
+      "pigmentation": 60
+    },
+    "step9": {
+      "extracellular_matrix": 2,
+      "genomic_stability": 39,
+      "inflammation": 16,
+      "mitochondrial_function": 9,
+      "oxidative_stress": 18,
+      "pigmentation": 35
+    }
+  },
+  "info_min": 0.8,
+  "p_exclusive": 5e-08,
+  "pvar_sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+  "significant_rows": 5395,
+  "source": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/perceived_age_study/perceived_age_summary_results.txt",
+  "source_rows": 9851866,
+  "source_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd"
+}

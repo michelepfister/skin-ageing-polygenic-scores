@@ -1,0 +1,126 @@
+{
+  "fully_imputed_score_pairs": 0,
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "interpretation": [
+    "Correlations describe agreement between methods on the frozen scoring samples.",
+    "Population and pedigree labels come from the frozen reference metadata.",
+    "Pedigree founder status does not establish genetic unrelatedness.",
+    "Discovery effect estimates and source verification limit interpretation of each score.",
+    "Single-SNP pairs with positive reference variance have matching standardized scores.",
+    "Reports use a unique figure per discovery analysis when a phenotype has multiple analyses."
+  ],
+  "ld_scope": {
+    "measure": "pairwise-complete unphased dosage Pearson r-squared",
+    "r2_threshold": 0.2,
+    "sample_list": "reference_samples.tsv",
+    "window_kb": 500
+  },
+  "max_contribution_rounding_tolerance": 0.001,
+  "model_status_counts": {
+    "skipped_empty": 2,
+    "standardized": 6
+  },
+  "predictive_accuracy": "unevaluated",
+  "rank_definition": "Descending z-score, with average ranks for ties",
+  "reference_count": 525,
+  "reference_z_tolerance": 1e-09,
+  "sample_composition": {
+    "reference_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ],
+    "selected_samples.tsv": [
+      {
+        "count": 122,
+        "pedigree_founder": "1",
+        "population": "CEU",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 99,
+        "pedigree_founder": "1",
+        "population": "FIN",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 90,
+        "pedigree_founder": "1",
+        "population": "GBR",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "IBS",
+        "superpopulation": "EUR"
+      },
+      {
+        "count": 107,
+        "pedigree_founder": "1",
+        "population": "TSI",
+        "superpopulation": "EUR"
+      }
+    ]
+  },
+  "scoring_count": 525,
+  "source_context": {
+    "haworth_32339537": {
+      "input_hashes": {
+        "effect_associations": "f70b61473334c6a2d919817ca8ec24d3bf268ad74d5db93754d81928f2567c51",
+        "effect_manifest": "3358b507e4636a1478af87d3edbeb54954fd337fcaa0aa39581099b564d3d28b",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "182b6c47942408352d8064e4af52253dddda36c4d2866e6b7b6deee7f913e362"
+      },
+      "settings": {
+        "analysis_id": "haworth_32339537",
+        "ancestry": "European",
+        "build": "GRCh37",
+        "effect_type": "log_odds_beta",
+        "higher_phenotype_means": "Others say the participant looks younger than their age",
+        "model": "additive_per_allele",
+        "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+        "phenotype": "Youthful appearance (self-reported)",
+        "source_file": "effects.tsv",
+        "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+        "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+        "units": "log_odds",
+        "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+      }
+    }
+  },
+  "status": "standardization_complete",
+  "variant_exclusion_counts": {
+    "build_mismatch_requires_documented_remap": 2,
+    "ld_clumped": 64,
+    "no_verified_effect": 94
+  }
+}

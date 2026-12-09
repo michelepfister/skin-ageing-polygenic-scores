@@ -1,0 +1,125 @@
+{
+  "analyses": {
+    "haworth_32339537": {
+      "input_hashes": {
+        "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+        "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+        "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+        "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+      },
+      "settings": {
+        "analysis_id": "haworth_32339537",
+        "ancestry": "European",
+        "build": "GRCh37",
+        "effect_type": "log_odds_beta",
+        "higher_phenotype_means": "Others say the participant looks younger than their age",
+        "model": "additive_per_allele",
+        "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+        "phenotype": "Youthful appearance (self-reported)",
+        "source_file": "effects.tsv",
+        "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+        "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+        "units": "log_odds",
+        "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+      }
+    }
+  },
+  "dosage_policy": "observed dosage or diploid hardcall; mean imputation uses 2 * counted-allele frequency in R",
+  "harmonisation_evidence_sha256": "1f56acbb4f0fb7234e4f8f4fd45f9bc79e77fb55c8f43276af9975e4f6fa77d3",
+  "initial_reference_count": 525,
+  "initial_scoring_count": 525,
+  "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
+  "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
+  "outputs_sha256": {
+    "eligibility_audit.tsv": "c144d1337d571e016345f162326425c97938ae10ceaa3aa6497d321dac6d8e4c",
+    "eligible_variants.tsv": "62c66a1780acfc94d0803314dbb35f9de66ca0dfc2850bda450d79ca9c816ef1",
+    "model_summary.tsv": "b63cd9f87b570a01e7a482625bedc28326fec49aacc0fc60e7a679f03de319db",
+    "models/003.tsv": "f09b91c4a7bca35a97a0937cde676cfa876b15a28f3e7826c4cefcb1cae37c57",
+    "models/004.tsv": "ee98c197a7aa273cb2d772bebc9320f461a836946feedd6889e29d472091c3c9",
+    "models/005.tsv": "d76dd97d03969a99e3e55ba49bb39b4c95bffde728a30caea934671e11bd7a86",
+    "models/006.tsv": "46a724b56367d6559616a5ac23952479583258bb0e42c3c9b39970637a62a862",
+    "models/007.tsv": "9ecabb5c3adb9858a648e7e7c48a29d2657093f372d42e3069506127982b6c38",
+    "models/008.tsv": "287505d146ac49825931e1a35c37b78b2f9855fc86664505bb7b34c64194137b",
+    "reference_frequencies.afreq": "816119606fd1b5530d1172fb9466f5ca0b88c0280b8614fae12238797c0a430c",
+    "reference_samples.tsv": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+    "residual_ld.tsv": "05f6ce9f5f46993ea7f31d7fb0cafa4da8e0147802a0e543d0b48c6ef0438b62",
+    "sample_qc_audit.tsv": "b38ca127dbf5c70527a86cbd574fa436c205803a0b34fb2a9c03b95dc7a0e2c7",
+    "sample_qc_pool.tsv": "eb900bc20326786108b3a50afa915b9c1fa3cf2edee1b9d8f3426ec1de129c5d",
+    "selected_samples.tsv": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+    "shared_variants.tsv": "e326d60bc495dc04292958d54afe67377c679eb97a0686ccc5da01f66e963c5b"
+  },
+  "plink_command": [
+    "plink2",
+    "--pgen",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+    "--pvar",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+    "--psam",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+    "--keep",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step9/.phase-c-34o8w6by/keep.txt",
+    "--extract",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step9/.phase-c-34o8w6by/extract.txt",
+    "--export",
+    "A",
+    "--out",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step9/.phase-c-34o8w6by/genotypes"
+  ],
+  "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
+  "reasons": {
+    "no_verified_effect": 35,
+    "retained": 106
+  },
+  "reference": {
+    "pgen": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pgen",
+      "sha256": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+      "size": 1741226062
+    },
+    "psam": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
+      "sha256": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+      "size": 15253
+    },
+    "pvar": {
+      "path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.pvar",
+      "sha256": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51",
+      "size": 2129336065
+    }
+  },
+  "reference_build_in_pvar": [
+    "GRCh38"
+  ],
+  "reference_count": 525,
+  "retained_model_variant_count": 106,
+  "sample_lists_sha256": {
+    "reference": "96fd224ae36c1e3b87c103654e0a0973cb4dd268d089c65678d5701bfb36db55",
+    "scoring": "96fd224ae36c1e3b87c103654e0a0973cb4dd268d089c65678d5701bfb36db55"
+  },
+  "sample_qc_pool_count": 106,
+  "scoring_count": 525,
+  "settings": {
+    "domains": [
+      "genomic_stability",
+      "mitochondrial_function",
+      "cellular_senescence",
+      "inflammation",
+      "oxidative_stress",
+      "barrier_epidermal_maintenance",
+      "extracellular_matrix",
+      "pigmentation"
+    ],
+    "harmonisation": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step9/remap.tsv",
+    "ld_r2": 0.2,
+    "ld_window_kb": 500,
+    "reference_build": "GRCh38",
+    "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38",
+    "reference_samples": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step7/11_eligibility/reference_samples.tsv",
+    "sample_call_rate": 0.0,
+    "scoring_samples": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step7/11_eligibility/reference_samples.tsv",
+    "variant_call_rate": 0.98
+  },
+  "status": "eligibility_complete",
+  "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce",
+  "step7_sha256": "bba54bd20cebbd6ddcda7361e8361111a3059a044d42fe71854ef224e3a60d5a"
+}
