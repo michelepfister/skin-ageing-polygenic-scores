@@ -23,7 +23,7 @@ from tests.test_score_eligibility import make_effects, make_reference, read_tsv,
 
 
 @pytest.mark.parametrize(("score_id", "weight_type"), [
-    ("PGS004336", "beta"), ("PGS000260", "NR"), ("PGS004335", "beta"),
+    ("PGS004336", "beta"), ("PGS000260", "NR"), ("PGS004335", "beta"), ("PGS000252", "NR"),
 ])
 def test_benchmark_reads_catalog_inferred_alleles(score_id, weight_type):
     file = gzip.compress((

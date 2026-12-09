@@ -20,6 +20,9 @@ Gamma glutamyltransferase	oxidative_stress	PGS004336	weighted	0.0563917741516092
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	biological	-0.01808105515030294	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	equal	0.03515383642323241	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	weighted	-0.022933919772697566	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
+IL-6 protein levels	inflammation	PGS000252	biological	0.06674232812359283	525	defined	14	552426	411965		il6/benchmarks/PGS000252
+IL-6 protein levels	inflammation	PGS000252	equal	0.09308561703051026	525	defined	14	552426	411965		il6/benchmarks/PGS000252
+IL-6 protein levels	inflammation	PGS000252	weighted	0.06440662933501422	525	defined	14	552426	411965		il6/benchmarks/PGS000252
 Inflammatory bowel disease	inflammation	PGS000017	biological	0.06665724871470213	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
 Inflammatory bowel disease	inflammation	PGS000017	equal	-0.015383510909617804	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
 Inflammatory bowel disease	inflammation	PGS000017	weighted	0.062302145944548144	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017

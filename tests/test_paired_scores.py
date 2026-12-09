@@ -143,6 +143,28 @@ def test_biological_scores_with_frozen_dosages(tmp_path, uniform):
         assert sum(value ** 2 for value in ref) / len(ref) == pytest.approx(1)
 
 
+@pytest.mark.parametrize("increment", [0.0, 0.5])
+def test_biological_increment_scales_supported_layers(tmp_path, increment):
+    def evidence(snp):
+        return {
+            "GENE(S)": "SUPPORTED", "EQTL_SCORE": "0", "EQTL_SOURCE_STATUS": "missing files: skin",
+            "PQTL_SCORE": "1", "PQTL_SOURCE_STATUS": "scanned available files: file",
+            "SKIN_EXPRESSION_SCORE": "1",
+        }
+
+    checkpoint, _ = make_checkpoint(tmp_path, analyses=("A",), evidence=evidence)
+    expression = tmp_path / "expression.tsv"
+    expression.write_text("GENE\tSKIN_EXPRESSION_SCORE\nSUPPORTED\t1\n")
+    output = tmp_path / "scores"
+    evidence_paths = (tmp_path / "07_domain_normalized_ranked_snps.tsv", expression)
+    metadata = run_paired_scores(checkpoint, output, evidence_paths, biological_increment=increment)
+    assert metadata["biological"]["increment"] == increment
+    for row in read_tsv(output / "individual_scores.tsv"):
+        assert float(row["biological_raw"]) == pytest.approx((1 + 2 * increment) * float(row["weighted_raw"]))
+    with pytest.raises(ValueError, match="non-negative"):
+        run_paired_scores(checkpoint, tmp_path / "negative", evidence_paths, biological_increment=-0.1)
+
+
 def test_tampered_checkpoint_and_reference_rejected(tmp_path):
     checkpoint, reference = make_checkpoint(tmp_path)
     frequencies = checkpoint / "reference_frequencies.afreq"

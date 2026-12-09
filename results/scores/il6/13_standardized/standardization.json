@@ -1,0 +1,206 @@
+{
+  "model_version": 1,
+  "models": {
+    "005": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "d4b5c8889cfd9f7aa434b9a7c6cc8b04de894332b3f764e906605157841fad68",
+          "effect_manifest": "fb747c4155d959358955de0474e024d7020f1643f0e63c960ef1533f35b21335",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "38a5db507449a2275d2f5b6344db3bacec010a1f7562507fedf53cb16cf9dc16"
+        },
+        "settings": {
+          "analysis_id": "scallop_33067605_il6",
+          "ancestry": "European",
+          "build": "GRCh38",
+          "effect_type": "signed_beta",
+          "higher_phenotype_means": "higher il-6",
+          "mapping_chain_sha256": "14a712e8e147d9fc8e9d87d51977b46f6f8ddb93efbe5d0843d86b6205f587b1",
+          "model": "additive_per_allele",
+          "original_source_md5": "1cad6450b3d282dd86e6669f37a2f2c6",
+          "original_source_sha256": "d8d93e444f505ff83e73057e964892b81ea6fc3d6738517fc68ea6b6f772a0e9",
+          "phenotype": "IL-6 protein levels",
+          "source_file": "il6_effects.tsv",
+          "source_sha256": "bb8d4356d951cd992a2e6b26f10f7b46d67d04b50e5a6b84d571dc5c4aa79f81",
+          "source_url": "https://zenodo.org/records/2615265/files/IL-6.txt.gz?download=1",
+          "units": "standardized_Olink_NPX",
+          "verification_evidence": "Folkersen et al. PMID 33067605, SCALLOP CVD-I IL-6 Olink pQTL meta-analysis. Cohorts inverse-normal transformed and/or standardized log2 NPX. METAL Allele1 is the effect allele and Effect is its signed estimate. Match the GRCh38 candidate to the unique GRCh37 marker via UCSC hg38ToHg19, confirm the allele pair against 1000 Genomes GRCh38, and retain the original marker, alleles and line. Positive beta points toward higher IL-6. This meta-analysis also supplied input data for the published LDpred benchmark PGS000252, so the comparison shares discovery evidence. rs7224339 has no marker in the source file."
+        }
+      },
+      "analysis_id": "scallop_33067605_il6",
+      "counted_allele_weight_sha256": "f11479f9c9b67f48555dc8b8e6c805d5bfccc0cedf838afa7163dc9b398192d7",
+      "ddof": 0,
+      "eligible_set_sha256": "3e0e7f62914fb35bd1d7c06f797200f268464825d6db8bd7805681089fa50c20",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs10169524",
+          "biological_weight": 0.0007700000000000001,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.457142857142857,
+          "imputation_dosage": 1.457142857142857,
+          "variant_key": "GRCh38:2:112771295:A:G",
+          "weighted_weight": 0.0007
+        },
+        {
+          "SNP": "rs13126505",
+          "biological_weight": 0.0251,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.12571428571428572,
+          "imputation_dosage": 0.12571428571428567,
+          "variant_key": "GRCh38:4:101944147:G:A",
+          "weighted_weight": 0.0251
+        },
+        {
+          "SNP": "rs1341665",
+          "biological_weight": -0.02472,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.6419047619047619,
+          "imputation_dosage": 0.641904761904762,
+          "variant_key": "GRCh38:1:159721769:G:A",
+          "weighted_weight": -0.0206
+        },
+        {
+          "SNP": "rs2069835",
+          "biological_weight": 0.02695,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.878095238095238,
+          "imputation_dosage": 1.878095238095238,
+          "variant_key": "GRCh38:7:22728252:T:C",
+          "weighted_weight": 0.0245
+        },
+        {
+          "SNP": "rs2231884",
+          "biological_weight": 0.01884,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.3238095238095238,
+          "imputation_dosage": 0.32380952380952377,
+          "variant_key": "GRCh38:11:65889093:C:T",
+          "weighted_weight": 0.0157
+        },
+        {
+          "SNP": "rs230495",
+          "biological_weight": 0.01209,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.8152380952380952,
+          "imputation_dosage": 0.8152380952380952,
+          "variant_key": "GRCh38:4:102566143:A:G",
+          "weighted_weight": 0.0093
+        },
+        {
+          "SNP": "rs3024493",
+          "biological_weight": 0.0391,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.32571428571428573,
+          "imputation_dosage": 0.3257142857142856,
+          "variant_key": "GRCh38:1:206770623:C:A",
+          "weighted_weight": 0.0391
+        },
+        {
+          "SNP": "rs3093664",
+          "biological_weight": 0.0252,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.838095238095238,
+          "imputation_dosage": 1.838095238095238,
+          "variant_key": "GRCh38:6:31576865:A:G",
+          "weighted_weight": 0.021
+        },
+        {
+          "SNP": "rs4986790",
+          "biological_weight": -0.042570000000000004,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.8895238095238096,
+          "imputation_dosage": 1.8895238095238096,
+          "variant_key": "GRCh38:9:117713024:A:G",
+          "weighted_weight": -0.0387
+        },
+        {
+          "SNP": "rs516286",
+          "biological_weight": -0.014519999999999998,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.64,
+          "imputation_dosage": 1.64,
+          "variant_key": "GRCh38:11:105023444:T:G",
+          "weighted_weight": -0.0121
+        },
+        {
+          "SNP": "rs6927022",
+          "biological_weight": -0.016919999999999998,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.08,
+          "imputation_dosage": 1.08,
+          "variant_key": "GRCh38:6:32644620:A:G",
+          "weighted_weight": -0.0141
+        },
+        {
+          "SNP": "rs732072",
+          "biological_weight": -0.0074399999999999996,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.15428571428571428,
+          "imputation_dosage": 0.15428571428571436,
+          "variant_key": "GRCh38:11:65660097:G:A",
+          "weighted_weight": -0.0062
+        },
+        {
+          "SNP": "rs7696323",
+          "biological_weight": 0.00804,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.7333333333333333,
+          "imputation_dosage": 0.7333333333333334,
+          "variant_key": "GRCh38:4:153684593:C:T",
+          "weighted_weight": 0.0067
+        },
+        {
+          "SNP": "rs9897389",
+          "biological_weight": -0.020409999999999998,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.1657142857142857,
+          "imputation_dosage": 1.1657142857142857,
+          "variant_key": "GRCh38:17:42371707:T:C",
+          "weighted_weight": -0.0157
+        }
+      ],
+      "model_sha256": "7be0bc365b220717a22128fc89270c151e70d2611152ea9269ef77ff5897de92",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.027531104761904762,
+          "sd": 0.042782423880201266
+        },
+        "equal": {
+          "mean": 0.9257142857142857,
+          "sd": 2.1345693698162687
+        },
+        "weighted": {
+          "mean": -0.02157504761904762,
+          "sd": 0.0378072999533111
+        }
+      },
+      "phenotype": "IL-6 protein levels",
+      "primary_domain": "inflammation",
+      "reference_count": 525,
+      "reference_sha256": "d06cfeeab17b6c30158f462c55b7aa12cba006453253eba1b4dfdf66f4374576",
+      "status": "standardized",
+      "step11_settings_sha256": "4b66d69a9a1d87c2c4ef543a9866912a50853d027d978cbe7e77464c1df68c23"
+    }
+  }
+}

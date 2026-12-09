@@ -1,0 +1,268 @@
+analysis_id	phenotype	primary_domain	SNP	variant_key	build	chromosome	position	ref	alt	counted_allele	weighted_weight	equal_weight	effect_allele_frequency_in_R	observed_alleles_in_R	effect_source_id	scientific_key	units	domain_rank	discovery_pvalue	harmonisation	harmonisation_evidence	biological_priority_score	pvalue_status	verified	qc_pass	source_build	source_chromosome	source_position	source_effect_allele	source_other_allele	I_observed	R_observed	I_call_rate	R_call_rate	reason	phase_b_reasons	ld_index_snp	ld_index_rank	ld_index_pvalue	ld_index_variant_key	ld_r2	ld_distance_bp	ld_joint_observed
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs10080040															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs10169524	GRCh38:2:112771295:A:G	GRCh38	2	112771295	A	G	A	0.0007	1	0.7285714285714285	1050	20531c6bb76ddd40b3fc74136e6f7a2b5f33240516c7038c68416db08464f5bc	102d857639b740ec33c4f7d71706ec065f4c603052fb4f6b0cef75f912371ce4	standardized_Olink_NPX	14	9572E-4	direct		12.0	valid	1	1	GRCh38	2	112771295	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1042602															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs10461708															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs10565330															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs10936599															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs10936600															82				5.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs10936601															82				5.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs11006132															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs11101981															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs11101993															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs111372186															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs111812549															33				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs11211133															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs11227841															34				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs112290073															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs112333466															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs112401627															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1126809															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs113136187															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs113374218															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs113394869															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs113818057															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs11418587															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs114616103															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs114865682															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs1149178															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs115451758															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs115981497								0.0216	1			665f3bf7ad3af39bd0e57097242094b019bfc0d91163d3c53aa85843d12cf93b	ceda99104eb807c8fee6ce1e9c5e360dfcd00d2541f190e2799463d16d820182	standardized_Olink_NPX	20	6518E-4			8.5	valid	1	0	GRCh38	9	117754086	A	T					unresolved_palindromic_strand	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs117238689															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs117694005															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs117811540															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs11807															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1184030188															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs12068753								0.0005	1			bd3c2ad569be616f450b464e76611fa0d61c692e541e89f8244d7d814c990ec6	0027f4775f6f89851dd2978a7002e43c9cc296a7d63ece53f52561b6c923a2e4	standardized_Olink_NPX	14	9851E-4			12.0	valid	1	0	GRCh38	1	159722747	A	T					unresolved_palindromic_strand	selected							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1214023646															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs12247015															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs12601611	GRCh38:17:42345810:C:T	GRCh38	17	42345810	C	T	T	-0.0139	-1	0.28476190476190477	1050	412cad38a3d02f9fe923e9c19d4abfaea212a6823753e0b7ee95415341f19d37	6e87b5bac3636e7d775acf49280696cd6b5c9c2a497a28a60d963232aa4a0aa7	standardized_Olink_NPX	1	2945E-4	direct		18.5	valid	1	1	GRCh38	17	42345810	T	C	525	525	1.0	1.0	ld_clumped	selected	rs9897389	1	2258E-4	GRCh38:17:42371707:T:C	0.5893987046460634	25897	525
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs12638862															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs12696304															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs12731384															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs12913832															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs1292096															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs12942547	GRCh38:17:42375526:A:G	GRCh38	17	42375526	A	G	A	-0.0108	-1	0.5828571428571429	1050	aa7f25aea9057311dbb63133ca749052d0e5f6a7f745fabd980a2cbf3ebbe4e3	18a791e6ecb0ef4a0dcf3936d3cf5ca66a22cf2903f1e10d090e53a61260403d	standardized_Olink_NPX	1	3711E-4	direct		18.5	valid	1	1	GRCh38	17	42375526	A	G	525	525	1.0	1.0	ld_clumped	selected	rs9897389	1	2258E-4	GRCh38:17:42371707:T:C	1.0	3819	525
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs13089906															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs13126505	GRCh38:4:101944147:G:A	GRCh38	4	101944147	G	A	A	0.0251	1	0.06285714285714283	1050	857cfdfb96ec307e4e0e1ddfd467630d9aa1d79923621e965b9e17e307d4daa9	2733b7ba53d3160eaf808329eb697229b1e9c6555fb834e91372c55937e0d951	standardized_Olink_NPX	28	3756E-4	direct		0.5	valid	1	1	GRCh38	4	101944147	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs13156167															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs13167280															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs1317082															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs13181															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs1341665	GRCh38:1:159721769:G:A	GRCh38	1	159721769	G	A	A	-0.0206	-1	0.320952380952381	1050	6d85c103fffb6f0b77335d3b54f499437bf6e1baadd63a65ca6c46b6cc262aff	3e20f86dfb34016d74b4d6f8a968c925e8f95aa9b7e317b2381ea92487524994	standardized_Olink_NPX	14	9248E-5	direct		12.0	valid	1	1	GRCh38	1	159721769	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs138895564															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs140196															31				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs1405689															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	extracellular_matrix	rs142375394															4				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1426654															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1448484															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs145127539															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1453858															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs145967304															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs1474868															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs1481338															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1491276502															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs149579663															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs150763518															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	extracellular_matrix	rs1561220															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1667392															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs16891982															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs16912229															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs1695															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs17423182															10				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs17652091															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	extracellular_matrix	rs17879749															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs1799895															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1800404															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1800407															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1800414															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs1801673															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1805005															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1805007															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1805009															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs181080831															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs1834640															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs183671															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs185146															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs185857822															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs187013287															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs188399318															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs190887884															21				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs192999400															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs200426972															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs202126943															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs202187871															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2067350															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs2069835	GRCh38:7:22728252:T:C	GRCh38	7	22728252	T	C	T	0.0245	1	0.939047619047619	1050	8ea780b35e3e533a8c7f313ff6f1241794935545825c1b6331b0e10c212a9128	992584fa77c7d26f7ec9badce2ccb2058badd336e8b20b505466cd1e4299088a	standardized_Olink_NPX	20	3107E-4	direct		8.5	valid	1	1	GRCh38	7	22728252	T	C	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2075785															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2187128															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2228479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs2231884	GRCh38:11:65889093:C:T	GRCh38	11	65889093	C	T	T	0.0157	1	0.16190476190476188	1050	9991289c9852796ef7c6e2a9e444092be4d7b796e72b332455198af7c52ffb04	e17ccb94cf8196f265bd08167aaf82b3df6c975c2d7bf9a62d1248021e22c051	standardized_Olink_NPX	27	3439E-4	direct		6.5	valid	1	1	GRCh38	11	65889093	T	C	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs2236055															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs227080															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2278007															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs2282326															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs228595															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs2290758															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2293607															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2297439															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs230495	GRCh38:4:102566143:A:G	GRCh38	4	102566143	A	G	A	0.0093	1	0.4076190476190476	1050	36043c4868f9f01275823180adacb7f7e758d1fdad495a5d7ed94f11a96407d2	c38817635309a49d73ee75f9c121ac2aa503766cd4e8aa9f89cbc0e3a7877e46	standardized_Olink_NPX	1	4375E-4	direct		18.5	valid	1	1	GRCh38	4	102566143	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs2356552															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2402751															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2470102															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs2536512															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs2608632															15				16.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2675345															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2735846															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2736098															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2736100															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs2762461															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs28117															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2853677															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs2853687															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs28549287															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs28743105															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs28777															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs3024493	GRCh38:1:206770623:C:A	GRCh38	1	206770623	C	A	A	0.0391	1	0.1628571428571428	1050	07f99d42373ac60f3e0312da98746263956be6627016a1fb5fb639541f44d851	a8e894606118b7a2966409e439505ae86e46dba926f6601489764147271e1f9d	standardized_Olink_NPX	23	1671E-5	direct		7.5	valid	1	1	GRCh38	1	206770623	A	C	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs3024495	GRCh38:1:206769068:C:T	GRCh38	1	206769068	C	T	T	0.0384	1	0.16476190476190478	1050	9832fff2dd46dbae135b7b048275ced187ef8324e7f1374cd04aee1b4a077f3f	89f62d7235bc3a45b11e73f75ec6158ebb8c0c408af65a228f476394562c9c54	standardized_Olink_NPX	23	1861E-5	direct		7.5	valid	1	1	GRCh38	1	206769068	T	C	525	525	1.0	1.0	ld_clumped	selected	rs3024493	23	1671E-5	GRCh38:1:206770623:C:A	0.9869100264137181	1555	525
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs3024505	GRCh38:1:206766559:G:A	GRCh38	1	206766559	G	A	A	0.0385	1	0.16476190476190478	1050	96000caa4088db0366b9d8146d1f7f2345fbb973a2293eaef275ac03fde4013d	bc66c64fdb5a3fa73de0ab1c30f23781ac570b888b92a7d921991da3f70be113	standardized_Olink_NPX	23	1835E-5	direct		7.5	valid	1	1	GRCh38	1	206766559	A	G	525	525	1.0	1.0	ld_clumped	selected	rs3024493	23	1671E-5	GRCh38:1:206770623:C:A	0.9869100264137181	4064	525
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs3087374															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs3093664	GRCh38:6:31576865:A:G	GRCh38	6	31576865	A	G	A	0.021	1	0.919047619047619	1050	f5d4365ccc139e457a48502d124a044cc18718f17358a61a610f160e4a61c829	3c15ebc0a6293b326582a88ab0b0e36483d1bc9a6a4b9d61951f9db44cd4375c	standardized_Olink_NPX	12	3716E-4	direct		13.0	valid	1	1	GRCh38	6	31576865	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs3098576															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs33961405															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs33987166															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs34022588															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs34052286															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs34094720															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs34369918															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs34412639															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs34978822															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35063026															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35096708															72				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35395															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35397															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35400															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35404															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35406															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35412															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35414															7				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs35553604															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs35640778															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35795965															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs35812074															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs35902944															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs35960920															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs36002710															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs36101328															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs36209093															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs36210087															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs366732															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs368690906															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs369636044															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs369896246															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs3736164	GRCh38:17:42387807:T:G	GRCh38	17	42387807	T	G	T	-0.0132	-1	0.28285714285714286	1050	117e9c66ce21ee71aef8fd608a1874d1222cf0abab42e42a0a040ef4bf0406b1	109b84567517858add8079b9be0ca11a5863038bd2459dfacb2e9fd7d4802767	standardized_Olink_NPX	1	3335E-4	direct		18.5	valid	1	1	GRCh38	17	42387807	T	G	525	525	1.0	1.0	ld_clumped	selected	rs9897389	1	2258E-4	GRCh38:17:42371707:T:C	0.5928130520435934	16100	525
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs3754446															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs375723022															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs3766744															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs3774937	GRCh38:4:102513096:T:C	GRCh38	4	102513096	T	C	T	-0.0027	-1	0.66	1050	614aae7ada1fabd7e816c5ac3eaaeae21c34f40ad66594a937c3e45dd8b9b02a	fe2da914e80139a0924e4f3b71c0615af6edb051d2284b06e27c58a086d590e6	standardized_Olink_NPX	1	832E-3	direct		18.5	valid	1	1	GRCh38	4	102513096	T	C	525	525	1.0	1.0	ld_clumped	selected	rs230495	1	4375E-4	GRCh38:4:102566143:A:G	0.6940713819416262	53047	525
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs3776546															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs3787089															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs3815026															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs4074658															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs41308088															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs41308090															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs41309367															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs4268748															71				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs429358															32				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs4397793															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs4449583															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs4635969															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs4648051	GRCh38:4:102593836:A:G	GRCh38	4	102593836	A	G	A	-0.0032	-1	0.6952380952380952	1050	3b1548a6ff37d1736cd2c9340762cd43b914139db0065026c4bac703b84efb2f	dbb544e7087fd69351f4b28b2732bf639b415a598a98e429cc58784680ed369c	standardized_Olink_NPX	1	8028E-4	direct		18.5	valid	1	1	GRCh38	4	102593836	A	G	525	525	1.0	1.0	ld_clumped	selected	rs230495	1	4375E-4	GRCh38:4:102566143:A:G	0.527222115920992	27693	525
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs4708928															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs4733505															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs4753834															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs4778137															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs4778138															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs4778219															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs4778241															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs483082															16				15.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs4986790	GRCh38:9:117713024:A:G	GRCh38	9	117713024	A	G	A	-0.0387	-1	0.9447619047619048	1050	5d3c2ed471d18e1b799175bb42c87ca55fd65085f2ea7f1cefcc08372bef4d17	4914c383f675675a22daf385d38ddf6085a0066e22730d84996ffc57127ad16b	standardized_Olink_NPX	20	1143E-4	direct		8.5	valid	1	1	GRCh38	9	117713024	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs516286	GRCh38:11:105023444:T:G	GRCh38	11	105023444	T	G	T	-0.0121	-1	0.82	1050	ffaec58d4ef66f884cea71cb63ed375b3cbdcd3244abf19930509dbf6eeb6524	30d5c4d9a72223cc9c563a1fb1fa0ca12367cbb38474d854c460bcc2a463201e	standardized_Olink_NPX	9	4442E-4	direct		14.0	valid	1	1	GRCh38	11	105023444	T	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs527897586															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs540821244															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs553240214															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs55705316	GRCh38:1:206760172:T:G	GRCh38	1	206760172	T	G	T	-0.0373	-1	0.8590476190476191	1050	4b0adf3f39d5d68737c38e000ed044c9d09c86d1cdbbc6294f38c7b75daa010c	30599a106d7cf0247d031fc3ce7106257236ba4a86cbe35a26504ddfb24e0b60	standardized_Olink_NPX	23	285E-4	direct		7.5	valid	1	1	GRCh38	1	206760172	T	G	525	525	1.0	1.0	ld_clumped	selected	rs3024493	23	1671E-5	GRCh38:1:206770623:C:A	0.5571301661945557	10451	525
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs557649357															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs55981864															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs560018															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs560973795															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs565783711															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs57066921															15				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs570902013															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs574093309															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs57525174															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs578069621															9				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs58843292															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs59294613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6010620															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs6059655															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6062496															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs6088655															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6089763															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6089956															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs6142102															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs61748181															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs61753459															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs62007489															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs62328536	GRCh38:4:102477892:C:A	GRCh38	4	102477892	C	A	A	0.0051	1	0.33619047619047615	1050	6cf82f2f4bb9d607e8996964afc5f308623d5827e0937821db78d347efa0e779	0bf7b76efa6ce6be58a609d0c40bc0abe27b08b638145f19346d1e10a816c9a8	standardized_Olink_NPX	19	6926E-4	direct		9.0	valid	1	1	GRCh38	4	102477892	A	C	525	525	1.0	1.0	ld_clumped	selected	rs230495	1	4375E-4	GRCh38:4:102566143:A:G	0.6646473980987809	88251	525
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs634013															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6420020															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs6451047															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs6451050															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs6497263															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6897196															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs6927022	GRCh38:6:32644620:A:G	GRCh38	6	32644620	A	G	A	-0.0141	-1	0.54	1050	09cace96360bae4882cc399aed3c711f74ccff6507ba332299881f97be214788	b8adb0a04baf273c166a5fced095b2541b0f07938bdd4cd81e14cf311c5a96cb	standardized_Olink_NPX	17	266E-3	direct		11.5	valid	1	1	GRCh38	6	32644620	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs6968500															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs7113443															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs7116973															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs71575544															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs7174027															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs720613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs7224339															18				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs72620727															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs72714109															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs73077127															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs732072	GRCh38:11:65660097:G:A	GRCh38	11	65660097	G	A	A	-0.0062	-1	0.07714285714285718	1050	795844176dba1762caf6800e47ee0ed961bd0e958c23cc5787b140e59d94ee00	6a268fe91656db9e081e043776934d7e24dee96701ea0b5ea585b04f35726510	standardized_Olink_NPX	9	7842E-4	direct		14.0	valid	1	1	GRCh38	11	65660097	A	G	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs73624724															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs7380538															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs744166	GRCh38:17:42362183:A:G	GRCh38	17	42362183	A	G	A	-0.0119	-1	0.5828571428571429	1050	c9263b35c3478616e9d4d1d5d8c48f07e6b5471aeffbf8b4880044b0beef09bc	3980faf47dc8a050fc296d362ed434303800421dac1a73861478302db0f0edf7	standardized_Olink_NPX	1	321E-3	direct		18.5	valid	1	1	GRCh38	17	42362183	A	G	525	525	1.0	1.0	ld_clumped	selected	rs9897389	1	2258E-4	GRCh38:17:42371707:T:C	1.0	9524	525
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs74653330															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs74748720															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs74933484															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs75130944															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs75358947															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs755407864															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs75691080															76				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs757820539															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs76617049															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs7696323	GRCh38:4:153684593:C:T	GRCh38	4	153684593	C	T	T	0.0067	1	0.3666666666666667	1050	55d426f75a3bf39a049c9f60072f57095148da32044d9a56b0126a60d049a609	b7ee9733b9c3575b4bd0b74ce0f84fe51a1a4fb4af477bddf662e4b8c409d468	standardized_Olink_NPX	12	6474E-4	direct		13.0	valid	1	1	GRCh38	4	153684593	T	C	525	525	1.0	1.0	retained	selected							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs7705526															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs7726159															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs77489340															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs7776744															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs78340245															22				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	rs78607199															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs7894367															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs79314063															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs79981941															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs8072566	GRCh38:17:42324345:G:A	GRCh38	17	42324345	G	A	A	-0.0074	-1	0.2047619047619048	1050	e94cf56b3632fe82fac803033d7db7185d7bad53acc8c4d46b662dcdc1a674f5	661485155cf18625a42695859d210ad072eab3f07fcb1f4ce43bacfb22402d20	standardized_Olink_NPX	9	6376E-4	direct		14.0	valid	1	1	GRCh38	17	42324345	A	G	525	525	1.0	1.0	ld_clumped	selected	rs9897389	1	2258E-4	GRCh38:17:42371707:T:C	0.27352213835120825	47362	525
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs8114049															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs8190955															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs885479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs895829															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	rs929166															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	pigmentation	rs9561585															6				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	rs9681784															89				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+scallop_33067605_il6	IL-6 protein levels	inflammation	rs9897389	GRCh38:17:42371707:T:C	GRCh38	17	42371707	T	C	T	-0.0157	-1	0.5828571428571429	1050	ac59b24d780d23142ae99271c464bb471d898d9e6c1461b009a248d30b6016a8	38bb11ec7904604663b5af863519bfad2c5519897abdf23628c1f536b85af8f1	standardized_Olink_NPX	1	2258E-4	direct		18.5	valid	1	1	GRCh38	17	42371707	T	C	525	525	1.0	1.0	retained	selected							

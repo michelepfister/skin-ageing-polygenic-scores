@@ -1,0 +1,119 @@
+{
+  "generator": "biological_sensitivity.py",
+  "question": "Does adding functional evidence to the GWAS weights change agreement with the published polygenic score?",
+  "biological_weight": "beta x (1 + increment x supported layers); layers: eQTL, pQTL, skin expression",
+  "pipeline_increment": 0.1,
+  "increments": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "scores_root": "results/scores",
+  "step12_inputs": {
+    "step7": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv",
+    "skin_expression": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv"
+  },
+  "step12_individual_scores_sha256": {
+    "actinic_keratosis": {
+      "0": "b54909e69cf1eb84f03c2193bd1c313c404ba6a932f460035ffd43bc681c48a4",
+      "0.1": "a27b6b89c0bdd65e53e1ec20ad27fdef9967e3e7a4cb4af721dc53feb454d278",
+      "0.25": "acf4eab0d0fec8663135dc5431e8a7efb57171ede7f5a28634c6d40e3e472d02",
+      "0.5": "39691ea0fb30190398664b0814990d7d468e18a1cd6f446c6ed957763c2af94c",
+      "1": "79dcb3ee6f34a7def76f0b816d94f4a5c2c7010c45f1383bdcab998fa7c971fb"
+    },
+    "ast": {
+      "0": "1a26c9b73e491c743f64042fc544e238976ccbc4ee17fddd97ea0e0d281bb878",
+      "0.1": "875c894cb66c978182d84a67faca6cc6993f9be8ee520300f2c8dc7a291e19b8",
+      "0.25": "3731521355292a61d4ddea45f8397c4a83eb557eda47a95bd6380a85a6eeef86",
+      "0.5": "699c71731cd7c82bc4105180b8633877eea8403669e669d0459564f21b243372",
+      "1": "619588098895329f5e052fbc49690f4b051c9c8ba69956f5c496db9ed5949a6c"
+    },
+    "crp": {
+      "0": "8ba468c0938aaa46ad99ceb841f6a0007c90575bb825b803e06b07328ede8db1",
+      "0.1": "3435f9b3d04b89c276257fd76cde6825264e17afe50ecfa2c6d1dcadb8999cd3",
+      "0.25": "2e082e9273d8589fcc30d22672395cbabd2dc81efe8910b2a10076a36a496428",
+      "0.5": "883054884c71a241388f58b5e2c7f8f5a4c9efd7401166fa6f47dfd998802455",
+      "1": "cf398cbf9e3178dbc29a9c0da4cdb6299496bc1a07bf60111227f63f34237d70"
+    },
+    "ease_of_tanning": {
+      "0": "55bf1dded71491a6ffc619d0a168a2a0452a898dbc076dc9efd5520a55368a31",
+      "0.1": "bd106d2df1a8a31387c322284d579c34a373ab31d209d853e8522c6135ef59e4",
+      "0.25": "dba19da63b11f03704cfaf8a06ce7129eb5ad06025ac2c41d88ceb9a5da00b94",
+      "0.5": "04c3a43568dbc78e1988d2aa6ed5eae9f7ca8db1b4336baa32f44b81a2e7a79c",
+      "1": "5e63552616d5a44423629d1dbca3014acedc06c95fd369397ceab6d8e4c565d5"
+    },
+    "ggt": {
+      "0": "3b461fd743979dc326bff4e6d884ba100fab2c10cb0ca6c87d610a1e5ef264ba",
+      "0.1": "9f4c5d10edfcefe51dfa302b228a213e6c60179768314aa0f8ff9e0d482e869f",
+      "0.25": "00cdfdb72d8c27c0ef4ef1e03e1daed01e2c4cee30de70dc80b8cc50e6979c1b",
+      "0.5": "fac1f3f940a3b2137b63e44ac0d4da5eef5e60f0c7389c4a110080e80c13967a",
+      "1": "ff381ca5349938ea97c2715b687e61a7b7415c0f1befaf62cf3d88ecc7dd5de8"
+    },
+    "hand_grip_strength": {
+      "0": "fc46d96c919ab04df091c23b19f3d7824c81f0d3bcdd399bf969d6b2d535c7bb",
+      "0.1": "60c598683a4edf59343804e171a8398f07ae38b24e4cda96d2710fa945c9813b",
+      "0.25": "d2990900105a316daea9c0fed670e6570c229c7ba603d0ba884a26d23ce36902",
+      "0.5": "c205186182ac0b0ed76da590978a16feb2a4241329760cf44a0c914048f2697a",
+      "1": "73a57907681bae5c0e9235bb261f31a4aa7907d56113e0787c8016e2bff6872f"
+    },
+    "il6": {
+      "0": "787c85042bb97e96ccb03529c8d9b7df2e75dae3ef8e8f6d03bb663b52e03299",
+      "0.1": "1f6968d7d77b79faea0e54e94ee3467c4fad16011cb469870241d17f8a292919",
+      "0.25": "2e0869a319fcc304d767fba5f76b060103acb27b988f953c8d91890621656281",
+      "0.5": "1d1de4bb3aca51822fda48e4aabc7bc4b2b81c8cdd3abf89ac77551e8b10c214",
+      "1": "e77731ec302bec1d7e30427c3538130222727f7e71a743284a4132da1860a68f"
+    },
+    "ibd": {
+      "0": "d4ed36a66b6a0177264aa2e686e2bf0cd754f03e9b399c0706764d6b906d7f3c",
+      "0.1": "00b672d65bfe16b52f0353c96736da278f7e7ce804b9c1536bc72ca907dc36f6",
+      "0.25": "dd7bc9c52dca50825147c1beb441d8bd1eb6afe0e3375df9d4de4c24fb6f67d6",
+      "0.5": "da1a7c8d9318c7cae7bdf06592e469adfe7fe40bffcaac7b3f05b3e2cf597ff5",
+      "1": "62184b3a5cb28179a86374a7583144e453edc7a9da776f542a5ee9c53251e285"
+    },
+    "lox1": {
+      "0": "594ef89671eb0eca8d310fc26dbe0f528b15ba86a7bc6ec903fbf7afe34fb5f4",
+      "0.1": "7c6ab9adcd6c37c4c0fce9f88adee7c0e7cfc06c818a426f18b4a6ae1c1acc2a",
+      "0.25": "5dfb5979d336166d9f686d248c1e3f5f879304775caedbc1931e723f0a260a51",
+      "0.5": "344025c735f4cd8b1682226e2999b8c1007a0eb702f1feb07eeabb4f12462d0d",
+      "1": "0062e5d8a141bdd61f9e65ceca7572469158ae3335801f2c31ad3182e7f7e841"
+    },
+    "skin_colour_pgs001897": {
+      "0": "ab7ec20c217bd444381984127f6d4064a050ce8cb5688adec07e54adad99560d",
+      "0.1": "ae2fc93dea8f4aa4d813ab5425f0ca7bac4a62802ea5fd966a337231e5657451",
+      "0.25": "b3b85d74bb92585d2b429511685056c686d545caadf13f116e8f3778c02127cb",
+      "0.5": "4753c124f5492f5ec823bd9cc9fe054e04431af16f70d01afc59874e4910624c",
+      "1": "10c640b66138c413da489870f02f58baec3cc4455917ee70474e04fda8356c3d"
+    }
+  },
+  "rho_ci_method": "Fisher z, Bonett-Wright (2000) variance for Spearman",
+  "delta_ci_method": "paired percentile bootstrap over individuals (same resamples for all increments)",
+  "bootstrap_replicates": 10000,
+  "seed": 20261207,
+  "multiple_comparison_adjustment": "none",
+  "software": {
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "inputs_sha256": {
+    "actinic_keratosis/benchmarks/PGS020001/individual_scores.tsv": "4fd85db21858b69020ffd001f9ac15fb63224299e814ff54b03c447ac46edc3a",
+    "ast/benchmarks/PGS004721/individual_scores.tsv": "13aa3788bad13b7b5e27c58111b80a275288ff24c5680c5fd3f624f9cf366579",
+    "benchmark_summary.tsv": "fb72e36719ef4ee23baa9f1066b64d39df86d8662049d8d065fcf55045f3e7c2",
+    "crp/benchmarks/PGS004335/individual_scores.tsv": "7bc601413a5bdce3afd5ea888f11f886a83bb2ee4ff8d86c76f397bcbd7a47b1",
+    "ease_of_tanning/benchmarks/PGS001937/individual_scores.tsv": "1e7facca3190b153541ab71a66191fdb3d871625353056b8250a3d0dad013f1b",
+    "ggt/benchmarks/PGS004336/individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
+    "hand_grip_strength/benchmarks/PGS002143/individual_scores.tsv": "f55c7cbdc3f0cf7556bb893654729519370cad53f042f8051122ea84679b376a",
+    "ibd/benchmarks/PGS000017/individual_scores.tsv": "7556e68b23a154c4ebbc71a28cd8cb57d3ea63f947216c8b0219d893f3f138cd",
+    "il6/benchmarks/PGS000252/individual_scores.tsv": "ed6f87ec25b7c4de7ae32bc4b972ff8563f773e1e8c79f1ee9d6702431eaa2af",
+    "lox1/benchmarks/PGS000260/individual_scores.tsv": "7bbdf962c9d5eed375250704173aa78dc7a81c5e0e8a945bb73bd608b45a8486",
+    "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
+  },
+  "outputs_sha256": {
+    "biological_increment_sensitivity.pdf": "b9d5bb4b86ce918b279ba5963c8ae628d2b8b677a413bfd339debd4f9f26118c",
+    "biological_increment_sensitivity.png": "768519c9e51fdf2ebc591c733e706cafee94a2bd900f203893937e7b683e4fdf",
+    "evidence_support.tsv": "186217766dc959af1204dfdabd585aac94a580257cfcdaa84fb9f2542a52930e",
+    "sensitivity.tsv": "1d1949a127f449fba725bc6b355f2f24e43d8b2f648f4b7e3dbf0e092cafeb8f"
+  }
+}

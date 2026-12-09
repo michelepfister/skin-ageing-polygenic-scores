@@ -91,6 +91,10 @@ BENCHMARKS = {
         "C-reactive protein", "", "higher crp", "higher crp", "higher_crp",
         primary_domain="inflammation",
     ),
+    "PGS000252": Benchmark(
+        "IL-6 protein levels", "", "higher il-6", "higher il-6", "higher_il6",
+        primary_domain="inflammation", weight_type="NR",
+    ),
     "PGS020001": Benchmark(
         "Actinic keratosis", "", "higher actinic keratosis susceptibility",
         "higher actinic keratosis susceptibility", "higher_actinic_keratosis_susceptibility",
