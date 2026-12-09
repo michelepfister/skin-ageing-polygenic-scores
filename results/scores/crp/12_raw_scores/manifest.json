@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "cc637151dcecb8b13f11249fd051dcfbde41d26b8861b3fc09349ec109c86e91"
     }
   },
   "coverage_source": "PLINK --missing sample-only, MISSING_DOSAGE_CT and OBS_CT",
@@ -12,20 +12,20 @@
   "model_count": 1,
   "outputs_sha256": {
     "eligible_variants.extract": "c128f6a342109f9025fda94b1293ce2a542297a7ab5630860d2eaa5cfddae98a",
-    "individual_scores.tsv": "ec64c9afbbd623d508f2d2fa5dc186f5c40d8bb3bf4fa4c775e00491ec593e7c",
+    "individual_scores.tsv": "3435f9b3d04b89c276257fd76cde6825264e17afe50ecfa2c6d1dcadb8999cd3",
     "model_summary.tsv": "ddd9c8ea9ad143ceeced79d6c43e74c69bf2b153d2991e4d04ac69a1629ccdab",
-    "models/005/plink.log": "f38ea6134c73b3c0bf18d86a21192ab3f7da20dfabddf78b13bfbc3d0219192a",
+    "models/005/plink.log": "0933d1602ba9fd6bf54226dd4b78d5fb7209b6d29771363ad8d88762dd7dff1c",
     "models/005/plink.smiss": "1b24b9bd643a9bfa2f0d1769aa8d41403384c714c9f67365160a2a6597af5c4c",
-    "models/005/plink.sscore": "e238fca2f1130eca1130d7800b972e49654ff8ad086a8d69c297671df52009ed",
+    "models/005/plink.sscore": "4bc52f7e82997ad682b96a11a890948a91536ba727acc14fcc7795998a1e65ec",
     "models/005/plink.sscore.vars": "c128f6a342109f9025fda94b1293ce2a542297a7ab5630860d2eaa5cfddae98a",
     "models/005/reference_frequencies.afreq": "ef22d6a166847f77d126e33db666da4a86a638569f41ad46fd48b13fd0c3394b",
     "models/005/variants.extract": "c128f6a342109f9025fda94b1293ce2a542297a7ab5630860d2eaa5cfddae98a",
-    "models/005/weights.tsv": "6e2f96c0aeb3fb83afadceadc088649259bdec364d7d476c97d26e7d525cf716",
+    "models/005/weights.tsv": "88ba7314ebe6f253079ff25e2c368829eefed826f62b4fb7e764c684913547bd",
     "reference_frequencies.afreq": "ef22d6a166847f77d126e33db666da4a86a638569f41ad46fd48b13fd0c3394b",
     "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
     "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
     "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
-    "subset.log": "60ffd6da367dd7a4dcc00e6c3425b62343fc0bd60138eed4191e6aae461983f2"
+    "subset.log": "abfced996fab08708f86fa4bc0b2310be5c631a6f77721217929e6fa25d8ab48"
   },
   "plink_commands": [
     [
@@ -93,14 +93,14 @@
   "skipped_empty_model_count": 7,
   "status": "raw_scores_complete",
   "step11_inputs_sha256": {
-    "eligible_variants.tsv": "dff67b508a2a1b4ffcb2e48c151f112be5491b6308113a01c9a1fb601a4e0251",
+    "eligible_variants.tsv": "0d6919f85933b929a0ea10e422d7376b049d3808199dff5c85361f61b1230e31",
     "model_summary.tsv": "535ac121015affcac6156a209e5153df5d69513cef8ffae0ca5d59f193f8ffcf",
-    "models/005.tsv": "dff67b508a2a1b4ffcb2e48c151f112be5491b6308113a01c9a1fb601a4e0251",
+    "models/005.tsv": "0d6919f85933b929a0ea10e422d7376b049d3808199dff5c85361f61b1230e31",
     "reference_frequencies.afreq": "ef22d6a166847f77d126e33db666da4a86a638569f41ad46fd48b13fd0c3394b",
     "reference_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb",
     "selected_samples.tsv": "fe31b2581ce9f7259b4903f0f4d5ef4835cedc0171505066dffe02c861607edb"
   },
   "step11_manifest_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/crp/11_eligibility/upstream_manifest.json",
-  "step11_manifest_sha256": "16bfd1e4df3fe5b869743c96ca2922955912c9c0bf32409de87d07aa59be82de",
+  "step11_manifest_sha256": "33eeade4ac5d57690ec9bfa227cdd6132c05b06f65a27911458d91452bd708d4",
   "step11_status": "eligibility_complete"
 }

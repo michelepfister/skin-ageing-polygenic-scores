@@ -40,7 +40,7 @@
   "method": "Spearman correlation with average ranks for ties",
   "outputs_sha256": {
     "individual_scores.tsv": "7bbdf962c9d5eed375250704173aa78dc7a81c5e0e8a945bb73bd608b45a8486",
-    "variant_audit.tsv.gz": "9ae73e03a4e4b27911e761bccfa38a630f6ae4f93b550ad6d25f3f5214442400"
+    "variant_audit.tsv.gz": "8279fb7b741afa9beddb9a89baf3f7ece1fb964572432a8c8349bf7d69b2d0c4"
   },
   "plink_commands": [
     [
@@ -101,8 +101,8 @@
   "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/oxidative_stress/PGS000260_hmPOS_GRCh38.txt.gz",
   "score_sha256": "3aa5485bf3f8cc20d058c3422cbe87dd41e73e047b23fc871c3a47b23cda4ee9",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "d3ab77faf7e117b61887a60d14151095ece70cf95b518bbd035a8c29dea87624",
-  "step13_manifest_sha256": "fd8e67be18497324a3de40590de15bb81e90fb4ab698512898cf8f0c1b79e025",
+  "step11_manifest_sha256": "b4d12ccc4642e62a3b7dbfd58c03fbfc913a741703305bbac052ed00491ac047",
+  "step13_manifest_sha256": "07e84188699f968960f1250c494a9d3d4ad193adf622fa068211f685c5ca5806",
   "study_higher_score_means": "higher lox-1",
   "study_orientation_multiplier": 1,
   "trait": "LOX-1 protein levels",

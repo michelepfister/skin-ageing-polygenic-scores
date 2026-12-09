@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "cc637151dcecb8b13f11249fd051dcfbde41d26b8861b3fc09349ec109c86e91"
     }
   },
   "dosage_export_command": [
@@ -15,13 +15,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-e-gccv34i9/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-e-69me2u8h/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-e-gccv34i9/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-e-69me2u8h/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-e-gccv34i9/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/.phase-e-69me2u8h/genotypes"
   ],
   "figures": [
     {
@@ -54,14 +54,14 @@
   },
   "model_version": 1,
   "outputs_sha256": {
-    "eligibility_audit.tsv": "d5eb0711da07182254fb63726642d1bd651421c0b3db2b9b3d0b12db39b68467",
+    "eligibility_audit.tsv": "beef4b6c023eccd81f37dbff9107d93bd93afb167ab0a4f0961aa5c1aca0f96a",
     "eligible_variants.tsv": "5a51accb62e8e5b96f07e31267a00ebcb23b310a48fcb1d10db6a1d75c54a16c",
     "figures/paired_scores_003.pdf": "66e4e477f4082ddc82ebb9c1d30fe4aa88dbd19b2a89c2be3358687b3721a950",
     "figures/paired_scores_004.pdf": "bfd4cbf2a98e96be3ec3b3a91b16b3b473dae155e74e3f34778bfe0bdaec2538",
     "figures/snp_selection_001.pdf": "bfe3b2fdede93fff198aad8a731db1f59c5f5ac9ad63aa3bef9239c8a22b1235",
     "individual_scores.tsv": "37dbbf11e07ed4855d32c43c8d79ac4a9034b05834c8399cd116d386387fae5b",
     "locus_contributions.tsv": "e4a6ec23a19fc196174ad3681364dbcbc3d6acc298c5d97c5fef676225b8e4ce",
-    "qc_report.txt": "5fda54870502e590ec9a04245cc0c01c6d7f0e3c967d3fa15062d8675653bad6",
+    "qc_report.txt": "c639bc3cb60251692fd5254fd5dbc526baf70227e996d101ec7b95db362ec89f",
     "reference_frequencies.afreq": "0fb4b49b51737a40515bf2fbbf9a3064aa53ac892a373d33cf41c32e6579e4af",
     "reference_samples.tsv": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
     "residual_ld.tsv": "80ac699eb0db49924a2ed7c9d24427b51d4fa0d875856e7dabf26ba32a0b5bac",
@@ -69,13 +69,13 @@
     "selected_samples.tsv": "f35144fb1e8ae2b4a3d24d6484f65d7302c0d6bd650d09a9132e0e9026124aa1",
     "sensitivity.tsv": "df6aef9a921d19f9c56094061ecf928b79435b9e26ba528582f36557fa284347",
     "snp_selection_counts.tsv": "b4a54a7df339b269bdb73d29a1798a5548aab054c147a89d5bce2b219388a6c8",
-    "standardization.json": "864bc0fe500b2940a392142461c0b4a3fe66211eff6c35f80c4bff5f8f990164"
+    "standardization.json": "8fbaebcceacb8fd96111f8ad8b9064489e9ae74c43f777d495d3ca4231818ac8"
   },
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "status": "standardization_complete",
   "step11_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/11_eligibility",
-  "step11_manifest_sha256": "4a57e07d56f640cb73f6ee2020cc627a0765b37b91b5072b82832523396e7dd1",
+  "step11_manifest_sha256": "b1eccbe65b084993cf7b4f1d87d0efc0059596946961c5e073b938b39f7b4ed0",
   "step12_checkpoint": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/actinic_keratosis/12_raw_scores",
-  "step12_manifest_sha256": "2a00e4ea3b3b44f51690c342ef8d376f4e6e5047f36bc2165efe4254f5f5a8a7",
+  "step12_manifest_sha256": "08542f6d0fba3b072aacecf3212d9d30fe13c8305f9612d1e6efc666b6ff7f2f",
   "step12_plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
 }

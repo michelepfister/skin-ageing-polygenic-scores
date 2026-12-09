@@ -21,7 +21,7 @@
       "primary_domain": "inflammation",
       "retained_snps": 12,
       "sample_count": 525,
-      "spearman_rho": 0.17316104140293023,
+      "spearman_rho": 0.1742966113837815,
       "status": "defined"
     }
   ],
@@ -38,8 +38,8 @@
   "interpretation": "Agreement with the published score",
   "method": "Spearman correlation with average ranks for ties",
   "outputs_sha256": {
-    "individual_scores.tsv": "18895f0c2858d4c23df37554771d4802ed28d028ab78af405387454bcdfe203d",
-    "variant_audit.tsv.gz": "f64c643a8aa7a4e33050a4d87ddf314afc79ff2bd42e49c05ddaa3477717715e"
+    "individual_scores.tsv": "7bc601413a5bdce3afd5ea888f11f886a83bb2ee4ff8d86c76f397bcbd7a47b1",
+    "variant_audit.tsv.gz": "2cc967591bfe4b04646db0f32472472444ecd16e9b359f1282a6938648528d5d"
   },
   "plink_commands": [
     [
@@ -100,8 +100,8 @@
   "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/inflammation/PGS004335_hmPOS_GRCh38.txt.gz",
   "score_sha256": "11c5170af6436d54f33e0a58b84662781eb7d7cd994169c4f5c9a76c1df5a630",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "16bfd1e4df3fe5b869743c96ca2922955912c9c0bf32409de87d07aa59be82de",
-  "step13_manifest_sha256": "e0509c0cc06886b16572cb588654b5034b6137d6d990426cc700ba33542016d3",
+  "step11_manifest_sha256": "33eeade4ac5d57690ec9bfa227cdd6132c05b06f65a27911458d91452bd708d4",
+  "step13_manifest_sha256": "5702521089b146606a5fde66b0e45638aa24c6d904869a2a04d776afcc24e111",
   "study_higher_score_means": "higher crp",
   "study_orientation_multiplier": 1,
   "trait": "C-reactive protein",

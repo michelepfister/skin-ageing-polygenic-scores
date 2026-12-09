@@ -1,6 +1,6 @@
 Step 09: final candidate-panel assembly and QC after domain-specific LD clumping
 Input file: results/08_domain_ld_clumped_snps.tsv
-Input SHA256: b2e09bb22ed826a7bb004d7a2e35395af2608ecd067afb76f1cc1ee3fd796f23
+Input SHA256: d1ff07ddcb22f8c1eef092880d58d39a4cb60b9ebec287750d723ff55e7e22ce
 Total Step 08 SNPs: 267
 Included SNPs: 141
 LD-redundant excluded SNPs: 89

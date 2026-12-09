@@ -1,6 +1,6 @@
 analysis_id	phenotype	primary_domain	SNP	variant_key	build	chromosome	position	ref	alt	counted_allele	weighted_weight	equal_weight	effect_allele_frequency_in_R	observed_alleles_in_R	effect_source_id	scientific_key	units	domain_rank	discovery_pvalue	harmonisation	harmonisation_evidence	biological_priority_score	pvalue_status	verified	qc_pass	source_build	source_chromosome	source_position	source_effect_allele	source_other_allele	I_observed	R_observed	I_call_rate	R_call_rate	reason	phase_b_reasons	ld_index_snp	ld_index_rank	ld_index_pvalue	ld_index_variant_key	ld_r2	ld_distance_bp	ld_joint_observed
 GCST90018944	Aspartate aminotransferase	pigmentation	rs10080040															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs10169524															13				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs10169524															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1042602															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs10461708															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs10565330															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -27,34 +27,34 @@ GCST90018944	Aspartate aminotransferase	genomic_stability	rs114616103											
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs114865682															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs1149178															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs115451758															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs115981497															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs115981497															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs117238689															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs117694005															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs117811540															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs11807															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1184030188															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs12068753															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs12068753															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1214023646															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs12247015	GRCh38:10:58385319:A:G	GRCh38	10	58385319	A	G	G	0.0029	1	0.4219047619047619	1050	c7225c7f4c2991e86003a6fe4702f824fdc3399aaf114a6d503d3a8903d8a31a	0e37b4b98dcc74ec3230e5b0afc2de2692cd86acdbcd70cd517bf72f10d5a8a8	effect on transformed AST	5	1555E-4	direct		13.0	valid	1	1	GRCh38	10	58385319	G	A	525	525	1.0	1.0	retained	selected							
-GCST90018944	Aspartate aminotransferase	inflammation	rs12601611															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs12601611															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs12638862															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs12696304															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs12731384															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs12913832															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs1292096															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs12942547															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs12942547															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs13089906	GRCh38:3:179348516:T:C	GRCh38	3	179348516	T	C	C	0.0098	1	0.03809523809523807	1050	22c0e108afecfb18c3d6a7e5443ca878876a5f6c75782aac41c50a1054b0a0ca	a80ac012ba3f075b5274bea620d91ffea20b0365f3aa1812f867eb30db2f47b5	effect on transformed AST	1	3453E-5	direct		14.0	valid	1	1	GRCh38	3	179348516	C	T	525	525	1.0	1.0	retained	selected							
 GCST90018944	Aspartate aminotransferase	inflammation	rs13126505															28				0.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs13156167															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs13167280															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs1317082															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs13181															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs1341665															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs1341665															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs138895564															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs140196															31				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs1405689															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	extracellular_matrix	rs142375394															3				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	extracellular_matrix	rs142375394															4				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1426654															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1448484															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs145127539															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -72,7 +72,7 @@ GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs16912229	GRCh38
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs1695															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs17423182															10				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs17652091															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	extracellular_matrix	rs17879749															4				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	extracellular_matrix	rs17879749															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs1799895															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1800404															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs1800407															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -94,11 +94,11 @@ GCST90018944	Aspartate aminotransferase	pigmentation	rs200426972															1
 GCST90018944	Aspartate aminotransferase	pigmentation	rs202126943															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs202187871															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs2067350															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs2069835															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs2069835															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs2075785															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs2187128															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs2228479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs2231884															26				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs2231884															27				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs2236055	GRCh38:1:11982204:A:G	GRCh38	1	11982204	A	G	G	0.0016	1	0.47523809523809524	1050	a72bf2c9b25298a7ab26d79eea7cdbbaac24aa3371280334c95cff091cdf141f	50b7ed1f38ab6a497aaa079cc2e202fe633256231e49b51327380c2e0f82a2b7	effect on transformed AST	1	4137E-4	direct		14.0	valid	1	1	GRCh38	1	11982204	G	A	525	525	1.0	1.0	ld_clumped	selected	rs3766744	1	3481E-4	GRCh38:1:11983660:G:A	0.988520509457931	1456	525
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs227080															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs2278007															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -107,7 +107,7 @@ GCST90018944	Aspartate aminotransferase	genomic_stability	rs228595														
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs2290758															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs2293607															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs2297439															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs230495															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs230495															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs2356552															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs2402751															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs2470102															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -124,11 +124,11 @@ GCST90018944	Aspartate aminotransferase	genomic_stability	rs2853687													
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs28549287															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs28743105															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs28777															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs3024493															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs3024495															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs3024505															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs3024493															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs3024495															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs3024505															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs3087374	GRCh38:15:89316763:C:A	GRCh38	15	89316763	C	A	A	0.0017	1	0.08571428571428574	1050	4835cbf2a0dd1e284f64832f6e31a490b7cebfc09ffb20e434110a20274acb6b	aa3e256ffdfd8c0d66623c5b6b1e365ea8636ef78f99e2f0eab933de04e453a9	effect on transformed AST	10	6839E-4	direct		8.5	valid	1	1	GRCh38	15	89316763	A	C	525	525	1.0	1.0	retained	selected							
-GCST90018944	Aspartate aminotransferase	inflammation	rs3093664															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs3093664															12				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs3098576															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs33961405															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs33987166															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -161,11 +161,11 @@ GCST90018944	Aspartate aminotransferase	oxidative_stress	rs366732															
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs368690906															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs369636044															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs369896246															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs3736164															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs3736164															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs3754446															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs375723022															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs3766744	GRCh38:1:11983660:G:A	GRCh38	1	11983660	G	A	A	0.0018	1	0.47238095238095235	1050	e97fa12d48ec2b13e695d31feb58fe52c806e19b95971eddaa7f0444b791f110	8cf6f904c7af53ed6693b9f2e1391fe31f31c292f57abe74f55f92e202be10e7	effect on transformed AST	1	3481E-4	direct		14.0	valid	1	1	GRCh38	1	11983660	A	G	525	525	1.0	1.0	retained	selected							
-GCST90018944	Aspartate aminotransferase	inflammation	rs3774937															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs3774937															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs3776546															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs3787089															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs3815026															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -178,7 +178,7 @@ GCST90018944	Aspartate aminotransferase	oxidative_stress	rs429358															
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs4397793								0.0019	1			2efec022b433a981e716fac35dc86f6f29d3e631f591d31728ff9f99d4d649eb	5180b7008041ab63f23837576e830fdb7cb6181e9280014062a2bdda3ac8fe7e	effect on transformed AST	5	3332E-4			13.0	valid	1	0	GRCh38	10	58385837	C	G					unresolved_palindromic_strand	selected							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs4449583															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs4635969															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs4648051															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs4648051															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs4708928	GRCh38:6:161736828:A:G	GRCh38	6	161736828	A	G	G	-0.0005	-1	0.24571428571428566	1050	2c1a440a7e1b88ccc6fe5485a9d7d88c9550db18dd857c13d35ecf545a6183c6	0820ac9d89a7228185dd6245dfb3aa2b4ed31685dd2bcc8fac955b323af7da41	effect on transformed AST	10	8016E-4	direct		8.5	valid	1	1	GRCh38	6	161736828	G	A	525	525	1.0	1.0	retained	selected							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs4733505															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs4753834															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -187,12 +187,12 @@ GCST90018944	Aspartate aminotransferase	pigmentation	rs4778138															16	
 GCST90018944	Aspartate aminotransferase	pigmentation	rs4778219															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs4778241															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs483082															16				15.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs4986790															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs516286															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs4986790															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs516286															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs527897586															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs540821244															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs553240214															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs55705316															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs55705316															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs557649357															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs55981864															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs560018															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -215,28 +215,28 @@ GCST90018944	Aspartate aminotransferase	pigmentation	rs6142102															1		
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs61748181															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs61753459															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs62007489															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs62328536															27				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs62328536															19				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs634013															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs6420020															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs6451047															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs6451050															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs6497263															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs6897196															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs6927022															14				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs6927022															17				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs6968500															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs7113443															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs7116973															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs71575544															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs7174027															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs720613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs7224339															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs7224339															18				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs72620727															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs72714109															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs73077127															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs732072															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs732072															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs73624724															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs7380538															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs744166															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs744166															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs74653330															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs74748720															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -247,7 +247,7 @@ GCST90018944	Aspartate aminotransferase	pigmentation	rs755407864															1
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs75691080															76				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs757820539															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs76617049	GRCh38:10:58461246:C:T	GRCh38	10	58461246	C	T	T	0.0004	1	0.03523809523809529	1050	b5be75a90515441033684458ec5fa500ada8e299ab327954d0b90c06f188fa50	de89e431419588d1315ad4728fdae332bf68e87f8d392b2792378a0e1cb977d2	effect on transformed AST	10	9441E-4	direct		8.5	valid	1	1	GRCh38	10	58461246	T	C	525	525	1.0	1.0	retained	selected							
-GCST90018944	Aspartate aminotransferase	inflammation	rs7696323															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs7696323															12				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs7705526															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs7726159															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs77489340															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -257,7 +257,7 @@ GCST90018944	Aspartate aminotransferase	mitochondrial_function	rs78607199	GRCh38
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs7894367															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs79314063															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs79981941															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs8072566															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs8072566															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs8114049															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs8190955															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs885479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -265,4 +265,4 @@ GCST90018944	Aspartate aminotransferase	pigmentation	rs895829															11		
 GCST90018944	Aspartate aminotransferase	oxidative_stress	rs929166															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	pigmentation	rs9561585															6				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90018944	Aspartate aminotransferase	genomic_stability	rs9681784															89				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90018944	Aspartate aminotransferase	inflammation	rs9897389															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90018944	Aspartate aminotransferase	inflammation	rs9897389															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
