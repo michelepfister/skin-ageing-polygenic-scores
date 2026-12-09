@@ -1,0 +1,11 @@
+{
+  "harmonisation": "remap.tsv",
+  "ld_r2": 0.2,
+  "ld_window_kb": 500,
+  "reference_build": "GRCh38",
+  "reference_prefix": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38",
+  "reference_samples": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step7/11_eligibility/reference_samples.tsv",
+  "sample_call_rate": 0.0,
+  "scoring_samples": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/perceived_age/step7/11_eligibility/reference_samples.tsv",
+  "variant_call_rate": 0.98
+}

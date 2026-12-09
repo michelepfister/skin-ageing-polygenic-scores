@@ -1,0 +1,1419 @@
+{
+  "model_version": 1,
+  "models": {
+    "003": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+          "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+        },
+        "settings": {
+          "analysis_id": "haworth_32339537",
+          "ancestry": "European",
+          "build": "GRCh37",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "Others say the participant looks younger than their age",
+          "model": "additive_per_allele",
+          "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+          "phenotype": "Youthful appearance (self-reported)",
+          "source_file": "effects.tsv",
+          "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+          "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+          "units": "log_odds",
+          "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+        }
+      },
+      "analysis_id": "haworth_32339537",
+      "counted_allele_weight_sha256": "9c5083769a16296689959b4a160c6d87169c77e2a4fa0403ac350376c7e83847",
+      "ddof": 0,
+      "eligible_set_sha256": "49cd53b9c5ea3402ef2db25e4c750c9091c490bcf585e6717e003a9d1bc3cd60",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs1561220",
+          "biological_weight": -0.003248387198369136,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.29904761904761906,
+          "imputation_dosage": 0.29904761904761906,
+          "variant_key": "GRCh38:16:55470656:A:G",
+          "weighted_weight": -0.00270698933197428
+        },
+        {
+          "SNP": "rs74780677",
+          "biological_weight": 0.006785135754157944,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.9466666666666668,
+          "imputation_dosage": 1.9466666666666668,
+          "variant_key": "GRCh38:3:48564341:A:G",
+          "weighted_weight": 0.00565427979513162
+        }
+      ],
+      "model_sha256": "d3c5f2fef90e18bab088777f86a9a96cb3cdf647b15da6bd813cce54951820c8",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": 0.012236998668571428,
+          "sd": 0.002242224316388906
+        },
+        "equal": {
+          "mean": 1.6476190476190475,
+          "sd": 0.5551653958777018
+        },
+        "weighted": {
+          "mean": 0.010197506916190476,
+          "sd": 0.001868530342799765
+        }
+      },
+      "phenotype": "Youthful appearance (self-reported)",
+      "primary_domain": "extracellular_matrix",
+      "reference_count": 525,
+      "reference_sha256": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+      "status": "standardized",
+      "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce"
+    },
+    "004": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+          "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+        },
+        "settings": {
+          "analysis_id": "haworth_32339537",
+          "ancestry": "European",
+          "build": "GRCh37",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "Others say the participant looks younger than their age",
+          "model": "additive_per_allele",
+          "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+          "phenotype": "Youthful appearance (self-reported)",
+          "source_file": "effects.tsv",
+          "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+          "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+          "units": "log_odds",
+          "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+        }
+      },
+      "analysis_id": "haworth_32339537",
+      "counted_allele_weight_sha256": "16342212192ab5e560981f229d6283f93ffa58d5534b3f109845fe01492bc2d4",
+      "ddof": 0,
+      "eligible_set_sha256": "5b8f24a6d4ae606a39153cd342052697776beb47891a3206eeee1114007ab2fe",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs112290073",
+          "biological_weight": 0.0185669869817297,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.9752380952380952,
+          "imputation_dosage": 1.9752380952380952,
+          "variant_key": "GRCh38:5:1285917:G:A",
+          "weighted_weight": 0.0185669869817297
+        },
+        {
+          "SNP": "rs112333466",
+          "biological_weight": -0.0119071518644942,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.980952380952381,
+          "imputation_dosage": 1.980952380952381,
+          "variant_key": "GRCh38:5:1249701:C:T",
+          "weighted_weight": -0.0119071518644942
+        },
+        {
+          "SNP": "rs113374218",
+          "biological_weight": 0.00401439081855221,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.4190476190476191,
+          "imputation_dosage": 1.4190476190476191,
+          "variant_key": "GRCh38:7:125261813:G:A",
+          "weighted_weight": 0.00401439081855221
+        },
+        {
+          "SNP": "rs114865682",
+          "biological_weight": -0.00186901426438708,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.860952380952381,
+          "imputation_dosage": 1.860952380952381,
+          "variant_key": "GRCh38:3:169756195:C:T",
+          "weighted_weight": -0.00186901426438708
+        },
+        {
+          "SNP": "rs115451758",
+          "biological_weight": 0.0140246585055024,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.9676190476190476,
+          "imputation_dosage": 1.9676190476190476,
+          "variant_key": "GRCh38:5:1289162:G:A",
+          "weighted_weight": 0.0140246585055024
+        },
+        {
+          "SNP": "rs117238689",
+          "biological_weight": 0.010514894322823222,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.9161904761904762,
+          "imputation_dosage": 1.9161904761904762,
+          "variant_key": "GRCh38:20:63693051:C:T",
+          "weighted_weight": 0.0095589948389302
+        },
+        {
+          "SNP": "rs117694005",
+          "biological_weight": 0.0089168143157017,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.900952380952381,
+          "imputation_dosage": 1.900952380952381,
+          "variant_key": "GRCh38:7:124994593:G:A",
+          "weighted_weight": 0.0089168143157017
+        },
+        {
+          "SNP": "rs117811540",
+          "biological_weight": 0.038969624686618014,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.980952380952381,
+          "imputation_dosage": 1.980952380952381,
+          "variant_key": "GRCh38:7:124929862:G:A",
+          "weighted_weight": 0.0354269315332891
+        },
+        {
+          "SNP": "rs13167280",
+          "biological_weight": 0.0177953372238003,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.740952380952381,
+          "imputation_dosage": 1.740952380952381,
+          "variant_key": "GRCh38:5:1280362:G:A",
+          "weighted_weight": 0.0177953372238003
+        },
+        {
+          "SNP": "rs13181",
+          "biological_weight": -0.006450873904283808,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.2742857142857142,
+          "imputation_dosage": 1.2742857142857142,
+          "variant_key": "GRCh38:19:45351661:T:G",
+          "weighted_weight": -0.00537572825356984
+        },
+        {
+          "SNP": "rs138895564",
+          "biological_weight": -0.0189146434447645,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.977142857142857,
+          "imputation_dosage": 1.977142857142857,
+          "variant_key": "GRCh38:5:1271959:C:T",
+          "weighted_weight": -0.0189146434447645
+        },
+        {
+          "SNP": "rs145127539",
+          "biological_weight": -0.0112786644142202,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.9961904761904763,
+          "imputation_dosage": 1.9961904761904763,
+          "variant_key": "GRCh38:5:1302631:T:C",
+          "weighted_weight": -0.0112786644142202
+        },
+        {
+          "SNP": "rs190887884",
+          "biological_weight": 0.001544893487944116,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.979047619047619,
+          "imputation_dosage": 1.979047619047619,
+          "variant_key": "GRCh38:20:63690937:G:A",
+          "weighted_weight": 0.00128741123995343
+        },
+        {
+          "SNP": "rs2075785",
+          "biological_weight": -0.00253540774835477,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.7638095238095237,
+          "imputation_dosage": 1.7638095238095237,
+          "variant_key": "GRCh38:5:1278469:C:T",
+          "weighted_weight": -0.00253540774835477
+        },
+        {
+          "SNP": "rs2293607",
+          "biological_weight": 0.007312217389787256,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.5123809523809524,
+          "imputation_dosage": 1.5123809523809524,
+          "variant_key": "GRCh38:3:169764547:T:C",
+          "weighted_weight": 0.00664747035435205
+        },
+        {
+          "SNP": "rs2297439",
+          "biological_weight": 0.00914968510993188,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.8323809523809524,
+          "imputation_dosage": 1.8323809523809524,
+          "variant_key": "GRCh38:20:63679775:T:G",
+          "weighted_weight": 0.0076247375916099
+        },
+        {
+          "SNP": "rs2736098",
+          "biological_weight": 0.0010304201387112291,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.5238095238095237,
+          "imputation_dosage": 1.5238095238095237,
+          "variant_key": "GRCh38:5:1293971:C:T",
+          "weighted_weight": 0.000936745580646572
+        },
+        {
+          "SNP": "rs2853677",
+          "biological_weight": 0.003090872582390725,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.8228571428571428,
+          "imputation_dosage": 0.8228571428571428,
+          "variant_key": "GRCh38:5:1287079:G:A",
+          "weighted_weight": 0.00280988416580975
+        },
+        {
+          "SNP": "rs2853687",
+          "biological_weight": 0.00134142918284196,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.4723809523809523,
+          "imputation_dosage": 1.4723809523809523,
+          "variant_key": "GRCh38:5:1256470:G:A",
+          "weighted_weight": 0.00134142918284196
+        },
+        {
+          "SNP": "rs33961405",
+          "biological_weight": 0.0074372408854727,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.0152380952380953,
+          "imputation_dosage": 1.0152380952380953,
+          "variant_key": "GRCh38:5:1277462:G:A",
+          "weighted_weight": 0.0074372408854727
+        },
+        {
+          "SNP": "rs33987166",
+          "biological_weight": -0.0533432925635609,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.958095238095238,
+          "imputation_dosage": 1.958095238095238,
+          "variant_key": "GRCh38:5:1296643:T:C",
+          "weighted_weight": -0.0533432925635609
+        },
+        {
+          "SNP": "rs34094720",
+          "biological_weight": -0.00320138306063344,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.9923809523809524,
+          "imputation_dosage": 1.9923809523809524,
+          "variant_key": "GRCh38:5:1293652:G:A",
+          "weighted_weight": -0.00320138306063344
+        },
+        {
+          "SNP": "rs35640778",
+          "biological_weight": 0.01561788444125327,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.977142857142857,
+          "imputation_dosage": 1.977142857142857,
+          "variant_key": "GRCh38:20:63689775:G:A",
+          "weighted_weight": 0.0141980767647757
+        },
+        {
+          "SNP": "rs36002710",
+          "biological_weight": -0.0255368431099875,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.9904761904761905,
+          "imputation_dosage": 1.9904761904761905,
+          "variant_key": "GRCh38:5:1281905:T:C",
+          "weighted_weight": -0.0255368431099875
+        },
+        {
+          "SNP": "rs41308088",
+          "biological_weight": -0.01230767834813396,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.7771428571428571,
+          "imputation_dosage": 1.7771428571428571,
+          "variant_key": "GRCh38:20:63661765:C:T",
+          "weighted_weight": -0.0111887984983036
+        },
+        {
+          "SNP": "rs4635969",
+          "biological_weight": -0.0025191605483193165,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.6228571428571428,
+          "imputation_dosage": 1.6228571428571428,
+          "variant_key": "GRCh38:5:1308437:G:A",
+          "weighted_weight": -0.00229014595301756
+        },
+        {
+          "SNP": "rs4753834",
+          "biological_weight": 0.0027394320755424373,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.497142857142857,
+          "imputation_dosage": 1.497142857142857,
+          "variant_key": "GRCh38:11:108242251:G:T",
+          "weighted_weight": 0.00249039279594767
+        },
+        {
+          "SNP": "rs55981864",
+          "biological_weight": -0.000751215101392284,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.940952380952381,
+          "imputation_dosage": 1.940952380952381,
+          "variant_key": "GRCh38:3:169750721:C:A",
+          "weighted_weight": -0.000751215101392284
+        },
+        {
+          "SNP": "rs61748181",
+          "biological_weight": 0.00900020267016076,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.9295238095238094,
+          "imputation_dosage": 1.9295238095238094,
+          "variant_key": "GRCh38:5:1294051:C:T",
+          "weighted_weight": 0.00900020267016076
+        },
+        {
+          "SNP": "rs6420020",
+          "biological_weight": -0.013427492934681,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.30666666666666664,
+          "imputation_dosage": 0.30666666666666664,
+          "variant_key": "GRCh38:5:1283931:T:C",
+          "weighted_weight": -0.013427492934681
+        },
+        {
+          "SNP": "rs73624724",
+          "biological_weight": -0.01753182346415376,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.740952380952381,
+          "imputation_dosage": 1.740952380952381,
+          "variant_key": "GRCh38:20:63805045:T:C",
+          "weighted_weight": -0.0146098528867948
+        },
+        {
+          "SNP": "rs75358947",
+          "biological_weight": 0.008026489892259653,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.9352380952380952,
+          "imputation_dosage": 1.9352380952380952,
+          "variant_key": "GRCh38:7:124874714:G:A",
+          "weighted_weight": 0.00729680899296332
+        },
+        {
+          "SNP": "rs7705526",
+          "biological_weight": -0.0104949614723129,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.321904761904762,
+          "imputation_dosage": 1.321904761904762,
+          "variant_key": "GRCh38:5:1285859:C:A",
+          "weighted_weight": -0.0104949614723129
+        },
+        {
+          "SNP": "rs78340245",
+          "biological_weight": -0.00908676420978951,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.8685714285714285,
+          "imputation_dosage": 1.8685714285714285,
+          "variant_key": "GRCh38:5:1302587:G:T",
+          "weighted_weight": -0.00826069473617228
+        },
+        {
+          "SNP": "rs8114049",
+          "biological_weight": 0.005769608267187515,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.5961904761904762,
+          "imputation_dosage": 0.5961904761904762,
+          "variant_key": "GRCh38:20:63679453:C:T",
+          "weighted_weight": 0.00480800688932293
+        },
+        {
+          "SNP": "rs9681784",
+          "biological_weight": -0.01778416138042489,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.8457142857142856,
+          "imputation_dosage": 1.8457142857142856,
+          "variant_key": "GRCh38:3:169735651:A:G",
+          "weighted_weight": -0.0161674194367499
+        }
+      ],
+      "model_sha256": "8798982088e53fe4acfd0d5ccb1008161b5fead809bb712e92f4db0edec8f470",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.055981899226666666,
+          "sd": 0.026456598605154542
+        },
+        "equal": {
+          "mean": 1.7752380952380953,
+          "sd": 2.5491279910469835
+        },
+        "weighted": {
+          "mean": -0.06133532844952381,
+          "sd": 0.024958727795925992
+        }
+      },
+      "phenotype": "Youthful appearance (self-reported)",
+      "primary_domain": "genomic_stability",
+      "reference_count": 525,
+      "reference_sha256": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+      "status": "standardized",
+      "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce"
+    },
+    "005": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+          "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+        },
+        "settings": {
+          "analysis_id": "haworth_32339537",
+          "ancestry": "European",
+          "build": "GRCh37",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "Others say the participant looks younger than their age",
+          "model": "additive_per_allele",
+          "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+          "phenotype": "Youthful appearance (self-reported)",
+          "source_file": "effects.tsv",
+          "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+          "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+          "units": "log_odds",
+          "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+        }
+      },
+      "analysis_id": "haworth_32339537",
+      "counted_allele_weight_sha256": "ed0d3267dbb79385c704cd173a5ab7f0c85f5bda94c8c9b006fd585401881786",
+      "ddof": 0,
+      "eligible_set_sha256": "4c22ca3fbb466786123758d6eb9172bbb557427f757bbb9f46aa06eeacc2b9b2",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs10169524",
+          "biological_weight": -0.004661094155578113,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.457142857142857,
+          "imputation_dosage": 1.457142857142857,
+          "variant_key": "GRCh38:2:112771295:A:G",
+          "weighted_weight": -0.00423735832325283
+        },
+        {
+          "SNP": "rs12601611",
+          "biological_weight": 0.009048043151274518,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.4304761904761905,
+          "imputation_dosage": 1.4304761904761905,
+          "variant_key": "GRCh38:17:42345810:C:T",
+          "weighted_weight": 0.00696003319328809
+        },
+        {
+          "SNP": "rs13126505",
+          "biological_weight": -0.0356725869019807,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.8742857142857143,
+          "imputation_dosage": 1.8742857142857143,
+          "variant_key": "GRCh38:4:101944147:G:A",
+          "weighted_weight": -0.0356725869019807
+        },
+        {
+          "SNP": "rs1341665",
+          "biological_weight": 0.008869057468925759,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.358095238095238,
+          "imputation_dosage": 1.358095238095238,
+          "variant_key": "GRCh38:1:159721769:G:A",
+          "weighted_weight": 0.0073908812241048
+        },
+        {
+          "SNP": "rs2069835",
+          "biological_weight": 0.001635098040934336,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.878095238095238,
+          "imputation_dosage": 1.878095238095238,
+          "variant_key": "GRCh38:7:22728252:T:C",
+          "weighted_weight": 0.00148645276448576
+        },
+        {
+          "SNP": "rs2231884",
+          "biological_weight": -0.02669194810731048,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.6761904761904762,
+          "imputation_dosage": 1.6761904761904762,
+          "variant_key": "GRCh38:11:65889093:C:T",
+          "weighted_weight": -0.0222432900894254
+        },
+        {
+          "SNP": "rs3024495",
+          "biological_weight": -0.00382673832296223,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.6704761904761904,
+          "imputation_dosage": 1.6704761904761904,
+          "variant_key": "GRCh38:1:206769068:C:T",
+          "weighted_weight": -0.00382673832296223
+        },
+        {
+          "SNP": "rs3093664",
+          "biological_weight": 0.003914765923336032,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.838095238095238,
+          "imputation_dosage": 1.838095238095238,
+          "variant_key": "GRCh38:6:31576865:A:G",
+          "weighted_weight": 0.00326230493611336
+        },
+        {
+          "SNP": "rs3774937",
+          "biological_weight": -0.00694314479666279,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.32,
+          "imputation_dosage": 1.32,
+          "variant_key": "GRCh38:4:102513096:T:C",
+          "weighted_weight": -0.00534088061281753
+        },
+        {
+          "SNP": "rs4986790",
+          "biological_weight": 0.01975805474430909,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.8895238095238096,
+          "imputation_dosage": 1.8895238095238096,
+          "variant_key": "GRCh38:9:117713024:A:G",
+          "weighted_weight": 0.0179618679493719
+        },
+        {
+          "SNP": "rs516286",
+          "biological_weight": 0.00977172779652798,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.64,
+          "imputation_dosage": 1.64,
+          "variant_key": "GRCh38:11:105023444:T:G",
+          "weighted_weight": 0.00814310649710665
+        },
+        {
+          "SNP": "rs6927022",
+          "biological_weight": 0.01670158047309108,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.08,
+          "imputation_dosage": 1.08,
+          "variant_key": "GRCh38:6:32644620:A:G",
+          "weighted_weight": 0.0139179837275759
+        },
+        {
+          "SNP": "rs732072",
+          "biological_weight": 0.003219922005513672,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.8457142857142856,
+          "imputation_dosage": 1.8457142857142856,
+          "variant_key": "GRCh38:11:65660097:G:A",
+          "weighted_weight": 0.00268326833792806
+        },
+        {
+          "SNP": "rs7696323",
+          "biological_weight": 0.01625881044941472,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.2666666666666666,
+          "imputation_dosage": 1.2666666666666666,
+          "variant_key": "GRCh38:4:153684593:C:T",
+          "weighted_weight": 0.0135490087078456
+        }
+      ],
+      "model_sha256": "282546ceaaa7dfa39b5175abafd6c4d3033dcc7b8dab4ed8012ba0d6e336483e",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -0.0007618942910476189,
+          "sd": 0.028683400147873368
+        },
+        "equal": {
+          "mean": 6.228571428571429,
+          "sd": 2.1320999836161656
+        },
+        "weighted": {
+          "mean": -0.010539558081904762,
+          "sd": 0.025002670338006107
+        }
+      },
+      "phenotype": "Youthful appearance (self-reported)",
+      "primary_domain": "inflammation",
+      "reference_count": 525,
+      "reference_sha256": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+      "status": "standardized",
+      "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce"
+    },
+    "006": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+          "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+        },
+        "settings": {
+          "analysis_id": "haworth_32339537",
+          "ancestry": "European",
+          "build": "GRCh37",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "Others say the participant looks younger than their age",
+          "model": "additive_per_allele",
+          "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+          "phenotype": "Youthful appearance (self-reported)",
+          "source_file": "effects.tsv",
+          "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+          "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+          "units": "log_odds",
+          "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+        }
+      },
+      "analysis_id": "haworth_32339537",
+      "counted_allele_weight_sha256": "d735b38abb377f2bf9ef9fb42166d80f16c3a49be9ee806bf7655d4c1018ec8a",
+      "ddof": 0,
+      "eligible_set_sha256": "241f8f0cd2dd74d48ae7ffd192dffef2885afd415c3aaaa2b7bc6a7162766eb1",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs12247015",
+          "biological_weight": 0.0008311196757095015,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.1561904761904762,
+          "imputation_dosage": 1.1561904761904762,
+          "variant_key": "GRCh38:10:58385319:A:G",
+          "weighted_weight": 0.000692599729757918
+        },
+        {
+          "SNP": "rs13089906",
+          "biological_weight": 0.01832566091993628,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.9238095238095239,
+          "imputation_dosage": 1.9238095238095239,
+          "variant_key": "GRCh38:3:179348516:T:C",
+          "weighted_weight": 0.0152713840999469
+        },
+        {
+          "SNP": "rs2236055",
+          "biological_weight": 0.0015005476102394521,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.0495238095238095,
+          "imputation_dosage": 1.0495238095238095,
+          "variant_key": "GRCh38:1:11982204:A:G",
+          "weighted_weight": 0.00125045634186621
+        },
+        {
+          "SNP": "rs3087374",
+          "biological_weight": -0.00437320016651676,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.8285714285714285,
+          "imputation_dosage": 1.8285714285714285,
+          "variant_key": "GRCh38:15:89316763:C:A",
+          "weighted_weight": -0.0036443334720973
+        },
+        {
+          "SNP": "rs4708928",
+          "biological_weight": -0.003923037523333896,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.5085714285714287,
+          "imputation_dosage": 1.5085714285714287,
+          "variant_key": "GRCh38:6:161736828:A:G",
+          "weighted_weight": -0.00356639774848536
+        },
+        {
+          "SNP": "rs57066921",
+          "biological_weight": 0.009203294720465242,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.963809523809524,
+          "imputation_dosage": 1.963809523809524,
+          "variant_key": "GRCh38:10:100992588:T:G",
+          "weighted_weight": 0.00836663156405931
+        },
+        {
+          "SNP": "rs74933484",
+          "biological_weight": 0.0036582282513958615,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.977142857142857,
+          "imputation_dosage": 1.977142857142857,
+          "variant_key": "GRCh38:10:58380915:C:A",
+          "weighted_weight": 0.00332566204672351
+        },
+        {
+          "SNP": "rs76617049",
+          "biological_weight": -0.0033970537933744062,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.9295238095238094,
+          "imputation_dosage": 1.9295238095238094,
+          "variant_key": "GRCh38:10:58461246:C:T",
+          "weighted_weight": -0.00308823072124946
+        },
+        {
+          "SNP": "rs78607199",
+          "biological_weight": 0.007519651866101712,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.8323809523809524,
+          "imputation_dosage": 1.8323809523809524,
+          "variant_key": "GRCh38:10:58400099:T:C",
+          "weighted_weight": 0.00626637655508476
+        }
+      ],
+      "model_sha256": "0074f7fcd5a48f2e7edd2159e65887a28e436e1c42565ee753bf513140177112",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": 0.05640651238095238,
+          "sd": 0.007060096976294647
+        },
+        "equal": {
+          "mean": 4.636190476190476,
+          "sd": 1.412537319154625
+        },
+        "weighted": {
+          "mean": 0.047977653523809526,
+          "sd": 0.005994502118896866
+        }
+      },
+      "phenotype": "Youthful appearance (self-reported)",
+      "primary_domain": "mitochondrial_function",
+      "reference_count": 525,
+      "reference_sha256": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+      "status": "standardized",
+      "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce"
+    },
+    "007": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+          "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+        },
+        "settings": {
+          "analysis_id": "haworth_32339537",
+          "ancestry": "European",
+          "build": "GRCh37",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "Others say the participant looks younger than their age",
+          "model": "additive_per_allele",
+          "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+          "phenotype": "Youthful appearance (self-reported)",
+          "source_file": "effects.tsv",
+          "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+          "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+          "units": "log_odds",
+          "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+        }
+      },
+      "analysis_id": "haworth_32339537",
+      "counted_allele_weight_sha256": "3c0c87197d2be3183c39eddd8d34a14238844c6055af517b4cf85a1769578963",
+      "ddof": 0,
+      "eligible_set_sha256": "ebba63432943d76ecffad0e186e463dfe2544299e3f576671cbf500e1b217130",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs11101993",
+          "biological_weight": -0.009781209634590563,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.8914285714285715,
+          "imputation_dosage": 1.8914285714285715,
+          "variant_key": "GRCh38:1:109726566:C:T",
+          "weighted_weight": -0.00752400741122351
+        },
+        {
+          "SNP": "rs111812549",
+          "biological_weight": 0.01353174067692216,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.9542857142857142,
+          "imputation_dosage": 1.9542857142857142,
+          "variant_key": "GRCh38:3:49356967:G:T",
+          "weighted_weight": 0.0112764505641018
+        },
+        {
+          "SNP": "rs11211133",
+          "biological_weight": 0.02098267463534928,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.561904761904762,
+          "imputation_dosage": 1.561904761904762,
+          "variant_key": "GRCh38:1:45525407:G:A",
+          "weighted_weight": 0.0174855621961244
+        },
+        {
+          "SNP": "rs1405689",
+          "biological_weight": -0.00022674351305809078,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.302857142857143,
+          "imputation_dosage": 1.302857142857143,
+          "variant_key": "GRCh38:4:24782946:C:T",
+          "weighted_weight": -0.000188952927548409
+        },
+        {
+          "SNP": "rs1695",
+          "biological_weight": 0.003326285204534604,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.3333333333333333,
+          "imputation_dosage": 1.3333333333333333,
+          "variant_key": "GRCh38:11:67585218:A:G",
+          "weighted_weight": 0.00277190433711217
+        },
+        {
+          "SNP": "rs2282326",
+          "biological_weight": -0.010113768459762525,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.2019047619047618,
+          "imputation_dosage": 1.2019047619047618,
+          "variant_key": "GRCh38:10:104260640:A:C",
+          "weighted_weight": -0.00777982189212502
+        },
+        {
+          "SNP": "rs2290758",
+          "biological_weight": -0.0044492090205812155,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 0.8514285714285714,
+          "imputation_dosage": 0.8514285714285714,
+          "variant_key": "GRCh38:6:52797355:G:A",
+          "weighted_weight": -0.00370767418381768
+        },
+        {
+          "SNP": "rs2356552",
+          "biological_weight": -0.004873530293271144,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 0.1657142857142857,
+          "imputation_dosage": 0.1657142857142857,
+          "variant_key": "GRCh38:1:45543644:T:C",
+          "weighted_weight": -0.00406127524439262
+        },
+        {
+          "SNP": "rs3754446",
+          "biological_weight": 0.004014017743810035,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 1.3257142857142856,
+          "imputation_dosage": 1.3257142857142856,
+          "variant_key": "GRCh38:1:109710619:A:C",
+          "weighted_weight": 0.00308770595677695
+        },
+        {
+          "SNP": "rs4733505",
+          "biological_weight": 0.007413613365098135,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.7276190476190476,
+          "imputation_dosage": 0.7276190476190476,
+          "variant_key": "GRCh38:8:30695913:A:G",
+          "weighted_weight": 0.00617801113758178
+        },
+        {
+          "SNP": "rs483082",
+          "biological_weight": -0.010476599635442136,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.5638095238095238,
+          "imputation_dosage": 1.5638095238095238,
+          "variant_key": "GRCh38:19:44912921:G:T",
+          "weighted_weight": -0.00805892279649395
+        },
+        {
+          "SNP": "rs560018",
+          "biological_weight": -0.007857220552097125,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.321904761904762,
+          "imputation_dosage": 1.321904761904762,
+          "variant_key": "GRCh38:1:109657738:T:C",
+          "weighted_weight": -0.00604401580930548
+        },
+        {
+          "SNP": "rs6088655",
+          "biological_weight": 0.004951458637382686,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.8609523809523809,
+          "imputation_dosage": 0.8609523809523809,
+          "variant_key": "GRCh38:20:34940035:A:G",
+          "weighted_weight": 0.00380881433644822
+        },
+        {
+          "SNP": "rs77489340",
+          "biological_weight": -0.02123786595843965,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.8628571428571428,
+          "imputation_dosage": 1.8628571428571428,
+          "variant_key": "GRCh38:1:109720988:T:C",
+          "weighted_weight": -0.0163368199680305
+        },
+        {
+          "SNP": "rs7894367",
+          "biological_weight": -0.007393581301304737,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.4038095238095238,
+          "imputation_dosage": 1.4038095238095238,
+          "variant_key": "GRCh38:10:119191128:A:G",
+          "weighted_weight": -0.00672143754664067
+        },
+        {
+          "SNP": "rs8190955",
+          "biological_weight": 0.0387867524673948,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.9923809523809524,
+          "imputation_dosage": 1.9923809523809524,
+          "variant_key": "GRCh38:8:30708107:G:A",
+          "weighted_weight": 0.032322293722829
+        }
+      ],
+      "model_sha256": "3d9e09164d2ad1e54444a395ba209cddc0c52854c0e34ba71ccf893e00a92bb3",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": 0.043649907464761904,
+          "sd": 0.02121268708901883
+        },
+        "equal": {
+          "mean": -1.8095238095238095,
+          "sd": 2.344173072170707
+        },
+        "weighted": {
+          "mean": 0.041191494704761904,
+          "sd": 0.01713033341762066
+        }
+      },
+      "phenotype": "Youthful appearance (self-reported)",
+      "primary_domain": "oxidative_stress",
+      "reference_count": 525,
+      "reference_sha256": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+      "status": "standardized",
+      "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce"
+    },
+    "008": {
+      "analysis": {
+        "input_hashes": {
+          "effect_associations": "65190aa7f254f93c9c0997bb24633dc8b6edb7350246dc448c3aed4cbb949549",
+          "effect_manifest": "353e5170e1389b91e6d83e1b8b7343d06396891dec9b795b4f42b4bd76fac1ab",
+          "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
+          "verified_effects": "9820b208b33dd4986ecd6c192e76afa2622f4e14d0ebf06d79dd10c55f561f1c"
+        },
+        "settings": {
+          "analysis_id": "haworth_32339537",
+          "ancestry": "European",
+          "build": "GRCh37",
+          "effect_type": "log_odds_beta",
+          "higher_phenotype_means": "Others say the participant looks younger than their age",
+          "model": "additive_per_allele",
+          "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+          "phenotype": "Youthful appearance (self-reported)",
+          "source_file": "effects.tsv",
+          "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+          "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+          "units": "log_odds",
+          "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+        }
+      },
+      "analysis_id": "haworth_32339537",
+      "counted_allele_weight_sha256": "fde44dac0b2f82c9720ba0abd6320ebaa9f09376ee8bdb9d31cf145c1f5c6603",
+      "ddof": 0,
+      "eligible_set_sha256": "676f5c1fff3e0b041364022e32a0d7c0eebe51ebb5b2a9643a765daefd1aee01",
+      "genotype_sha256": {
+        "pgen": "eed269dc364ccaf1561ee2f1e0465f5ad85965b6f575e36cfb5159a6e48fb320",
+        "psam": "9837d2b3120deabbf3003c51e283c0d02738e64ee2393db17be6259fce4cdf18",
+        "pvar": "6013a9b7c1606510d7e16c9a7a592e484a0e617cd83600ff5fea6f90600f1f51"
+      },
+      "imputation_policy": "mean dosage from Step 11 frozen reference frequencies",
+      "loci": [
+        {
+          "SNP": "rs1042602",
+          "biological_weight": -0.01257506224576524,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.2514285714285713,
+          "imputation_dosage": 1.2514285714285713,
+          "variant_key": "GRCh38:11:89178528:C:A",
+          "weighted_weight": -0.0104792185381377
+        },
+        {
+          "SNP": "rs10461708",
+          "biological_weight": 0.0020656123543443,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.2019047619047618,
+          "imputation_dosage": 1.2019047619047618,
+          "variant_key": "GRCh38:5:33940314:G:A",
+          "weighted_weight": 0.0020656123543443
+        },
+        {
+          "SNP": "rs1126809",
+          "biological_weight": 0.02508341380796328,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.497142857142857,
+          "imputation_dosage": 1.497142857142857,
+          "variant_key": "GRCh38:11:89284793:G:A",
+          "weighted_weight": 0.0209028448399694
+        },
+        {
+          "SNP": "rs1426654",
+          "biological_weight": -0.21863811580800094,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9942857142857142,
+          "imputation_dosage": 1.9942857142857142,
+          "variant_key": "GRCh38:15:48134287:A:G",
+          "weighted_weight": -0.198761923461819
+        },
+        {
+          "SNP": "rs1448484",
+          "biological_weight": -0.10022148682585523,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9847619047619047,
+          "imputation_dosage": 1.9847619047619047,
+          "variant_key": "GRCh38:15:28038295:A:G",
+          "weighted_weight": -0.0835179056882127
+        },
+        {
+          "SNP": "rs17423182",
+          "biological_weight": -0.046053592489311124,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.7980952380952382,
+          "imputation_dosage": 1.7980952380952382,
+          "variant_key": "GRCh38:12:88458247:A:G",
+          "weighted_weight": -0.0383779937410926
+        },
+        {
+          "SNP": "rs17652091",
+          "biological_weight": 0.003944052700568762,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.4895238095238095,
+          "imputation_dosage": 1.4895238095238095,
+          "variant_key": "GRCh38:15:28026565:C:A",
+          "weighted_weight": 0.00358550245506251
+        },
+        {
+          "SNP": "rs1800404",
+          "biological_weight": 0.008954354654153555,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 0.42095238095238097,
+          "imputation_dosage": 0.42095238095238097,
+          "variant_key": "GRCh38:15:27990627:C:T",
+          "weighted_weight": 0.00746196221179463
+        },
+        {
+          "SNP": "rs1805005",
+          "biological_weight": 0.015270744543246,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.7752380952380953,
+          "imputation_dosage": 1.7752380952380953,
+          "variant_key": "GRCh38:16:89919436:G:T",
+          "weighted_weight": 0.012725620452705
+        },
+        {
+          "SNP": "rs1805007",
+          "biological_weight": 0.07602469539196932,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.8533333333333333,
+          "imputation_dosage": 1.8533333333333333,
+          "variant_key": "GRCh38:16:89919709:C:T",
+          "weighted_weight": 0.0633539128266411
+        },
+        {
+          "SNP": "rs1834640",
+          "biological_weight": -0.09733274039916175,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9885714285714287,
+          "imputation_dosage": 1.9885714285714287,
+          "variant_key": "GRCh38:15:48099968:A:G",
+          "weighted_weight": -0.0884843094537834
+        },
+        {
+          "SNP": "rs2228479",
+          "biological_weight": 0.016997055668891158,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.8628571428571428,
+          "imputation_dosage": 1.8628571428571428,
+          "variant_key": "GRCh38:16:89919532:G:A",
+          "weighted_weight": 0.0141642130574093
+        },
+        {
+          "SNP": "rs2278007",
+          "biological_weight": -0.114103474990395,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9828571428571429,
+          "imputation_dosage": 1.9828571428571429,
+          "variant_key": "GRCh38:5:33951446:A:G",
+          "weighted_weight": -0.114103474990395
+        },
+        {
+          "SNP": "rs2470102",
+          "biological_weight": -0.05378072474861856,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9885714285714287,
+          "imputation_dosage": 1.9885714285714287,
+          "variant_key": "GRCh38:15:48141297:A:G",
+          "weighted_weight": -0.0488915679532896
+        },
+        {
+          "SNP": "rs2675345",
+          "biological_weight": -0.2454320158129851,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9904761904761905,
+          "imputation_dosage": 1.9904761904761905,
+          "variant_key": "GRCh38:15:48108002:A:G",
+          "weighted_weight": -0.223120014375441
+        },
+        {
+          "SNP": "rs2762461",
+          "biological_weight": 0.011588652627463012,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 0.8438095238095238,
+          "imputation_dosage": 0.8438095238095238,
+          "variant_key": "GRCh38:9:12696499:G:T",
+          "weighted_weight": 0.0105351387522391
+        },
+        {
+          "SNP": "rs3098576",
+          "biological_weight": 0.0001575624187420723,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.6533333333333333,
+          "imputation_dosage": 1.6533333333333333,
+          "variant_key": "GRCh38:15:27613262:C:T",
+          "weighted_weight": 0.000143238562492793
+        },
+        {
+          "SNP": "rs35404",
+          "biological_weight": -0.0744830193661972,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9866666666666666,
+          "imputation_dosage": 1.9866666666666666,
+          "variant_key": "GRCh38:5:33944407:A:G",
+          "weighted_weight": -0.0744830193661972
+        },
+        {
+          "SNP": "rs35414",
+          "biological_weight": 0.008473508868274407,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.7123809523809523,
+          "imputation_dosage": 0.7123809523809523,
+          "variant_key": "GRCh38:5:33969523:T:C",
+          "weighted_weight": 0.00770318988024946
+        },
+        {
+          "SNP": "rs4778219",
+          "biological_weight": -0.014669044679404391,
+          "counted_allele": "C",
+          "equal_weight": -1.0,
+          "gbar": 1.7180952380952381,
+          "imputation_dosage": 1.7180952380952381,
+          "variant_key": "GRCh38:15:27968704:C:T",
+          "weighted_weight": -0.0133354951630949
+        },
+        {
+          "SNP": "rs4778241",
+          "biological_weight": 0.009421112973779398,
+          "counted_allele": "A",
+          "equal_weight": 1.0,
+          "gbar": 0.4685714285714286,
+          "imputation_dosage": 0.4685714285714286,
+          "variant_key": "GRCh38:15:28093567:A:C",
+          "weighted_weight": 0.00856464815798127
+        },
+        {
+          "SNP": "rs57525174",
+          "biological_weight": -0.059120703422499,
+          "counted_allele": "G",
+          "equal_weight": -1.0,
+          "gbar": 1.9752380952380952,
+          "imputation_dosage": 1.9752380952380952,
+          "variant_key": "GRCh38:5:33940712:G:A",
+          "weighted_weight": -0.059120703422499
+        },
+        {
+          "SNP": "rs6059655",
+          "biological_weight": -0.06615436763083549,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 0.08,
+          "imputation_dosage": 0.08,
+          "variant_key": "GRCh38:20:34077942:A:G",
+          "weighted_weight": -0.0551286396923629
+        },
+        {
+          "SNP": "rs62007489",
+          "biological_weight": 0.011589948139754495,
+          "counted_allele": "C",
+          "equal_weight": 1.0,
+          "gbar": 1.420952380952381,
+          "imputation_dosage": 1.420952380952381,
+          "variant_key": "GRCh38:15:28075818:C:T",
+          "weighted_weight": 0.00965829011646208
+        },
+        {
+          "SNP": "rs6451047",
+          "biological_weight": 0.119719274790691,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 0.011428571428571429,
+          "imputation_dosage": 0.011428571428571429,
+          "variant_key": "GRCh38:5:33956911:T:C",
+          "weighted_weight": 0.119719274790691
+        },
+        {
+          "SNP": "rs72620727",
+          "biological_weight": -0.022197348599746543,
+          "counted_allele": "A",
+          "equal_weight": -1.0,
+          "gbar": 1.9752380952380952,
+          "imputation_dosage": 1.9752380952380952,
+          "variant_key": "GRCh38:12:88716633:A:C",
+          "weighted_weight": -0.0201794078179514
+        },
+        {
+          "SNP": "rs885479",
+          "biological_weight": 0.02444985910075164,
+          "counted_allele": "G",
+          "equal_weight": 1.0,
+          "gbar": 1.859047619047619,
+          "imputation_dosage": 1.859047619047619,
+          "variant_key": "GRCh38:16:89919746:G:A",
+          "weighted_weight": 0.0203748825839597
+        },
+        {
+          "SNP": "rs895829",
+          "biological_weight": -0.009467692380270155,
+          "counted_allele": "T",
+          "equal_weight": -1.0,
+          "gbar": 1.52,
+          "imputation_dosage": 1.52,
+          "variant_key": "GRCh38:15:28052911:T:C",
+          "weighted_weight": -0.00788974365022513
+        },
+        {
+          "SNP": "rs9561585",
+          "biological_weight": 0.0181092939683664,
+          "counted_allele": "T",
+          "equal_weight": 1.0,
+          "gbar": 1.3752380952380951,
+          "imputation_dosage": 1.3752380952380951,
+          "variant_key": "GRCh38:13:94508667:T:C",
+          "weighted_weight": 0.015091078306972
+        }
+      ],
+      "model_sha256": "8c10d9b717e8e5e0265645cb83791fd982e5369c3bff0b2786e2a316769d7169",
+      "model_version": 1,
+      "parameters": {
+        "biological": {
+          "mean": -1.744210342857143,
+          "sd": 0.07221769985574089
+        },
+        "equal": {
+          "mean": -5.788571428571428,
+          "sd": 3.0071443275643954
+        },
+        "weighted": {
+          "mean": -1.6307410476190476,
+          "sd": 0.0638525516919188
+        }
+      },
+      "phenotype": "Youthful appearance (self-reported)",
+      "primary_domain": "pigmentation",
+      "reference_count": 525,
+      "reference_sha256": "ba463092cf00599c693db9236ad9876e9d1f04a22b14ff9e71a7b7804cd7130e",
+      "status": "standardized",
+      "step11_settings_sha256": "d83b54b4b75f47a963cc3f52cfbea6608a12f0dd7dbc62a6611d82382a9b6bce"
+    }
+  }
+}

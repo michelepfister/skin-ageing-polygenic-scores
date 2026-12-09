@@ -3,7 +3,7 @@
     "increment": 0.1,
     "source_sha256": {
       "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/02_skin_expression_scores.tsv": "361a3b7e355c7211165b503096164756751c62b3c0671432967998d08001beb4",
-      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
+      "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/07_domain_normalized_ranked_snps.tsv": "cc637151dcecb8b13f11249fd051dcfbde41d26b8861b3fc09349ec109c86e91"
     }
   },
   "coverage_source": "PLINK --missing sample-only, MISSING_DOSAGE_CT and OBS_CT",
@@ -14,7 +14,7 @@
     "eligible_variants.extract": "321a990c6326ccebc47e64a60cda66f879ffe561583bfb4df0ea5338c878f205",
     "individual_scores.tsv": "bd106d2df1a8a31387c322284d579c34a373ab31d209d853e8522c6135ef59e4",
     "model_summary.tsv": "40de07cbd85c34913c89f8288d268ef48d2a9ea59cb34f9251e5d71a03c16f4c",
-    "models/008/plink.log": "42378629743c2192fdf36f8a70278d40aa40d06d8ccc08146391e48458760c11",
+    "models/008/plink.log": "56f07f2afbe0f2e236a518f045be164de8ac0fa56105d5877b4803f9acd76d90",
     "models/008/plink.smiss": "b0498982fd1b3f48f808794b7914345cd516551a7991d9b6e689b33ecec979eb",
     "models/008/plink.sscore": "51e5432b280317850d1c0c62bc1f94cfb329409e24a19ff5bf6e6d016eb5d742",
     "models/008/plink.sscore.vars": "321a990c6326ccebc47e64a60cda66f879ffe561583bfb4df0ea5338c878f205",
@@ -25,7 +25,7 @@
     "reference_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
     "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
     "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221",
-    "subset.log": "e5825555413d5fd3cd5cd6f0ac3feb809474fa7b2f29ce6dad7730893c387285"
+    "subset.log": "7d6de200513db7bbe82b05298e9126cadb76e216ef986a277f59cb978147731b"
   },
   "plink_commands": [
     [
@@ -101,6 +101,6 @@
     "selected_samples.tsv": "bdf220b8791bda8e61e09a27d3c00f3141af1591a0edc9299cc2f00ec0ff3221"
   },
   "step11_manifest_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/11_eligibility/upstream_manifest.json",
-  "step11_manifest_sha256": "54275af529c218217aa051f480094ea8284498e6aaf2060f6fc8bd22fb5f915a",
+  "step11_manifest_sha256": "74efbffb73423663ae055a0e41e1a03358bd4b8c1b1d1706b1d4dd61158c0821",
   "step11_status": "eligibility_complete"
 }

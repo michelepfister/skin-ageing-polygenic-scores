@@ -1,0 +1,15 @@
+{
+  "analysis_id": "haworth_32339537",
+  "ancestry": "European",
+  "build": "GRCh37",
+  "effect_type": "log_odds_beta",
+  "higher_phenotype_means": "Others say the participant looks younger than their age",
+  "model": "additive_per_allele",
+  "original_sha256": "b6ce8ad0668b98b1bf96a5d39beb91638b697040c87d16e6e3b37ff73ac2c9cd",
+  "phenotype": "Youthful appearance (self-reported)",
+  "source_file": "effects.tsv",
+  "source_sha256": "6e803894486122c98d5ca80698b72a7a67840e6e878e991f43b331599bb2793e",
+  "source_url": "https://data.bris.ac.uk/data/dataset/21crwsnj4xwjm2g4qi8chathha",
+  "units": "log_odds",
+  "verification_evidence": "Haworth et al. PMID 32339537 and Bristol release README. ALLELE1 is the counted allele. LOG_OR is signed. Younger=1, about age=0.5, older=0."
+}

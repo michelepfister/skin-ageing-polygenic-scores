@@ -3,7 +3,7 @@
     "gcat_36672889_ease_of_tanning": {
       "input_hashes": {
         "effect_associations": "4eca8d6b2920972c467468a427e58f5afcf91c39111476441ec6e6a0b69e6f30",
-        "effect_manifest": "2a233a5334094c28610df4cf35027aa68d18bdf90d906bc802ecae95d8e55104",
+        "effect_manifest": "5b56afc0367b814557cd5e47624094adeca0c45f67b2192f171b5d18b92c6166",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "a1b64483fa23f475cf2c37fe7f651a2b8af5a512d19b2b7e8c398e4eb3d3e4ce"
       },
@@ -37,7 +37,7 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "bcc8ef8c03605f71b553be3a3e943a385a0a47594bd4711e4a66ea77f71407d7",
+    "eligibility_audit.tsv": "1a8cbbecb940466718def22e60b26b1811e0c083f346f6a19a6280a3b04ea41f",
     "eligible_variants.tsv": "961a771c7f9dac7bab46fe0cadab9151c97051cd7840d3db4d19e90258b381b3",
     "model_summary.tsv": "8454c8a782d7c41fc6bc7eac405796fc4ad27368640c49ee5f9beba982ccd196",
     "models/008.tsv": "961a771c7f9dac7bab46fe0cadab9151c97051cd7840d3db4d19e90258b381b3",
@@ -58,13 +58,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-ywlh28sw/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-0i_0ju27/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-ywlh28sw/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-0i_0ju27/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-ywlh28sw/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/ease_of_tanning/.phase-c-0i_0ju27/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -124,5 +124,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "b18160a874a303673da4602a9db09c3d9006c15a8652d197375afa589eae3e69",
-  "step7_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
+  "step7_sha256": "cc637151dcecb8b13f11249fd051dcfbde41d26b8861b3fc09349ec109c86e91"
 }

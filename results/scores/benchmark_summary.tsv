@@ -8,7 +8,7 @@ Actinic keratosis	genomic_stability	PGS020001	weighted	0.07898943237349086	525	d
 Aspartate aminotransferase	mitochondrial_function	PGS004721	biological	0.026547160397301397	525	defined	10	1196185	976985		ast/benchmarks/PGS004721
 Aspartate aminotransferase	mitochondrial_function	PGS004721	equal	0.05085395855664371	525	defined	10	1196185	976985		ast/benchmarks/PGS004721
 Aspartate aminotransferase	mitochondrial_function	PGS004721	weighted	0.026550252642433367	525	defined	10	1196185	976985		ast/benchmarks/PGS004721
-C-reactive protein	inflammation	PGS004335	biological	0.17316104140293023	525	defined	12	1059939	838063		crp/benchmarks/PGS004335
+C-reactive protein	inflammation	PGS004335	biological	0.1742966113837815	525	defined	12	1059939	838063		crp/benchmarks/PGS004335
 C-reactive protein	inflammation	PGS004335	equal	0.053472453510401974	525	defined	12	1059939	838063		crp/benchmarks/PGS004335
 C-reactive protein	inflammation	PGS004335	weighted	0.17317859455064363	525	defined	12	1059939	838063		crp/benchmarks/PGS004335
 Ease of skin tanning	pigmentation	PGS001937	biological	0.40770740087822493	525	defined		16197	16080		ease_of_tanning/benchmarks/PGS001937
@@ -20,7 +20,10 @@ Gamma glutamyltransferase	oxidative_stress	PGS004336	weighted	0.0563917741516092
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	biological	-0.01808105515030294	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	equal	0.03515383642323241	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	weighted	-0.022933919772697566	525	defined	9	966283	958790		hand_grip_strength/benchmarks/PGS002143
-Inflammatory bowel disease	inflammation	PGS000017	biological	0.06562677901819819	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
+IL-6 protein levels	inflammation	PGS000252	biological	0.06674232812359283	525	defined	14	552426	411965		il6/benchmarks/PGS000252
+IL-6 protein levels	inflammation	PGS000252	equal	0.09308561703051026	525	defined	14	552426	411965		il6/benchmarks/PGS000252
+IL-6 protein levels	inflammation	PGS000252	weighted	0.06440662933501422	525	defined	14	552426	411965		il6/benchmarks/PGS000252
+Inflammatory bowel disease	inflammation	PGS000017	biological	0.06665724871470213	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
 Inflammatory bowel disease	inflammation	PGS000017	equal	-0.015383510909617804	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
 Inflammatory bowel disease	inflammation	PGS000017	weighted	0.062302145944548144	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
 LOX-1 protein levels	oxidative_stress	PGS000260	biological	-0.023567602402124094	525	defined	19	552045	411592		lox1/benchmarks/PGS000260

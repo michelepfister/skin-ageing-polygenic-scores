@@ -5,7 +5,7 @@
       "analysis": {
         "input_hashes": {
           "effect_associations": "36365f6c436c6884fe460d02611f52c5caa26352a239e0a4d99c4bc6a59a9901",
-          "effect_manifest": "91aaf0841fc13b40a7412c12c58d06d6982108226004f78d723285febcf3b51d",
+          "effect_manifest": "7653dbf439ebe12e03523a5ebb109954ee2a32c0f98eea526e06bd7a3d094b37",
           "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
           "verified_effects": "eb4f3839fdc16cd3a5693440cfe158209ab0d868dac4e391e1d6ad3b5e0b37d6"
         },
@@ -59,7 +59,7 @@
         },
         {
           "SNP": "rs1341665",
-          "biological_weight": -0.00583,
+          "biological_weight": -0.00636,
           "counted_allele": "A",
           "equal_weight": -1.0,
           "gbar": 0.6419047619047619,
@@ -109,7 +109,7 @@
         },
         {
           "SNP": "rs4648051",
-          "biological_weight": -0.0102,
+          "biological_weight": -0.01105,
           "counted_allele": "G",
           "equal_weight": -1.0,
           "gbar": 0.6095238095238096,
@@ -149,7 +149,7 @@
         },
         {
           "SNP": "rs744166",
-          "biological_weight": -0.13308,
+          "biological_weight": -0.14417,
           "counted_allele": "G",
           "equal_weight": -1.0,
           "gbar": 0.8342857142857143,
@@ -168,12 +168,12 @@
           "weighted_weight": 0.0008
         }
       ],
-      "model_sha256": "fa8c5357758ad26e5ab6bc84c05b3ca1c9ced405c8ce6fe1db363b14aef3f5a2",
+      "model_sha256": "764a9704a1dbdb91d52811eb790036d930a76415f6a4ffa4ce5193377ede1055",
       "model_version": 1,
       "parameters": {
         "biological": {
-          "mean": -0.01646472380952381,
-          "sd": 0.15615799287159662
+          "mean": -0.02657525714285714,
+          "sd": 0.16131288167433105
         },
         "equal": {
           "mean": -0.0019047619047619048,

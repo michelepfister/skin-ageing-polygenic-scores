@@ -247,7 +247,9 @@ def _read_plink_samples(path, columns, selected):
     return indexed
 
 
-def _biological_evidence(paths, expected_step7_hash, pool):
+def _biological_evidence(paths, expected_step7_hash, pool, increment=BIOLOGICAL_INCREMENT):
+    if not math.isfinite(increment) or increment < 0:
+        raise ValueError(f"Biological increment must be finite and non-negative: {increment}")
     step7, expression = (path.resolve(strict=True) for path in paths)
     ranked, measured = step7.read_bytes(), expression.read_bytes()
     if _sha(ranked) != expected_step7_hash:
@@ -290,10 +292,10 @@ def _biological_evidence(paths, expected_step7_hash, pool):
             )
         evidence[snp] = {
             **statuses, "BIOLOGICAL_MULTIPLIER":
-                1 + BIOLOGICAL_INCREMENT * sum(value == "supported" for value in statuses.values()),
+                1 + increment * sum(value == "supported" for value in statuses.values()),
         }
     provenance = {
-        "increment": BIOLOGICAL_INCREMENT,
+        "increment": increment,
         "source_sha256": {str(step7): _sha(ranked), str(expression): _sha(measured)},
     }
     return evidence, provenance
@@ -374,6 +376,7 @@ def _publish(stage, output):
 
 def run_paired_scores(
     eligibility: Path, output: Path, biological_evidence: tuple[Path, Path] | None = None,
+    biological_increment: float = BIOLOGICAL_INCREMENT,
 ) -> dict:
     """Verify and consume a Phase C checkpoint and publish the Phase D raw sums."""
     eligibility = eligibility.resolve(strict=True)
@@ -405,7 +408,7 @@ def run_paired_scores(
     fields = SCORE_FIELDS
     if biological_evidence is not None:
         evidence, metadata["biological"] = _biological_evidence(
-            biological_evidence, upstream["step7_sha256"], pool,
+            biological_evidence, upstream["step7_sha256"], pool, biological_increment,
         )
         fields = (*fields, "biological_raw")
     references = _reference_snapshots(upstream["reference"], pool, build) if pool else {}

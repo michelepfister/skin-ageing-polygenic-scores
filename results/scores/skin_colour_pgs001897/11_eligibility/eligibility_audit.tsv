@@ -1,6 +1,6 @@
 analysis_id	phenotype	primary_domain	SNP	variant_key	build	chromosome	position	ref	alt	counted_allele	weighted_weight	equal_weight	effect_allele_frequency_in_R	observed_alleles_in_R	effect_source_id	scientific_key	units	domain_rank	discovery_pvalue	harmonisation	harmonisation_evidence	biological_priority_score	pvalue_status	verified	qc_pass	source_build	source_chromosome	source_position	source_effect_allele	source_other_allele	I_observed	R_observed	I_call_rate	R_call_rate	reason	phase_b_reasons	ld_index_snp	ld_index_rank	ld_index_pvalue	ld_index_variant_key	ld_r2	ld_distance_bp	ld_joint_observed
 gcat_36672889_skin_color	Skin color	pigmentation	rs10080040															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs10169524															13				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs10169524															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1042602	GRCh38:11:89178528:C:A	GRCh38	11	89178528	C	A	A	0.085956900000000003	1	0.37428571428571433	1050	85d25ff6dd952dec33210659342b940f4a41afda2a03ba4af55577b4afd22893	3aa05d74ff6e25e6e571f966934e0a1a5ff6c67a83d4f60fb84fb1fb83e10448	skin_colour_category	11	43664400000000002E-24	documented	Table S6 row 521 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 10 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	10.0	valid	1	1	GRCh37	11	88911696	A	C	525	525	1.0	1.0	retained	selected							
 gcat_36672889_skin_color	Skin color	pigmentation	rs10461708															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs10565330								-0.55473300000000003	-1			8932d45e845ea28730580b5464140e0a5726bf544ca8a001a327ff221936a353	1eff2254b11c5d9ef22e2766c2b3086b403ca6ab82727c5df2d89bd354b2e3bf	skin_colour_category	42	81636999999999996E-35			7.5	valid	1	0	GRCh37	5	33960383	CAT	C					unsupported_source_alleles	selected							
@@ -27,34 +27,34 @@ gcat_36672889_skin_color	Skin color	genomic_stability	rs114616103															
 gcat_36672889_skin_color	Skin color	genomic_stability	rs114865682															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs1149178															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs115451758															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs115981497															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs115981497															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs117238689															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs117694005															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs117811540															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs11807															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1184030188								-0.48607499999999998	-1			f2add74a3c8fcad1b20eaa8f2ef9504480a2f525824bbaae0f1bbb228b6e0603	61b1b1d65d4278125e57535e5990074552fa7d737706bd1d1b87e0a9ec4aa563	skin_colour_category	42	25168900000000002E-43			7.5	valid	1	0	GRCh37	5	33966532	C	CTT					unsupported_source_alleles	selected							
-gcat_36672889_skin_color	Skin color	inflammation	rs12068753															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs12068753															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1214023646								-0.39077200000000001	-1			be6b90352bb191751e176db843a0f36b370e48f2ffc6cb2e9bc49e46669b59db	6b7c86fae6d22cbea39c9b60a3f217e399d9ccfea01775da8202786e3cc85249	skin_colour_category	42	62633900000000002E-26			7.5	valid	1	0	GRCh37	5	33944594	AG	A					unsupported_source_alleles	selected							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs12247015															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs12601611															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs12601611															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs12638862															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs12696304															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs12731384															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs12913832	GRCh38:15:28120472:A:G	GRCh38	15	28120472	A	G	G	0.177703	1	0.6476190476190475	1050	8354413667a8135efff748533bea901a6976241f750ba6342b8bb7b7c39f4b0a	b1ca207f6c764686e4bc7623b33dd1e75bb5c8b313dd96a1203917e30dc1be2c	skin_colour_category	42	15808E-31	documented	Table S6 row 532 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 16 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	7.5	valid	1	1	GRCh37	15	28365618	G	A	525	525	1.0	1.0	ld_clumped	selected	rs4778138	16	16692700000000001E-27	GRCh38:15:28090674:A:G	0.2520016528596357	29798	525
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs1292096															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs12942547															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs12942547															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs13089906															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	inflammation	rs13126505															28				0.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs13156167															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs13167280															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs1317082															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs13181															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs1341665															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs1341665															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs138895564															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs140196															31				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs1405689															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	extracellular_matrix	rs142375394															3				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	extracellular_matrix	rs142375394															4				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1426654															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1448484															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs145127539															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -72,7 +72,7 @@ gcat_36672889_skin_color	Skin color	mitochondrial_function	rs16912229											
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs1695															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs17423182															10				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs17652091															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	extracellular_matrix	rs17879749															4				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	extracellular_matrix	rs17879749															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs1799895															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1800404															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs1800407	GRCh38:15:27985172:C:T	GRCh38	15	27985172	C	T	T	0.17204900000000001	1	0.07333333333333336	1050	c4b020c6d66800bfc503ffc559e9203288e29592a980f40dec754b8a653763e4	2534211780cec1a9422f763c8b2ced1ff40932529110317a7fa2b269b5c5ee08	skin_colour_category	16	32100600000000002E-27	documented	Table S6 row 524 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 16 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	8.5	valid	1	1	GRCh37	15	28230318	T	C	525	525	1.0	1.0	retained	selected							
@@ -94,11 +94,11 @@ gcat_36672889_skin_color	Skin color	pigmentation	rs200426972															16			
 gcat_36672889_skin_color	Skin color	pigmentation	rs202126943															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs202187871															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs2067350								-0.225134	-1			51819dac5edd2c5fbe511bf919d5ffa077dde4907e1e220daf18f0fcfbcd7cca	c7eb64d88a75738b96f8435927fb07e54719c9646d2a42e91fceb280cf5ea10a	skin_colour_category	42	83018699999999997E-34			7.5	valid	1	0	GRCh37	5	33968752	CA	C					unsupported_source_alleles	selected							
-gcat_36672889_skin_color	Skin color	inflammation	rs2069835															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs2069835															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs2075785															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs2187128	GRCh38:11:89146747:T:C	GRCh38	11	89146747	T	C	T	-0.142788	-1	0.9780952380952381	1050	1f665cddd6a1e0924f81249505989fcc2f08e8823995568fe466460b1a145dc0	c00003941286830b91e8c0a9c1f3597151de0c754430f0f30f4231b693f79148	skin_colour_category	16	240338E-14	documented	Table S6 row 520 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 10 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	8.5	valid	1	1	GRCh37	11	88879915	T	C	525	525	1.0	1.0	retained	selected							
 gcat_36672889_skin_color	Skin color	pigmentation	rs2228479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs2231884															26				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs2231884															27				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs2236055															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs227080															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs2278007	GRCh38:5:33951446:A:G	GRCh38	5	33951446	A	G	G	-0.61809700000000001	-1	0.008571428571428563	1050	b2a431164247cf3ba6f461874c65be4d6ec4bd99d343652b1a9759cde5fe0ff1	b839be9af5a29a7b80adb32bccc687a3a68234ab38ee14d69f25b383ac140a7b	skin_colour_category	42	102751E-38	documented	Table S6 row 503 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 5 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	7.5	valid	1	1	GRCh37	5	33951551	G	A	525	525	1.0	1.0	retained	selected							
@@ -107,7 +107,7 @@ gcat_36672889_skin_color	Skin color	genomic_stability	rs228595															10	
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs2290758															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs2293607															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs2297439															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs230495															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs230495															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs2356552															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs2402751															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs2470102															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -124,11 +124,11 @@ gcat_36672889_skin_color	Skin color	genomic_stability	rs2853687															42
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs28549287															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs28743105															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs28777															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs3024493															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs3024495															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs3024505															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs3024493															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs3024495															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs3024505															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs3087374															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs3093664															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs3093664															12				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs3098576															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs33961405															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs33987166															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -161,11 +161,11 @@ gcat_36672889_skin_color	Skin color	oxidative_stress	rs366732															27		
 gcat_36672889_skin_color	Skin color	genomic_stability	rs368690906															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs369636044															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs369896246								-0.15060200000000001	-1			3ca8d37416ba145f2c2a2976291e93df0c52dc161198eb959de03480b38e9e0c	1c07ed44a3269366899bb61d00fe45890a70f0b17ca175ed928e5a67fec036d8	skin_colour_category	16	278709E-15			8.5	valid	1	0	GRCh37	11	89055560	A	AAAAT					unsupported_source_alleles	selected							
-gcat_36672889_skin_color	Skin color	inflammation	rs3736164															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs3736164															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs3754446															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs375723022															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs3766744															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs3774937															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs3774937															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs3776546								-0.191272	-1			52f1445674422dc413eabfcb2aebaa1852544c6b08cd2bd1f9eca36a477f7103	c83139c2a2c2ead4f3f9f41c52b5eb163e968a4553395824789d455b812bf5c6	skin_colour_category	42	81616799999999996E-28			7.5	valid	1	0	GRCh37	5	33976087	A	T					duplicate_reference_id	selected							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs3787089															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs3815026															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -178,7 +178,7 @@ gcat_36672889_skin_color	Skin color	oxidative_stress	rs429358															32		
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs4397793															5				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs4449583															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs4635969															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs4648051															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs4648051															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs4708928															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs4733505															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs4753834															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -187,12 +187,12 @@ gcat_36672889_skin_color	Skin color	pigmentation	rs4778138	GRCh38:15:28090674:A:
 gcat_36672889_skin_color	Skin color	pigmentation	rs4778219															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs4778241															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs483082															16				15.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs4986790															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs516286															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs4986790															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs516286															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs527897586															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs540821244															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs553240214															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs55705316															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs55705316															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs557649357															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs55981864															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs560018															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -215,28 +215,28 @@ gcat_36672889_skin_color	Skin color	pigmentation	rs6142102															1				13
 gcat_36672889_skin_color	Skin color	genomic_stability	rs61748181															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs61753459															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs62007489															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs62328536															27				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs62328536															19				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs634013															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs6420020															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs6451047															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs6451050	GRCh38:5:33968217:T:G	GRCh38	5	33968217	T	G	T	-0.71784499999999996	-1	0.0009523809523809524	1050	8753b148297311341c8b2599e472b19a412543a81fb94c9d7e867f5907456dca	34d1f20efd7c8756cd4245ad5fae2d152e601f61b8d398fd32a1ba156033b575	skin_colour_category	42	27957599999999999E-31	documented	Table S6 row 511 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 5 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	7.5	valid	1	1	GRCh37	5	33968322	T	G	525	525	1.0	1.0	retained	selected							
 gcat_36672889_skin_color	Skin color	pigmentation	rs6497263	GRCh38:15:28075515:T:A	GRCh38	15	28075515	T	A	A	-0.13946700000000001	-1	0.08285714285714285	1050	bd51cb3b6e6b1824356f7a9dd710d343f7c7af74f4343bfdec90b3d7a0abea8f	3dbe449073e3be2ae3e44308966a4e82a8a45c7b912b8386b18b72aedaae9e78	skin_colour_category	16	62105800000000003E-25	documented	Table S6 row 529 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 16 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	8.5	valid	1	1	GRCh37	15	28320661	A	T	525	525	1.0	1.0	retained	selected							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs6897196															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs6927022															14				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs6927022															17				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs6968500															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs7113443															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs7116973	GRCh38:11:89213898:T:A	GRCh38	11	89213898	T	A	A	-0.14474100000000001	-1	0.1266666666666667	1050	7dd8123f78303936917113b42029c03fe3ab82b63d2a473aa0b4587d7d861c76	0df4e002616c0b6cc49a3bbc64bb71cfd43aa167eb5d85dc32758f24bcca3bac	skin_colour_category	16	67887899999999997E-25	documented	Table S6 row 522 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 10 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	8.5	valid	1	1	GRCh37	11	88947066	A	T	525	525	1.0	1.0	retained	selected							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs71575544															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs7174027															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs720613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs7224339															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs7224339															18				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs72620727															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs72714109															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs73077127	GRCh38:5:33960343:G:C	GRCh38	5	33960343	G	C	C	-0.43770799999999999	-1	0.011428571428571455	1050	5028d12e3af9ad30fceb7c012a5b973699ca90b5c87a00f6eccee8a759deb8d4	9391edd718f95e488d942f2618b8c5a9e403c5e9999e66db6ef27e74afafd504	skin_colour_category	42	19941799999999999E-28	documented	Table S6 row 508 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 5 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	7.5	valid	1	1	GRCh37	5	33960448	C	G	525	525	1.0	1.0	ld_clumped	selected	rs57525174	42	16190699999999999E-30	GRCh38:5:33940712:G:A	0.218771964968511	19631	525
-gcat_36672889_skin_color	Skin color	inflammation	rs732072															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs732072															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs73624724															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs7380538	GRCh38:5:33946450:A:G	GRCh38	5	33946450	A	G	A	-0.53289500000000001	-1	0.010476190476190476	1050	b1cb044684b195d26cb41dc48e3348adf3d48f146a7837478cbb5d7593430fec	43e7681f67d99fecb7df2eeae0667bc1b63851b4a26596b342cfb83303661822	skin_colour_category	42	54588899999999997E-51	documented	Table S6 row 502 ordered GRCh37 REF/ALT and A1; unique UCSC hg19ToHg38 chain 5 strand +; mapped coordinate and ordered REF/ALT confirmed in local 1000 Genomes GRCh38 PVAR.	7.5	valid	1	1	GRCh37	5	33946555	A	G	525	525	1.0	1.0	ld_clumped	selected	rs16891982	42	113022E-145	GRCh38:5:33951588:C:G	0.23533083297387694	5138	525
-gcat_36672889_skin_color	Skin color	inflammation	rs744166															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs744166															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs74653330															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs74748720															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -247,7 +247,7 @@ gcat_36672889_skin_color	Skin color	pigmentation	rs755407864															16			
 gcat_36672889_skin_color	Skin color	genomic_stability	rs75691080															76				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs757820539															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	mitochondrial_function	rs76617049															10				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs7696323															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs7696323															12				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs7705526															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs7726159															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs77489340															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -257,7 +257,7 @@ gcat_36672889_skin_color	Skin color	mitochondrial_function	rs78607199											
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs7894367															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs79314063															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs79981941															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs8072566															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs8072566															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs8114049															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs8190955															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs885479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -265,4 +265,4 @@ gcat_36672889_skin_color	Skin color	pigmentation	rs895829															11				10
 gcat_36672889_skin_color	Skin color	oxidative_stress	rs929166															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	pigmentation	rs9561585															6				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 gcat_36672889_skin_color	Skin color	genomic_stability	rs9681784															89				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-gcat_36672889_skin_color	Skin color	inflammation	rs9897389															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+gcat_36672889_skin_color	Skin color	inflammation	rs9897389															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							

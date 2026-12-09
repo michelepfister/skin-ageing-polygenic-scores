@@ -3,7 +3,7 @@
     "gcat_36672889_skin_color": {
       "input_hashes": {
         "effect_associations": "3a68c861f6d28b3f6fc036aee3c143b2c942f361781d4d1e1d32598313f7e5bc",
-        "effect_manifest": "d9bd41d3a5515f0a665da2bb468c38606f5f96329b7fac44488748d14e7a1bff",
+        "effect_manifest": "2c088a73ffd632fadb9af7978bb48f46a258667348e691214bc4c8bac76e5705",
         "ledger": "b71eadb76836f698dd0963b8e9d6092fc2d804c3983642e8458464f29e67179a",
         "verified_effects": "2ed56a53f7a9454596e0e766b207ef9889349afad31e1d4a6a7b7d7332b8fe28"
       },
@@ -37,7 +37,7 @@
   "ld_measure": "pairwise-complete unphased dosage Pearson r-squared",
   "ld_unevaluable_policy": "exclude lower-priority variant if LD with a retained in-domain variant is unresolved",
   "outputs_sha256": {
-    "eligibility_audit.tsv": "7862ed036d21df598226bd65928b0dcc5c0229b15437d2e4eb2d5921944162c3",
+    "eligibility_audit.tsv": "aa81678dbaa5320ae7711adabe8f763070ac919036af3acd8a4ec29410d3a7d6",
     "eligible_variants.tsv": "a6a051de90b976c49f2be7fc9d43e4fef2da1c94c7f16cab18ceb108020ebbf9",
     "model_summary.tsv": "ea221c4bab3a6f972c8f02c731c7a6720a9afbea0ebc5109e737fb2befd84073",
     "models/008.tsv": "a6a051de90b976c49f2be7fc9d43e4fef2da1c94c7f16cab18ceb108020ebbf9",
@@ -58,13 +58,13 @@
     "--psam",
     "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/European GRCh38 reference panel/input/1000G_EUR_hg38.psam",
     "--keep",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-099fncvz/keep.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-t2u6ksxb/keep.txt",
     "--extract",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-099fncvz/extract.txt",
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-t2u6ksxb/extract.txt",
     "--export",
     "A",
     "--out",
-    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-099fncvz/genotypes"
+    "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/.phase-c-t2u6ksxb/genotypes"
   ],
   "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)",
   "reasons": {
@@ -125,5 +125,5 @@
   },
   "status": "eligibility_complete",
   "step11_settings_sha256": "bdc63829c650691c000f7cad2d03b0322d9344b0230c851c13ab755bf8539854",
-  "step7_sha256": "352950911dadc4f4dda2f640f432afed2745c23ec275e91992083c35a255695d"
+  "step7_sha256": "cc637151dcecb8b13f11249fd051dcfbde41d26b8861b3fc09349ec109c86e91"
 }

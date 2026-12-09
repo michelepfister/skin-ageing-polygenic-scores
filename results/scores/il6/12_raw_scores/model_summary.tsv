@@ -1,0 +1,9 @@
+analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
+scallop_33067605_il6	IL-6 protein levels	barrier_epidermal_maintenance	0	empty			skipped_empty
+scallop_33067605_il6	IL-6 protein levels	cellular_senescence	0	empty			skipped_empty
+scallop_33067605_il6	IL-6 protein levels	extracellular_matrix	0	empty			skipped_empty
+scallop_33067605_il6	IL-6 protein levels	genomic_stability	0	empty			skipped_empty
+scallop_33067605_il6	IL-6 protein levels	inflammation	14	eligible	models/005.tsv	005	scored
+scallop_33067605_il6	IL-6 protein levels	mitochondrial_function	0	empty			skipped_empty
+scallop_33067605_il6	IL-6 protein levels	oxidative_stress	0	empty			skipped_empty
+scallop_33067605_il6	IL-6 protein levels	pigmentation	0	empty			skipped_empty

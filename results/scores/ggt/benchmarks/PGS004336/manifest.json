@@ -39,7 +39,7 @@
   "method": "Spearman correlation with average ranks for ties",
   "outputs_sha256": {
     "individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
-    "variant_audit.tsv.gz": "eba9c1d0ac3bf5f221393ccfd31d440360155d7d62f472eee8f1bf64206d6634"
+    "variant_audit.tsv.gz": "c5ee25b7c86827523b19ec9191b1fc2daed5c17e59de5691ab3bb739b6ff588b"
   },
   "plink_commands": [
     [
@@ -100,8 +100,8 @@
   "score_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/published_PGS/oxidative_stress/PGS004336_hmPOS_GRCh38.txt.gz",
   "score_sha256": "efb8a61ae2a700d5ff341330fbbe84196e16fc6acab052de5e7f615912f681be",
   "status": "benchmark_complete",
-  "step11_manifest_sha256": "f19dd876c75d22db51079839f6b3e374d51b17c3c297d357e27ad1d6d484db32",
-  "step13_manifest_sha256": "ef150b10cd73d9421f596ba03b1ba93db11420441177c95e48ff0489651a5e44",
+  "step11_manifest_sha256": "dd4c14b51ffee8e4a26dbf32129460422f0fd1356c2ee3e400f3374ae101439d",
+  "step13_manifest_sha256": "b72115543a278453b02a64f9161ff36fc0bddacd201909c4b82e3ea15f07af22",
   "study_higher_score_means": "higher ggt",
   "study_orientation_multiplier": 1,
   "trait": "Gamma glutamyltransferase",

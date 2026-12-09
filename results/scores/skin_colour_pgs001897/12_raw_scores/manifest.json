@@ -7,7 +7,7 @@
     "eligible_variants.extract": "249b018e14b8ecd90afd72a5427e31a910d853633680e0ec9dbbdebfdb1bb568",
     "individual_scores.tsv": "d23160669e6305d2549ac01b44921b9cea7608436276514e214c580be20c7b77",
     "model_summary.tsv": "54a8fe37f28da5129edb6a375b5ff8f9d31f0d2f774eaa9220b804eed320fd71",
-    "models/008/plink.log": "bae7b6749f3c5dbdb3ff79da2317b99d25b4b632aabb5ba9fd2ea2e984d8cf58",
+    "models/008/plink.log": "d32791aad55153eab84a844f5a500f7cb47f51295e04aba9a0dd705540f0f6c5",
     "models/008/plink.smiss": "28e5e6e88d38f0f44316d13a672b1e63b8fee6d8edf0e86d02b190c6873a65fa",
     "models/008/plink.sscore": "501dcaf759df68f31828e8f485a1acd440043168e2383c7368377d0982efc97d",
     "models/008/plink.sscore.vars": "249b018e14b8ecd90afd72a5427e31a910d853633680e0ec9dbbdebfdb1bb568",
@@ -18,7 +18,7 @@
     "reference_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
     "scoring_samples.keep": "c5fc96dcbe6d9780145ecd940b100bc9454491e21d1f36d601e2b55539c55781",
     "selected_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c",
-    "subset.log": "c9e9ccc961c9cef1bfdecc3509d56c45f43e72b1bd7db5bc41ec76cb2e6176d8"
+    "subset.log": "d76aeab78ab785c76c2ef2046cdf5d42da887afd5c99ab79728e1db8cc31a181"
   },
   "plink_commands": [
     [
@@ -94,6 +94,6 @@
     "selected_samples.tsv": "fef9b4bffac166ad40b2d7e748f244adf05ee1a7b1d3610e56868bc3efbab49c"
   },
   "step11_manifest_path": "/Users/michelepfister/Documents/GitHub/Skin-Genetics-Prioritization/results/scores/skin_colour_pgs001897/11_eligibility/upstream_manifest.json",
-  "step11_manifest_sha256": "6fa4002a01369fc7b0d4358555e70973ee36e6bbb7d9745891d92a5f0815a5dd",
+  "step11_manifest_sha256": "b1cf8e435964d9e2f05c30ae7ed699ef614fa359ebce27b7d7d76efb8480535e",
   "step11_status": "eligibility_complete"
 }

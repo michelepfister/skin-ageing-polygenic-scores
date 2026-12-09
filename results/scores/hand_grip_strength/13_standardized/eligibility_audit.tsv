@@ -1,6 +1,6 @@
 analysis_id	phenotype	primary_domain	SNP	variant_key	build	chromosome	position	ref	alt	counted_allele	weighted_weight	equal_weight	effect_allele_frequency_in_R	observed_alleles_in_R	effect_source_id	scientific_key	units	domain_rank	discovery_pvalue	harmonisation	harmonisation_evidence	biological_priority_score	pvalue_status	verified	qc_pass	source_build	source_chromosome	source_position	source_effect_allele	source_other_allele	I_observed	R_observed	I_call_rate	R_call_rate	reason	phase_b_reasons	ld_index_snp	ld_index_rank	ld_index_pvalue	ld_index_variant_key	ld_r2	ld_distance_bp	ld_joint_observed
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs10080040															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs10169524															13				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs10169524															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1042602															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs10461708															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs10565330															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -27,34 +27,34 @@ GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs114616103				
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs114865682															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs1149178															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs115451758															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs115981497															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs115981497															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs117238689															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs117630647															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs117694005															98				0.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs117811540															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs11807															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1184030188															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs12068753															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs12068753															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1214023646															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs12247015	GRCh38:10:58385319:A:G	GRCh38	10	58385319	A	G	G	-0.00284837	-1	0.4219047619047619	1050	c54e7bcfb1136287a6672bf0f9e37d2d7be27a0682f44af9fc597d0c69a4a1b9	8a11eff605ef7a0348e7543e6a1b82dd578c52e56141a1cf0c766f53669814f3	effect on age-adjusted baseline grip strength	5	48974498781471E-15	direct		13.0	valid	1	1	GRCh38	10	58385319	G	A	525	525	1.0	1.0	retained	selected							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs12601611															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs12601611															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs12638862															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs12696304															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs12731384															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs12913832															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs1292096															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs12942547															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs12942547															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs13089906	GRCh38:3:179348516:T:C	GRCh38	3	179348516	T	C	C	-0.000351263	-1	0.03809523809523807	1050	b73e32a1fcc5523ccd09fdbfa1fae8c1b52c9cc45b7b8e726d277e9a376a60e7	0c24264bb64d4ee735c3f5b959c96419893004f51998f7a24fa98490de31badd	effect on age-adjusted baseline grip strength	1	921769003645065E-15	direct		14.0	valid	1	1	GRCh38	3	179348516	C	T	525	525	1.0	1.0	retained	selected							
 GCST90565845	Hand grip strength (mean of both)	inflammation	rs13126505															28				0.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs13156167															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs13167280															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs1317082															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs13181															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs1341665															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs1341665															14				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs138895564															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs140196															31				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs1405689															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	rs142375394															3				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	rs142375394															4				10.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1426654															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1448484															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs145127539															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -72,7 +72,7 @@ GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs16912229
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs1695															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs17423182															10				11.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs17652091															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	rs17879749															4				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	rs17879749															2				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs1799895															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1800404															11				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs1800407															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -94,11 +94,11 @@ GCST90565845	Hand grip strength (mean of both)	pigmentation	rs200426972									
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs202126943															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs202187871															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs2067350															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs2069835															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs2069835															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs2075785															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs2187128															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs2228479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs2231884															26				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs2231884															27				6.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs2236055	GRCh38:1:11982204:A:G	GRCh38	1	11982204	A	G	G	0.000109851	1	0.47523809523809524	1050	a912853ea38f1d68ec3b1cb22df06c73e622afe76f0ece158f53c9486ef42abf	46aa534f8497970c19c3b5789156c35cdc51ebe2375df5b3a5137d6bc57ab771	effect on age-adjusted baseline grip strength	1	938747298037769E-15	direct		14.0	valid	1	1	GRCh38	1	11982204	G	A	525	525	1.0	1.0	retained	selected							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs227080															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs2278007															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -107,7 +107,7 @@ GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs228595							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs2290758															13				16.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs2293607															77				6.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs2297439															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs230495															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs230495															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs2356552															17				15.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs2402751															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs2470102															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -124,11 +124,11 @@ GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs2853687						
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs28549287															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs28743105															27				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs28777															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs3024493															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs3024495															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs3024505															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs3024493															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs3024495															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs3024505															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs3087374	GRCh38:15:89316763:C:A	GRCh38	15	89316763	C	A	A	0.00131747	1	0.08571428571428574	1050	1eed6b471dc6fbbf0653075d658363b69996a04c487fcd7361bb5bfed112e6f3	db3c4be294682e7ee71fec9f3e759206b11f01793a4f76f3c317ab27b8251d38	effect on age-adjusted baseline grip strength	10	613648956437787E-15	direct		8.5	valid	1	1	GRCh38	15	89316763	A	C	525	525	1.0	1.0	retained	selected							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs3093664															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs3093664															12				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs3098576															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs33961405															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs33987166															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -161,11 +161,11 @@ GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs366732								
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs368690906															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs369636044															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs369896246															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs3736164															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs3736164															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs3754446															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs375723022															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs3766744	GRCh38:1:11983660:G:A	GRCh38	1	11983660	G	A	A	0.0000802922	1	0.47238095238095235	1050	86a99b871b9e1c5da8b4d43ea05867a66ba3ffdc84384629e1c42b23896cf124	59dda609c18455b38aa3e8bf4cec186d425bdbd77b08f033b1e5f4fb9506c9ca	effect on age-adjusted baseline grip strength	1	955262875426929E-15	direct		14.0	valid	1	1	GRCh38	1	11983660	A	G	525	525	1.0	1.0	ld_clumped	selected	rs2236055	1	938747298037769E-15	GRCh38:1:11982204:A:G	0.988520509457931	1456	525
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs3774937															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs3774937															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs3776546															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs3787089															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs3815026															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -178,7 +178,7 @@ GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs429358								
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs4397793								-0.00225257	-1			1d3dfefc989b645d2ceb0e09fbbd7803fe36bdba7517e0dd177fe8c4208644a6	01ac1fc283d5470141bc0d99678670767ea482f70413c7e0aa6e0f142d5a31c8	effect on age-adjusted baseline grip strength	5	120930820635138E-15			13.0	valid	1	0	GRCh38	10	58385837	C	G					unresolved_palindromic_strand	selected							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs4449583															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs4635969															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs4648051															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs4648051															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs4708928	GRCh38:6:161736828:A:G	GRCh38	6	161736828	A	G	G	0.00232297	1	0.24571428571428566	1050	9a807acbff4f2c272631ee91ed4dd04793597a0b4354fa53b5c22194ad06617a	99c8fc36e3d5f0485bf53a3b2fa0dbdb34bc089a91ea2f78718e37c7c0a6166e	effect on age-adjusted baseline grip strength	10	155261579501919E-15	direct		8.5	valid	1	1	GRCh38	6	161736828	G	A	525	525	1.0	1.0	retained	selected							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs4733505															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs4753834															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -187,12 +187,12 @@ GCST90565845	Hand grip strength (mean of both)	pigmentation	rs4778138											
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs4778219															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs4778241															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs483082															16				15.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs4986790															17				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs516286															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs4986790															20				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs516286															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs527897586															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs540821244															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs553240214															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs55705316															20				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs55705316															23				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs557649357															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs55981864															90				1.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs560018															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -215,28 +215,28 @@ GCST90565845	Hand grip strength (mean of both)	pigmentation	rs6142102											
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs61748181															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs61753459															30				8.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs62007489															8				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs62328536															27				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs62328536															19				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs634013															38				9.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs6420020															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs6451047															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs6451050															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs6497263															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs6897196															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs6927022															14				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs6927022															17				11.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs6968500															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs7113443															10				12.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs7116973															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs71575544															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs7174027															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs720613															16				10.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs7224339															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs7224339															18				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs72620727															75				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs72714109															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs73077127															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs732072															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs732072															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs73624724															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs7380538															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs744166															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs744166															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs74653330															16				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs74748720															84				4.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	extracellular_matrix	rs74780677															1				13.5		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -247,7 +247,7 @@ GCST90565845	Hand grip strength (mean of both)	pigmentation	rs755407864									
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs75691080															76				7.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs757820539															1				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs76617049	GRCh38:10:58461246:C:T	GRCh38	10	58461246	C	T	T	-0.00302335	-1	0.03523809523809529	1050	62433b04a01bcac718e1c8d9330af21be4054abcc8de82eb78570072a6ce02fc	c5271cd0e5227715b4ae44a8e372b79f6271e0e82c034624fc042352ce87bdb6	effect on age-adjusted baseline grip strength	10	388332733665139E-15	direct		8.5	valid	1	1	GRCh38	10	58461246	T	C	525	525	1.0	1.0	retained	selected							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs7696323															11				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs7696323															12				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs7705526															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs7726159															42				7.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs77489340															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -257,7 +257,7 @@ GCST90565845	Hand grip strength (mean of both)	mitochondrial_function	rs78607199
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs7894367															35				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs79314063															26				8.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs79981941															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs8072566															15				9.5		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs8072566															9				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs8114049															3				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs8190955															20				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs885479															2				13.0		0	0										no_verified_effect	no_effect_in_discovery_source							
@@ -265,4 +265,4 @@ GCST90565845	Hand grip strength (mean of both)	pigmentation	rs895829												
 GCST90565845	Hand grip strength (mean of both)	oxidative_stress	rs929166															2				18.0		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	pigmentation	rs9561585															6				12.5		0	0										no_verified_effect	no_effect_in_discovery_source							
 GCST90565845	Hand grip strength (mean of both)	genomic_stability	rs9681784															89				3.0		0	0										no_verified_effect	no_effect_in_discovery_source							
-GCST90565845	Hand grip strength (mean of both)	inflammation	rs9897389															1				14.0		0	0										no_verified_effect	no_effect_in_discovery_source							
+GCST90565845	Hand grip strength (mean of both)	inflammation	rs9897389															1				18.5		0	0										no_verified_effect	no_effect_in_discovery_source							

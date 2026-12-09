@@ -1,0 +1,17 @@
+{
+  "analysis_id": "scallop_33067605_il6",
+  "phenotype": "IL-6 protein levels",
+  "ancestry": "European",
+  "build": "GRCh38",
+  "units": "standardized_Olink_NPX",
+  "effect_type": "signed_beta",
+  "model": "additive_per_allele",
+  "higher_phenotype_means": "higher il-6",
+  "source_file": "il6_effects.tsv",
+  "source_sha256": "bb8d4356d951cd992a2e6b26f10f7b46d67d04b50e5a6b84d571dc5c4aa79f81",
+  "source_url": "https://zenodo.org/records/2615265/files/IL-6.txt.gz?download=1",
+  "verification_evidence": "Folkersen et al. PMID 33067605, SCALLOP CVD-I IL-6 Olink pQTL meta-analysis. Cohorts inverse-normal transformed and/or standardized log2 NPX. METAL Allele1 is the effect allele and Effect is its signed estimate. Match the GRCh38 candidate to the unique GRCh37 marker via UCSC hg38ToHg19, confirm the allele pair against 1000 Genomes GRCh38, and retain the original marker, alleles and line. Positive beta points toward higher IL-6. This meta-analysis also supplied input data for the published LDpred benchmark PGS000252, so the comparison shares discovery evidence. rs7224339 has no marker in the source file.",
+  "original_source_sha256": "d8d93e444f505ff83e73057e964892b81ea6fc3d6738517fc68ea6b6f772a0e9",
+  "original_source_md5": "1cad6450b3d282dd86e6669f37a2f2c6",
+  "mapping_chain_sha256": "14a712e8e147d9fc8e9d87d51977b46f6f8ddb93efbe5d0843d86b6205f587b1"
+}
