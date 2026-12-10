@@ -1,4 +1,4 @@
-# Skin Aging and Longevity SNP Prioritization Pipeline
+# Skin Ageing Polygenic Scores
 
 An integrative pipeline for prioritizing variants across eight biological
 domains related to skin aging and longevity. The default run builds a candidate
