@@ -1,0 +1,62 @@
+trait	primary_domain	published_pgs	benchmark_path	retained_snps	sample_count	snps_in_score	added_snp	added_discovery_pvalue	status	spearman_rho	rho_ci_low	rho_ci_high
+Actinic keratosis	extracellular_matrix	PGS020001	actinic_keratosis/benchmarks/PGS020001	2	525	1	rs74780677	495707E-6	defined	-0.0370842	-0.122301	0.0486751
+Actinic keratosis	extracellular_matrix	PGS020001	actinic_keratosis/benchmarks/PGS020001	2	525	2	rs1561220	725093E-6	defined	-0.0311424	-0.116428	0.0545992
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	1	rs4753834	585289E-11	defined	0.0241836	-0.0615317	0.109545
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	2	rs6010620	41758E-8	defined	0.0568812	-0.0289039	0.141835
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	3	rs228595	248313E-8	defined	0.0620862	-0.0236973	0.146962
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	5	rs113818057	496375E-8	defined	0.0842862	-0.0014509	0.168793
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	10	rs13167280	618614E-7	defined	0.109729	0.0241244	0.193735
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	20	rs2736098	368892E-6	defined	0.0841341	-0.0016035	0.168644
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	30	rs185857822	634112E-6	defined	0.0755458	-0.0102173	0.160205
+Actinic keratosis	genomic_stability	PGS020001	actinic_keratosis/benchmarks/PGS020001	40	525	40	rs75358947	877397E-6	defined	0.0789894	-0.00676457	0.16359
+Aspartate aminotransferase	mitochondrial_function	PGS004721	ast/benchmarks/PGS004721	10	525	1	rs13089906	3453E-5	defined	0.0416796	-0.0440902	0.126839
+Aspartate aminotransferase	mitochondrial_function	PGS004721	ast/benchmarks/PGS004721	10	525	2	rs74933484	5621E-5	defined	0.0122788	-0.073377	0.0977548
+Aspartate aminotransferase	mitochondrial_function	PGS004721	ast/benchmarks/PGS004721	10	525	3	rs578069621	1063E-4	defined	-0.00347507	-0.0890243	0.0821251
+Aspartate aminotransferase	mitochondrial_function	PGS004721	ast/benchmarks/PGS004721	10	525	5	rs57066921	2022E-4	defined	-0.0299942	-0.115293	0.0557435
+Aspartate aminotransferase	mitochondrial_function	PGS004721	ast/benchmarks/PGS004721	10	525	10	rs76617049	9441E-4	defined	0.0265503	-0.0591747	0.111886
+C-reactive protein	inflammation	PGS004335	crp/benchmarks/PGS004335	12	525	1	rs1341665	21E-1360	defined	0.200455	0.116038	0.281996
+C-reactive protein	inflammation	PGS004335	crp/benchmarks/PGS004335	12	525	2	rs3736164	9575E-14	defined	0.192919	0.108361	0.274706
+C-reactive protein	inflammation	PGS004335	crp/benchmarks/PGS004335	12	525	3	rs3774937	5025E-12	defined	0.185724	0.101037	0.267739
+C-reactive protein	inflammation	PGS004335	crp/benchmarks/PGS004335	12	525	5	rs4986790	2314E-9	defined	0.195189	0.110672	0.276903
+C-reactive protein	inflammation	PGS004335	crp/benchmarks/PGS004335	12	525	10	rs7696323	2067E-4	defined	0.173573	0.0886858	0.255957
+C-reactive protein	inflammation	PGS004335	crp/benchmarks/PGS004335	12	525	12	rs13126505	9627E-4	defined	0.173179	0.0882851	0.255574
+Ease of skin tanning	pigmentation	PGS001937	ease_of_tanning/benchmarks/PGS001937	8	525	1	rs16891982	34258799999999999E-70	defined	0.249575	0.16629	0.329325
+Ease of skin tanning	pigmentation	PGS001937	ease_of_tanning/benchmarks/PGS001937	8	525	2	rs1805007	27767399999999999E-36	defined	0.48045	0.4078	0.547056
+Ease of skin tanning	pigmentation	PGS001937	ease_of_tanning/benchmarks/PGS001937	8	525	3	rs2278007	84965299999999996E-32	defined	0.473674	0.400569	0.540786
+Ease of skin tanning	pigmentation	PGS001937	ease_of_tanning/benchmarks/PGS001937	8	525	5	rs35414	54431399999999999E-26	defined	0.367329	0.288289	0.441396
+Ease of skin tanning	pigmentation	PGS001937	ease_of_tanning/benchmarks/PGS001937	8	525	8	rs6451047	200914E-13	defined	0.382862	0.304557	0.456026
+Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	1	rs483082	33E-13	defined	0.0244887	-0.0612279	0.109847
+Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	2	rs4733505	63E-7	defined	0.0832421	-0.0024986	0.167768
+Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	3	rs2290758	44E-5	defined	0.0733759	-0.0123921	0.158072
+Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	5	rs6088655	46E-3	defined	0.0575833	-0.0282018	0.142526
+Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	10	rs3754446	42E-2	defined	0.0593511	-0.0264337	0.144268
+Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	19	rs557649357	9E-1	defined	0.0563918	-0.0293933	0.141352
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	hand_grip_strength/benchmarks/PGS002143	9	525	1	rs12247015	48974498781471E-15	defined	0.046641	-0.0391371	0.131737
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	hand_grip_strength/benchmarks/PGS002143	9	525	2	rs578069621	132432323886659E-15	defined	-0.0150385	-0.100489	0.0706327
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	hand_grip_strength/benchmarks/PGS002143	9	525	3	rs57066921	135509892264306E-15	defined	-0.018619	-0.104036	0.0670707
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	hand_grip_strength/benchmarks/PGS002143	9	525	5	rs76617049	388332733665139E-15	defined	-0.0491345	-0.134197	0.0366466
+Hand grip strength (mean of both)	mitochondrial_function	PGS002143	hand_grip_strength/benchmarks/PGS002143	9	525	9	rs2236055	938747298037769E-15	defined	-0.0229339	-0.108308	0.062776
+IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	1	rs3024493	1671E-5	defined	-0.0283104	-0.113628	0.0574213
+IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	2	rs1341665	9248E-5	defined	-0.040419	-0.125595	0.0453482
+IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	3	rs4986790	1143E-4	defined	-0.0167054	-0.102141	0.0689747
+IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	5	rs6927022	266E-3	defined	0.0493215	-0.0364597	0.134381
+IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	10	rs230495	4375E-4	defined	0.0477498	-0.0380297	0.132831
+IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	14	rs10169524	9572E-4	defined	0.0644066	-0.021375	0.149247
+Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	1	rs3024493	4041E-34	defined	0.0312721	-0.05447	0.116556
+Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	2	rs744166	134E-20	defined	0.0815747	-0.00417151	0.16613
+Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	3	rs13126505	388E-8	defined	0.0485136	-0.0372667	0.133584
+Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	5	rs4986790	4661E-6	defined	0.0687155	-0.0170609	0.153488
+Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	10	rs4648051	526E-3	defined	0.0633728	-0.0224098	0.148229
+Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	13	rs7696323	9519E-4	defined	0.0623021	-0.0234812	0.147175
+LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	1	rs1405689	4443E-5	defined	-0.0281258	-0.113445	0.0576052
+LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	2	rs8190955	1163E-4	defined	-0.0361252	-0.121353	0.0496315
+LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	3	rs11211133	1449E-4	defined	-0.0218414	-0.107227	0.0638636
+LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	5	rs12731384	3513E-4	defined	-0.0198437	-0.105249	0.065852
+LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	10	rs2290758	6576E-4	defined	-0.0254652	-0.110813	0.0602554
+LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	19	rs6088655	9677E-4	defined	-0.0230875	-0.10846	0.0626231
+Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	1	rs16891982	113022E-145	defined	0.355161	0.275576	0.42991
+Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	2	rs2278007	102751E-38	defined	0.349841	0.270025	0.424881
+Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	3	rs35414	16646E-25	defined	0.194107	0.10957	0.275856
+Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	5	rs6451050	27957599999999999E-31	defined	0.190897	0.106302	0.272749
+Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	10	rs2187128	240338E-14	defined	0.24632	0.162949	0.326198
+Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	14	rs1042602	43664400000000002E-24	defined	0.332822	0.252302	0.408765
