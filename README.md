@@ -288,7 +288,8 @@ Step 13 checkpoint. Published PGS scoring files default to
 `published_PGS/<domain>/<PGS_ID>_hmPOS_GRCh38.txt.gz`. The standalone CLI
 accepts a different file through `--score-file`.
 
-The checked-in results cover nine traits and report Spearman agreement with
+The checked-in results cover ten traits in 11 comparisons, because actinic
+keratosis is scored in two domains. They report Spearman agreement with
 published scores in the shared reference samples. See the
 [benchmark summary](results/scores/benchmark_summary.tsv).
 
@@ -314,6 +315,23 @@ intervals (Fisher z with the Bonett–Wright variance for Spearman's ρ, and a
 paired bootstrap for differences between weighting methods), a forest plot of
 the agreement and a SNP-selection funnel. See
 [benchmark confidence intervals](docs/benchmark_confidence_intervals.md).
+
+### Follow-up analyses
+
+These standalone analyses write their own output folders and do not change
+the pipeline outputs.
+
+| Analysis | Command | Output |
+| --- | --- | --- |
+| Biological-weight sensitivity: reruns Step 12 with evidence increments 0–1.0 | `python scripts/biological_sensitivity.py --replace` | [`results/biological_sensitivity/`](results/biological_sensitivity/) |
+| Strongest single SNP and top-k SNPs compared with the full panel | `python scripts/scoring_comparison.py --replace` | [`results/scoring_comparison/`](results/scoring_comparison/) |
+| Published score split into the part within ±500 kb of the retained SNPs and the rest | `python scripts/regional_overlap.py --replace` | [`results/regional_overlap/`](results/regional_overlap/) |
+| Domain panels compared with a score from the Haworth et al. (2020) perceived-age leads | `python -m pipeline.perceived_age --help` | [`results/scores/perceived_age/`](results/scores/perceived_age/) |
+
+All except the strongest-SNP comparison need PLINK 2. The regional analysis
+needs the local published PGS files and variant audits. The perceived-age
+comparison needs the Haworth summary statistics and the UCSC hg38ToHg19 chain
+file. None of these inputs is in the repository.
 
 ## Tests
 
