@@ -325,8 +325,6 @@ For study-specific inputs and commands, see the benchmark guides for
 [inflammation](data/inflammation_benchmark/README.md),
 [oxidative stress](data/oxidative_stress_benchmark/README.md) and
 [other ageing domains](data/ageing_domain_benchmarks/README.md).
-The [original scoring design](docs/paired_genetic_scores_plan.md) describes the
-methodology and rationale.
 
 ### Thesis figures and benchmark confidence intervals
 

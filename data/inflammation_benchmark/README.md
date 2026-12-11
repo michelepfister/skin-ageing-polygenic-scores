@@ -15,7 +15,9 @@
 - **IL-6 protein levels.** Step 10 uses the signed per-allele effect on
   standardised Olink IL-6 levels from the SCALLOP CVD-I pQTL meta-analysis
   (Folkersen et al. 2020). PGS000252 was built from the same meta-analysis,
-  so the two scores share discovery evidence. [Source summary statistics](https://zenodo.org/records/2615265)
+  so the two scores share discovery evidence. Agreement is still low
+  (Spearman ρ = 0.06), which points to the choice of SNPs rather than
+  differences in the source data. [Source summary statistics](https://zenodo.org/records/2615265)
   · [Study](https://doi.org/10.1038/s42255-020-00287-2)
   · [Published PGS](https://www.pgscatalog.org/score/PGS000252/)
 
@@ -23,13 +25,24 @@ Each extract starts from the 28 Step 7 inflammation candidates. For IBD and
 CRP it retains rows whose GWAS Catalog harmonised rsID and GRCh38 position
 agree. The IL-6 source is on GRCh37, so each candidate is mapped to its unique
 GRCh37 marker with the UCSC hg38ToHg19 chain and its alleles are confirmed
-against 1000 Genomes GRCh38. rs7224339 has no IL-6 marker, which leaves 27
-rows. The extracts retain the signed effect, both alleles, strand code and
-original file line. The settings record the full source file hashes. Step 11
-checks reference alleles, excludes unresolved palindromic SNPs and clumps LD
-within trait. These exploratory scores use all eligible signed effects,
-including effects with weak statistical evidence. Equal, GWAS and biological
-weighting use the same retained variants and the same frozen samples.
+against 1000 Genomes GRCh38. The extracts retain the signed effect, both
+alleles, strand code and original file line. The settings record the full
+source file hashes. Step 11 checks reference alleles, excludes unresolved
+palindromic SNPs and clumps LD within trait. These exploratory scores use all
+eligible signed effects, including effects with weak statistical evidence.
+Equal, GWAS and biological weighting use the same retained variants and the
+same frozen samples.
+
+| Trait | Extract rows | Candidates without an effect in the source | SNPs in the score |
+| --- | --- | --- | --- |
+| IBD | 25 | rs6927022, rs7224339, rs9897389 | 13 |
+| CRP | 25 | rs3093664, rs6927022, rs7224339 | 12 |
+| IL-6 | 27 | rs7224339 | 14 |
+
+Step 10 records the missing candidates as `no_effect_in_discovery_source` in
+`results/scores/<trait>/10_effects/effect_associations.tsv`. Step 11 then
+removes SNPs that fail the reference checks or are in LD with a SNP ranked
+higher in Step 7, which leaves the counts in the last column.
 
 PGS000017 matches by unique GRCh38 position and allele pair, and also
 checks the published ID where available. Its published-weight sums and audit
