@@ -166,3 +166,17 @@ def test_used_audit_reads_every_chromosome_file(tmp_path):
                      ).to_csv(tmp_path / f"variant_audit_{chrom}.tsv.gz", sep="\t", index=False)
     used = ro.used_audit(tmp_path, {}, tmp_path)
     assert sorted(used["variant_key"]) == ["k10", "k20"]
+
+
+def test_used_audit_rejects_a_variant_used_twice(tmp_path):
+    pd.DataFrame({"hm_chr": ["1", "1"], "hm_pos": ["10", "10"], "variant_key": ["k", "k"],
+                  "reason": ["used", "used"]}).to_csv(tmp_path / "variant_audit.tsv", sep="\t", index=False)
+    with pytest.raises(ValueError, match="more than once"):
+        ro.used_audit(tmp_path)
+
+
+def test_regional_variants_must_match_by_identity():
+    ro.check_regional_variants({"a", "b"}, {"b", "a"}, "x")
+    # Same count, different variants: a count check alone would pass this.
+    with pytest.raises(ValueError, match="1 extra, 1 missing"):
+        ro.check_regional_variants({"a", "b"}, {"a", "c"}, "x")

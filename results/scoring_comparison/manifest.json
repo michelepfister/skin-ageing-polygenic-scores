@@ -15,6 +15,7 @@
   ],
   "scores_root": "results/scores",
   "rho_ci_method": "Fisher z, Bonett-Wright (2000) variance for Spearman",
+  "lead_and_full_bootstrap_ci_method": "paired percentile bootstrap over individuals (same resamples as the delta)",
   "delta_ci_method": "paired percentile bootstrap over individuals (full minus lead; fresh generator per comparison)",
   "bootstrap_replicates": 10000,
   "seed": 20261207,
@@ -124,7 +125,7 @@
     "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
   },
   "outputs_sha256": {
-    "lead_snp_baseline.tsv": "3e625377ba7c004ca1088ae6dc4a7e944b3c438bf28a6028d9e9ee026ba91ee5",
+    "lead_snp_baseline.tsv": "7bca1540bd9432616f00daabbd7710a7aaf02ee9f11e116bcd34d7846520ac38",
     "top_k_agreement.pdf": "e9c4a49462ca9344f46a0e69ca6cee30b0c918b9f6ce003c67ddccd5fccb2341",
     "top_k_agreement.png": "027e5dae970f93a09aa5782f35c01b88e6331e03542bbd3b6841e4c2bd1e64c2",
     "top_k_agreement.tsv": "c3fcd346a3eb220ccbee7a798855c12b7b5f95adb911e7b1e48234e13a13105e"

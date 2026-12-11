@@ -13,8 +13,8 @@ domain it splits the published score into
 and reports the Spearman correlation of the GWAS-weighted domain score with each part.
 
 Checks: the regional run must reproduce the benchmark's weighted domain scores, and the
-number of regional variants it uses must equal the number of used variants inside the
-windows in the original benchmark audit, so the two parts add up to the full score.
+variants it uses must be exactly the used variants inside the windows in the original
+benchmark audit (compared by variant key), so the two parts add up to the full score.
 
 Needs the local published PGS files, the per-variant benchmark audits and PLINK 2 with the
 1000 Genomes reference used by Step 11. Standalone post-processing: reads finished outputs
@@ -127,18 +127,32 @@ def filter_score_file(source: Path, destination: Path, windows: dict) -> int:
     return len(rows)
 
 
-def used_audit(folder: Path, inputs: dict[str, str], root: Path) -> pd.DataFrame:
-    """Variants the original benchmark used, from its per-variant audit file(s)."""
+def used_audit(folder: Path, inputs: dict[str, str] | None = None, root: Path | None = None) -> pd.DataFrame:
+    """Variants a benchmark run used, from its per-variant audit file(s).
+
+    Audit files are recorded as inputs when ``inputs`` and ``root`` are given.
+    """
     files = sorted(folder.glob("variant_audit*.tsv*"))
     if not files:
         raise FileNotFoundError(f"{folder}: no benchmark variant audit")
     frames = []
     for path in files:
-        inputs[path.relative_to(root).as_posix()] = figures._sha256(path)
+        if inputs is not None:
+            inputs[path.relative_to(root).as_posix()] = figures._sha256(path)
         frame = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False,
                             usecols=["hm_chr", "hm_pos", "variant_key", "reason"])
         frames.append(frame[frame["reason"] == "used"])
-    return pd.concat(frames, ignore_index=True)
+    used = pd.concat(frames, ignore_index=True)
+    if used["variant_key"].duplicated().any():
+        raise ValueError(f"{folder}: a variant is used more than once")
+    return used
+
+
+def check_regional_variants(expected: set[str], regional: set[str], label: str) -> None:
+    """The regional run must use exactly the original run's variants inside the windows."""
+    if expected != regional:
+        raise ValueError(f"{label}: regional run differs from the original audit inside the windows "
+                         f"({len(regional - expected)} extra, {len(expected - regional)} missing)")
 
 
 # --------------------------------------------------------------------------- analysis
@@ -171,8 +185,9 @@ def compare(root: Path, path: str, domain: str, group: pd.DataFrame, window: int
     if figures._sha256(source) != manifest["score_sha256"]:
         raise ValueError(f"{label}: {source} differs from the file the benchmark scored")
     audit = used_audit(root / path, inputs, root)
-    inside = [in_windows(c, p, windows) for c, p in zip(audit["hm_chr"], audit["hm_pos"])]
-    expected_regional = int(np.sum(inside))
+    inside = np.array([in_windows(c, p, windows) for c, p in zip(audit["hm_chr"], audit["hm_pos"])], bool)
+    expected_keys = set(audit.loc[inside, "variant_key"])
+    expected_regional = len(expected_keys)
     retained_in_published = int(variants["variant_key"].isin(set(audit["variant_key"])).sum())
 
     folder = work / f"{trait_folder}-{domain}"
@@ -181,6 +196,8 @@ def compare(root: Path, path: str, domain: str, group: pd.DataFrame, window: int
     filter_score_file(source, filtered, windows)
     meta = run_benchmark(root / trait_folder / "13_standardized", folder / "benchmark", score_id,
                          score_file=filtered)
+    regional_keys = set(used_audit(folder / "benchmark")["variant_key"])
+    check_regional_variants(expected_keys, regional_keys, label)
     if meta["used_variant_count"] != expected_regional:
         raise ValueError(f"{label}: regional run used {meta['used_variant_count']} variants, "
                          f"the original audit has {expected_regional} inside the windows")

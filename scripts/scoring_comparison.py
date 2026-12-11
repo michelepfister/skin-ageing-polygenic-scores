@@ -60,7 +60,8 @@ LEAD_FIELDS = (
     "trait", "primary_domain", "published_pgs", "benchmark_path", "retained_snps", "sample_count",
     "lead_snp", "lead_variant_key", "lead_discovery_pvalue", "lead_pvalue_ties", "lead_counted_allele",
     "lead_gwas_weight", "lead_counted_allele_frequency", "lead_status", "lead_rho", "lead_ci_low",
-    "lead_ci_high", "full_weighted_rho", "full_ci_low", "full_ci_high", "full_minus_lead",
+    "lead_ci_high", "lead_bootstrap_low", "lead_bootstrap_high", "full_weighted_rho", "full_ci_low",
+    "full_ci_high", "full_bootstrap_low", "full_bootstrap_high", "full_minus_lead",
     "delta_ci_low", "delta_ci_high",
 )
 
@@ -233,6 +234,10 @@ def analyse(root: Path, reps: int, seed: int, inputs: dict[str, str]):
         draws = figures.bootstrap_spearman(published, {"lead": scores[1], "full": weighted}, reps,
                                            np.random.default_rng(seed))
         d_low, d_high = figures.percentile_ci(draws["full"] - draws["lead"])
+        # Percentile intervals from the same resamples. A one-SNP score has only three or four
+        # distinct values, so these do not rely on the Fisher-z approximation.
+        lead_boot = figures.percentile_ci(draws["lead"])
+        full_boot = figures.percentile_ci(draws["full"])
         lead_rows.append({
             **info, "lead_snp": lead["SNP"], "lead_variant_key": lead["variant_key"],
             "lead_discovery_pvalue": lead["discovery_pvalue"],
@@ -240,8 +245,11 @@ def analyse(root: Path, reps: int, seed: int, inputs: dict[str, str]):
             "lead_counted_allele": lead["counted_allele"], "lead_gwas_weight": float(lead["weighted_weight"]),
             "lead_counted_allele_frequency": loci[lead["SNP"]]["imputation_dosage"] / 2,
             "lead_status": lead_status, "lead_rho": lead_rho, "lead_ci_low": lead_low,
-            "lead_ci_high": lead_high, "full_weighted_rho": full_rho, "full_ci_low": full_low,
-            "full_ci_high": full_high, "full_minus_lead": full_rho - lead_rho,
+            "lead_ci_high": lead_high,
+            "lead_bootstrap_low": lead_boot[0], "lead_bootstrap_high": lead_boot[1],
+            "full_weighted_rho": full_rho, "full_ci_low": full_low, "full_ci_high": full_high,
+            "full_bootstrap_low": full_boot[0], "full_bootstrap_high": full_boot[1],
+            "full_minus_lead": full_rho - lead_rho,
             "delta_ci_low": d_low, "delta_ci_high": d_high,
         })
     if not lead_rows:
@@ -342,6 +350,7 @@ def run(scores_root: Path, output: Path, reps: int = 10_000, seed: int = 2026120
             "top_k": list(TOP_K),
             "scores_root": scores_root.as_posix(),
             "rho_ci_method": figures.FISHER_METHOD,
+            "lead_and_full_bootstrap_ci_method": figures.BOOTSTRAP_METHOD + " (same resamples as the delta)",
             "delta_ci_method": (figures.BOOTSTRAP_METHOD
                                 + " (full minus lead; fresh generator per comparison)"),
             "bootstrap_replicates": reps, "seed": seed,
