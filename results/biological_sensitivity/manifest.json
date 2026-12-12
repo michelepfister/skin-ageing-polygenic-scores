@@ -65,13 +65,6 @@
       "0.5": "1d1de4bb3aca51822fda48e4aabc7bc4b2b81c8cdd3abf89ac77551e8b10c214",
       "1": "e77731ec302bec1d7e30427c3538130222727f7e71a743284a4132da1860a68f"
     },
-    "ibd": {
-      "0": "d4ed36a66b6a0177264aa2e686e2bf0cd754f03e9b399c0706764d6b906d7f3c",
-      "0.1": "00b672d65bfe16b52f0353c96736da278f7e7ce804b9c1536bc72ca907dc36f6",
-      "0.25": "dd7bc9c52dca50825147c1beb441d8bd1eb6afe0e3375df9d4de4c24fb6f67d6",
-      "0.5": "da1a7c8d9318c7cae7bdf06592e469adfe7fe40bffcaac7b3f05b3e2cf597ff5",
-      "1": "62184b3a5cb28179a86374a7583144e453edc7a9da776f542a5ee9c53251e285"
-    },
     "lox1": {
       "0": "594ef89671eb0eca8d310fc26dbe0f528b15ba86a7bc6ec903fbf7afe34fb5f4",
       "0.1": "7c6ab9adcd6c37c4c0fce9f88adee7c0e7cfc06c818a426f18b4a6ae1c1acc2a",
@@ -100,20 +93,19 @@
   "inputs_sha256": {
     "actinic_keratosis/benchmarks/PGS020001/individual_scores.tsv": "4fd85db21858b69020ffd001f9ac15fb63224299e814ff54b03c447ac46edc3a",
     "ast/benchmarks/PGS004721/individual_scores.tsv": "13aa3788bad13b7b5e27c58111b80a275288ff24c5680c5fd3f624f9cf366579",
-    "benchmark_summary.tsv": "fb72e36719ef4ee23baa9f1066b64d39df86d8662049d8d065fcf55045f3e7c2",
+    "benchmark_summary.tsv": "b6d2f14ff7368d5255819ba0b13f02892c35016022f0100d4742969bb2c90450",
     "crp/benchmarks/PGS004335/individual_scores.tsv": "7bc601413a5bdce3afd5ea888f11f886a83bb2ee4ff8d86c76f397bcbd7a47b1",
     "ease_of_tanning/benchmarks/PGS001937/individual_scores.tsv": "1e7facca3190b153541ab71a66191fdb3d871625353056b8250a3d0dad013f1b",
     "ggt/benchmarks/PGS004336/individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
     "hand_grip_strength/benchmarks/PGS002143/individual_scores.tsv": "f55c7cbdc3f0cf7556bb893654729519370cad53f042f8051122ea84679b376a",
-    "ibd/benchmarks/PGS000017/individual_scores.tsv": "7556e68b23a154c4ebbc71a28cd8cb57d3ea63f947216c8b0219d893f3f138cd",
     "il6/benchmarks/PGS000252/individual_scores.tsv": "ed6f87ec25b7c4de7ae32bc4b972ff8563f773e1e8c79f1ee9d6702431eaa2af",
     "lox1/benchmarks/PGS000260/individual_scores.tsv": "7bbdf962c9d5eed375250704173aa78dc7a81c5e0e8a945bb73bd608b45a8486",
     "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
   },
   "outputs_sha256": {
-    "biological_increment_sensitivity.pdf": "b9d5bb4b86ce918b279ba5963c8ae628d2b8b677a413bfd339debd4f9f26118c",
-    "biological_increment_sensitivity.png": "768519c9e51fdf2ebc591c733e706cafee94a2bd900f203893937e7b683e4fdf",
-    "evidence_support.tsv": "186217766dc959af1204dfdabd585aac94a580257cfcdaa84fb9f2542a52930e",
-    "sensitivity.tsv": "1d1949a127f449fba725bc6b355f2f24e43d8b2f648f4b7e3dbf0e092cafeb8f"
+    "biological_increment_sensitivity.pdf": "57e64d2c7d70e1c595ec79a1976d3639bb57d9907922a56d29e639ae98bab2f5",
+    "biological_increment_sensitivity.png": "413c385e6bc6ee420ab75ae566dad34897034ff49816e79a53d064212193dbbb",
+    "evidence_support.tsv": "d03b2e39eabd22419f3f840fff7825d4563393fd6f94f539d838127c94462cf4",
+    "sensitivity.tsv": "fb70509909823c19bf62078cdd7e081ef32c83a8da1e90aa84b9dfa16cfd496a"
   }
 }

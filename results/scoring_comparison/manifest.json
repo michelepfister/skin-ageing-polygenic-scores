@@ -53,10 +53,6 @@
       "pipeline_weighted_rho": 0.06440662933501422,
       "recovered_weighted_rho_difference": 0.0
     },
-    "ibd/benchmarks/PGS000017 / inflammation": {
-      "pipeline_weighted_rho": 0.062302145944548144,
-      "recovered_weighted_rho_difference": 0.0
-    },
     "lox1/benchmarks/PGS000260 / oxidative_stress": {
       "pipeline_weighted_rho": -0.023087477707277555,
       "recovered_weighted_rho_difference": 0.0
@@ -82,7 +78,7 @@
     "ast/13_standardized/locus_contributions.tsv": "f046a021b99289534187b105c1c66e6b41473fbf073115c3e86089ac85d44726",
     "ast/13_standardized/standardization.json": "f8627a79236640c9b898f4de11eee71a8928465ba115aece720e8b73f27e828a",
     "ast/benchmarks/PGS004721/individual_scores.tsv": "13aa3788bad13b7b5e27c58111b80a275288ff24c5680c5fd3f624f9cf366579",
-    "benchmark_summary.tsv": "fb72e36719ef4ee23baa9f1066b64d39df86d8662049d8d065fcf55045f3e7c2",
+    "benchmark_summary.tsv": "b6d2f14ff7368d5255819ba0b13f02892c35016022f0100d4742969bb2c90450",
     "crp/13_standardized/eligible_variants.tsv": "b6d7f6f9986d6d6180c0aa5d750f4cef54c017e88448be0bf3ad2a58935f7b12",
     "crp/13_standardized/individual_scores.tsv": "192a49893518d1c91a57fc7849406c53eda035a52d53b9b619db7a661d23c2a1",
     "crp/13_standardized/locus_contributions.tsv": "ea131ef2af1e4b582cc8f0704d4c538b0b2c10d952716ec99690be0ce3af307c",
@@ -103,11 +99,6 @@
     "hand_grip_strength/13_standardized/locus_contributions.tsv": "037e6eb3331514e6a0644656d00b2a8dd80e60ae37586d2ef10c47ff6ed47b53",
     "hand_grip_strength/13_standardized/standardization.json": "cb3577019f4961b6cd22e153f145e0eda7943083e8e66ec12e05a30add0bf643",
     "hand_grip_strength/benchmarks/PGS002143/individual_scores.tsv": "f55c7cbdc3f0cf7556bb893654729519370cad53f042f8051122ea84679b376a",
-    "ibd/13_standardized/eligible_variants.tsv": "f62fb84ae6a3f87aed8b1b3e5506e0446879e5ef24015ab377bd38b2274c5184",
-    "ibd/13_standardized/individual_scores.tsv": "7ca39211ffebd87c5477459246c017263600639356422ef43b82e346796c0811",
-    "ibd/13_standardized/locus_contributions.tsv": "7b4276cd51be6224458c2f9312dec6401f036cbd681a023200ca7e942ce83e2d",
-    "ibd/13_standardized/standardization.json": "e4b031297ff640290c6bef6b612ddf9d0d6a79163f33ee23030ef3dbb5288041",
-    "ibd/benchmarks/PGS000017/individual_scores.tsv": "7556e68b23a154c4ebbc71a28cd8cb57d3ea63f947216c8b0219d893f3f138cd",
     "il6/13_standardized/eligible_variants.tsv": "4b46e64e5cde9d6e4fb1c57e0dccb0e63ea0f50e7bf25e9ba24cb4492052ebfc",
     "il6/13_standardized/individual_scores.tsv": "8bef2fd65b0617a3b3adb4eb83cf7cc2421494fc8c1b7d00586dcb796b365e0e",
     "il6/13_standardized/locus_contributions.tsv": "700cf2015b715fcfa54108c41a26a9c67d68e866b8361ca367e2db5b6822718a",
@@ -125,9 +116,9 @@
     "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
   },
   "outputs_sha256": {
-    "lead_snp_baseline.tsv": "af0c4358bc1ca442a92623b14b4f63926d5ad780ddb5ac2b8cb9d3e4e1661ce3",
-    "top_k_agreement.pdf": "e9c4a49462ca9344f46a0e69ca6cee30b0c918b9f6ce003c67ddccd5fccb2341",
-    "top_k_agreement.png": "027e5dae970f93a09aa5782f35c01b88e6331e03542bbd3b6841e4c2bd1e64c2",
-    "top_k_agreement.tsv": "b11d2c6d6e4e7bd30ce3e999f04bc1020a8c43966a5fb5d5d2652264aefd747e"
+    "lead_snp_baseline.tsv": "b7dbba3e7ecc364d1247dcd926faa09b5b66025b6b741e4259411d919dce91ca",
+    "top_k_agreement.pdf": "b7adba8934a8c3788ea682b25cc9379b85bc9a532e5b5456044adab882dfa63a",
+    "top_k_agreement.png": "832874e2b72d1a74a5f2d0b755092e98a0927c1fb4405a5c30fff6e6f3170e19",
+    "top_k_agreement.tsv": "b9eeaf7ecb5cdac6bf124d2fa97bbd547042aa212b7c0275400752c50781d6e8"
   }
 }

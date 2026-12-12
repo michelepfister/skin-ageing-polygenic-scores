@@ -7,6 +7,5 @@ Ease of skin tanning	pigmentation	PGS001937	ease_of_tanning/benchmarks/PGS001937
 Gamma glutamyltransferase	oxidative_stress	PGS004336	ggt/benchmarks/PGS004336	19	525	0	1	8	10
 Hand grip strength (mean of both)	mitochondrial_function	PGS002143	hand_grip_strength/benchmarks/PGS002143	9	525	0	3	6	0
 IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	2	3	7	2
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	2	3	6	2
 LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	0	1	8	10
 Skin color	pigmentation	PGS001897	skin_colour_pgs001897/pgs001897	14	525	5	7	2	0

@@ -48,11 +48,6 @@
       "regional_score_file_rows": 7489,
       "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
     },
-    "ibd/benchmarks/PGS000017 / inflammation": {
-      "window_count": 11,
-      "regional_score_file_rows": 63400,
-      "plink_version": "PLINK v2.0.0-a.7.10 M1 (29 Sep 2026)"
-    },
     "lox1/benchmarks/PGS000260 / oxidative_stress": {
       "window_count": 11,
       "regional_score_file_rows": 4245,
@@ -119,7 +114,7 @@
     "ast/benchmarks/PGS004721/variant_audit_8.tsv.gz": "296f541343c1580906bd9f17808438eb71ea4d0d44afff1fe3128b35203b2d0c",
     "ast/benchmarks/PGS004721/variant_audit_9.tsv.gz": "bcef4344bd090c424ae190d0efe573c500c8ed01211fafbd6a28deebe7f2eaf5",
     "ast/benchmarks/PGS004721/variant_audit_unmapped.tsv.gz": "4a1d9193ea8fc25f96e81e1f168059a209fd533282a6b89e334ef2efca26148b",
-    "benchmark_summary.tsv": "fb72e36719ef4ee23baa9f1066b64d39df86d8662049d8d065fcf55045f3e7c2",
+    "benchmark_summary.tsv": "b6d2f14ff7368d5255819ba0b13f02892c35016022f0100d4742969bb2c90450",
     "crp/13_standardized/eligible_variants.tsv": "b6d7f6f9986d6d6180c0aa5d750f4cef54c017e88448be0bf3ad2a58935f7b12",
     "crp/benchmarks/PGS004335/individual_scores.tsv": "7bc601413a5bdce3afd5ea888f11f886a83bb2ee4ff8d86c76f397bcbd7a47b1",
     "crp/benchmarks/PGS004335/variant_audit.tsv.gz": "2cc967591bfe4b04646db0f32472472444ecd16e9b359f1282a6938648528d5d",
@@ -154,31 +149,6 @@
     "hand_grip_strength/benchmarks/PGS002143/variant_audit_8.tsv.gz": "70d01bd8829bc7013696dca26c0efdf34f939742129af22b7050da6e5d4d6a5e",
     "hand_grip_strength/benchmarks/PGS002143/variant_audit_9.tsv.gz": "b39b8ea17e929121a4585aef3cc3d2ad3eea3cf4b50024592856331141f0b6ee",
     "hand_grip_strength/benchmarks/PGS002143/variant_audit_unmapped.tsv.gz": "6e4e388608b055c112e463f727673c69b7535d71cb91f348506634d3a42647f1",
-    "ibd/13_standardized/eligible_variants.tsv": "f62fb84ae6a3f87aed8b1b3e5506e0446879e5ef24015ab377bd38b2274c5184",
-    "ibd/benchmarks/PGS000017/individual_scores.tsv": "7556e68b23a154c4ebbc71a28cd8cb57d3ea63f947216c8b0219d893f3f138cd",
-    "ibd/benchmarks/PGS000017/variant_audit_1.tsv.gz": "cb7bef3d09930731ed73775bd5fd7d273b7f0ee07f5060e2d3f52888109f3c9d",
-    "ibd/benchmarks/PGS000017/variant_audit_10.tsv.gz": "ca66c00e980f0d1b7fdc864b27bf1770c677f966c3ef70cfc66c88aa4254217b",
-    "ibd/benchmarks/PGS000017/variant_audit_11.tsv.gz": "daf798657b16ff7122bb162deca03e64e954809d6bbe89fb08dcdfc9ba8ccc97",
-    "ibd/benchmarks/PGS000017/variant_audit_12.tsv.gz": "26b7c4fce1167bb7fe4814ff484eab49c39523a9fd405e361d50b2e14719324c",
-    "ibd/benchmarks/PGS000017/variant_audit_13.tsv.gz": "685021c24a20754a0dcb58024000e99b1b8e6c2b6b7264a727f8251f53420868",
-    "ibd/benchmarks/PGS000017/variant_audit_14.tsv.gz": "de3d6a7bf9042caca7ae4df3564a4880e842cc7ba46c9b7ec3dcdf02f57bd2c9",
-    "ibd/benchmarks/PGS000017/variant_audit_15.tsv.gz": "7f3fb80b2a5c4c764df76cd736bef827a651858073848bcbc75d8f3fa5e541ef",
-    "ibd/benchmarks/PGS000017/variant_audit_16.tsv.gz": "04cdac53fe6acc24fe5e34f5a1a504a88b65e0a82809d8c3e1007f08db3a5d14",
-    "ibd/benchmarks/PGS000017/variant_audit_17.tsv.gz": "5ce8eb8ad6d712fe63ca9020fc9b81e8b6f21cb108b8ce43a64ccba0e0cbfab9",
-    "ibd/benchmarks/PGS000017/variant_audit_18.tsv.gz": "ad9fc4c1bd1f05d781161e25d03470be78044fb03d3b169c1a6e04cf4588f4bf",
-    "ibd/benchmarks/PGS000017/variant_audit_19.tsv.gz": "3352f830fea0a60cfb93233508d2e7d7758e593b38e9dc576d98a391dc0a9909",
-    "ibd/benchmarks/PGS000017/variant_audit_2.tsv.gz": "fb1286b78d411dbe5e471b05c38eec8f4b8193842e71cc79ae7dd51182ea1389",
-    "ibd/benchmarks/PGS000017/variant_audit_20.tsv.gz": "41638414f577e3e6f7ad99b6d23738e28939143810460719f4f6090bd22a0928",
-    "ibd/benchmarks/PGS000017/variant_audit_21.tsv.gz": "ca484bf797db27ca67b484e27b4cd80207ba262524753b6956954d37b12c67ec",
-    "ibd/benchmarks/PGS000017/variant_audit_22.tsv.gz": "2bff63f49277b08e50a6f05d6de9dcaa9b71cb081fc2a1a9ea64cd8226c471bb",
-    "ibd/benchmarks/PGS000017/variant_audit_3.tsv.gz": "448b1171705a4e81656f7fe68baed65f6e99308c140979d29a104cf11b4d4860",
-    "ibd/benchmarks/PGS000017/variant_audit_4.tsv.gz": "15694ab815d0fce7fb855784187674009f994b686458661f501d2cbe13d6d5c4",
-    "ibd/benchmarks/PGS000017/variant_audit_5.tsv.gz": "3eeb0fb22bdb612da426710513cd158269f6460e90891be7ea2a07e96a247c22",
-    "ibd/benchmarks/PGS000017/variant_audit_6.tsv.gz": "2456885f6479c6fcba2f12819435486e9081a709393cbc12744d5a0b0fec93cb",
-    "ibd/benchmarks/PGS000017/variant_audit_7.tsv.gz": "0d62e97a632295fb1a1bb3225246221968797e5916ea9f2d8d81184a70d4e55f",
-    "ibd/benchmarks/PGS000017/variant_audit_8.tsv.gz": "894b92904343a142194d9b7790a5c446bb6728082b8045b6e3351be781fad92d",
-    "ibd/benchmarks/PGS000017/variant_audit_9.tsv.gz": "afb35f9d12fc8ca125ebf96111d2364978473d9dd8ec4e9e4aa377598cfbc922",
-    "ibd/benchmarks/PGS000017/variant_audit_unmapped.tsv.gz": "4c8ac314f5be051d43129f1e0536fc06ba45d1eabb091094d417ca1c9b90c81f",
     "il6/13_standardized/eligible_variants.tsv": "4b46e64e5cde9d6e4fb1c57e0dccb0e63ea0f50e7bf25e9ba24cb4492052ebfc",
     "il6/benchmarks/PGS000252/individual_scores.tsv": "ed6f87ec25b7c4de7ae32bc4b972ff8563f773e1e8c79f1ee9d6702431eaa2af",
     "il6/benchmarks/PGS000252/variant_audit.tsv.gz": "5dbe389d52b7f884a823b3444cbf41381ffcb993c615037901e601f05575b6cc",
@@ -190,6 +160,6 @@
     "skin_colour_pgs001897/pgs001897/variant_audit.tsv": "2fe062adb1ead2ebfef8aa6d5c4586111931c67315efe6307b55d4e1d1b25665"
   },
   "outputs_sha256": {
-    "regional_overlap.tsv": "3d6b1d73a5f9499299d10d3dbb13e76258365e46347778fc782acbf655e8b8ee"
+    "regional_overlap.tsv": "fb7737804f5dd7bfaf9f5c42f2acfbfd291258160c3ef821075087b2f23b0c75"
   }
 }

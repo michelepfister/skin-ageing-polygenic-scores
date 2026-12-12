@@ -42,12 +42,6 @@ IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	3	rs4
 IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	5	rs6927022	266E-3	0.27	defined	0.0493215	-0.0364597	0.134381
 IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	10	rs230495	4375E-4	0.44	defined	0.0477498	-0.0380297	0.132831
 IL-6 protein levels	inflammation	PGS000252	il6/benchmarks/PGS000252	14	525	14	rs10169524	9572E-4	0.96	defined	0.0644066	-0.021375	0.149247
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	1	rs3024493	4041E-34	4.0e-31	defined	0.0312721	-0.05447	0.116556
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	2	rs744166	134E-20	1.3e-18	defined	0.0815747	-0.00417151	0.16613
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	3	rs13126505	388E-8	3.9e-6	defined	0.0485136	-0.0372667	0.133584
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	5	rs4986790	4661E-6	0.0047	defined	0.0687155	-0.0170609	0.153488
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	10	rs4648051	526E-3	0.53	defined	0.0633728	-0.0224098	0.148229
-Inflammatory bowel disease	inflammation	PGS000017	ibd/benchmarks/PGS000017	13	525	13	rs7696323	9519E-4	0.95	defined	0.0623021	-0.0234812	0.147175
 LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	1	rs1405689	4443E-5	0.044	defined	-0.0281258	-0.113445	0.0576052
 LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	2	rs8190955	1163E-4	0.12	defined	-0.0361252	-0.121353	0.0496315
 LOX-1 protein levels	oxidative_stress	PGS000260	lox1/benchmarks/PGS000260	19	525	3	rs11211133	1449E-4	0.14	defined	-0.0218414	-0.107227	0.0638636

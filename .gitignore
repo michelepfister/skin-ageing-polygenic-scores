@@ -42,3 +42,6 @@ env/
 ~$*.docx
 
 /perceived_age_study/perceived_age_summary_results.txt
+
+# --- Published PGS scoring files (download from the PGS Catalog; kept locally) ---
+/published_PGS/**/*.gz
