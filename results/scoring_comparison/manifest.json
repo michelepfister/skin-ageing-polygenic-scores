@@ -1,0 +1,133 @@
+{
+  "generator": "scoring_comparison.py",
+  "question": "Does combining the retained SNPs improve agreement with the published polygenic score beyond the strongest single SNP?",
+  "snp_order": "discovery GWAS p-value ascending (exact decimal), ties by canonical variant key",
+  "score": "signed GWAS weight x counted-allele dosage, frozen mean imputation (as Step 12)",
+  "dosage_source": "recovered from Step 13 locus_contributions.tsv and standardization.json",
+  "top_k": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    30
+  ],
+  "scores_root": "results/scores",
+  "rho_ci_method": "Fisher z, Bonett-Wright (2000) variance for Spearman",
+  "lead_and_full_bootstrap_ci_method": "paired percentile bootstrap over individuals (same resamples as the delta)",
+  "delta_ci_method": "paired percentile bootstrap over individuals (full minus lead; fresh generator per comparison)",
+  "bootstrap_replicates": 10000,
+  "seed": 20261207,
+  "multiple_comparison_adjustment": "none",
+  "reproduction_checks": {
+    "actinic_keratosis/benchmarks/PGS020001 / extracellular_matrix": {
+      "pipeline_weighted_rho": -0.03114241859303928,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "actinic_keratosis/benchmarks/PGS020001 / genomic_stability": {
+      "pipeline_weighted_rho": 0.07898943237349086,
+      "recovered_weighted_rho_difference": 4.393584024764419e-06
+    },
+    "ast/benchmarks/PGS004721 / mitochondrial_function": {
+      "pipeline_weighted_rho": 0.026550252642433367,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "crp/benchmarks/PGS004335 / inflammation": {
+      "pipeline_weighted_rho": 0.17317859455064363,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "ease_of_tanning/benchmarks/PGS001937 / pigmentation": {
+      "pipeline_weighted_rho": 0.382861787046731,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "ggt/benchmarks/PGS004336 / oxidative_stress": {
+      "pipeline_weighted_rho": 0.056391774151609245,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "hand_grip_strength/benchmarks/PGS002143 / mitochondrial_function": {
+      "pipeline_weighted_rho": -0.022933919772697566,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "il6/benchmarks/PGS000252 / inflammation": {
+      "pipeline_weighted_rho": 0.06440662933501422,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "ibd/benchmarks/PGS000017 / inflammation": {
+      "pipeline_weighted_rho": 0.062302145944548144,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "lox1/benchmarks/PGS000260 / oxidative_stress": {
+      "pipeline_weighted_rho": -0.023087477707277555,
+      "recovered_weighted_rho_difference": 0.0
+    },
+    "skin_colour_pgs001897/pgs001897 / pigmentation": {
+      "pipeline_weighted_rho": 0.3328220448813403,
+      "recovered_weighted_rho_difference": 0.0
+    }
+  },
+  "software": {
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "inputs_sha256": {
+    "actinic_keratosis/13_standardized/eligible_variants.tsv": "5a51accb62e8e5b96f07e31267a00ebcb23b310a48fcb1d10db6a1d75c54a16c",
+    "actinic_keratosis/13_standardized/individual_scores.tsv": "37dbbf11e07ed4855d32c43c8d79ac4a9034b05834c8399cd116d386387fae5b",
+    "actinic_keratosis/13_standardized/locus_contributions.tsv": "e4a6ec23a19fc196174ad3681364dbcbc3d6acc298c5d97c5fef676225b8e4ce",
+    "actinic_keratosis/13_standardized/standardization.json": "8fbaebcceacb8fd96111f8ad8b9064489e9ae74c43f777d495d3ca4231818ac8",
+    "actinic_keratosis/benchmarks/PGS020001/individual_scores.tsv": "4fd85db21858b69020ffd001f9ac15fb63224299e814ff54b03c447ac46edc3a",
+    "ast/13_standardized/eligible_variants.tsv": "e31faf1b8ad3c353fe4d1166fb087b8c6d10e542b9609182234bf771a2e3bb5d",
+    "ast/13_standardized/individual_scores.tsv": "0fbe9c6a9d28804efea082e08b4d0686c2f81f6c1acc003b3f4c3ff96c642a07",
+    "ast/13_standardized/locus_contributions.tsv": "f046a021b99289534187b105c1c66e6b41473fbf073115c3e86089ac85d44726",
+    "ast/13_standardized/standardization.json": "f8627a79236640c9b898f4de11eee71a8928465ba115aece720e8b73f27e828a",
+    "ast/benchmarks/PGS004721/individual_scores.tsv": "13aa3788bad13b7b5e27c58111b80a275288ff24c5680c5fd3f624f9cf366579",
+    "benchmark_summary.tsv": "fb72e36719ef4ee23baa9f1066b64d39df86d8662049d8d065fcf55045f3e7c2",
+    "crp/13_standardized/eligible_variants.tsv": "b6d7f6f9986d6d6180c0aa5d750f4cef54c017e88448be0bf3ad2a58935f7b12",
+    "crp/13_standardized/individual_scores.tsv": "192a49893518d1c91a57fc7849406c53eda035a52d53b9b619db7a661d23c2a1",
+    "crp/13_standardized/locus_contributions.tsv": "ea131ef2af1e4b582cc8f0704d4c538b0b2c10d952716ec99690be0ce3af307c",
+    "crp/13_standardized/standardization.json": "cd0d7a8dd7707e87e7dca825a81bf5e986aaa43491816bd78ec952efbf5e45a5",
+    "crp/benchmarks/PGS004335/individual_scores.tsv": "7bc601413a5bdce3afd5ea888f11f886a83bb2ee4ff8d86c76f397bcbd7a47b1",
+    "ease_of_tanning/13_standardized/eligible_variants.tsv": "958815fa1d491986768a90aa8e9780401204e1d1af5d34249f13c53f97005c0d",
+    "ease_of_tanning/13_standardized/individual_scores.tsv": "150374cf5aabf0b77105794d5ebd441f10f3d960a7e760b7c990d0968a6a3c2c",
+    "ease_of_tanning/13_standardized/locus_contributions.tsv": "95ca2494b511f3825b57887243d1f1956f77300c6e31e243684dc911de47e522",
+    "ease_of_tanning/13_standardized/standardization.json": "31ac9ec22a5cf1e8e47cd808f6b32d052a97486dd454dba86b3660ac43ff92d9",
+    "ease_of_tanning/benchmarks/PGS001937/individual_scores.tsv": "1e7facca3190b153541ab71a66191fdb3d871625353056b8250a3d0dad013f1b",
+    "ggt/13_standardized/eligible_variants.tsv": "fff86eda56898e7427a99b67a733133caf150be378d47136cab3f4a1bb299e75",
+    "ggt/13_standardized/individual_scores.tsv": "b084b7862bce0fc9aa2bd035cbd3d8a38cdcb29645fcd3698539bd8a060af2c9",
+    "ggt/13_standardized/locus_contributions.tsv": "50ef311199bb6ae934961fcf78f160f0473acd5d8eb943337a7c0bd21e2f6f77",
+    "ggt/13_standardized/standardization.json": "e7fa4187dd6c08537120b8f93ab48b990509367d492267edbeff5d274999ffc5",
+    "ggt/benchmarks/PGS004336/individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
+    "hand_grip_strength/13_standardized/eligible_variants.tsv": "4835b76d40d66913c7e61589a8157c64eef2cc5a955895e4e35e6430de79fa54",
+    "hand_grip_strength/13_standardized/individual_scores.tsv": "9a2e9c706c3f353649a494a0b618e9d5c105e908b0b854e4f92efc9a79cfe730",
+    "hand_grip_strength/13_standardized/locus_contributions.tsv": "037e6eb3331514e6a0644656d00b2a8dd80e60ae37586d2ef10c47ff6ed47b53",
+    "hand_grip_strength/13_standardized/standardization.json": "cb3577019f4961b6cd22e153f145e0eda7943083e8e66ec12e05a30add0bf643",
+    "hand_grip_strength/benchmarks/PGS002143/individual_scores.tsv": "f55c7cbdc3f0cf7556bb893654729519370cad53f042f8051122ea84679b376a",
+    "ibd/13_standardized/eligible_variants.tsv": "f62fb84ae6a3f87aed8b1b3e5506e0446879e5ef24015ab377bd38b2274c5184",
+    "ibd/13_standardized/individual_scores.tsv": "7ca39211ffebd87c5477459246c017263600639356422ef43b82e346796c0811",
+    "ibd/13_standardized/locus_contributions.tsv": "7b4276cd51be6224458c2f9312dec6401f036cbd681a023200ca7e942ce83e2d",
+    "ibd/13_standardized/standardization.json": "e4b031297ff640290c6bef6b612ddf9d0d6a79163f33ee23030ef3dbb5288041",
+    "ibd/benchmarks/PGS000017/individual_scores.tsv": "7556e68b23a154c4ebbc71a28cd8cb57d3ea63f947216c8b0219d893f3f138cd",
+    "il6/13_standardized/eligible_variants.tsv": "4b46e64e5cde9d6e4fb1c57e0dccb0e63ea0f50e7bf25e9ba24cb4492052ebfc",
+    "il6/13_standardized/individual_scores.tsv": "8bef2fd65b0617a3b3adb4eb83cf7cc2421494fc8c1b7d00586dcb796b365e0e",
+    "il6/13_standardized/locus_contributions.tsv": "700cf2015b715fcfa54108c41a26a9c67d68e866b8361ca367e2db5b6822718a",
+    "il6/13_standardized/standardization.json": "0fc0df7c0acdf5454d32cef2b6c6ebf968f223a197abc39a52f5c6fbcb295a32",
+    "il6/benchmarks/PGS000252/individual_scores.tsv": "ed6f87ec25b7c4de7ae32bc4b972ff8563f773e1e8c79f1ee9d6702431eaa2af",
+    "lox1/13_standardized/eligible_variants.tsv": "3295f188e562a3c81fae6dd4f806aa9ef785a9eb4fa300328321d1ec58a85fed",
+    "lox1/13_standardized/individual_scores.tsv": "9751a3ead9f3d19863cfe2503d8768b5bd70ae26bb76142e545243b86bfb2e7c",
+    "lox1/13_standardized/locus_contributions.tsv": "abfa719f55fa140ae5b5711dba3937fa223008ad88367b49098a9b78ea07c528",
+    "lox1/13_standardized/standardization.json": "5d4028e723dddb01a4164ae539616c61beb74b31dd97a98abb251bb82d6e66a2",
+    "lox1/benchmarks/PGS000260/individual_scores.tsv": "7bbdf962c9d5eed375250704173aa78dc7a81c5e0e8a945bb73bd608b45a8486",
+    "skin_colour_pgs001897/13_standardized/eligible_variants.tsv": "42a4c9b467d9fc96997e64f71c0e64923c193f78d779cf5eb35abe3c1cb2b0c2",
+    "skin_colour_pgs001897/13_standardized/individual_scores.tsv": "93812cc2191a867ef5ce363821e947b8c081d6e997149b91faf6996289339a98",
+    "skin_colour_pgs001897/13_standardized/locus_contributions.tsv": "61eab47536e0e56caca5beb4a1b423295676e5854143d0fb0786285670e42d49",
+    "skin_colour_pgs001897/13_standardized/standardization.json": "2ff986e43f8bf8ac3d48e8a6cbd9283ba0c66f01dfbb4ea791612beacc6e342c",
+    "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
+  },
+  "outputs_sha256": {
+    "lead_snp_baseline.tsv": "af0c4358bc1ca442a92623b14b4f63926d5ad780ddb5ac2b8cb9d3e4e1661ce3",
+    "top_k_agreement.pdf": "e9c4a49462ca9344f46a0e69ca6cee30b0c918b9f6ce003c67ddccd5fccb2341",
+    "top_k_agreement.png": "027e5dae970f93a09aa5782f35c01b88e6331e03542bbd3b6841e4c2bd1e64c2",
+    "top_k_agreement.tsv": "b11d2c6d6e4e7bd30ce3e999f04bc1020a8c43966a5fb5d5d2652264aefd747e"
+  }
+}
