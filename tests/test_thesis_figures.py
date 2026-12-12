@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -117,6 +118,19 @@ def test_run_writes_ci_table_figures_and_preserves_inputs(scores_root, tmp_path)
     assert rows.at["weighted", "delta_vs_weighted"] == ""
     assert float(rows.at["equal", "delta_ci_low"]) < float(rows.at["equal", "delta_ci_high"])
     assert json.loads((output / "manifest.json").read_text())["seed"] == 5
+
+
+def test_intervals_do_not_depend_on_other_comparisons(scores_root):
+    alone, _ = tf.build_table(scores_root, 200, 5, {})
+    shutil.copytree(scores_root / "trait_x", scores_root / "trait_a")
+    summary = pd.read_csv(scores_root / "benchmark_summary.tsv", sep="\t", dtype=str, keep_default_na=False)
+    other = summary.assign(trait="Trait A", benchmark_path="trait_a/benchmarks/PGS000001")
+    _write(scores_root / "benchmark_summary.tsv", pd.concat([other, summary]))
+    together, _ = tf.build_table(scores_root, 200, 5, {})
+
+    together = together[together["trait"] == "Trait X"].reset_index(drop=True)
+    columns = ["rho_bootstrap_ci_low", "rho_bootstrap_ci_high", "delta_ci_low", "delta_ci_high"]
+    assert together[columns].equals(alone[columns].reset_index(drop=True))
 
 
 def test_run_refuses_to_overwrite_and_checks_pipeline_rho(scores_root, tmp_path):

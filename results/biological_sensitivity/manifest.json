@@ -81,14 +81,14 @@
     }
   },
   "rho_ci_method": "Fisher z, Bonett-Wright (2000) variance for Spearman",
-  "delta_ci_method": "paired percentile bootstrap over individuals (same resamples for all increments)",
+  "delta_ci_method": "paired percentile bootstrap over individuals (same resamples for all increments; fresh generator per comparison)",
   "bootstrap_replicates": 10000,
   "seed": 20261207,
   "multiple_comparison_adjustment": "none",
   "software": {
-    "numpy": "2.0.2",
-    "pandas": "2.2.3",
-    "matplotlib": "3.10.0"
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2"
   },
   "inputs_sha256": {
     "actinic_keratosis/benchmarks/PGS020001/individual_scores.tsv": "4fd85db21858b69020ffd001f9ac15fb63224299e814ff54b03c447ac46edc3a",
@@ -103,9 +103,9 @@
     "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
   },
   "outputs_sha256": {
-    "biological_increment_sensitivity.pdf": "57e64d2c7d70e1c595ec79a1976d3639bb57d9907922a56d29e639ae98bab2f5",
-    "biological_increment_sensitivity.png": "413c385e6bc6ee420ab75ae566dad34897034ff49816e79a53d064212193dbbb",
+    "biological_increment_sensitivity.pdf": "3c9454ee6182de9b31a9ba4dec733cbb7e27491286236794d1e2b0a155b450d6",
+    "biological_increment_sensitivity.png": "9484f75c723ddbbc74f5c3c0a1e5e7814a9d8cc5c34b61a71a11ed6ade232fcc",
     "evidence_support.tsv": "d03b2e39eabd22419f3f840fff7825d4563393fd6f94f539d838127c94462cf4",
-    "sensitivity.tsv": "fb70509909823c19bf62078cdd7e081ef32c83a8da1e90aa84b9dfa16cfd496a"
+    "sensitivity.tsv": "904f14470bac3332566f663e50b9dd8655a23db20643890955ecbf2716adb113"
   }
 }

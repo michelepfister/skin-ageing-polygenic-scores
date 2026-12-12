@@ -118,14 +118,14 @@ branch; rerun the script after any rescore.
 
 | Trait | Domain | SNPs | Weighted ρ | Equal-weight ρ | Equal − weighted | Biological ρ | Biological − weighted |
 |---|---|---|---|---|---|---|---|
-| Ease of skin tanning | pigmentation | 8 | 0.383 (0.305 to 0.456) | 0.319 (0.238 to 0.396) | −0.064 (−0.101 to −0.028) | 0.408 (0.331 to 0.479) | +0.025 (+0.001 to +0.049) |
-| Skin color | pigmentation | 14 | 0.333 (0.252 to 0.409) | 0.300 (0.219 to 0.378) | −0.033 (−0.066 to −0.001) | 0.333 (0.253 to 0.409) | +0.000 (−0.003 to +0.004) |
-| C-reactive protein | inflammation | 12 | 0.173 (0.088 to 0.256) | 0.053 (−0.032 to 0.138) | −0.120 (−0.190 to −0.051) | 0.174 (0.089 to 0.257) | +0.001 (−0.002 to +0.005) |
-| Actinic keratosis | genomic stability | 40 | 0.079 (−0.007 to 0.164) | 0.065 (−0.021 to 0.150) | −0.014 (−0.057 to +0.028) | 0.084 (−0.002 to 0.168) | +0.005 (−0.001 to +0.011) |
-| IL-6 protein levels | inflammation | 14 | 0.064 (−0.021 to 0.149) | 0.093 (0.007 to 0.177) | +0.029 (−0.020 to +0.076) | 0.067 (−0.019 to 0.152) | +0.002 (−0.006 to +0.011) |
-| Gamma glutamyltransferase | oxidative stress | 19 | 0.056 (−0.029 to 0.141) | 0.032 (−0.054 to 0.117) | −0.025 (−0.089 to +0.039) | 0.056 (−0.029 to 0.141) | −0.000 (−0.005 to +0.004) |
-| Aspartate aminotransferase | mitochondrial function | 10 | 0.027 (−0.059 to 0.112) | 0.051 (−0.035 to 0.136) | +0.024 (−0.030 to +0.080) | 0.027 (−0.059 to 0.112) | −0.000 (−0.001 to +0.001) |
-| Hand grip strength | mitochondrial function | 9 | −0.023 (−0.108 to 0.063) | 0.035 (−0.051 to 0.120) | +0.058 (+0.001 to +0.114) | −0.018 (−0.104 to 0.068) | +0.005 (−0.002 to +0.012) |
+| Ease of skin tanning | pigmentation | 8 | 0.383 (0.305 to 0.456) | 0.319 (0.238 to 0.396) | −0.064 (−0.101 to −0.027) | 0.408 (0.331 to 0.479) | +0.025 (+0.002 to +0.049) |
+| Skin color | pigmentation | 14 | 0.333 (0.252 to 0.409) | 0.300 (0.219 to 0.378) | −0.033 (−0.065 to −0.001) | 0.333 (0.253 to 0.409) | +0.000 (−0.003 to +0.004) |
+| C-reactive protein | inflammation | 12 | 0.173 (0.088 to 0.256) | 0.053 (−0.032 to 0.138) | −0.120 (−0.191 to −0.050) | 0.174 (0.089 to 0.257) | +0.001 (−0.003 to +0.005) |
+| Actinic keratosis | genomic stability | 40 | 0.079 (−0.007 to 0.164) | 0.065 (−0.021 to 0.150) | −0.014 (−0.058 to +0.028) | 0.084 (−0.002 to 0.168) | +0.005 (−0.001 to +0.011) |
+| IL-6 protein levels | inflammation | 14 | 0.064 (−0.021 to 0.149) | 0.093 (0.007 to 0.177) | +0.029 (−0.018 to +0.077) | 0.067 (−0.019 to 0.152) | +0.002 (−0.006 to +0.011) |
+| Gamma glutamyltransferase | oxidative stress | 19 | 0.056 (−0.029 to 0.141) | 0.032 (−0.054 to 0.117) | −0.025 (−0.090 to +0.041) | 0.056 (−0.029 to 0.141) | −0.000 (−0.004 to +0.004) |
+| Aspartate aminotransferase | mitochondrial function | 10 | 0.027 (−0.059 to 0.112) | 0.051 (−0.035 to 0.136) | +0.024 (−0.030 to +0.079) | 0.027 (−0.059 to 0.112) | −0.000 (−0.001 to +0.001) |
+| Hand grip strength | mitochondrial function | 9 | −0.023 (−0.108 to 0.063) | 0.035 (−0.051 to 0.120) | +0.058 (+0.001 to +0.116) | −0.018 (−0.104 to 0.068) | +0.005 (−0.002 to +0.012) |
 | LOX-1 protein levels | oxidative stress | 19 | −0.023 (−0.108 to 0.063) | 0.014 (−0.071 to 0.100) | +0.037 (−0.025 to +0.100) | −0.024 (−0.109 to 0.062) | −0.000 (−0.004 to +0.003) |
 | Actinic keratosis | extracellular matrix | 2 | −0.031 (−0.116 to 0.055) | −0.028 (−0.113 to 0.058) | +0.003 (−0.008 to +0.015) | −0.031 (−0.116 to 0.055) | +0.000 (+0.000 to +0.000) |
 

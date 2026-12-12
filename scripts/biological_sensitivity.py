@@ -129,7 +129,6 @@ def analyse(root: Path, increments, reps: int, seed: int, work: Path, inputs: di
     summary = figures._read(root / "benchmark_summary.tsv", inputs, root, text=True)
     step7 = config.STEP7_OUTPUT.resolve(strict=True)
     expression = (config.RESULTS_DIR / "02_skin_expression_scores.tsv").resolve(strict=True)
-    rng = np.random.default_rng(seed)
     runs, provenance, rows, support_rows = {}, {}, [], []
     for (path, domain), group in summary.groupby(["benchmark_path", "primary_domain"], sort=False):
         group = group[group["status"] == "defined"].set_index("method")
@@ -159,7 +158,8 @@ def analyse(root: Path, increments, reps: int, seed: int, work: Path, inputs: di
         if 0.0 in scores and not np.array_equal(scores[0.0], scores["weighted"]):
             raise ValueError(f"{label}: increment 0 does not reproduce the weighted score")
 
-        draws = figures.bootstrap_spearman(published, scores, reps, rng)
+        # A fresh generator per comparison: intervals do not depend on which other traits are run.
+        draws = figures.bootstrap_spearman(published, scores, reps, np.random.default_rng(seed))
         n = len(published)
         info = {
             "trait": group["trait"].iloc[0], "primary_domain": domain, "published_pgs": score_id,
@@ -281,7 +281,8 @@ def run(scores_root: Path, output: Path, increments=INCREMENTS, reps: int = 10_0
                               "skin_expression": str(config.RESULTS_DIR / "02_skin_expression_scores.tsv")},
             "step12_individual_scores_sha256": provenance,
             "rho_ci_method": figures.FISHER_METHOD,
-            "delta_ci_method": figures.BOOTSTRAP_METHOD + " (same resamples for all increments)",
+            "delta_ci_method": (figures.BOOTSTRAP_METHOD
+                                + " (same resamples for all increments; fresh generator per comparison)"),
             "bootstrap_replicates": reps, "seed": seed,
             "multiple_comparison_adjustment": "none",
             "software": {"numpy": np.__version__, "pandas": pd.__version__,
