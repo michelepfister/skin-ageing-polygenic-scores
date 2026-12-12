@@ -5,7 +5,7 @@ shell commands, no scripts added).
 
 > **Snapshot note:** these counts use the earlier 269-SNP / 145-SNP results.
 > The current `results/` (after the step 01 corrections) has 267 prioritised
-> SNPs and a 140-SNP final panel, so the overlaps have not been recomputed.
+> SNPs and a 141-SNP final panel, so the overlaps have not been recomputed.
 
 ## Method
 
