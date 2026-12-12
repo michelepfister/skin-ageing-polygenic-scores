@@ -1,18 +1,23 @@
-"""Oxidative-stress SNP prioritization pipeline.
+"""Multi-domain SNP prioritization pipeline for skin ageing and longevity.
 
-Implements, step by step, the Methods section of the report "An Integrative
-Evidence-Based Framework for Prioritizing Oxidative-Stress-Related SNPs in
-Skin Health":
+Prioritises variants across eight biological domains (genomic stability,
+mitochondrial function, cellular senescence, inflammation, oxidative stress,
+barrier and epidermal maintenance, extracellular matrix and pigmentation).
+Steps 1-9 build the candidate panel:
 
-    2.1 Filter GWAS Catalog for oxidative stress / skin-aging relevant SNPs
-    2.2 Skin expression evidence (Human Protein Atlas / GTEx nTPM)
-    2.3 GTEx skin eQTL and deCODE pQTL evidence
-    2.4 Pathway (Reactome) and literature (PubMed) evidence
-    2.5 Final evidence score and ranking
+    1 Filter the GWAS Catalog by domain gene and trait keyword
+    2 Skin expression evidence (Human Protein Atlas / GTEx nTPM)
+    3 GTEx skin eQTL and deCODE pQTL evidence
+    4 Literature evidence (PubMed)
+    5 Pathway evidence (Reactome)
+    6 SNP priority score
+    7 Within-domain normalisation and ranking
+    8 Biology-aware LD clumping within domains
+    9 Final candidate-panel assembly and QC
 
-Each step reads the output of the previous step (or a raw database file) and
-writes a TSV file to ``results/`` similar to the tables shown in the report's
-supplement.
+Optional Steps 10-13 build trait-specific genetic scores and compare them with
+published polygenic scores. Each step reads the output of the previous step
+(or a raw database file) and writes its tables to ``results/``.
 """
 
 __version__ = "1.0.0"

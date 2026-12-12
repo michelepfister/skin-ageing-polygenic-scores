@@ -1,10 +1,8 @@
 """Central configuration for the multi-domain SNP prioritization pipeline.
 
-This module implements the parameters described in the Methods section of the
-report "An Integrative Evidence-Based Framework for Prioritizing
-Oxidative-Stress-Related SNPs in Skin Health". All gene lists, keyword lists,
-scoring thresholds and weights are defined here so that the whole scoring
-logic can be inspected and adjusted from a single place.
+All gene lists, keyword lists, scoring thresholds and weights for the eight
+biological domains are defined here so that the whole scoring logic can be
+inspected and adjusted from a single place.
 
 Paths default to the ``data/`` directory at the repository root, which is
 where all raw input files are expected to live after cloning the repository:
