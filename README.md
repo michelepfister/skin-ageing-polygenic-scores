@@ -428,5 +428,6 @@ some behind a data-access agreement).
   contribution; it is a simplified heuristic summary, not a manual
   curation.
 * **Corrections.** Steps 1, 3 and 5 were corrected four times between 3 and
-  7 December 2026. See the [corrections log](docs/corrections.md) for what
-  each correction changed and its effect on the panel.
+  7 December 2026, and the deCODE pQTL files were expanded on 9 December. See
+  the [corrections log](docs/corrections.md) for what each change did and its
+  effect on the panel.

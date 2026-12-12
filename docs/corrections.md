@@ -1,9 +1,10 @@
-# Corrections to Steps 1–9
+# Corrections and updates to Steps 1–9
 
-Four corrections changed the candidate panel between 3 and 7 December 2026.
-They are listed in the order they were made. Counts are for the run directly
-before and after each correction. The current `results/` include all four.
-Earlier outputs remain in git history at the commits given.
+Steps 1, 3 and 5 were corrected four times between 3 and 7 December 2026, and
+the deCODE pQTL input was expanded on 9 December. The changes are listed in the
+order they were made. Counts are for the run directly before and after each
+change. The current `results/` include all five. Earlier outputs remain in git
+history at the commits given.
 
 | Date | Correction | Step | Prioritised SNPs | Final panel |
 |---|---|---|---|---|
@@ -11,6 +12,7 @@ Earlier outputs remain in git history at the commits given.
 | 5 Dec | Multi-SNP GWAS Catalog records | 1 | 269 → 267 | 142 → 140 |
 | 6 Dec | Whole-word trait keyword matching | 1 | 267 → 267 | 140 → 140 |
 | 6–7 Dec | eQTL/pQTL evidence | 3 | 267 → 267 | 140 → 141 |
+| 9 Dec | Expanded deCODE pQTL files | 3 | 267 → 267 | 141 → 141 |
 
 ## 1. Domain-specific Reactome pathways (Step 5)
 
@@ -112,3 +114,21 @@ Benchmark agreement changed by less than 0.01 in every comparison.
 
 The full write-up and a per-SNP comparison are in
 [`results/corrected_qtl_evidence/`](../results/corrected_qtl_evidence/README.md).
+
+## 5. Expanded deCODE pQTL files (Step 3)
+
+**Before:** pQTL evidence came from 11 deCODE protein files covering the GSTs,
+GSR, GSS, APOE and APOC1, so strong pQTL support was limited to
+oxidative-stress loci.
+
+**Now:** Step 3 reads 33 deCODE protein files. The pQTL rules from correction 4
+are unchanged.
+
+**Effect:** SNPs with genome-wide significant pQTL support went from 27 to 40:
+26 in oxidative stress, 12 in inflammation, 1 in extracellular matrix and 1 in
+pigmentation. The new support comes from the CRP, NF-κB p105 (NFKB1), STAT3 and
+MMP-1 files. Priority scores changed for 13 SNPs, but the final panel kept the
+same 141 SNPs. Among the benchmarks, only the biological score for C-reactive
+protein moved, from ρ = 0.173 to 0.174.
+
+Commit `e3e4732` holds the rerun.
