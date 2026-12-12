@@ -58,7 +58,8 @@ PLINK_RTOL = 5e-6
 RHO_TOLERANCE = 1e-4
 LEAD_FIELDS = (
     "trait", "primary_domain", "published_pgs", "benchmark_path", "retained_snps", "sample_count",
-    "lead_snp", "lead_variant_key", "lead_discovery_pvalue", "lead_pvalue_ties", "lead_counted_allele",
+    "lead_snp", "lead_variant_key", "lead_discovery_pvalue", "lead_discovery_pvalue_display",
+    "lead_pvalue_ties", "lead_counted_allele",
     "lead_gwas_weight", "lead_counted_allele_frequency", "lead_status", "lead_rho", "lead_ci_low",
     "lead_ci_high", "lead_bootstrap_low", "lead_bootstrap_high", "full_weighted_rho", "full_ci_low",
     "full_ci_high", "full_bootstrap_low", "full_bootstrap_high", "full_minus_lead",
@@ -162,6 +163,18 @@ def prefix_scores(ordered: pd.DataFrame, loci: dict, dosages: pd.DataFrame, ks) 
     return {k: np.round((matrix[:, :k] * weights[:k]).sum(axis=1), SCORE_DECIMALS) for k in ks}
 
 
+def display_pvalue(value: Decimal) -> str:
+    """Two significant figures for reading (e.g. 3.4e-54, 0.049).
+
+    Formatted from the exact decimal, so p-values beyond float range still print. The exact
+    source text stays in its own column; ordering and ties always use that. Values below 0.001
+    use scientific notation (Decimal's ``g`` format would print 5.9e-6 as 0.0000059).
+    """
+    if value and value.adjusted() < -3:
+        return format(value, ".1e")
+    return format(value, ".2g")
+
+
 def _ks(n: int) -> list[int]:
     return sorted({k for k in TOP_K if k < n} | {n})
 
@@ -224,6 +237,7 @@ def analyse(root: Path, reps: int, seed: int, inputs: dict[str, str]):
             low, high = figures.fisher_ci(rho, n)
             curve_rows.append({**info, "snps_in_score": k, "added_snp": ordered["SNP"].iloc[k - 1],
                                "added_discovery_pvalue": ordered["discovery_pvalue"].iloc[k - 1],
+                               "added_discovery_pvalue_display": display_pvalue(ordered["_p"].iloc[k - 1]),
                                "status": status, "spearman_rho": rho, "rho_ci_low": low, "rho_ci_high": high})
 
         lead = ordered.iloc[0]
@@ -241,6 +255,7 @@ def analyse(root: Path, reps: int, seed: int, inputs: dict[str, str]):
         lead_rows.append({
             **info, "lead_snp": lead["SNP"], "lead_variant_key": lead["variant_key"],
             "lead_discovery_pvalue": lead["discovery_pvalue"],
+            "lead_discovery_pvalue_display": display_pvalue(lead["_p"]),
             "lead_pvalue_ties": int((ordered["_p"] == lead["_p"]).sum()) - 1,
             "lead_counted_allele": lead["counted_allele"], "lead_gwas_weight": float(lead["weighted_weight"]),
             "lead_counted_allele_frequency": loci[lead["SNP"]]["imputation_dosage"] / 2,

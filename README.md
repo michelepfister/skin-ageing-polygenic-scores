@@ -351,6 +351,7 @@ the pipeline outputs.
 | Biological-weight sensitivity: reruns Step 12 with evidence increments 0–1.0 | `python scripts/biological_sensitivity.py --replace` | [`results/biological_sensitivity/`](results/biological_sensitivity/) |
 | Strongest single SNP and top-k SNPs compared with the full panel | `python scripts/scoring_comparison.py --replace` | [`results/scoring_comparison/`](results/scoring_comparison/) |
 | Published score split into the part within ±500 kb of the retained SNPs and the rest | `python scripts/regional_overlap.py --replace` | [`results/regional_overlap/`](results/regional_overlap/) |
+| The same split with a ±1 Mb window, as a sensitivity check | `python scripts/regional_overlap.py --window 1000000 --output results/regional_overlap_1mb --replace` | [`results/regional_overlap_1mb/`](results/regional_overlap_1mb/) |
 | Domain panels compared with a score from the Haworth et al. (2020) perceived-age leads | `python -m pipeline.perceived_age --help` | [`results/scores/perceived_age/`](results/scores/perceived_age/) |
 
 All except the strongest-SNP comparison need PLINK 2. The regional analysis

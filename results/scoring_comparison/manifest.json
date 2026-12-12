@@ -125,9 +125,9 @@
     "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
   },
   "outputs_sha256": {
-    "lead_snp_baseline.tsv": "7bca1540bd9432616f00daabbd7710a7aaf02ee9f11e116bcd34d7846520ac38",
+    "lead_snp_baseline.tsv": "af0c4358bc1ca442a92623b14b4f63926d5ad780ddb5ac2b8cb9d3e4e1661ce3",
     "top_k_agreement.pdf": "e9c4a49462ca9344f46a0e69ca6cee30b0c918b9f6ce003c67ddccd5fccb2341",
     "top_k_agreement.png": "027e5dae970f93a09aa5782f35c01b88e6331e03542bbd3b6841e4c2bd1e64c2",
-    "top_k_agreement.tsv": "c3fcd346a3eb220ccbee7a798855c12b7b5f95adb911e7b1e48234e13a13105e"
+    "top_k_agreement.tsv": "b11d2c6d6e4e7bd30ce3e999f04bc1020a8c43966a5fb5d5d2652264aefd747e"
   }
 }

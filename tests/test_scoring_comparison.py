@@ -180,3 +180,16 @@ def test_regional_variants_must_match_by_identity():
     # Same count, different variants: a count check alone would pass this.
     with pytest.raises(ValueError, match="1 extra, 1 missing"):
         ro.check_regional_variants({"a", "b"}, {"a", "c"}, "x")
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("21E-1360", "2.1e-1359"),            # beyond float range
+    ("34258799999999999E-70", "3.4e-54"),
+    ("48974498781471E-15", "0.049"),
+    ("585289E-11", "5.9e-6"),
+    ("995E-6", "1.0e-3"),
+    ("0", "0"),
+    ("9E-1", "0.9"),
+])
+def test_display_pvalue_rounds_the_exact_value(text, expected):
+    assert sc.display_pvalue(sc._pvalue(text, "x")) == expected
