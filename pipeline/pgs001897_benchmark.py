@@ -83,10 +83,6 @@ BENCHMARKS = {
         "LOX-1 protein levels", "", "higher lox-1", "higher lox-1", "higher_lox1",
         primary_domain="oxidative_stress", weight_type="NR",
     ),
-    "PGS000017": Benchmark(
-        "Inflammatory bowel disease", "", "higher ibd risk", "higher ibd risk", "higher_ibd_risk",
-        primary_domain="inflammation", weight_type="NR", position_batches=True,
-    ),
     "PGS004335": Benchmark(
         "C-reactive protein", "", "higher crp", "higher crp", "higher_crp",
         primary_domain="inflammation",

@@ -37,10 +37,10 @@ def test_benchmark_reads_catalog_inferred_alleles(score_id, weight_type):
         list(_read_published(gzip.compress(gzip.decompress(file).replace(b"GRCh38", b"GRCh37")), score_id))
 
 
-def test_ibd_position_batches_use_unique_allele_pairs(tmp_path):
+def test_position_batches_use_unique_allele_pairs(tmp_path):
     prefix = make_reference(tmp_path)
     file = gzip.compress(
-        b"#pgs_id=PGS000017\n#HmPOS_build=GRCh38\n#weight_type=NR\n#variants_number=7\n"
+        b"#pgs_id=PGS004721\n#HmPOS_build=GRCh38\n#weight_type=beta\n#variants_number=7\n"
         b"hm_rsID\thm_chr\thm_pos\teffect_allele\tother_allele\teffect_weight\n"
         b"\t1\t100\tG\tA\t2\n"
         b"\t1\t4000\tT\tC\t-1\n"
@@ -57,8 +57,8 @@ def test_ibd_position_batches_use_unique_allele_pairs(tmp_path):
     stage.mkdir()
     executable, _ = _check_plink()
     scores, used, total, excluded = _calculate_position_batches(
-        tmp_path, stage, _read_published(file, "PGS000017"), executable, files,
-        selected, selected - {("h", "E")}, [], "PGS000017", digest,
+        tmp_path, stage, _read_published(file, "PGS004721"), executable, files,
+        selected, selected - {("h", "E")}, [], "PGS004721", digest,
     )
     assert (used, total) == (2, 7)
     assert excluded == {

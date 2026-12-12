@@ -23,9 +23,6 @@ Hand grip strength (mean of both)	mitochondrial_function	PGS002143	weighted	-0.0
 IL-6 protein levels	inflammation	PGS000252	biological	0.06674232812359283	525	defined	14	552426	411965		il6/benchmarks/PGS000252
 IL-6 protein levels	inflammation	PGS000252	equal	0.09308561703051026	525	defined	14	552426	411965		il6/benchmarks/PGS000252
 IL-6 protein levels	inflammation	PGS000252	weighted	0.06440662933501422	525	defined	14	552426	411965		il6/benchmarks/PGS000252
-Inflammatory bowel disease	inflammation	PGS000017	biological	0.06665724871470213	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
-Inflammatory bowel disease	inflammation	PGS000017	equal	-0.015383510909617804	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
-Inflammatory bowel disease	inflammation	PGS000017	weighted	0.062302145944548144	525	defined	13	6907112	6733580		ibd/benchmarks/PGS000017
 LOX-1 protein levels	oxidative_stress	PGS000260	biological	-0.023567602402124094	525	defined	19	552045	411592		lox1/benchmarks/PGS000260
 LOX-1 protein levels	oxidative_stress	PGS000260	equal	0.014238358182046978	525	defined	19	552045	411592		lox1/benchmarks/PGS000260
 LOX-1 protein levels	oxidative_stress	PGS000260	weighted	-0.023087477707277555	525	defined	19	552045	411592		lox1/benchmarks/PGS000260

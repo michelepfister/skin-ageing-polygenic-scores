@@ -13,21 +13,21 @@ and compare them with published polygenic scores.
   function (10) and extracellular matrix (3). No GWAS Catalog association
   passed the filters for cellular senescence or barrier and epidermal
   maintenance. See the [Step 9 report](results/09_final_candidate_panel_report.txt).
-* **Agreement with published scores.** Across ten traits in 11 comparisons in
+* **Agreement with published scores.** Across nine traits in 10 comparisons in
   525 European reference samples, the GWAS-weighted scores agree best for
   pigmentation (Spearman ρ = 0.38 for ease of tanning and 0.33 for skin colour)
-  and C-reactive protein (0.17). The other eight range from −0.03 to 0.08. See
+  and C-reactive protein (0.17). The other seven range from −0.03 to 0.08. See
   the [benchmark summary with confidence intervals](results/thesis_figures/benchmark_summary_ci.tsv).
 * **Weighting.** Biological weighting changes agreement by less than 0.03 in
   every comparison, whatever the size of the biological weight. Equal
   weighting agrees less well than GWAS weighting where agreement is clearest:
-  by 0.12 for C-reactive protein, 0.08 for inflammatory bowel disease, 0.06
-  for tanning and 0.03 for skin colour. In 9 of 11 comparisons, the single
+  by 0.12 for C-reactive protein, 0.06 for tanning and 0.03 for skin
+  colour. In 8 of 10 comparisons, the single
   strongest SNP agrees about as well as the full panel.
 * **Where agreement comes from.** Agreement is concentrated in the regions
   around the retained SNPs. Within ±500 kb of them it reaches ρ = 0.22–0.58 in
-  seven comparisons. For the rest of each published score it is near zero in
-  all 11. The panels cover only a small part of genome-wide scores, which is
+  six comparisons. For the rest of each published score it is near zero in
+  all 10. The panels cover only a small part of genome-wide scores, which is
   why their overall agreement is low.
 
 These are exploratory scores in a small reference sample. See
@@ -315,7 +315,7 @@ Step 13 checkpoint. Published PGS scoring files default to
 `published_PGS/<domain>/<PGS_ID>_hmPOS_GRCh38.txt.gz`. The standalone CLI
 accepts a different file through `--score-file`.
 
-The checked-in results cover ten traits in 11 comparisons, because actinic
+The checked-in results cover nine traits in 10 comparisons, because actinic
 keratosis is scored in two domains. They report Spearman agreement with
 published scores in the shared reference samples. See the
 [benchmark summary](results/scores/benchmark_summary.tsv).
@@ -427,3 +427,7 @@ some behind a data-access agreement).
   automatically from the evidence layers with the largest weighted
   contribution; it is a simplified heuristic summary, not a manual
   curation.
+* **Corrections.** Steps 1, 3 and 5 were corrected four times between 3 and
+  7 December 2026, and the deCODE pQTL files were expanded on 9 December. See
+  the [corrections log](docs/corrections.md) for what each change did and its
+  effect on the panel.

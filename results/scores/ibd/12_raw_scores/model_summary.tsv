@@ -1,9 +1,0 @@
-analysis_id	phenotype	primary_domain	retained	status	model_file	model_id	scoring_status
-GCST004131	Inflammatory bowel disease	barrier_epidermal_maintenance	0	empty			skipped_empty
-GCST004131	Inflammatory bowel disease	cellular_senescence	0	empty			skipped_empty
-GCST004131	Inflammatory bowel disease	extracellular_matrix	0	empty			skipped_empty
-GCST004131	Inflammatory bowel disease	genomic_stability	0	empty			skipped_empty
-GCST004131	Inflammatory bowel disease	inflammation	13	eligible	models/005.tsv	005	scored
-GCST004131	Inflammatory bowel disease	mitochondrial_function	0	empty			skipped_empty
-GCST004131	Inflammatory bowel disease	oxidative_stress	0	empty			skipped_empty
-GCST004131	Inflammatory bowel disease	pigmentation	0	empty			skipped_empty

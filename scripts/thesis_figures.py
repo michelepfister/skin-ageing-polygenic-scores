@@ -230,7 +230,6 @@ def _text(value) -> str:
 
 def build_table(root: Path, reps: int, seed: int, inputs: dict[str, str]):
     """Original summary columns verbatim, plus confidence-interval and count columns."""
-    rng = np.random.default_rng(seed)
     output, undefined = [], {}
     for rows, data in load_comparisons(root, inputs):
         rows = rows.copy()
@@ -240,7 +239,8 @@ def build_table(root: Path, reps: int, seed: int, inputs: dict[str, str]):
             output.append(rows)
             continue
         counts = data["counts"]
-        draws = bootstrap_spearman(data["published"], data["study"], reps, rng)
+        # A fresh generator per comparison: intervals do not depend on which other traits are run.
+        draws = bootstrap_spearman(data["published"], data["study"], reps, np.random.default_rng(seed))
         for index, row in rows.iterrows():
             method = row["method"]
             if row["status"] != "defined":
@@ -428,8 +428,9 @@ def run(scores_root: Path, output: Path, reps: int = 10_000, seed: int = 2026120
             "scores_root": scores_root.as_posix(),
             "confidence_level": 0.95,
             "rho_ci_method": FISHER_METHOD,
-            "rho_bootstrap_ci_method": "percentile bootstrap over individuals (sensitivity)",
-            "delta_ci_method": BOOTSTRAP_METHOD,
+            "rho_bootstrap_ci_method": ("percentile bootstrap over individuals (sensitivity; "
+                                        "fresh generator per comparison)"),
+            "delta_ci_method": BOOTSTRAP_METHOD + " (fresh generator per comparison)",
             "bootstrap_replicates": reps, "seed": seed,
             "undefined_bootstrap_replicates": {k: v for k, v in undefined.items() if v},
             "multiple_comparison_adjustment": "none",

@@ -1,11 +1,5 @@
 # Inflammation benchmarks
 
-- **Inflammatory bowel disease.** Step 10 uses the signed per-allele log-odds
-  estimates from de Lange et al. (25,042 IBD cases and 34,915 controls).
-  PGS000017 uses the earlier Liu et al. GWAS for its published LDpred
-  weights. Both GWAS draw on the International IBD Genetics Consortium,
-  so some participants may overlap. [Discovery GWAS](https://www.ebi.ac.uk/gwas/studies/GCST004131)
-  · [Published PGS](https://www.pgscatalog.org/score/PGS000017/)
 - **C-reactive protein.** Step 10 uses Said et al.'s signed per-allele effect
   on natural-log serum CRP from the UK Biobank and CHARGE meta-analysis
   (575,531 people of European ancestry). PGS004335 was trained in UK Biobank,
@@ -21,8 +15,8 @@
   · [Study](https://doi.org/10.1038/s42255-020-00287-2)
   · [Published PGS](https://www.pgscatalog.org/score/PGS000252/)
 
-Each extract starts from the 28 Step 7 inflammation candidates. For IBD and
-CRP it retains rows whose GWAS Catalog harmonised rsID and GRCh38 position
+Each extract starts from the 28 Step 7 inflammation candidates. For CRP it
+retains rows whose GWAS Catalog harmonised rsID and GRCh38 position
 agree. The IL-6 source is on GRCh37, so each candidate is mapped to its unique
 GRCh37 marker with the UCSC hg38ToHg19 chain and its alleles are confirmed
 against 1000 Genomes GRCh38. The extracts retain the signed effect, both
@@ -35,7 +29,6 @@ same frozen samples.
 
 | Trait | Extract rows | Candidates without an effect in the source | SNPs in the score |
 | --- | --- | --- | --- |
-| IBD | 25 | rs6927022, rs7224339, rs9897389 | 13 |
 | CRP | 25 | rs3093664, rs6927022, rs7224339 | 12 |
 | IL-6 | 27 | rs7224339 | 14 |
 
@@ -44,21 +37,19 @@ Step 10 records the missing candidates as `no_effect_in_discovery_source` in
 removes SNPs that fail the reference checks or are in LD with a SNP ranked
 higher in Step 7, which leaves the counts in the last column.
 
-PGS000017 matches by unique GRCh38 position and allele pair, and also
-checks the published ID where available. Its published-weight sums and audit
-are calculated in chromosome batches. PGS004335 and PGS000252 use the
+PGS004335 and PGS000252 use the
 published IDs, positions, effect alleles and Ensembl's inferred second alleles.
 The benchmarks use the same frozen samples as each trait's study scores and
 the published weights of all reliably matched variants. Higher values point
-toward higher IBD risk, higher CRP or higher IL-6. The summary reports
+toward higher CRP or higher IL-6. The summary reports
 Spearman agreement with the published score in the frozen samples.
 
 Run each trait into a fresh directory.
 
 ```bash
-trait=ibd
-pgs=PGS000017
-# For CRP set trait=crp and pgs=PGS004335; for IL-6 set trait=il6 and pgs=PGS000252.
+trait=crp
+pgs=PGS004335
+# For IL-6 set trait=il6 and pgs=PGS000252.
 run="results/scores/$trait"
 python run_pipeline.py --start-from 10 --stop-after 13 \
   --score-config "data/inflammation_benchmark/${trait}_settings.json" \

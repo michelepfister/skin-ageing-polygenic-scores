@@ -4,23 +4,23 @@
   "scores_root": "results/scores",
   "confidence_level": 0.95,
   "rho_ci_method": "Fisher z, Bonett-Wright (2000) variance for Spearman",
-  "rho_bootstrap_ci_method": "percentile bootstrap over individuals (sensitivity)",
-  "delta_ci_method": "paired percentile bootstrap over individuals",
+  "rho_bootstrap_ci_method": "percentile bootstrap over individuals (sensitivity; fresh generator per comparison)",
+  "delta_ci_method": "paired percentile bootstrap over individuals (fresh generator per comparison)",
   "bootstrap_replicates": 10000,
   "seed": 20261207,
   "undefined_bootstrap_replicates": {},
   "multiple_comparison_adjustment": "none",
   "software": {
-    "numpy": "2.0.2",
-    "pandas": "2.2.3",
-    "matplotlib": "3.10.0"
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2"
   },
   "inputs_sha256": {
     "actinic_keratosis/13_standardized/snp_selection_counts.tsv": "b4a54a7df339b269bdb73d29a1798a5548aab054c147a89d5bce2b219388a6c8",
     "actinic_keratosis/benchmarks/PGS020001/individual_scores.tsv": "4fd85db21858b69020ffd001f9ac15fb63224299e814ff54b03c447ac46edc3a",
     "ast/13_standardized/snp_selection_counts.tsv": "f202d67b4e5a3a9ae2eec7855255bac36e42046c673a20d4513234c6cb24d354",
     "ast/benchmarks/PGS004721/individual_scores.tsv": "13aa3788bad13b7b5e27c58111b80a275288ff24c5680c5fd3f624f9cf366579",
-    "benchmark_summary.tsv": "fb72e36719ef4ee23baa9f1066b64d39df86d8662049d8d065fcf55045f3e7c2",
+    "benchmark_summary.tsv": "b6d2f14ff7368d5255819ba0b13f02892c35016022f0100d4742969bb2c90450",
     "crp/13_standardized/snp_selection_counts.tsv": "5f3669df6a695e46ec3255a583dab17cfb5d112c4a74258793a5b1fb504a6bb4",
     "crp/benchmarks/PGS004335/individual_scores.tsv": "7bc601413a5bdce3afd5ea888f11f886a83bb2ee4ff8d86c76f397bcbd7a47b1",
     "ease_of_tanning/13_standardized/snp_selection_counts.tsv": "432173558b8cd2fa37ed1b94452c307a3a043afd44e2884607066a214285c631",
@@ -30,8 +30,6 @@
     "ggt/benchmarks/PGS004336/individual_scores.tsv": "c1df7e71e2845c5c508529eda3bc12ab4820920f54a6bcb3899853deb158b0e6",
     "hand_grip_strength/13_standardized/snp_selection_counts.tsv": "cb6d624bf51fa629a118381653a35dbbf9d73277c491cbba778f6aa2645d6910",
     "hand_grip_strength/benchmarks/PGS002143/individual_scores.tsv": "f55c7cbdc3f0cf7556bb893654729519370cad53f042f8051122ea84679b376a",
-    "ibd/13_standardized/snp_selection_counts.tsv": "d88a9b66f55fdd10890ca6e190059ead99200c3362a59d9d2d62383a8a72e44b",
-    "ibd/benchmarks/PGS000017/individual_scores.tsv": "7556e68b23a154c4ebbc71a28cd8cb57d3ea63f947216c8b0219d893f3f138cd",
     "il6/13_standardized/snp_selection_counts.tsv": "c9a029fea3f831662d361c206a9b2ced4a52b08efe572cec5214629e2d9fdeed",
     "il6/benchmarks/PGS000252/individual_scores.tsv": "ed6f87ec25b7c4de7ae32bc4b972ff8563f773e1e8c79f1ee9d6702431eaa2af",
     "lox1/13_standardized/snp_selection_counts.tsv": "6bff9d17a6884aea0b5408dd899b457c38f4baed48b2de84b2ad7a251432b55d",
@@ -41,10 +39,10 @@
     "skin_colour_pgs001897/pgs001897/individual_scores.tsv": "0f4bc5f5d0bf89ae7b91f516bae513eda67f63288450199adc06971cdfac944e"
   },
   "outputs_sha256": {
-    "benchmark_agreement_forest.pdf": "0bca113ea45b42c6f1d3d5ab3be689e250c5c0a64a4c6cca6bfc0369d2a67f73",
-    "benchmark_agreement_forest.png": "b652df9bc056dd2fdd73cab190dd1143cd9337893f79e4c65f9b466183bd3227",
-    "benchmark_summary_ci.tsv": "ba2b0bb95dbe391e71df4db57bfa44f0d5e3efc6434d12bfeb5ddd0b3548d4c5",
-    "snp_selection_funnel.pdf": "88012dee4dfe344ee7726af6099e06ec5b7183544af5b5f71138c1b6bf1b91ca",
-    "snp_selection_funnel.png": "a3817c4e78a97c8b4e357b5b17b21821899eaad4919245cef802ff417c2a8066"
+    "benchmark_agreement_forest.pdf": "3c831e0646455874acbf5cd8b477ea6b999af70e41edab38d9a1f136042c3c8b",
+    "benchmark_agreement_forest.png": "111a0754f253e48cdea0552cf9b1488581d1b51802f06adfd0d06969c3241c48",
+    "benchmark_summary_ci.tsv": "a1ca211626bbe1415b23a3b34680719eb21596879ebac58af0134f3be1842fbe",
+    "snp_selection_funnel.pdf": "2d32c2d26c2bd6cfb3dcb3a4d337dc669a916b7c465a0dce0f0c877af6e41e65",
+    "snp_selection_funnel.png": "1a389b7db14f6cd0444946cd04ac17e8de8d201e306614f54b7ab7512ab8ac91"
   }
 }
