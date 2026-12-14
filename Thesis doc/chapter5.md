@@ -46,7 +46,7 @@ Scores were calculated in the 525 unrelated European founders of the 1000 Genome
 
 The primary benchmark set comprises eight comparisons covering seven traits, with one score evaluated in two domains. Two further comparisons, for the plasma proteins LOX-1 and IL-6, are reported as a sensitivity analysis because their discovery GWAS and published scores derive from the same study. Separately, domain scores weighted by perceived-age effects were compared with a score built from the genome-wide significant loci for perceived facial age (Section 5.7.1). The biological interpretation draws on the domain composition of the panel, the evidence layers supporting the retained SNPs, and the loci and regions that drive agreement with the published scores.
 
-The workflow is implemented as a step-wise Python pipeline, described in Chapter 6. Every step records the hashes of its inputs and outputs, so each result can be traced to the exact data and parameters that produced it.
+The workflow is implemented as a step-wise Python pipeline, described in Chapter 6. From LD clumping onwards, every step records the hashes of its inputs and outputs, so each result can be traced to the exact data and parameters that produced it (Section 5.9).
 
 > **Figure 5.1 (to draw).** Workflow overview. Left column, Stage 1: GWAS Catalog → domain filter (genes + keywords) → five evidence layers → priority score → within-domain ranking. The ranking then branches into Stage 2: the right branch is within-domain LD clumping → domain candidate panel; the left branch is discovery GWAS effects → harmonisation and trait-level LD clumping → weighted / equal / biological scores → standardisation. The score branch leads into Stage 3: comparison with published PGS, weighting comparison, decomposition and sensitivity. A side box holds the perceived-age comparison, fed from the domain ranking and the panel. Show the reference panel (1000G EUR founders, n = 525) as a shared input to both LD clumping steps and to scoring.
 
@@ -351,7 +351,7 @@ For the comparison with perceived facial age (Section 5.7.1), the comparison was
 - the sensitivity analysis must reproduce the reported agreement of the GWAS-weighted score, and of the biological score at an increment of 0.10;
 - the two parts of the regional decomposition must add up to the full published score.
 
-Every step writes a manifest with the hashes of its inputs and outputs and its parameters (Section 5.9).
+Every scoring step and every follow-up analysis writes a manifest with the hashes of its inputs and outputs and its parameters (Section 5.9).
 
 ### Notes for 5.5 (delete before submission)
 
@@ -482,49 +482,97 @@ Because both scores come from the same GWAS, a domain SNP that is itself a genom
 
 Define the performance measures and statistical tests used. Explain uncertainty estimates, significance thresholds, and multiple-testing corrections where applicable.
 
-- **Cover:** the primary metric is Spearman ρ between a panel score and the published PGS, across the 525 founders. Justify the choice: it is rank-based and robust to different scales and to non-normal scores.
-- **Cover:** uncertainty:
-  - Fisher-z intervals with the Bonett–Wright SE, √[(1 + ρ²/2)/(n − 3)].
-  - Percentile bootstrap, B = 10,000, seed 20261207, fresh generator per comparison.
-  - Paired bootstrap for Δρ between weighting schemes on the same samples.
-  - Files: [scripts/thesis_figures.py](../scripts/thesis_figures.py), [docs/benchmark_confidence_intervals.md](../docs/benchmark_confidence_intervals.md), `results/thesis_figures/benchmark_summary_ci.tsv`.
-- **Cover:** the follow-up metrics:
-  - Change in ρ across biological increments 0, 0.1, 0.25, 0.5 and 1.0 ([scripts/biological_sensitivity.py](../scripts/biological_sensitivity.py)).
-  - Fraction of ρ retained by the lead-SNP and top-k scores ([scripts/scoring_comparison.py](../scripts/scoring_comparison.py)).
-  - Regional-overlap ρ at ±500 kb and ±1 Mb ([scripts/regional_overlap.py](../scripts/regional_overlap.py)).
-  - Perceived-age overlap counts ([pipeline/perceived_age_comparison.py](../pipeline/perceived_age_comparison.py)).
-- **Cover:** standardisation: scores are z-scored against the reference mean and SD (Step 13, [pipeline/score_standardization.py](../pipeline/score_standardization.py)).
-- **Cover:** how borderline intervals are worded. For tanning and skin colour at increment 0.5, one bound lies within 0.0003 of zero, so the text should say they "touch zero" rather than calling them significant or non-significant. No formal rule for this exists yet; state one if you want it.
-- **FLAG (missing):** there is no multiple-testing correction. At n = 525, |ρ| ≈ 0.09 already reaches p < 0.05, so significance is a weak criterion here and effect size with CI should lead.
-- **Decided (your answer):** the analysis is exploratory. Report ρ with 95 % CIs and no multiplicity correction, and say so explicitly. Interpret effect sizes and interval widths, not "significant/non-significant". The 8 primary comparisons (after moving LOX-1 and IL-6) are the set the reader should focus on.
+### Draft
+
+**Agreement measure.** Agreement between two scores was measured by Spearman's rank correlation coefficient ρ across the 525 individuals, computed as the Pearson correlation of the ranks, with tied values given their average rank. A rank correlation was chosen for three reasons:
+
+- the scores compared are on different scales: log odds, standardised protein levels and untransformed effect sizes;
+- scores built from few SNPs take few distinct values and are not normally distributed;
+- the question is whether two scores order individuals in the same way, not whether they are linearly related.
+
+Because ρ depends only on ranks, it is unaffected by the standardisation of the scores (Section 5.3).
+
+**Confidence intervals for ρ.** The primary 95 % confidence interval was computed on the Fisher z scale with the variance proposed by Bonett and Wright (2000) for Spearman's ρ:
+
+  z = atanh(ρ),  SE = √[(1 + ρ²/2)/(n − 3)],  CI = tanh(z ± 1.96 × SE),
+
+with n = 525. This variance is slightly larger than the Pearson variance 1/(n − 3), which gives intervals that are too narrow for rank correlations. As a check that makes no distributional assumption, a percentile bootstrap interval was also computed: individuals were resampled with replacement 10,000 times, each resample was ranked again, and the 2.5th and 97.5th percentiles of the resampled ρ formed the interval.
+
+**Differences between weighting methods.** The GWAS-weighted, equal-weighted and biologically weighted scores are compared with the same published score in the same individuals, so their correlations are dependent, and comparing their separate intervals would be misleading. The difference Δρ = ρ(method) − ρ(GWAS-weighted) was therefore estimated with a paired bootstrap: each resample used the same individuals for all three methods, and Δρ was computed within the resample. The 2.5th and 97.5th percentiles of the 10,000 differences formed the 95 % interval. Where every SNP of a domain score has the same number of supported evidence layers, the biological weights are a constant multiple of the GWAS weights, so the standardised scores are identical and Δρ is 0 by construction.
+
+All bootstrap analyses used the seed 20261207, with a new generator for each comparison (Section 5.5). Before any interval was calculated, every ρ was recomputed from the stored per-person scores and checked against the value reported by the pipeline.
+
+**Follow-up measures.** The analyses of comparison type 3 (Section 5.6) use the same measure and intervals:
+
+- *Top-k scores:* ρ for the scores built from the k strongest SNPs, with Fisher-z intervals, and the difference between the full score and the lead-SNP score with a paired bootstrap interval. The fraction of the full ρ already reached by the lead SNP shows how much the remaining SNPs add.
+- *Regional decomposition:* ρ of the GWAS-weighted domain score with the regional part and with the remainder of the published score, with Fisher-z intervals, at windows of 500 kb and 1 Mb.
+- *Biological increment:* ρ of the biologically weighted score at increments of 0, 0.10, 0.25, 0.50 and 1.0, with Fisher-z intervals, and its difference from the GWAS-weighted score with a paired bootstrap interval.
+- *Perceived facial age:* ρ with Fisher-z and bootstrap intervals for each domain, weighting method and panel, before and after removing the overlapping leads, and the paired difference between the biological and GWAS-weighted scores.
+
+**Precision and interpretation.** With n = 525, the half-width of a 95 % interval around ρ = 0 is about 0.086, so correlations smaller than about 0.09 in absolute value cannot be distinguished from zero in a single comparison. The analysis is exploratory. Results are reported as estimates with 95 % intervals, and the interpretation rests on the size of ρ and the width of its interval rather than on a significance threshold. No p-values are reported, and no correction for multiple comparisons was applied. A reader who wants a family-wise view of the eight primary comparisons can apply a Bonferroni-adjusted level of 0.05/8, which corresponds to a 99.4 % interval and widens each interval by about 40 %. Interval bounds are reported to three decimals. A bound that rounds to zero at that precision is described as touching zero, not as excluding it.
+
+**Assumptions.** Both interval methods treat the 525 individuals as independent observations. They come from five European populations (CEU, FIN, GBR, IBS and TSI), and founder status does not guarantee that they are unrelated (Section 5.3). Population structure could therefore raise the agreement between two scores and make the intervals slightly too narrow. The intervals also reflect only the sampling of individuals: they do not include the uncertainty of the GWAS effect estimates or of the published weights.
+
+### Notes for 5.8 (delete before submission)
+
+- **Sources:**
+  - Formulas and checks: [scripts/thesis_figures.py](../scripts/thesis_figures.py) and [docs/benchmark_confidence_intervals.md](../docs/benchmark_confidence_intervals.md).
+  - Follow-up measures: [scripts/scoring_comparison.py](../scripts/scoring_comparison.py), [scripts/regional_overlap.py](../scripts/regional_overlap.py), [scripts/biological_sensitivity.py](../scripts/biological_sensitivity.py) and [pipeline/perceived_age_comparison.py](../pipeline/perceived_age_comparison.py).
+- **PROPOSAL, please confirm:** the "touching zero" rule is new. Your earlier note asked whether to state a rule for borderline intervals, so I wrote one: report to three decimals; a bound that rounds to 0.000 "touches zero". This fits the tanning and skin-colour intervals at increment 0.5, which have a bound within 0.0003 of zero. Change or drop it as you like.
+- **Precision figure:** 1.96 × √(1/522) = 0.0858 at ρ = 0, using the Bonett–Wright SE.
+- **Bonferroni sentence:** 0.05/8 gives z = 2.73 instead of 1.96, so each interval is about 40 % wider. It is offered as a reading aid, not applied. [docs/benchmark_confidence_intervals.md](../docs/benchmark_confidence_intervals.md) still says "10 comparisons … 99.5 %", which assumes LOX-1 and IL-6 are in the primary set. Not changed.
+- **Fresh generator, what it means:** each comparison creates `np.random.default_rng(20261207)` again. As a result, all comparisons use the same resampled individuals. That is legitimate and makes the results independent of order, but if an examiner asks, it means the bootstrap draws are shared across comparisons, not independent.
+- **ECM Δρ = 0 by construction** applies to actinic keratosis in the extracellular-matrix domain: both of its SNPs have the same evidence count. The draft states the general rule; the results chapter can name the case.
+- **Bonett & Wright (2000), Psychometrika 65:23–28:** please check the citation.
 
 ## 5.9. Ethics, Data Access, and Reproducibility
 
 Describe relevant approvals, privacy protections, access restrictions, and licences. Explain how code, data, parameters, and software environments are recorded or shared.
 
-- **Cover:** only public summary statistics and the open-access 1000 Genomes data are used. No individual-level data were collected, and no restricted-access data are used.
-- **Cover:** the licence and terms of use for each source:
-  - GWAS Catalog, Reactome and HPA: open, with a citation requirement.
-  - GTEx: open-access summary data.
-  - deCODE: terms of use on download.
-  - PGS Catalog: score licences vary per score.
-  - FinnGen: public release terms.
-  - SCALLOP / Zenodo: record licence.
-- **Cover:** what is recorded for reproducibility:
-  - A JSON manifest per step with input and output SHA-256 hashes and parameters.
-  - Fixed seeds.
-  - Dependency version ranges ([requirements.txt](../requirements.txt), [requirements-dev.txt](../requirements-dev.txt)), for example `pandas>=2.0,<3.0`. There is no lock file. (Corrected: my first version said "pinned".)
-  - Python ≥ 3.10 (run on 3.13.7) and PLINK v2.0.0-a.7.10 (29 Sep 2026).
-  - 433 pytest tests, with CI on Python 3.10–3.12.
-  - The correction log ([docs/corrections.md](../docs/corrections.md)).
-- **FLAG (overlap):** chapter 6 (System Design and Implementation) also covers the manifests, tests and CI. Keep 5.9 to what was recorded and point to chapter 6 for how.
-- **FLAG:** the manifests contain absolute local paths. You chose to leave them, so mention that they are machine-specific and that the hashes, not the paths, identify the inputs.
-- **Decided (your answer):** no approval is required as far as you know. Write one sentence: only publicly available summary statistics and open-access 1000 Genomes data were used, no individual-level data were collected, and no ethics approval was required. It is worth confirming this sentence with your supervisor.
+### Draft
+
+**Ethics and privacy.** The study used only publicly available GWAS summary statistics, published polygenic scores, public annotation resources and the open-access 1000 Genomes genotype data. No individual-level data were collected, no phenotype data on individuals were used, and no ethics approval was required. The 1000 Genomes participants consented to the open release of their genotypes for research (The 1000 Genomes Project Consortium, 2015). Their samples appear in this study only under their public sample identifiers, and the per-person scores computed for them carry no phenotypic or health information.
+
+**Data access and terms of use.** All resources were obtained from their public distribution points and used under the providers' terms of use, which require citation of the source (Table 5.1). Published polygenic scores were used under the licence stated for each score in the PGS Catalog. Summary statistics from deCODE, FinnGen, SCALLOP and Haworth et al. (2020) were used under the release terms of each provider. The raw files are not included in the code repository, mainly because of their size, and can be obtained from their sources (Section 5.9.1).
+
+**Recorded for reproducibility.** The analysis was designed so that every result can be traced to the exact inputs and parameters that produced it:
+
+- *Manifests.* From LD clumping (Step 8) onwards, every step, every benchmark and every follow-up analysis writes a manifest that records the SHA-256 hash of each input and output file, the parameters used and the external commands run. The ranked candidate table produced by Steps 1 to 7 is sealed by its hash in Step 8 and checked again by the scoring steps, so a score cannot silently be combined with a ranking from a different run. The manifests also record local file paths, which are specific to the machine used; the hashes, not the paths, identify the inputs.
+- *Fixed parameters and seeds.* Thresholds and weights are defined in the pipeline's configuration module, in the per-trait settings files and as named constants in the code, never entered by hand. All random resampling uses the fixed seed 20261207 (Section 5.8).
+- *Exclusion audits.* Every excluded candidate, variant or sample is recorded with its reason (Section 5.3).
+- *Software.* The analysis ran on Python 3.13.7 with PLINK v2.0.0-a.7.10 (Chang et al., 2015). Python dependencies are specified as version ranges, for example pandas ≥ 2.0 and < 3.0; no lock file of exact versions was kept.
+- *Tests.* The code is covered by 433 automated tests on small synthetic data, which run on Python 3.10, 3.11 and 3.12 at every change. Tests that need PLINK are skipped where it is not installed, as in the automated runs.
+- *Corrections.* Errors found during development, the affected steps and the effect of each correction are listed in Appendix X (Section 5.3).
+
+How the manifests, checks and tests are implemented is described in Chapter 6.
 
 ### 5.9.1. Data and code availability
 
-- **Cover:** the repository URL, the MIT licence ([pyproject.toml](../pyproject.toml)), and a frozen release tag or commit for the thesis version (currently main at `e18e89f`). Suggestion: tag a release and archive it on Zenodo for a DOI.
-- **Cover:** what is not redistributed: the GWAS Catalog, GTEx, deCODE, 1000 Genomes, published PGS (`published_PGS/**/*.gz`) and perceived-age raw files. For each, give the source URL and the expected SHA-256 from the manifests.
-- **Cover:** what is included: the curated effect tables (`data/*/*_effects.tsv`), the settings JSON files, the result tables and the figures.
-- **Decided (your answer):** the repository to cite is https://github.com/michelepfister/skin-ageing-polygenic-scores. It is currently private.
-- **FLAG:** examiners can't open a private repository. Before submission, either make it public or give the examiners access, and say which in this section. A release tag for the thesis version, ideally archived on Zenodo, makes the citation stable either way.
+#### Draft
+
+The code, configuration files and results are available at https://github.com/michelepfister/skin-ageing-polygenic-scores under the MIT licence. The version used for this thesis is [release tag or commit, and DOI if archived].
+
+The repository includes:
+
+- the pipeline and analysis code, with the tests and their synthetic data;
+- the per-trait settings and the curated effect extracts used for the trait scores;
+- the result tables of every step, including the per-person scores of the 525 reference individuals, the benchmark agreement tables, and the figures;
+- the manifests and exclusion audits;
+- the list of reference samples and the script that builds the reference panel from the public 1000 Genomes files, with the expected hashes of its output.
+
+The following inputs are not redistributed, because of their size or their terms of use: the GWAS Catalog associations, the Human Protein Atlas expression table, the GTEx eQTL files, the deCODE pQTL files, the Reactome mapping file, the 1000 Genomes genotypes, the published scoring files, and the perceived-age summary statistics. Each can be obtained from the source given in Table 5.1, and the expected SHA-256 hash of each file is recorded in the manifests, so that a downloaded copy can be checked before use. PubMed counts and UniProt mappings are retrieved at run time; the values used are stored in the results.
+
+### Notes for 5.9 and 5.9.1 (delete before submission)
+
+- **MUST resolve before submission: private repository.** Examiners can't open a private repository. Make it public, or give the examiners access, and adjust the first sentence of 5.9.1. A release tag, ideally archived on Zenodo for a DOI, fills the [release tag] placeholder. The current head of this branch is not a good choice, because it contains draft notes.
+- **No LICENSE file:** MIT is declared only in [pyproject.toml](../pyproject.toml), and the repository has no `LICENSE` file. GitHub and most readers look for the file, so add one before you make the repository public. I haven't added it.
+- **Ethics sentence:** your answer was "not that I know of". The draft states it plainly; please confirm with your supervisor. The sentence about per-person scores is new. They are stored in the repository (36 `individual_scores.tsv` files) under the public 1000 Genomes sample IDs. 1000 Genomes consent permits this, but your supervisor may want to know.
+- **1000 Genomes citation:** the consent sentence cites the 2015 phase 3 paper; Byrska-Bishop et al. (2022) is the high-coverage data you used (5.2). Cite both, or only Byrska-Bishop if you prefer.
+- **Terms of use, deliberately general:** I haven't checked each provider's exact licence, so the draft says "release terms of each provider" and "the licence stated for each score". The old bullet's list (GWAS Catalog / Reactome / HPA "open with citation", GTEx "open access", PGS Catalog "varies per score") is plausible, but I haven't verified it. If Table 5.1 gets a licence column, that is the place for it.
+- **Three draft sentences already corrected, so you don't need to act:**
+  - **Redistribution:** I first wrote that no provider's terms allow redistribution. Several sources are CC0 or CC BY, so the draft now says the files are left out mainly because of their size.
+  - **Manifests:** Steps 1–7 write no manifest; the first is Step 8's, which seals the Step 7 table by its hash. Steps 11 and 12 check that hash again. I changed "every step" to "from LD clumping onwards" here and in 5.1, and narrowed the same claim in 5.5. Step 9 records its input hash in its report rather than in a manifest.
+  - **Parameters:** they live in `config.py`, in the per-trait JSON settings and in named constants such as `BIOLOGICAL_INCREMENT` and `TOP_K`, not in "a single configuration file".
+- **PLINK in CI:** CI installs only the Python dependencies, so the PLINK tests are skipped there. The draft says so.
+- **Figures:** PDFs are git-ignored (`*.pdf`), so only the PNG figures are in the repository. The draft says "the figures", which is true for the PNGs.
+
