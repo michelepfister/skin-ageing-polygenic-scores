@@ -27,15 +27,15 @@ The requirements of the system were not fixed in full at the outset. The project
 
 *Table 6.1. Quality goals and how they are achieved.*
 
-| Goal | Meaning in this system | Mechanism |
-|---|---|---|
-| Reproducibility | The same inputs give the same outputs, and every result can be traced to its inputs. | Manifests with SHA-256 hashes from Step 8 onwards; fixed bootstrap seed; scoring steps refuse to write into an existing output directory; follow-up analyses overwrite only when explicitly asked to |
-| Traceability | No candidate, variant or sample disappears without a recorded reason. | Audit tables next to each output, such as the panel audit and the eligibility audit; a separate ledger for multi-SNP records |
-| Transparent choices | Every threshold and weight can be found and changed in one place. | Named constants in a configuration module and per-trait settings files, documented as adjustable heuristics rather than established values |
-| Fail rather than guess | Inconsistent or ambiguous input stops the run instead of being resolved silently. | Checks for required columns, unique identifiers, valid scores and matching upstream hashes, which raise an error |
-| Modest hardware | The full analysis runs on a single computer without a cluster. | The Catalog is read in chunks of 200,000 rows; files are hashed in 8 MB blocks; the largest published scores are matched one chromosome at a time |
-| Compatibility | Inputs and genotype computations use established formats and tools. | GWAS Catalog, GTEx and PGS Catalog files read as distributed; PLINK 2 for all genotype operations |
-| Robustness to web services | Repeated runs do not depend on, or overload, external services. | PubMed requests limited to about 3 per second (10 with an API key); PubMed and UniProt results cached locally |
+| Goal                       | Meaning in this system                                                               | Mechanism                                                                                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reproducibility            | The same inputs give the same outputs, and every result can be traced to its inputs. | Manifests with SHA-256 hashes from Step 8 onwards; fixed bootstrap seed; scoring steps refuse to write into an existing output directory; follow-up analyses overwrite only when explicitly asked to |
+| Traceability               | No candidate, variant or sample disappears without a recorded reason.                | Audit tables next to each output, such as the panel audit and the eligibility audit; a separate ledger for multi-SNP records                                                                         |
+| Transparent choices        | Every threshold and weight can be found and changed in one place.                    | Named constants in a configuration module and per-trait settings files, documented as adjustable heuristics rather than established values                                                           |
+| Fail rather than guess     | Inconsistent or ambiguous input stops the run instead of being resolved silently.    | Checks for required columns, unique identifiers, valid scores and matching upstream hashes, which raise an error                                                                                     |
+| Modest hardware            | The full analysis runs on a single computer without a cluster.                       | The Catalog is read in chunks of 200,000 rows; files are hashed in 8 MB blocks; the largest published scores are matched one chromosome at a time                                                    |
+| Compatibility              | Inputs and genotype computations use established formats and tools.                  | GWAS Catalog, GTEx and PGS Catalog files read as distributed; PLINK 2 for all genotype operations                                                                                                    |
+| Robustness to web services | Repeated runs do not depend on, or overload, external services.                      | PubMed requests limited to about 3 per second (10 with an API key); PubMed and UniProt results cached locally                                                                                        |
 
 Several of these goals were sharpened in response to specific problems. For example, GWAS Catalog records describing haplotypes or SNP–SNP interactions were at first treated like single-SNP associations, so that a joint p-value could decide which SNPs were selected. After the correction, such records are kept in a separate ledger and never enter the selection (Section 5.3; Appendix X), which is one source of the traceability goal.
 
@@ -56,49 +56,50 @@ Present the main components and their relationships. Explain the overall design 
 
 ### Draft
 
-The system is a Python package of step modules, run in sequence by a command-line runner, with PLINK 2 as the one external program. Results are exchanged between steps as files. Separate modules and scripts compute the benchmarks and the follow-up analyses from the finished results. Figure 6.1 shows the components and how they depend on each other.
+The workflow was implemented as a Python package of 23 modules, a command-line runner and four analysis scripts, with PLINK 2 (Chang et al., 2015) as the only external program. Table 6.2 groups the modules by the scientific task they perform, in the order of the workflow; a full inventory with each module's inputs and outputs is given in Appendix Z. Figure 6.1 shows how the components depend on one another.
 
-*Figure 6.1 (to draw): software architecture. The runner calls the step modules, which share the configuration and helper modules. The annotation steps call the PubMed and UniProt services through their clients and read the local databases. The LD clumping, scoring and benchmark modules call PLINK 2. The benchmark module, the perceived-age modules and the analysis scripts read the results directory and write to their own folders.*
+*Table 6.2. Modules grouped by scientific task.*
 
-**Components.**
+| Scientific task | Steps | Modules | Role |
+|---|---|---|---|
+| Candidate selection | 1 | `filter_gwas_catalog` | Extracts the associations that match a domain's genes and keywords, and keeps one association per SNP (Section 5.3) |
+| Biological evidence | 2–5 | `skin_expression`, `eQTL_pQTL`, `literature_evidence`, `pathway_evidence`, `pubmed_client`, `uniprot_mapping` | Score each candidate on skin expression, eQTL and pQTL, literature and pathways; the two clients query PubMed and UniProt (Section 5.4) |
+| Prioritisation and panel | 6–9 | `snp_priority_score`, `domain_ranking`, `ld_clumping`, `final_candidate_panel` | Combine the evidence into the priority score, rank within domains, clump in rank order and assemble the panel |
+| Trait score construction | 10–13 | `gwas_effects`, `reference_samples`, `score_eligibility`, `paired_scores`, `score_standardization`, `score_figures` | Curate the GWAS effects for one trait, select the reference samples and eligible variants, compute the three score versions and standardise them |
+| Benchmarking | – | `pgs001897_benchmark` | Computes a published score in the reference sample and its agreement with the trait scores (Section 5.7) |
+| Perceived-age comparison | – | `perceived_age_source`, `perceived_age`, `perceived_age_comparison` | Prepare the perceived-age summary statistics, build the scores and run the comparison (Section 5.7.1) |
+| Shared infrastructure | all | `config`, `utils` | Domain definitions, thresholds, weights and default paths; shared functions for reading tables, splitting gene fields and hashing files |
 
-- *Runner.* A single script runs Steps 1 to 13 in order. Command-line options select the first and last step to run; by default it stops after Step 9.
-- *Step modules.* Each step is a module of its own, which can also be run directly from the command line. Steps 1 to 9 select, annotate and rank the candidates and build the panel; Steps 10 to 13 build and standardise the trait scores.
-- *Configuration and helpers.* A configuration module holds the domain definitions, evidence tiers, weights, thresholds and default file paths. A helper module provides the functions used by several steps, such as reading tables, splitting gene fields and hashing files.
-- *Web-service clients.* Two clients query PubMed and UniProt, wait between requests where the service requires it, and cache the answers locally.
-- *Benchmark module.* One module computes a published score in the reference sample and measures its agreement with the trait scores. A registry inside it describes each of the nine published scores: trait, domain, direction, declared weight type and matching mode.
-- *Perceived-age modules.* Three modules prepare the perceived-age summary statistics, run the scoring steps on them and carry out the comparison (Section 5.7.1).
-- *Analysis scripts.* Four scripts compute the confidence intervals and figures, the sensitivity analysis, the top-k comparison and the regional decomposition.
-- *External program.* PLINK 2 performs all operations on genotype files: subsetting samples and variants, computing allele frequencies and LD, and summing weighted dosages.
+The runner, `run_pipeline.py`, calls the modules of Steps 1 to 13 in order. Command-line options select the first and last step; by default the run stops after Step 9. The main module of each step can also be run on its own from the command line. The four analysis scripts compute the confidence intervals and summary figures, the biological-increment sensitivity analysis, the top-k comparison and the regional decomposition (Sections 5.5 and 5.8). PLINK 2 performs every operation on genotype files: selecting samples and variants, computing allele frequencies and LD, and summing weighted dosages.
 
-**Structure of the workflow.** The steps are not a simple chain. Steps 2 to 5 each read the candidates of Step 1 and add one evidence layer, and Step 6 joins their results. After the ranking of Step 7, the workflow splits into two branches (Section 5.1). Steps 8 and 9 clump the ranked candidates into the panel. Steps 10 to 13 build the trait scores from the same ranked candidates and are run once per trait, each time with a settings file that names the trait's GWAS source. Because the runner executes the steps in a fixed order, these dependencies are always met.
+*Figure 6.1 (to draw)*
 
-**Architectural decisions.**
+*Figure 6.1. Software architecture. The runner calls the modules of Steps 1 to 13, which share the configuration and helper modules. The evidence modules read the local databases and query PubMed and UniProt. The clumping, scoring and benchmark modules call PLINK 2. The benchmark module, the perceived-age modules and the analysis scripts read the results and write to separate folders.*
 
-- *Plain runner instead of a workflow manager.* A plain Python runner was sufficient, because the main analysis follows a defined sequence and individual steps can be rerun with command-line options. A workflow manager such as Snakemake or Nextflow mainly pays off when many independent jobs must be scheduled, rerun selectively or distributed across machines. Here the dependencies are few and fixed, and the full analysis runs on a single computer.
-- *Files as the interface between steps.* Each step writes tab-separated tables, reports and audits to the results directory, and the next step reads them from there. Every intermediate result can therefore be inspected, compared between runs and kept under version control, and a single step can be rerun without repeating the earlier ones.
-- *Panel and scoring as separate phases.* Steps 1 to 9 run by default and need no trait information. Steps 10 to 13 are run on request for each trait, and they hand over to each other through checkpoint directories that are never overwritten. A new trait can thus be added without rerunning the prioritisation, and each trait's scores remain tied to the ranking they were built from.
-- *Genotype operations delegated to PLINK 2.* Reading genotypes, computing LD and summing dosages are left to PLINK 2, a widely used and tested program, rather than reimplemented. The parts specific to this study, such as clumping in order of biological rank, are written in Python on top of PLINK's output.
-- *Configuration in code, overridable for paths.* Thresholds, weights and domain definitions are named constants in the configuration module. File locations, the PLINK 2 executable and the LD parameters can be changed through environment variables without editing the code. Trait-specific choices are kept in per-trait settings files.
-- *Analyses that do not touch the pipeline.* The benchmark module, the perceived-age comparison and the analysis scripts read the finished results and write to their own folders. A follow-up analysis cannot change a pipeline result, and it can be rerun on its own.
+**Structure of the workflow.** The steps do not form a simple chain. Steps 2 to 5 each read the candidates of Step 1 and add one evidence layer, and Step 6 joins their results. After the ranking of Step 7, the workflow splits into two branches (Section 5.1). Steps 8 and 9 clump the ranked candidates into the panel. Steps 10 to 13 build the trait scores from the same ranked candidates and were run once per trait, each time with a settings file that names the trait's discovery GWAS. Because the runner executes the steps in a fixed order, these dependencies are always met.
+
+**Architectural decisions.** A plain Python runner was sufficient because the main analysis follows a defined sequence and individual steps can be rerun with command-line options. A workflow manager such as Snakemake or Nextflow mainly pays off when many independent jobs must be scheduled or distributed across machines. Here the dependencies are few and fixed, and the full analysis ran on a single computer.
+
+The steps exchange their results as files. Each step writes tab-separated tables, reports and audits to the results directory, and the next step reads them from there. Every intermediate result can therefore be inspected and compared between runs, and a single step can be rerun without repeating the earlier ones.
+
+The panel and the trait scores were built in two separate phases. Steps 1 to 9 need no trait information and run by default. Steps 10 to 13 are run on request for each trait and hand over to each other through checkpoint directories that are never overwritten. A trait can thus be added without rerunning the prioritisation, and each trait's scores remain tied to the ranking they were built from.
+
+All operations on genotype files were delegated to PLINK 2, an established and widely tested program, rather than reimplemented. The parts specific to this study, such as clumping in order of biological rank, were written in Python on top of PLINK's output.
+
+The analysis settings are kept in the code itself. Thresholds, weights and domain definitions are named constants in the configuration module. File locations, the PLINK 2 executable and the LD parameters can be changed through environment variables without editing the code, and trait-specific choices are kept in per-trait settings files.
+
+Finally, the follow-up analyses are kept apart from the pipeline. The benchmark module, the perceived-age comparison and the analysis scripts read the finished results and write to their own folders, so a follow-up analysis cannot change a pipeline result.
+
+The software versions, the reference files, the random seed and the commit used for the reported analyses are listed in Section 6.8.
 
 ### Notes for 6.2 (delete before submission)
 
-- **Your answer** is the first sentence of "Plain runner instead of a workflow manager", in your words. The second and third sentences are my additions. They say when a workflow manager *would* pay off, which pre-empts the obvious examiner question. Keep them or drop them.
-- **Correction to the review bullet:** it said "each step reads the previous step's TSV". In fact:
-  - Steps 2–5 all read the Step 1 output (`--filtered-snps`, default `config.STEP1_OUTPUT`), and Step 6 joins the Step 3 table with the Steps 2, 4 and 5 tables.
-  - Step 10 reads the Step 7 table (`--candidates`, default `config.STEP7_OUTPUT`), not Step 9's.
-
-  The draft describes the real structure.
-- **Figure 6.1 is not drawn yet.** It could be combined with Figure 5.1, the workflow diagram, which is also not drawn. Suggestion: Figure 5.1 shows the data and analysis flow, and Figure 6.1 the software components. I can draw either in Python, which gives a PDF/PNG you can insert, or as a Mermaid or Graphviz source you can edit. Tell me which.
-- **Two modules not mentioned in the old bullets:** `reference_samples.py` (identifies and freezes the reference samples, used by Step 11) and `score_figures.py` (the Step 13 figures). The draft covers them under "Step modules" without naming them. Name them if you want 6.2 to be complete at module level; otherwise 6.3/6.4 can name them.
-- **Out of date in the code (not changed):**
-  - the runner's step labels still say "(2.1) … (2.5)", the old Methods numbering;
-  - its docstring says "skin-aging and longevity";
-  - Step 13's label says "and generate thesis figures", although the thesis figures come from `scripts/thesis_figures.py`; Step 13 writes its own score figures.
-
-  All three are cosmetic. Fix them before the release tag if you like.
-- **Module name:** the benchmark module is called `pgs001897_benchmark.py`. The draft calls it "the benchmark module" and avoids the file name, as decided in the 5.7 notes.
+- **Your answer** is the first sentence of "Architectural decisions", in your words. The next two sentences are my additions: they say when a workflow manager *would* pay off, which answers the obvious examiner question in advance. Keep them or drop them.
+- **Correction to the review bullet:** it said "each step reads the previous step's TSV". In fact Steps 2–5 all read the Step 1 output (`--filtered-snps`), Step 6 joins the tables of Steps 2–5, and Step 10 reads the Step 7 table (`--candidates`), not Step 9's. "Structure of the workflow" describes the real structure.
+- **Table 6.2** organises the 23 modules by scientific task and points to an appendix inventory ("Appendix Z"), as the ZHAW writing guide suggests. The appendix still has to be written.
+- **Module name:** the table names `pgs001897_benchmark`, while the text calls it "the benchmark module", as decided in the 5.7 notes. Remove the name from the table if you'd rather not show it.
+- **Figure 6.1 is not drawn yet.** It could be combined with Figure 5.1, the workflow diagram: Figure 5.1 for the data and analysis flow, Figure 6.1 for the software components. I can draw it in Python (PDF/PNG) or as Mermaid/Graphviz source you can edit.
+- **Out of date in the code (not changed):** the runner's step labels still say "(2.1) … (2.5)"; its docstring says "skin-aging and longevity"; Step 13's label says "and generate thesis figures", although those come from `scripts/thesis_figures.py`.
 
 ## 6.3. Data Flow and Processing Pipeline
 
