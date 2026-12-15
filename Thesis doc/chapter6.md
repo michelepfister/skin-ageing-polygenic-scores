@@ -54,23 +54,51 @@ Several of these goals were sharpened in response to specific problems. For exam
 
 Present the main components and their relationships. Explain the overall design and major architectural decisions, supported by a diagram.
 
-- **Cover:** the components:
-  - **Orchestrator:** [run_pipeline.py](run_pipeline.py) runs Steps 1–13 in order. `--start-from` and `--stop-after` select a range of steps.
-  - **Step modules:** one module per step in [pipeline/](pipeline/), from `filter_gwas_catalog` to `score_standardization`.
-  - **External-service clients:** [pipeline/pubmed_client.py](pipeline/pubmed_client.py) and [pipeline/uniprot_mapping.py](pipeline/uniprot_mapping.py).
-  - **Shared configuration and helpers:** [pipeline/config.py](pipeline/config.py) and [pipeline/utils.py](pipeline/utils.py).
-  - **Benchmark module:** [pipeline/pgs001897_benchmark.py](pipeline/pgs001897_benchmark.py), with its `BENCHMARKS` registry of nine scores.
-  - **Perceived-age modules:** [pipeline/perceived_age.py](pipeline/perceived_age.py), [pipeline/perceived_age_source.py](pipeline/perceived_age_source.py), [pipeline/perceived_age_comparison.py](pipeline/perceived_age_comparison.py).
-  - **Standalone analysis scripts** in [scripts/](scripts/): thesis figures, sensitivity, scoring comparison, regional overlap. They read the pipeline outputs and never modify them.
-  - **External tool:** PLINK 2.
-- **Cover:** the major architectural decisions and their reasons:
-  - **A linear chain of file-based steps,** with no workflow engine. Each step reads the previous step's TSV, so any step can be rerun or inspected on its own.
-  - **Two phases.** Steps 1–9 build the panel and run by default. Steps 10–13 are opt-in and run once per trait from a settings JSON.
-  - **Configuration in code.** Thresholds and domain definitions are module-level constants. Paths and the LD parameters can be overridden with environment variables.
-  - **PLINK 2 for LD.** PLINK 2 computes the LD (r²); Python then does the biology-ranked selection.
-  - **Analyses outside the pipeline.** The follow-up scripts write their own folders and leave the pipeline results untouched.
-- **FLAG (missing):** there is no architecture diagram. It could show the orchestrator calling the step modules (which share config and utils), the clients calling PubMed and UniProt, PLINK 2, and the benchmark module and scripts reading `results/`. It could share a figure with the chapter 5 workflow diagram, or be a separate software-level figure.
-- **QUESTION:** why a plain Python orchestrator and not a workflow manager such as Snakemake or Nextflow? One sentence of rationale is expected, for example simplicity, a linear dependency chain, a single machine, or easier testing.
+### Draft
+
+The system is a Python package of step modules, run in sequence by a command-line runner, with PLINK 2 as the one external program. Results are exchanged between steps as files. Separate modules and scripts compute the benchmarks and the follow-up analyses from the finished results. Figure 6.1 shows the components and how they depend on each other.
+
+*Figure 6.1 (to draw): software architecture. The runner calls the step modules, which share the configuration and helper modules. The annotation steps call the PubMed and UniProt services through their clients and read the local databases. The LD clumping, scoring and benchmark modules call PLINK 2. The benchmark module, the perceived-age modules and the analysis scripts read the results directory and write to their own folders.*
+
+**Components.**
+
+- *Runner.* A single script runs Steps 1 to 13 in order. Command-line options select the first and last step to run; by default it stops after Step 9.
+- *Step modules.* Each step is a module of its own, which can also be run directly from the command line. Steps 1 to 9 select, annotate and rank the candidates and build the panel; Steps 10 to 13 build and standardise the trait scores.
+- *Configuration and helpers.* A configuration module holds the domain definitions, evidence tiers, weights, thresholds and default file paths. A helper module provides the functions used by several steps, such as reading tables, splitting gene fields and hashing files.
+- *Web-service clients.* Two clients query PubMed and UniProt, wait between requests where the service requires it, and cache the answers locally.
+- *Benchmark module.* One module computes a published score in the reference sample and measures its agreement with the trait scores. A registry inside it describes each of the nine published scores: trait, domain, direction, declared weight type and matching mode.
+- *Perceived-age modules.* Three modules prepare the perceived-age summary statistics, run the scoring steps on them and carry out the comparison (Section 5.7.1).
+- *Analysis scripts.* Four scripts compute the confidence intervals and figures, the sensitivity analysis, the top-k comparison and the regional decomposition.
+- *External program.* PLINK 2 performs all operations on genotype files: subsetting samples and variants, computing allele frequencies and LD, and summing weighted dosages.
+
+**Structure of the workflow.** The steps are not a simple chain. Steps 2 to 5 each read the candidates of Step 1 and add one evidence layer, and Step 6 joins their results. After the ranking of Step 7, the workflow splits into two branches (Section 5.1). Steps 8 and 9 clump the ranked candidates into the panel. Steps 10 to 13 build the trait scores from the same ranked candidates and are run once per trait, each time with a settings file that names the trait's GWAS source. Because the runner executes the steps in a fixed order, these dependencies are always met.
+
+**Architectural decisions.**
+
+- *Plain runner instead of a workflow manager.* A plain Python runner was sufficient, because the main analysis follows a defined sequence and individual steps can be rerun with command-line options. A workflow manager such as Snakemake or Nextflow mainly pays off when many independent jobs must be scheduled, rerun selectively or distributed across machines. Here the dependencies are few and fixed, and the full analysis runs on a single computer.
+- *Files as the interface between steps.* Each step writes tab-separated tables, reports and audits to the results directory, and the next step reads them from there. Every intermediate result can therefore be inspected, compared between runs and kept under version control, and a single step can be rerun without repeating the earlier ones.
+- *Panel and scoring as separate phases.* Steps 1 to 9 run by default and need no trait information. Steps 10 to 13 are run on request for each trait, and they hand over to each other through checkpoint directories that are never overwritten. A new trait can thus be added without rerunning the prioritisation, and each trait's scores remain tied to the ranking they were built from.
+- *Genotype operations delegated to PLINK 2.* Reading genotypes, computing LD and summing dosages are left to PLINK 2, a widely used and tested program, rather than reimplemented. The parts specific to this study, such as clumping in order of biological rank, are written in Python on top of PLINK's output.
+- *Configuration in code, overridable for paths.* Thresholds, weights and domain definitions are named constants in the configuration module. File locations, the PLINK 2 executable and the LD parameters can be changed through environment variables without editing the code. Trait-specific choices are kept in per-trait settings files.
+- *Analyses that do not touch the pipeline.* The benchmark module, the perceived-age comparison and the analysis scripts read the finished results and write to their own folders. A follow-up analysis cannot change a pipeline result, and it can be rerun on its own.
+
+### Notes for 6.2 (delete before submission)
+
+- **Your answer** is the first sentence of "Plain runner instead of a workflow manager", in your words. The second and third sentences are my additions. They say when a workflow manager *would* pay off, which pre-empts the obvious examiner question. Keep them or drop them.
+- **Correction to the review bullet:** it said "each step reads the previous step's TSV". In fact:
+  - Steps 2–5 all read the Step 1 output (`--filtered-snps`, default `config.STEP1_OUTPUT`), and Step 6 joins the Step 3 table with the Steps 2, 4 and 5 tables.
+  - Step 10 reads the Step 7 table (`--candidates`, default `config.STEP7_OUTPUT`), not Step 9's.
+
+  The draft describes the real structure.
+- **Figure 6.1 is not drawn yet.** It could be combined with Figure 5.1, the workflow diagram, which is also not drawn. Suggestion: Figure 5.1 shows the data and analysis flow, and Figure 6.1 the software components. I can draw either in Python, which gives a PDF/PNG you can insert, or as a Mermaid or Graphviz source you can edit. Tell me which.
+- **Two modules not mentioned in the old bullets:** `reference_samples.py` (identifies and freezes the reference samples, used by Step 11) and `score_figures.py` (the Step 13 figures). The draft covers them under "Step modules" without naming them. Name them if you want 6.2 to be complete at module level; otherwise 6.3/6.4 can name them.
+- **Out of date in the code (not changed):**
+  - the runner's step labels still say "(2.1) … (2.5)", the old Methods numbering;
+  - its docstring says "skin-aging and longevity";
+  - Step 13's label says "and generate thesis figures", although the thesis figures come from `scripts/thesis_figures.py`; Step 13 writes its own score figures.
+
+  All three are cosmetic. Fix them before the release tag if you like.
+- **Module name:** the benchmark module is called `pgs001897_benchmark.py`. The draft calls it "the benchmark module" and avoids the file name, as decided in the 5.7 notes.
 
 ## 6.3. Data Flow and Processing Pipeline
 
