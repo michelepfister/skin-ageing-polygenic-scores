@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="212mm" viewBox="0 0 480 636">
+<title>Figure 5.1. Overall study workflow</title>
+<desc>GWAS Catalog candidates are ranked using five evidence layers. Separate branches build trait scores and a candidate panel. Dashed arrows supply reference genotypes. Perceived-age scores use each candidate set separately.</desc>
+<g id="Background">
+<rect x="0" y="0" width="480" height="636" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.85"/>
+</g>
+<g id="Candidate_selection">
+<text x="5" y="18" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#11695F" text-anchor="start">STAGE 1</text>
+<text x="61" y="18" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#17364B" text-anchor="start">Candidate selection and biological prioritisation</text>
+<polyline points="366.87353515625,14 474,14" stroke="#C3D1DA" stroke-width="0.8" fill="none" stroke-dasharray="none"/>
+<rect x="5" y="29" width="455" height="37" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="17" y="45" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17364B" text-anchor="start">GWAS Catalog</text>
+<text x="17" y="58" font-family="Arial, sans-serif" font-size="9.2" font-weight="400" fill="#476274" text-anchor="start">Step 1</text>
+<text x="132" y="51" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Select SNPs by matching both a domain gene and a trait keyword.</text>
+<polyline points="232,66 232,80" stroke="#476274" stroke-width="1.15" fill="none" stroke-dasharray="none"/>
+<polygon points="232,80 234.6,75.0 229.4,75.0" fill="#476274"/>
+<rect x="5" y="80" width="455" height="49" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="17" y="100" font-family="Arial, sans-serif" font-size="10.8" font-weight="700" fill="#17364B" text-anchor="start">Biological evidence</text>
+<text x="17" y="114" font-family="Arial, sans-serif" font-size="9.2" font-weight="400" fill="#476274" text-anchor="start">Steps 2–5</text>
+<text x="132" y="100" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Skin expression (HPA), eQTLs (GTEx), plasma pQTLs (deCODE),</text>
+<text x="132" y="114" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">literature (PubMed) and pathways (Reactome)</text>
+<polyline points="232,129 232,143" stroke="#476274" stroke-width="1.15" fill="none" stroke-dasharray="none"/>
+<polygon points="232,143 234.6,138.0 229.4,138.0" fill="#476274"/>
+<rect x="5" y="143" width="455" height="43" rx="5" fill="#17364B" stroke="none" stroke-width="0.85"/>
+<text x="232" y="160" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#FFFFFF" text-anchor="middle">Step 6   ·   Combine the five evidence layers into a weighted priority score</text>
+<text x="232" y="176" font-family="Arial, sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 7   ·   Rank candidate SNPs within each biological domain</text>
+</g>
+<g id="Branching_after_step_7">
+<polyline points="96,186 96,241" stroke="#476274" stroke-width="1.15" fill="none" stroke-dasharray="none"/>
+<polygon points="96,241 98.6,236.0 93.4,236.0" fill="#476274"/>
+<polyline points="385,186 385,241" stroke="#476274" stroke-width="1.15" fill="none" stroke-dasharray="none"/>
+<polygon points="385,241 387.6,236.0 382.4,236.0" fill="#476274"/>
+<text x="117" y="217" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#11695F" text-anchor="start">STAGE 2</text>
+<text x="170" y="217" font-family="Arial, sans-serif" font-size="12.4" font-weight="700" fill="#17364B" text-anchor="start">Trait scores and candidate panel</text>
+<polyline points="460,173 475,173 475,501 460,501" stroke="#476274" stroke-width="1.05" fill="none" stroke-dasharray="none"/>
+<polygon points="460,501 465.0,503.6 465.0,498.4" fill="#476274"/>
+</g>
+<g id="Trait_scores">
+<rect x="5" y="241" width="181" height="187" rx="5" fill="#F1F6FB" stroke="#ACC5DC" stroke-width="0.85"/>
+<text x="95.5" y="256" font-family="Arial, sans-serif" font-size="11.2" font-weight="700" fill="#285984" text-anchor="middle">Trait-specific scores</text>
+<text x="95.5" y="268" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#285984" text-anchor="middle">Steps 10–13</text>
+<text x="95.5" y="282" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">Obtain signed GWAS effects</text>
+<text x="95.5" y="295" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">and harmonise alleles.</text>
+<polyline points="95.5,298 95.5,307" stroke="#285984" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<polygon points="95.5,307 98.1,302.0 92.9,302.0" fill="#285984"/>
+<text x="95.5" y="319" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">Check genotype quality and</text>
+<text x="95.5" y="332" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">clump by LD within each</text>
+<text x="95.5" y="345" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">trait and domain.</text>
+<polyline points="95.5,351 95.5,362" stroke="#285984" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<polygon points="95.5,362 98.1,357.0 92.9,357.0" fill="#285984"/>
+<text x="95.5" y="375" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" fill="#285984" text-anchor="middle">Score the same SNPs</text>
+<text x="95.5" y="389" font-family="Arial, sans-serif" font-size="9.15" font-weight="400" fill="#223E52" text-anchor="middle">GWAS weights · Signed equal weights</text>
+<text x="95.5" y="401" font-family="Arial, sans-serif" font-size="9.15" font-weight="400" fill="#223E52" text-anchor="middle">Biologically adjusted GWAS weights</text>
+<text x="95.5" y="418" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" fill="#285984" text-anchor="middle">Standardise each score</text>
+</g>
+<g id="Shared_reference">
+<rect x="202" y="267" width="91" height="139" rx="5" fill="#F7F6EF" stroke="#CFC7AD" stroke-width="0.85"/>
+<text x="247.5" y="285" font-family="Arial, sans-serif" font-size="9.9" font-weight="700" fill="#6D5726" text-anchor="middle">Shared input</text>
+<text x="247.5" y="304" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="middle">1000 Genomes</text>
+<text x="247.5" y="316" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="middle">Project</text>
+<text x="247.5" y="334" font-family="Arial, sans-serif" font-size="9.2" font-weight="400" fill="#223E52" text-anchor="middle">European</text>
+<text x="247.5" y="346" font-family="Arial, sans-serif" font-size="9.2" font-weight="400" fill="#223E52" text-anchor="middle">pedigree founders</text>
+<text x="247.5" y="358" font-family="Arial, sans-serif" font-size="9.2" font-weight="400" fill="#223E52" text-anchor="middle">GRCh38</text>
+<polyline points="214,367 281,367" stroke="#CFC7AD" stroke-width="0.8" fill="none" stroke-dasharray="none"/>
+<text x="247.5" y="381" font-family="Arial, sans-serif" font-size="9.1" font-weight="400" fill="#223E52" text-anchor="middle">LD, scoring and</text>
+<text x="247.5" y="393" font-family="Arial, sans-serif" font-size="9.1" font-weight="400" fill="#223E52" text-anchor="middle">standardisation</text>
+<polyline points="202,326 186,326" stroke="#826B36" stroke-width="1.1" fill="none" stroke-dasharray="3 2"/>
+<polygon points="186,326 191.0,328.6 191.0,323.4" fill="#826B36"/>
+<polyline points="293,326 309,326" stroke="#826B36" stroke-width="1.1" fill="none" stroke-dasharray="3 2"/>
+<polygon points="309,326 304.0,323.4 304.0,328.6" fill="#826B36"/>
+</g>
+<g id="Candidate_panel">
+<rect x="309" y="241" width="151" height="187" rx="5" fill="#ECF6F3" stroke="#9FCAC1" stroke-width="0.85"/>
+<text x="384.5" y="256" font-family="Arial, sans-serif" font-size="11.2" font-weight="700" fill="#11695F" text-anchor="middle">Domain panel</text>
+<text x="384.5" y="268" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#11695F" text-anchor="middle">Steps 8–9</text>
+<text x="384.5" y="282" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">Match ranked SNPs to</text>
+<text x="384.5" y="295" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">reference genotypes.</text>
+<polyline points="384.5,298 384.5,307" stroke="#11695F" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<polygon points="384.5,307 387.1,302.0 381.9,302.0" fill="#11695F"/>
+<text x="384.5" y="319" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">Clump by LD within each</text>
+<text x="384.5" y="332" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">domain, retaining SNPs</text>
+<text x="384.5" y="345" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">in biological rank order.</text>
+<polyline points="384.5,351 384.5,362" stroke="#11695F" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<polygon points="384.5,362 387.1,357.0 381.9,357.0" fill="#11695F"/>
+<text x="384.5" y="375" font-family="Arial, sans-serif" font-size="9.7" font-weight="700" fill="#11695F" text-anchor="middle">Candidate panel</text>
+<text x="384.5" y="390" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">Combine retained SNPs</text>
+<text x="384.5" y="403" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">across domains and</text>
+<text x="384.5" y="416" font-family="Arial, sans-serif" font-size="9.7" font-weight="400" fill="#223E52" text-anchor="middle">document exclusions.</text>
+</g>
+<g id="Score_agreement">
+<polyline points="96,428 96,477" stroke="#285984" stroke-width="1.1" fill="none" stroke-dasharray="none"/>
+<polygon points="96,477 98.6,472.0 93.4,472.0" fill="#285984"/>
+<polyline points="385,428 385,477" stroke="#11695F" stroke-width="1.1" fill="none" stroke-dasharray="none"/>
+<polygon points="385,477 387.6,472.0 382.4,472.0" fill="#11695F"/>
+<text x="117" y="457" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#11695F" text-anchor="start">STAGE 3</text>
+<text x="170" y="457" font-family="Arial, sans-serif" font-size="12.4" font-weight="700" fill="#17364B" text-anchor="start">Evaluation of score agreement</text>
+<rect x="5" y="477" width="273" height="125" rx="5" fill="#F1F6FB" stroke="#ACC5DC" stroke-width="0.85"/>
+<text x="17" y="495" font-family="Arial, sans-serif" font-size="11.3" font-weight="700" fill="#285984" text-anchor="start">Published PGS benchmarks</text>
+<text x="17" y="511.0" font-family="Arial, sans-serif" font-size="9.65" font-weight="400" fill="#223E52" text-anchor="start">Compare all three weighting methods against the</text>
+<text x="17" y="523.5" font-family="Arial, sans-serif" font-size="9.65" font-weight="400" fill="#223E52" text-anchor="start">same published score in the same individuals.</text>
+<polyline points="17,533 266,533" stroke="#C0D4E4" stroke-width="0.8" fill="none" stroke-dasharray="none"/>
+<text x="17" y="548" font-family="Arial, sans-serif" font-size="10.3" font-weight="700" fill="#285984" text-anchor="start">SNP contributions and sensitivity analyses</text>
+<text x="17" y="562.0" font-family="Arial, sans-serif" font-size="9.65" font-weight="400" fill="#223E52" text-anchor="start">Assess lead SNPs, top-k subsets and regional overlap.</text>
+<text x="17" y="574.7" font-family="Arial, sans-serif" font-size="9.65" font-weight="400" fill="#223E52" text-anchor="start">Vary biological weights. For IL-6 and LOX-1, both</text>
+<text x="17" y="587.4" font-family="Arial, sans-serif" font-size="9.65" font-weight="400" fill="#223E52" text-anchor="start">scores use the same GWAS. Report these separately.</text>
+</g>
+<g id="Perceived_age_comparison">
+<rect x="290" y="477" width="170" height="125" rx="5" fill="#ECF6F3" stroke="#9FCAC1" stroke-width="0.85"/>
+<text x="375" y="495" font-family="Arial, sans-serif" font-size="11.3" font-weight="700" fill="#11695F" text-anchor="middle">Perceived facial age</text>
+<text x="375" y="512.0" font-family="Arial, sans-serif" font-size="9.6" font-weight="400" fill="#223E52" text-anchor="middle">Apply perceived-age effects to</text>
+<text x="375" y="524.5" font-family="Arial, sans-serif" font-size="9.6" font-weight="400" fill="#223E52" text-anchor="middle">the Step 7 candidates and the</text>
+<text x="375" y="537.0" font-family="Arial, sans-serif" font-size="9.6" font-weight="400" fill="#223E52" text-anchor="middle">Step 9 panel separately.</text>
+<polyline points="302,546 448,546" stroke="#B6D8CF" stroke-width="0.8" fill="none" stroke-dasharray="none"/>
+<text x="375" y="561.0" font-family="Arial, sans-serif" font-size="9.55" font-weight="400" fill="#223E52" text-anchor="middle">Compare with a score from</text>
+<text x="375" y="573.5" font-family="Arial, sans-serif" font-size="9.55" font-weight="400" fill="#223E52" text-anchor="middle">genome-wide significant leads,</text>
+<text x="375" y="586.0" font-family="Arial, sans-serif" font-size="9.55" font-weight="400" fill="#223E52" text-anchor="middle">with and without overlapping leads.</text>
+</g>
+<g id="Agreement_metric">
+<rect x="5" y="611" width="455" height="23" rx="4" fill="#17364B" stroke="none" stroke-width="0.85"/>
+<text x="232" y="626" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Agreement across individuals   ·   Spearman’s rank correlation and confidence intervals</text>
+</g></svg>
