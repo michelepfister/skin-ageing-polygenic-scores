@@ -2,7 +2,33 @@
 
 Explain how the research is conducted and evaluated in enough detail to support reproduction.
 
-> Key for the review bullets below: **Cover** = content to write; **Files** = where the facts live; **FLAG** = outdated, missing or inconsistent; **QUESTION** = a decision whose rationale I could not find in the repository. Delete this block and the bullets once the text is drafted.
+> **Review status, updated 16 December 2026 (delete before submission).** Sections 5.1–5.9.1 have been revised against the code and the saved results. The notes after each section are grouped the same way: references to check, facts still to verify, open decisions, draft text to fix, and material for the Results or Discussion chapters. A short "Resolved" line records what earlier notes asked for and is now done. Bibliographic details and DOIs were looked up in Crossref, the PGS Catalog API or PubMed on 16 December 2026. This confirms that the reference exists and is cited correctly. It does not confirm that the paper supports the sentence it is cited for, which still needs a check where noted.
+>
+> **Open across the whole chapter**
+>
+> - **Decisions before submission:**
+>   - ethics approval or exemption (5.9, supervisor);
+>   - repository access, licence file, and thesis release tag or commit with DOI (5.9.1);
+>   - whether the derived extracts may be redistributed (5.9).
+> - **Appendices still to build:**
+>   - Appendix X, the corrections (5.3, 5.9), from [docs/corrections.md](../docs/corrections.md);
+>   - Appendix Y, the domain gene lists, keywords, PubMed terms and Reactome IDs (5.4), from [pipeline/config.py](../pipeline/config.py).
+> - **Primary and sensitivity split:** 8 comparisons on 7 traits, plus LOX-1 and IL-6. The split exists only in the thesis text. The README, `results/thesis_figures/benchmark_summary_ci.tsv` and the forest plot still treat all ten alike. Decide when writing the Results chapter.
+> - **"Haworth" naming:** the publication is Roberts et al. (2020), and Haworth (2020) is the deposited dataset. The README, pipeline docstrings and the analysis ID `haworth_32339537` still say "Haworth".
+> - **Repository documents out of date (not edited):**
+>   - README: perceived age said to need the hg38ToHg19 chain, the "Haworth et al. (2020)" wording, and "nine traits in 10 comparisons";
+>   - [docs/biological_prioritization.md](../docs/biological_prioritization.md): pQTL said to cover only GSTs, GSR, GSS, APOE and APOC1;
+>   - [docs/benchmark_confidence_intervals.md](../docs/benchmark_confidence_intervals.md): bootstrap "no distributional assumption", the Bonferroni 99.5 % proposal, and "differ by at most 0.006" where the current value is 0.0062;
+>   - the [scripts/regional_overlap.py](../scripts/regional_overlap.py) docstring: "independent loci are expected to be uncorrelated".
+> - **Bibliography:**
+>   - Not yet compiled. Each section's notes list its references with DOIs.
+>   - Choose one convention for online-first versus issue year: Sollis 2023, Milacic 2024, UniProt Consortium 2025, Siegel 2017, and Efron & Tibshirani 1993 versus the 1994 reprint.
+>   - Choi & O'Reilly (2019) is no longer cited in chapter 5.
+>
+> **Resolved:**
+>
+> - Figure 5.1 is drawn and placed after the 5.1 draft. The SVG and PNG files and the caption are in `Thesis doc/figures/`; the PDF export is not tracked because of the `*.pdf` ignore rule.
+> - Chapter 6 has been revised (16 December 2026). The three inaccuracies found during this review are corrected there: the scope of PLINK 2 (6.2), the variant matching in Step 11 (6.4) and the LD computation (6.5).
 
 ## 5.1. Overall Study Design
 
@@ -10,49 +36,50 @@ Describe the full research workflow, from input data to evaluation and biologica
 
 ### Draft
 
-This study used an exploratory, comparative design. All analyses were carried out in silico, using publicly available GWAS summary statistics, functional annotation resources and a public genotype reference panel. No phenotyped target sample independent of the discovery data was available. The analyses therefore do not estimate predictive performance. Instead, they examine how biologically prioritised variant sets translate into domain-specific polygenic scores, how these scores relate to established polygenic scores (PGS) for related traits, and how robust that relationship is to alternative variant-selection and weighting strategies.
+This study followed an exploratory, comparative design and was carried out entirely in silico, using publicly available GWAS summary statistics, functional annotation resources and a public genotype reference panel. No phenotyped target sample independent of the discovery data was available, so predictive performance was not estimated. The study instead examined how biologically prioritised variant sets translate into domain-specific polygenic scores, how these scores relate to established polygenic scores (PGS) for related traits, and how this relationship depends on the choice of variants and weights.
 
-The study is organised around eight biological domains of skin ageing: genomic stability, mitochondrial function, cellular senescence, inflammation, oxidative stress, barrier and epidermal maintenance, extracellular matrix (ECM), and pigmentation. Each domain is defined by a curated gene list and a list of trait keywords (Section 5.4). All eight domains were carried through the full workflow. Cellular senescence and barrier and epidermal maintenance yielded no candidate variants, and they are reported as empty domains rather than removed from the framework.
+The analyses were organised around eight biological domains of skin ageing: genomic stability, mitochondrial function, cellular senescence, inflammation, oxidative stress, barrier and epidermal maintenance, extracellular matrix (ECM), and pigmentation. Each domain was defined by a curated gene list and a set of trait keywords (Section 5.4). All eight domains were carried through the workflow, and domains without candidate variants were retained and reported as empty.
 
-The workflow has three stages (Figure 5.1).
+The workflow had three stages (Figure 5.1).
 
-**Stage 1: candidate selection and prioritisation.** Candidate single-nucleotide polymorphisms (SNPs) were extracted from the GWAS Catalog. An association was retained when it was reported for a gene in a domain's gene list and its trait matched one of that domain's keywords. Each candidate was then annotated with five lines of biological evidence:
+**Stage 1: candidate selection and prioritisation.** Candidate single-nucleotide polymorphisms (SNPs) were selected from GWAS Catalog associations that involved a gene from a domain's gene list and a trait matching one of the domain's keywords. Each candidate was annotated with five layers of biological evidence: gene expression in skin, expression and protein quantitative trait loci (eQTL and pQTL), literature support and pathway membership (Sections 5.2 and 5.4). The layers were combined into a priority score, and the candidates were ranked within their domain, so that the ranking of one domain does not depend on the number or strength of candidates in the others.
 
-- expression of the associated gene in skin, from the Human Protein Atlas;
-- expression quantitative trait loci (eQTL) in sun-exposed skin, non-sun-exposed skin and cultured fibroblasts, from GTEx v10;
-- protein quantitative trait loci (pQTL) in plasma, from deCODE;
-- literature support from PubMed;
-- pathway membership from Reactome.
+**Stage 2: two branches from the domain ranking.** The full within-domain ranking produced in Step 7 was the common starting point of two separate branches.
 
-The evidence layers were combined into a weighted priority score. Candidates were then ranked within their domain, so that each domain's ranking is independent of the number and strength of candidates in other domains.
+- *Domain candidate panel.* The ranked candidates were clumped for linkage disequilibrium (LD) within each domain. Of two correlated candidates, the higher-ranked one was retained, rather than the one with the smaller GWAS p-value (Section 5.3). The panel summarises the best-supported loci of each domain, independently of any particular trait.
+- *Trait-specific polygenic scores.* For each benchmark trait, signed effect sizes from a documented discovery GWAS were assigned to the ranked candidates for which they were available. These candidates were harmonised to the reference panel, checked for quality and clumped for LD again, separately within each trait and domain (Section 5.3). Scores were calculated with three weighting schemes: GWAS effect sizes, equal weights retaining only the direction of effect, and effect sizes up-weighted by functional evidence (Section 5.4). Each score was then standardised against its reference distribution.
 
-**Stage 2: two parallel products of the domain ranking.** The within-domain ranking feeds two separate products.
+Because the trait-specific scores start from the full ranking rather than from the panel, they can contain SNPs that are not in the candidate panel. A panel SNP may lack an effect estimate in the discovery GWAS or fail the trait-level eligibility checks. The independent trait-level clumping can then retain a correlated SNP that was removed from the panel. Deriving both branches from the same ranking keeps them comparable, while each branch applies LD clumping to its own set of SNPs.
 
-- The first is the *domain candidate panel*. Candidates were clumped for linkage disequilibrium (LD) within each domain using a European reference panel. Where two candidates were in LD, the one ranked higher on biological evidence was kept, rather than the one with the smaller GWAS p-value. The panel describes which loci are best supported within each domain, independently of any particular trait.
-- The second is a set of *trait-specific polygenic scores*. These scores test whether the prioritised loci carry polygenic signal for measurable traits linked to each domain. For each of nine benchmark traits:
-  - signed effect sizes were taken from a documented discovery GWAS for the ranked candidates that were present in that GWAS;
-  - alleles were harmonised to the reference panel;
-  - the selected SNPs were LD-clumped again, within the trait;
-  - scores were calculated separately for each domain under three weighting schemes: GWAS effect size, equal weights carrying only the effect direction, and effect size up-weighted by the number of supporting functional evidence layers;
-  - each score was standardised against the reference distribution.
+LD was estimated, and all scores were calculated, in the 525 European-ancestry pedigree founders of the 1000 Genomes Project high-coverage GRCh38 collection (Section 5.2).
 
-Scores were calculated in the 525 unrelated European founders of the 1000 Genomes Project high-coverage GRCh38 panel, which also served as the LD reference. Because the trait-specific scores are built from the domain ranking with their own LD clumping, they can include SNPs that are absent from the domain panel. This happens when a panel SNP has no effect estimate in the trait's discovery GWAS and a correlated, lower-ranked SNP does. Building both products from the same ranking keeps them comparable while letting each meet its own independence requirement.
-
-**Stage 3: evaluation.** Three types of comparison were made (Section 5.6):
+**Stage 3: evaluation.** The trait-specific scores were evaluated in three ways (Sections 5.5 to 5.7):
 
 1. the three weighting schemes were compared on identical SNPs and samples;
-2. each trait-specific score was compared with a published PGS for the same or a related trait from the PGS Catalog;
-3. agreement was decomposed into the contributions of individual SNPs and genomic regions, and its sensitivity to analysis choices was assessed.
+2. each score was compared with a published PGS for the same or a related trait from the PGS Catalog;
+3. the agreement was decomposed into the contributions of individual SNPs and genomic regions, and its sensitivity to analysis choices was assessed.
 
-The primary benchmark set comprises eight comparisons covering seven traits, with one score evaluated in two domains. Two further comparisons, for the plasma proteins LOX-1 and IL-6, are reported as a sensitivity analysis because their discovery GWAS and published scores derive from the same study. Separately, domain scores weighted by perceived-age effects were compared with a score built from the genome-wide significant loci for perceived facial age (Section 5.7.1). The biological interpretation draws on the domain composition of the panel, the evidence layers supporting the retained SNPs, and the loci and regions that drive agreement with the published scores.
+The primary benchmark set comprised eight comparisons covering seven traits. Two further comparisons, for the plasma proteins LOX-1 and IL-6, were treated as a sensitivity analysis, because their discovery GWAS and published scores derive from the same study (Section 5.5). Agreement with a published score indicates that a domain score captures part of the same genetic signal. It does not establish predictive performance or the biological validity of the domain assignment.
 
-The workflow is implemented as a step-wise Python pipeline, described in Chapter 6. From LD clumping onwards, every step records the hashes of its inputs and outputs, so each result can be traced to the exact data and parameters that produced it (Section 5.9).
+In a separate analysis, domain scores weighted by perceived-age effects were compared with a score built from the genome-wide significant loci for perceived facial age (Section 5.7.1). The biological interpretation drew on the domain composition of the panel, the evidence supporting the retained SNPs, and the loci and regions that drive agreement with the published scores.
 
-> **Figure 5.1 (to draw).** Workflow overview. Left column, Stage 1: GWAS Catalog → domain filter (genes + keywords) → five evidence layers → priority score → within-domain ranking. The ranking then branches into Stage 2: the right branch is within-domain LD clumping → domain candidate panel; the left branch is discovery GWAS effects → harmonisation and trait-level LD clumping → weighted / equal / biological scores → standardisation. The score branch leads into Stage 3: comparison with published PGS, weighting comparison, decomposition and sensitivity. A side box holds the perceived-age comparison, fed from the domain ranking and the panel. Show the reference panel (1000G EUR founders, n = 525) as a shared input to both LD clumping steps and to scoring.
+The workflow was implemented as a step-wise Python pipeline (Chapter 6). From LD clumping onwards, the steps record the checksums of their key input files together with the parameters used, so that results can be traced to the data and settings that produced them (Section 5.9).
+
+![Figure 5.1. Overall study workflow](figures/Figure_5_1_Study_workflow.png)
+
+*Figure 5.1. Overall study workflow. Within each biological domain, the Step 7 ranking provides the starting point for two separate analyses. Each trait-specific score uses its own eligible variants and linkage disequilibrium (LD) clumping, so it can include variants outside the Step 9 candidate panel. Dashed arrows indicate the shared 1000 Genomes reference genotypes. Agreement with published polygenic scores (PGS) is assessed across weighting methods. The separate perceived-age analysis uses both candidate sets and repeats the comparison after removing overlapping lead variants.*
 
 ### Notes for 5.1 (delete before submission)
 
-- **Counts kept out of Methods on purpose:** 267 candidates, 141 panel SNPs and the per-domain numbers belong in the Results chapter. The table below is for your reference:
+- **References:** none in the 5.1 draft. The resources are cited where they are described in 5.2.
+- **Open:**
+  - Check that the labels in Figure 5.1 match the final wording of the text. The figure shows the three stages but not the number of reference individuals (n = 525), which the earlier placeholder asked for; add it if wanted.
+  - Check that the scope list in Master_Thesis_V3.docx names all eight domains.
+  - Its outline still lacks 5.6 Comparison Framework.
+- **Draft text, optional:**
+  - "From LD clumping onwards, the steps record the checksums of their key input files" is correct.
+  - Step 1 also records the checksum of the GWAS Catalog file (Table 5.11), and 5.9 says so. Mention it here only if you want 5.1 to be complete.
+- **For the Results chapter:** the counts below stay out of Methods.
 
   | Domain | Step 1 candidates | Panel SNPs | Benchmark traits |
   |---|---|---|---|
@@ -64,8 +91,7 @@ The workflow is implemented as a step-wise Python pipeline, described in Chapter
   | ECM | 4 | 3 | Actinic keratosis |
   | Cellular senescence | 0 | 0 | – |
   | Barrier/epidermal maintenance | 0 | 0 | – |
-- **Still open:** Figure 5.1 needs drawing. The scope list in Master_Thesis_V3.docx should name all eight domains.
-- **Citations to add where each resource first appears:** 5.2 is the natural place, but if you cite in 5.1, use GWAS Catalog (Sollis et al. 2023), Human Protein Atlas (Uhlén et al. 2015), GTEx (GTEx Consortium 2020), deCODE (Ferkingstad et al. 2021), Reactome, PGS Catalog (Lambert et al.), and 1000 Genomes high coverage (Byrska-Bishop et al. 2022).
+- **Resolved:** the resource citations are in 5.2. Figure 5.1 is drawn and placed after the draft, with the caption from `Thesis doc/figures/Figure_5_1_caption.txt`.
 
 ## 5.2. Datasets, Sources, and Selection Criteria
 
@@ -73,21 +99,46 @@ Identify the datasets, their provenance, sample sizes, relevant metadata, and in
 
 ### Draft
 
-All data used in this study are publicly available summary-level data or open-access genotype data. They fall into five groups: variant–trait associations used to select candidates, functional annotation resources used to prioritise them, a genotype reference panel, discovery GWAS used to weight the trait-specific scores, and published polygenic scores used as benchmarks. Table 5.1 summarises the resources; the paragraphs below describe each one and how it was used.
+All data used in this study were publicly available summary-level data or open-access genotype data. Table 5.1 lists the resources, their versions and their purpose. The paragraphs below describe their provenance and characteristics. Filtering, harmonisation and quality control are described in Section 5.3, and the use of each resource as evidence in Section 5.4.
 
-**Variant–trait associations.** Candidate SNPs were drawn from the NHGRI-EBI GWAS Catalog (Sollis et al., 2023), using the full associations file (v1.0). The release used contains 1,142,122 curated associations from 6,787 publications, the most recent added on 29 May 2026. The Catalog only includes associations with p < 1 × 10⁻⁵, so this threshold applies to every candidate. An association was eligible if its reported or mapped gene belonged to a domain gene list and its trait description matched one of that domain's keywords (Sections 5.3 and 5.4). Associations reported for more than one SNP, such as haplotypes and SNP–SNP interactions, were recorded but not used.
+*Table 5.1. Data resources used in this study.*
 
-**Functional annotation resources.** Five resources supplied the evidence layers used for prioritisation.
+| Data resource | Version or release | Genome build | Access or download date | Purpose in the study | Reference |
+|---|---|---|---|---|---|
+| NHGRI-EBI GWAS Catalog, full associations file (download format v1.0) | Not recorded | GRCh38 | Not recorded | Candidate SNP selection; study context for effect curation | Sollis et al. (2023) |
+| Human Protein Atlas, RNA GTEx tissue gene data | Not recorded | – | Not recorded | Skin expression evidence | Uhlén et al. (2015) |
+| GTEx eQTL significant variant–gene pairs and eGene tables, three tissues | v10 | GRCh38 | Not recorded | eQTL evidence | GTEx Consortium (2020) |
+| deCODE plasma pQTL summary statistics, 33 proteins | Not recorded | GRCh38 | Not recorded | pQTL evidence | Ferkingstad et al. (2021) |
+| PubMed, through NCBI E-utilities | Queried at run time; not recorded | – | Not recorded | Literature evidence | Sayers (2010) |
+| UniProt REST API | Queried at run time; not recorded | – | Not recorded | Mapping of gene symbols to UniProt accessions for pathway evidence | UniProt Consortium (2025) |
+| Reactome, UniProt2Reactome_All_Levels mapping file | Not recorded | – | Not recorded | Pathway evidence | Milacic et al. (2024) |
+| 1000 Genomes Project high-coverage collection, PLINK 2 files from the PLINK resources page | Upstream release not authenticated | GRCh38 | Not recorded | LD reference, allele frequencies and scoring sample | Byrska-Bishop et al. (2022) |
+| Discovery GWAS summary statistics, nine traits | See Table 5.2 | GRCh37 or GRCh38 | Not recorded | Effect sizes for the trait-specific scores | See Table 5.2 |
+| PGS Catalog harmonised scoring files, nine scores | Scoring-file format 2.0 | GRCh38 (harmonised positions) | Not recorded | Benchmark scores | Lambert et al. (2021); see Table 5.3 |
+| Perceived-age GWAS summary statistics, University of Bristol data repository | Not recorded | GRCh37 | Not recorded | Perceived-age comparison | Roberts et al. (2020) |
+| UCSC liftOver chain files, hg19ToHg38 and hg38ToHg19 | Not recorded | GRCh37 and GRCh38 | Not recorded | Coordinate mapping between genome builds | Hinrichs et al. (2006) |
 
-- *Skin expression.* Normalised transcript abundance (nTPM) in skin was taken from the Human Protein Atlas "RNA GTEx tissue gene data" file (Uhlén et al., 2015), which covers 20,162 genes in 36 tissues.
-- *Expression QTL.* Significant variant–gene pairs and the corresponding eGene tables were taken from GTEx v10 (GTEx Consortium, 2020) for three tissues relevant to skin ageing: sun-exposed skin (lower leg), non-sun-exposed skin (suprapubic) and cultured dermal fibroblasts. Only pairs passing GTEx's own significance threshold are distributed, so no further filtering was applied at this stage.
-- *Protein QTL.* Plasma pQTL summary statistics were obtained from the deCODE study of 4,907 SomaScan aptamers measured in 35,559 Icelanders (Ferkingstad et al., 2021). The analysis used deCODE plasma pQTL summary statistics for 33 proteins. The accompanying annotation and excluded-variant files were not used.
-- *Literature.* Gene-level publication counts were retrieved from PubMed through the NCBI E-utilities API. Each gene symbol was combined with four general skin-ageing terms and a balanced set of four terms from each of the eight domains (Section 5.4).
-- *Pathways.* Pathway membership was taken from the Reactome UniProt-to-pathway mapping file covering all hierarchy levels (UniProt2Reactome_All_Levels; Milacic et al., 2024). Gene symbols were mapped to UniProt accessions through the UniProt REST API.
+**Variant–trait associations.** Candidate SNPs were drawn from the NHGRI-EBI GWAS Catalog full associations file, which contained 1,142,122 curated associations from 6,787 publications. The Catalog curates associations reported with p < 1 × 10⁻⁵ (Sollis et al., 2023), so this published inclusion threshold limits the associations available to the study. Candidate selection applied no additional p-value threshold. An association was selected when its reported or mapped gene belonged to a domain gene list and its trait description matched one of that domain's keywords (Sections 5.3 and 5.4).
 
-**Genotype reference panel.** Linkage disequilibrium, allele frequencies and all individual-level scores were computed in the European subset of the 1000 Genomes Project high-coverage collection (Byrska-Bishop et al., 2022). The collection comprises 3,202 individuals sequenced to 30× and called on GRCh38. The 633 individuals of the European super-population were extracted (CEU 179, FIN 99, GBR 91, IBS 157, TSI 107), and the analyses were restricted to the 525 pedigree founders, to exclude close relatives. No variant filters were applied when the panel was prepared; variant-level quality control was applied per analysis (Section 5.3). The genotype files were obtained in PLINK 2 format from the PLINK resources page. The exact upstream release could not be authenticated by checksum; the local files are fingerprinted instead (Section 5.9).
+**Functional annotation resources.** Six resources supplied the five evidence layers used for prioritisation (Section 5.4):
 
-**Discovery GWAS for trait-specific scores.** For each benchmark trait, signed effect estimates were obtained from the selected discovery GWAS (Table 5.2). Effects were taken from the GWAS Catalog harmonised files where available. Otherwise they were taken from the study's own release, and positions were mapped to GRCh38 with the UCSC liftOver chain. Every extract records the checksum of its source file.
+- *Skin expression:* normalised transcript abundance (nTPM) from the Human Protein Atlas "RNA GTEx tissue gene data" file, covering 20,162 genes in 36 tissues (Uhlén et al., 2015).
+- *Expression QTL:* GTEx v10 significant variant–gene pairs and eGene tables for sun-exposed skin (lower leg), non-sun-exposed skin (suprapubic) and cultured fibroblasts (GTEx Consortium, 2020). GTEx distributes only the pairs that pass its own significance threshold.
+- *Protein QTL:* plasma pQTL summary statistics for 33 proteins from the deCODE study, which measured 4,907 SomaScan aptamers in 35,559 Icelanders (Ferkingstad et al., 2021).
+- *Literature:* gene-level publication counts from PubMed, retrieved through the NCBI E-utilities (Sayers, 2010).
+- *Pathways:* Reactome pathway membership at all hierarchy levels (Milacic et al., 2024). Gene symbols were mapped to UniProt accessions through the UniProt REST API (UniProt Consortium, 2025).
+
+**Genotype reference panel.** LD, allele frequencies and all individual-level scores were computed in the European subset of the 1000 Genomes Project high-coverage collection (Byrska-Bishop et al., 2022). The collection comprises 3,202 individuals sequenced to 30× and called on GRCh38. Its genotypes were obtained as PLINK 2 files from the PLINK resources page. The 633 individuals of the European super-population were extracted (CEU 179, FIN 99, GBR 91, IBS 157, TSI 107), and all analyses used the 525 European-ancestry pedigree founders among them. Founder status excludes the parent–offspring relationships recorded in the pedigree, but it does not guarantee that the individuals are unrelated (Section 5.3). No variant filters were applied when the panel was prepared; quality control was applied separately in each analysis (Section 5.3). The original download could not be authenticated against an upstream checksum, so the prepared files are identified by their own checksums (Section 5.9).
+
+**Discovery GWAS for trait-specific scores.** For each benchmark trait, signed per-allele effect estimates were taken from one discovery GWAS (Table 5.2). The study had to report the effect allele, the other allele and a signed effect estimate for the candidate SNPs. For actinic keratosis and aspartate aminotransferase, the analysis first considered did not provide signed estimates, and another analysis of the same trait was used. The sources were distributed in three forms:
+
+- harmonised summary statistics from the GWAS Catalog, for C-reactive protein, gamma-glutamyltransferase, aspartate aminotransferase and hand grip strength;
+- study releases, from FinnGen R12 for actinic keratosis (Kurki et al., 2023) and from the SCALLOP Zenodo record for IL-6 and LOX-1;
+- supplementary tables of the publication, for skin colour and tanning.
+
+The settings file of each trait records the SHA-256 checksum of the original source file and of the extract used for scoring. For skin colour and tanning, the original source is the supplementary workbook. The extract is checked against its recorded checksum before use. Two sources were not on GRCh38, and they were matched to the candidates in different directions. For skin colour and tanning, the GRCh37 effect positions were mapped to GRCh38. For IL-6 and LOX-1, the GRCh38 positions of the candidates were mapped to GRCh37 to locate the corresponding source records (Section 5.3).
+
+The discovery cohorts do not all match the ancestry of the European reference sample. The skin colour and tanning effects come from an Iberian cohort and the actinic keratosis effects from a Finnish cohort, and the aspartate aminotransferase meta-analysis includes East Asian participants. The consequences for the comparisons are considered in Section 5.5.
 
 *Table 5.2. Discovery GWAS used to weight the trait-specific scores.*
 
@@ -96,49 +147,79 @@ All data used in this study are publicly available summary-level data or open-ac
 | Skin colour | Pigmentation | Farré et al. (2023) | GCAT, Iberian | 4,985 | GRCh37 | Colour category (1–5) |
 | Ease of tanning | Pigmentation | Farré et al. (2023) | GCAT, Iberian | 4,973 | GRCh37 | Tanning category (0–3) |
 | C-reactive protein | Inflammation | Said et al. (2022) | UK Biobank and CHARGE, European | 575,531 | GRCh38 | ln(mg/L) |
-| IL-6 protein level† | Inflammation | Folkersen et al. (2020) | SCALLOP CVD-I, European | [N] | GRCh37 | Standardised NPX |
+| IL-6 protein level† | Inflammation | Folkersen et al. (2020) | SCALLOP CVD-I, European | Varies by SNP‡ | GRCh37 | Standardised NPX |
 | Gamma-glutamyltransferase | Oxidative stress | Pazoki et al. (2021) | UK Biobank, European | 437,194 | GRCh38 | log10(U/L) |
-| LOX-1 protein level† | Oxidative stress | Folkersen et al. (2020) | SCALLOP CVD-I, European | [N] | GRCh37 | Standardised NPX |
-| Actinic keratosis | Genomic stability; ECM | FinnGen R12 | Finnish | 15,597 cases, 482,972 controls | GRCh38 | log-odds |
-| Aspartate aminotransferase | Mitochondrial function | Sakaue et al. (2021) | UK Biobank and Biobank Japan, European and East Asian | [N] | GRCh38 | Transformed AST |
+| LOX-1 protein level† | Oxidative stress | Folkersen et al. (2020) | SCALLOP CVD-I, European | Varies by SNP‡ | GRCh37 | Standardised NPX |
+| Actinic keratosis | Genomic stability; ECM | FinnGen R12 (Kurki et al., 2023) | FinnGen, Finnish | 15,597 cases, 482,972 controls | GRCh38 | log-odds |
+| Aspartate aminotransferase | Mitochondrial function | Sakaue et al. (2021) | UK Biobank and Biobank Japan, European and East Asian | 493,058 | GRCh38 | Transformed AST |
 | Hand grip strength | Mitochondrial function | Schoeler et al. (2025) | UK Biobank, European | 404,112 | GRCh38 | Age-adjusted grip strength |
 
 † Reported as a sensitivity analysis, because the discovery GWAS also supplied the data for the published benchmark score (Section 5.5).
+‡ The SCALLOP CVD-I discovery cohorts included 21,758 participants overall; the sample size varies by protein and by SNP (Folkersen et al., 2020).
 
-**Published polygenic scores.** For each benchmark trait, one published PGS was taken from the PGS Catalog (Lambert et al., 2021), using harmonised GRCh38 scoring files, and evaluated in the 525 European-ancestry founders (Table 5.3). Nine scores were included. The actinic keratosis score serves as the benchmark for both the genomic stability and the ECM domain.
+**Published polygenic scores.** For each benchmark trait, one published PGS was taken from the PGS Catalog (Lambert et al., 2021) as a harmonised GRCh38 scoring file (Table 5.3). Nine scores were used. The actinic keratosis score served as the benchmark for both the genomic stability and the ECM domain. The choice of benchmark traits is justified in Section 5.7, and possible sample overlap between discovery and benchmark data is considered in Section 5.5.
 
 *Table 5.3. Published polygenic scores used as benchmarks.*
 
-| PGS ID | Trait | Publication | Method | Variants | Weights |
+| PGS ID | Trait | Publication | Method | Variants | Weight type |
 |---|---|---|---|---|---|
 | PGS001897 | Skin colour | Privé et al. (2022) | Penalised regression | 15,817 | Beta |
 | PGS001937 | Ease of tanning | Privé et al. (2022) | Penalised regression | 16,197 | Beta |
-| PGS004335 | C-reactive protein | Jung et al. (2024) | [method] | 1,059,939 | Beta |
-| PGS000252 | IL-6 protein level† | Folkersen et al. (2020) | LDpred | 552,426 | Not reported |
-| PGS004336 | Gamma-glutamyltransferase | Jung et al. (2024) | [method] | 1,059,939 | Beta |
-| PGS000260 | LOX-1 protein level† | Folkersen et al. (2020) | LDpred | 552,045 | Not reported |
+| PGS004335 | C-reactive protein | Jung et al. (2024) | LDpred2, infinitesimal model, HapMap3 variants | 1,059,939 | Beta |
+| PGS000252 | IL-6 protein level† | Folkersen et al. (2020) | LDpred | 552,426 | Not reported§ |
+| PGS004336 | Gamma-glutamyltransferase | Jung et al. (2024) | LDpred2, infinitesimal model, HapMap3 variants | 1,059,939 | Beta |
+| PGS000260 | LOX-1 protein level† | Folkersen et al. (2020) | LDpred | 552,045 | Not reported§ |
 | PGS020001 | Actinic keratosis | Parasuraman et al. (2026) | SBayesRC | 6,794,567 | Beta |
 | PGS004721 | Aspartate aminotransferase | Truong et al. (2024) | PRSmixPlus | 1,196,185 | Beta |
 | PGS002143 | Hand grip strength | Privé et al. (2022) | LDpred2 | 966,283 | Beta |
 
 † Sensitivity analysis (Section 5.5).
+§ The PGS Catalog does not report the weight type of these scores. The scoring files contain numerical weights, which were used as published.
 
-**Perceived facial age.** For the separate perceived-age comparison (Section 5.7.1), genome-wide summary statistics for self-reported youthful appearance were obtained from Haworth et al. (2020). The study is a UK Biobank GWAS of [N] participants of European ancestry, in which participants reported whether others say they look younger than, older than or about their age. The data were taken from the University of Bristol data repository (GRCh37, BOLT-LMM).
-
-*Table 5.1 (to build): one row per resource with version or release, access date, build and use in the workflow. The open release details are listed in the notes below.*
+**Perceived facial age.** For the separate perceived-age comparison (Section 5.7.1), genome-wide summary statistics for self-reported perceived age were obtained from Roberts et al. (2020). The study was a UK Biobank GWAS of 423,992 participants of European ancestry, analysed with BOLT-LMM. The summary statistics were obtained from the University of Bristol data repository and are reported on GRCh37. The phenotype and its coding are described in Section 5.7.1.
 
 ### Notes for 5.2 (delete before submission)
 
-- **Missing details (placeholders in the text):**
-  - Sample sizes for SCALLOP CVD-I (IL-6 and LOX-1), Sakaue et al. (AST) and Haworth et al. (perceived age). They are in the papers; the settings files don't record them.
-  - The development method for the two Jung et al. (2024) scores, PGS004335 and PGS004336.
-- **Release versions and download dates for Table 5.1** are not recorded for the GWAS Catalog, the HPA file, Reactome or the 1000 Genomes files. All of them carry the file date 17 Sep 2026. The PubMed queries date from about 29 Nov 2026, judging by the cache. The GWAS Catalog's most recent "date added" (29 May 2026) is the best available stand-in for its release. If you have any download notes, add the dates; otherwise state the file dates and the limitation.
-- **Selection rules removed (your decision):** the draft no longer states a rule for choosing the 33 deCODE proteins, the discovery GWAS or the published scores, because none is documented. An examiner may still ask how they were chosen, so a sentence on how you chose them may be worth adding.
-  - The PAPOLG pQTL file was tested against 244 of the 267 candidates, and none reached p < 5e-8.
-- **Ancestry mismatch to mention (here or in 5.5):** the skin colour and tanning effects come from an Iberian cohort and the AST GWAS includes East Asian participants, while scoring is in European individuals. FinnGen is Finnish only.
-- **Citations to check:** the year and author for each entry above, especially Milacic et al. (2024) for Reactome; I used the latest Reactome paper I know of, so choose the one matching your release. Also check Uhlén et al. (2015) and the Ferkingstad sample figures (4,907 aptamers, 35,559 individuals).
-- **Outdated repository doc (not edited):** [docs/biological_prioritization.md](../docs/biological_prioritization.md) (around line 120) still says that pQTL evidence covers only the GSTs, GSR, GSS, APOE and APOC1.
-- **Local file:** `published_PGS/inflammation/PGS000017_hmPOS_GRCh38.txt.gz`, the IBD score, is still on disk. It is gitignored and nothing reads it.
+- **References to check.** Details are from Crossref, the PGS Catalog API or PubMed.
+  - Sollis et al. (2023). *Nucleic Acids Res* 51:D977–D985. https://doi.org/10.1093/nar/gkac1010 (online 2022)
+  - Uhlén et al. (2015). *Science* 347. https://doi.org/10.1126/science.1260419
+  - GTEx Consortium (2020). *Science* 369:1318–1330. https://doi.org/10.1126/science.aaz1776. This paper describes GTEx v8, but v10 was used. Check whether the GTEx Portal asks for a different citation for v10.
+  - Ferkingstad et al. (2021). *Nat Genet* 53:1712–1721. https://doi.org/10.1038/s41588-021-00978-w
+  - Sayers (2010). *A General Introduction to the E-utilities*. NCBI Bookshelf, no DOI. https://www.ncbi.nlm.nih.gov/books/NBK25497/
+  - UniProt Consortium (2025). *Nucleic Acids Res* 53:D609–D617. https://doi.org/10.1093/nar/gkae1010
+  - Milacic et al. (2024). *Nucleic Acids Res* 52:D672–D678. https://doi.org/10.1093/nar/gkad1025. The Reactome release used was not recorded; choose the Reactome paper that matches its date.
+  - Byrska-Bishop et al. (2022). *Cell* 185:3426–3440.e19. https://doi.org/10.1016/j.cell.2022.08.004
+  - Lambert et al. (2021). *Nat Genet* 53:420–425. https://doi.org/10.1038/s41588-021-00783-5. The PGS Catalog now also asks users to cite Lambert et al. (2024), *Nat Genet* 56:1989–1994, https://doi.org/10.1038/s41588-024-01937-x.
+  - Roberts et al. (2020). *J Invest Dermatol* 140:2380–2385. https://doi.org/10.1016/j.jid.2020.03.970
+  - Hinrichs et al. (2006). *Nucleic Acids Res* 34:D590–D598. https://doi.org/10.1093/nar/gkj144
+  - Farré et al. (2023). *Genes* 14:149. https://doi.org/10.3390/genes14010149 (PMID 36672889, as in [data/skin_colour_benchmark/README.md](../data/skin_colour_benchmark/README.md))
+  - Said et al. (2022). *Nat Commun* 13. https://doi.org/10.1038/s41467-022-29650-5. An author correction also exists: https://doi.org/10.1038/s41467-022-31706-5
+  - Folkersen et al. (2020). *Nat Metab* 2:1135–1148. https://doi.org/10.1038/s42255-020-00287-2
+  - Pazoki et al. (2021). *Nat Commun* 12. https://doi.org/10.1038/s41467-021-22338-2
+  - Kurki et al. (2023). *Nature* 613:508–518. https://doi.org/10.1038/s41586-022-05473-8
+  - Sakaue et al. (2021). *Nat Genet* 53:1415–1424. https://doi.org/10.1038/s41588-021-00931-x
+  - Schoeler et al. (2025). *Nat Commun* 16. https://doi.org/10.1038/s41467-025-59383-0
+  - Privé et al. (2022). *Am J Hum Genet* 109:12–23. https://doi.org/10.1016/j.ajhg.2021.11.008
+  - Jung et al. (2024). *Commun Biol* 7. https://doi.org/10.1038/s42003-024-05874-7. The PGS Catalog lists the method as LDpred2, which matches Table 5.3.
+  - Parasuraman et al. (2026). *Am J Transplant*. https://doi.org/10.1016/j.ajt.2026.08.006. Crossref has no volume or pages yet; check before submission.
+  - Truong et al. (2024). *Cell Genomics* 4:100523. https://doi.org/10.1016/j.xgen.2024.100523
+  - Article numbers for the *Nat Commun* and *Commun Biol* papers are not shown in Crossref; take them from the journal pages.
+- **Possibly missing citations:** the Bristol dataset (Haworth, 2020) and the SCALLOP Zenodo record (Folkersen, 2020) are cited in 5.9. Cite them here too if 5.2 names the repositories.
+- **Facts still to verify:**
+  - The deCODE figures of 4,907 aptamers and 35,559 Icelanders are not yet checked against Ferkingstad et al. (2021); Crossref has no abstract.
+  - Most sample sizes in Table 5.2 come from the data READMEs, the settings files and the local GWAS Catalog. The IL-6/LOX-1, AST (342,990 + 150,068 = 493,058) and perceived-age (423,992) figures were checked during the revision. Spot-check the others against the papers.
+  - Release versions and download dates in Table 5.1 are "Not recorded":
+    - the GWAS Catalog, HPA, Reactome and 1000 Genomes files all carry the file date 17 Sep 2026;
+    - the PubMed cache dates from about 29 Nov 2026;
+    - the most recent "date added" in the GWAS Catalog is 29 May 2026.
+
+    Add dates from any download notes, or state the file dates as the best available evidence.
+- **Open decision:** how the 33 deCODE proteins, the discovery GWAS and the published scores were chosen. No rule is documented, so the draft states none, but an examiner may ask. For reference, the PAPOLG file was tested against 244 of the 267 candidates and none reached p < 5e-8.
+- **Local file:** `published_PGS/inflammation/PGS000017_hmPOS_GRCh38.txt.gz`, the IBD score, is still on disk. It is gitignored and not read by anything.
+- **Resolved:**
+  - sample-size placeholders, filled as described above;
+  - the Jung et al. method;
+  - the ancestry differences, now stated in 5.2 and 5.5.
 
 ## 5.3. Data Quality Control and Preprocessing
 
@@ -146,90 +227,152 @@ Describe how data are checked, filtered, cleaned, normalized, or transformed bef
 
 ### Draft
 
-Quality control was applied at each stage of the workflow rather than once at the start, because each stage draws on a different resource. Every exclusion is recorded with its reason in an audit table next to the stage's output. Excluded variants can therefore be traced and counted, and are never silently lost. Errors found during development were corrected and all affected steps rerun; Appendix X lists each change and its effect.
+Quality control was applied at each stage of the workflow rather than once at the start, because each stage draws on a different resource. Each stage that excludes candidates, variants or samples writes an audit table listing every excluded item with its reason:
 
-**Candidate extraction from the GWAS Catalog.** An association was retained only if both of two conditions held:
+- the association ledger and the table of multi-SNP records (Step 1);
+- the reference-matching and LD status of every candidate (Step 8);
+- the per-candidate effect audit (Step 10);
+- the variant and sample eligibility audits of each trait (Step 11);
+- the variant audits of the published scores and of the perceived-age comparison.
+
+Corrections made to Steps 1 to 9 during development, and their effect on the number of candidates and panel SNPs, are listed in Appendix X (Section 5.9).
+
+**Candidate extraction from the GWAS Catalog.** An association was retained only if both of the following conditions held:
 
 - a domain gene appeared in its reported or mapped gene field. Gene symbols were matched as whole words, ignoring case.
 - a domain keyword appeared in its trait description. Keywords were matched as whole words or phrases; spaces and hyphens were treated as interchangeable, and a regular plural ending was accepted. Matches inside longer words were not counted, so that, for example, "redox" does not match "thioredoxin" and "collagen" does not match "collagenase".
 
-Requiring both conditions prevents pleiotropic genes from drawing in associations with unrelated traits. Associations without an rsID were excluded. Associations reported for several SNPs jointly, that is haplotypes and SNP–SNP interactions, were also excluded from selection, because their p-value and risk allele describe the combination rather than any single variant. Such records were kept in a separate ledger, and a SNP listed in one was retained only if it also had a qualifying single-SNP association.
+Requiring both conditions prevents pleiotropic genes from drawing in associations with unrelated traits. Associations without an rsID were excluded. Associations reported for several SNPs jointly, that is haplotypes and SNP–SNP interactions, were excluded from selection, because their p-value and risk allele describe the combination rather than any single variant. Such records were kept in a separate table, and a SNP listed in one was retained only if it also had a qualifying single-SNP association. Where a SNP was retained from several associations, the association with the lowest p-value was kept; invalid or missing p-values were ranked after all valid ones, and remaining ties were broken by a fixed ordering of the record fields.
 
-Where a SNP was retained from several associations, only the association with the lowest p-value was kept, and that association determined the SNP's domain. Remaining ties were broken by a fixed ordering of record fields and, last, by a fixed domain order. In the reported run no association matched more than one domain, so the domain order was never used.
+The GWAS Catalog includes only associations reported with p < 1 × 10⁻⁵ (Section 5.2). Candidate extraction applied no additional p-value threshold. The GWAS p-value was retained as a separate annotation and was not combined with the biological evidence (Section 5.4).
 
-No p-value threshold was applied beyond the Catalog's own inclusion criterion of p < 1 × 10⁻⁵ (Sollis et al., 2023). This was a deliberate choice. Candidates are prioritised on biological evidence (Section 5.4), and the GWAS p-value is kept as a separate annotation rather than being combined with that evidence. As a consequence, some candidates do not reach conventional genome-wide significance (p < 5 × 10⁻⁸). These are identified in the results.
+**Annotation matching.** Gene fields listing several genes, as comma- or semicolon-separated lists or as intergenic pairs written "A – B", were split into individual symbols, and each symbol was annotated separately (Section 5.4).
 
-**Annotation matching.** Catalog gene fields that list several genes, as comma-separated lists or as intergenic pairs written "A – B", were split into individual symbols, and each symbol was annotated separately (Section 5.4).
-
-- *eQTL.* Candidates were matched to GTEx variant–gene pairs on GRCh38 position. Because GTEx anchors insertions and deletions one base before the Catalog coordinate, indel positions were shifted by one base before matching. Where the Catalog reports the risk allele, it had to be the GTEx reference or alternative allele, on either strand.
+- *eQTL.* Candidates were matched to GTEx variant–gene pairs on their GRCh38 position. GTEx anchors insertions and deletions one base before the Catalog coordinate, so indel positions were shifted by one base before matching. Where the Catalog reports the risk allele, it had to be the GTEx reference or alternative allele, on either strand.
 - *pQTL.* Candidates were matched to the deCODE files by rsID.
 
-Where a candidate matched several QTL records, it was summarised by the smallest p-value and the number of matches.
+**Reference matching and domain-level LD clumping.** For the domain candidate panel, candidates were matched to the reference panel by rsID. A candidate was left unresolved if:
 
-**Reference matching and LD clumping.** Candidates were matched to the 1000 Genomes European panel by rsID (Section 5.2). Three outcomes left a candidate unresolved:
+- its rsID was absent from the panel;
+- its rsID was ambiguous, because it identified more than one panel record; or
+- LD could not be evaluated, because the variant was monomorphic or had no observed alleles among the 525 European-ancestry pedigree founders.
 
-- the rsID was absent from the panel;
-- the rsID was ambiguous, because it identified more than one panel record;
-- linkage disequilibrium could not be evaluated, because the variant was monomorphic or uncalled among the founders.
+Unresolved candidates were not clumped and did not enter the domain panel. They were reported separately rather than assumed to be independent. Founder status excludes the parent–offspring relationships recorded in the pedigree, but it does not guarantee that the founders are unrelated.
 
-Unresolved candidates were not clumped and did not enter the domain panel. They are reported separately rather than assumed to be independent.
+For the remaining candidates, PLINK 2 computed pairwise r² from unphased genotype dosages in the founders (Chang et al., 2015). The selection of SNPs was then made in Python, separately within each domain:
 
-For the remaining candidates, pairwise r² was computed by PLINK 2 (Chang et al., 2015) from unphased genotype dosages in the 525 founders. Candidates were then clumped within each domain:
+- SNPs were processed in order of their within-domain rank (Section 5.4). Because tied ranks are common, ties were broken by the GWAS Catalog p-value and then by rsID.
+- A SNP that had not already been removed was retained. Every lower-ranked SNP of the same domain that lay within 500 kb of it with r² ≥ 0.20 was then removed.
+- SNPs of different domains were not clumped against each other, so that each domain panel is complete in itself.
 
-- SNPs were taken in order of their within-domain biological rank (Section 5.4), starting with the highest-ranked SNP. The priority score takes few distinct values, so tied ranks are common; ties were broken by the GWAS Catalog p-value and then by rsID.
-- Each SNP, if not already removed, was retained, and every lower-ranked SNP of the same domain within 500 kb with r² ≥ 0.20 was removed.
-- SNPs in different domains were never clumped against each other, so that each domain panel is complete in itself.
+If PLINK 2 did not report r² for a pair of SNPs of the same domain within the window, the run stopped rather than treating the pair as independent.
 
-The threshold of r² ≥ 0.20 within 500 kb was set as a methodological assumption. It is stricter than the PLINK default (r² 0.5 within 250 kb) and less strict than the PRSice-2 default for clumping and thresholding (r² 0.1 within 250 kb; Choi & O'Reilly, 2019), with a wider window than either. These values were not varied in a sensitivity analysis, and LD estimated in Europeans does not establish redundancy in other ancestries. Pedigree founders are not guaranteed to be mutually unrelated, but they exclude the known parent–offspring relationships in the collection.
+**Effect curation and allele harmonisation for the trait-specific scores.** The trait-specific scores started from the full within-domain ranking of Step 7, not from the domain candidate panel. For each benchmark trait, the effect allele, other allele and signed effect estimate of every ranked candidate present in the discovery GWAS were extracted and checked against the source (Section 5.2).
 
-**Effect curation and allele harmonisation for the trait-specific scores.** For each benchmark trait, the effect allele, other allele and signed effect estimate of every ranked candidate present in the discovery GWAS were extracted and checked against the source (Section 5.2). Effects reported on GRCh37 were mapped to GRCh38 with the UCSC hg19-to-hg38 liftOver chain. Each mapped position and allele pair was confirmed against the reference panel, and the evidence for every mapping was recorded.
+The coordinates were reconciled according to the build of each source:
+
+- For skin colour and tanning, the GRCh37 positions of the source were mapped to GRCh38 with the UCSC hg19-to-hg38 chain (Hinrichs et al., 2006).
+- For IL-6 and LOX-1, the GRCh38 positions of the candidates were mapped to GRCh37 with the hg38-to-hg19 chain, to locate the corresponding records in the source.
+- The remaining sources were already on GRCh38.
+
+In every case, the variants used for scoring were aligned to the GRCh38 reference panel. A source on another build was accepted only with a documented mapping, which recorded the mapped position and allele pair and their confirmation against the reference panel.
 
 A variant was eligible for scoring only if all of the following held:
 
-- it was an autosomal, biallelic single-nucleotide variant with two distinct alleles;
-- its allele pair matched the reference panel's alleles, directly or on the opposite strand;
-- its rsID identified a single panel record;
-- it varied among the reference samples;
-- its effect estimate was finite and non-zero.
+- its effect estimate was finite and non-zero;
+- it was an autosomal single-nucleotide variant with two distinct alleles;
+- its rsID identified a single reference-panel record at the expected GRCh38 position, with two single-nucleotide alleles;
+- its allele pair matched the panel's alleles, directly or on the opposite strand;
+- it had genotype calls and varied among the reference samples.
 
-Palindromic (A/T and C/G) variants were excluded unless documented strand evidence resolved them, because their strand cannot be inferred from the alleles alone.
+Palindromic (A/T and C/G) variants were excluded unless documented evidence resolved their strand, because their strand cannot be inferred from the alleles alone. Where strand evidence was documented, the allele pair had to match the panel directly.
 
-Samples were required to have a call rate of at least 0.95 across the eligible variants, and variants a call rate of at least 0.98 across the samples. Both thresholds are conventional genotype quality-control safeguards (Marees et al., 2018). In this study they removed nothing: every sample and every scored variant had a call rate of 1.0, as expected for high-coverage sequence data.
+Samples were required to have a call rate of at least 0.95 across the harmonised variants of the trait, and variants a call rate of at least 0.98 across the samples. Missing genotypes in the scores were replaced by twice the frequency of the counted allele in the reference sample.
 
-The eligible variants of each trait were then clumped again with the same parameters (r² ≥ 0.20 within 500 kb). This time the order was by biological rank, then discovery p-value. The second clumping is needed because the domain panel can keep a SNP that lacks an effect estimate for the trait while removing a correlated SNP that has one. A missing genotype would have been replaced by twice the effect-allele frequency in the reference sample. No genotypes were missing, so no imputation occurred.
+The eligible variants were then clumped again, separately for each trait and domain, with the same window and threshold. Variants were processed in order of their within-domain rank, then their discovery p-value and then their GRCh38 identifier. Here, r² was calculated in Python as the squared correlation of the genotype dosages in the reference sample, which PLINK 2 had exported. A variant within the window of a retained variant was excluded when r² could not be calculated, as a precaution. Residual LD between retained variants of different domains of the same trait was recorded but not removed.
 
-**Score standardisation.** Each raw score was standardised by subtracting its mean in the reference sample and dividing by its standard deviation there. Because the reference sample and the scoring sample are the same 525 founders, every standardised score has mean 0 and standard deviation 1 in the analysed sample. Scores on different scales, and from different weighting schemes, can therefore be compared directly.
+Because the trait-level clumping starts from the full ranking and is limited to variants with a usable effect, it can retain SNPs that are not in the domain candidate panel. This happens when a panel SNP has no effect estimate in the discovery GWAS or fails the eligibility checks: a correlated, lower-ranked SNP that was removed from the panel can then be retained for the trait.
 
-**Published polygenic scores.** Each scoring file was checked against its header before use: the PGS identifier, GRCh38 harmonised positions, the declared weight type and the declared number of variants all had to agree. A published variant was excluded if any of the following applied:
+**Score standardisation.** Each raw score was standardised by subtracting its mean in the reference sample and dividing by its standard deviation there, computed without degrees-of-freedom correction. The reference sample and the scoring sample are the same 525 founders, so every standardised score has mean 0 and standard deviation 1 in the analysed sample. Scores on different scales, and from different weighting schemes, can therefore be compared directly.
+
+**Published polygenic scores.** Before use, the header of each scoring file had to agree with the expected values: the PGS identifier, the harmonised GRCh38 positions, the weight type recorded in the PGS Catalog and the declared number of variants. Only additive weights were accepted. A published variant was excluded if any of the following applied:
 
 - it lacked a harmonised position;
 - it was not autosomal;
-- its alleles were invalid or identical, or its other allele was missing and could not be taken from the PGS Catalog's Ensembl-based inference;
+- its alleles were invalid or identical, or its other allele was missing and not available from the PGS Catalog's Ensembl-based inference;
 - it was a palindromic single-nucleotide variant;
 - its weight was not a finite number.
 
-Published variants were matched to the reference panel in one of two ways. For six scores, a variant needed an rsID; single-nucleotide variants were then matched by rsID and harmonised position, allowing for the opposite strand, and insertions and deletions required an exact match of position and allele sequence. The other three (actinic keratosis, aspartate aminotransferase and grip strength) were matched one chromosome at a time, to limit memory use, by harmonised position and allele pair, again allowing for the opposite strand; where the file gave an rsID, it had to agree with the panel's. In both cases, published variants matching more than one panel record, or mapping to the same panel record as another published variant, were excluded. Variants without an observed genotype in the reference sample were also excluded. For the two scores whose weight type the PGS Catalog lists as "not reported" (LOX-1 and IL-6), the weights were used as published.
+Published variants were matched to the reference panel in one of two ways:
 
-Before any comparison, the domain score and the published score were oriented in the same direction. Where the published score points the other way, as for skin colour (higher means darker skin) and tanning (higher means tanning less readily), the domain score was reversed. For hand grip strength, both scores were reversed, so that higher values mean weaker grip, the direction associated with ageing. Reversing a score changes only the sign of a correlation, not its size.
+- *By rsID (six scores).* Each variant needed an rsID. Single-nucleotide variants were matched by rsID and harmonised position, allowing for the opposite strand. Insertions and deletions required an exact match of position and allele sequence.
+- *By position and allele pair (actinic keratosis, aspartate aminotransferase and hand grip strength).* Each variant was matched by its harmonised position and allele pair, again allowing for the opposite strand. Where the file gave an rsID, it had to agree with the panel's. These scores were processed one chromosome at a time because of their size (Chapter 6).
 
-**Perceived facial age.** From the Haworth et al. (2020) summary statistics, variants with p < 5 × 10⁻⁸ and an imputation quality (INFO) of at least 0.8 were selected. This is the conventional genome-wide significance level (Pe'er et al., 2008) and a common threshold for well-imputed variants. Unlike the Catalog-derived candidates, these variants have no prior inclusion threshold, so one had to be set explicitly.
+In both cases, a published variant was excluded if it matched more than one panel record, or if it mapped to the same panel record as another published variant. A matched variant without any observed genotype in the reference sample was also excluded, because its missing genotypes could not be imputed. For IL-6 and LOX-1, the PGS Catalog records the weight type as "NR" (not reported), but the scoring files contain numerical weights, and these were used as published.
 
-The selected variants were mapped from GRCh37 to GRCh38 with the UCSC hg19-to-hg38 chain and harmonised against the reference panel as described above. They were then clumped at r² ≥ 0.20 within 500 kb, in order of p-value, to give one lead variant per locus. Each comparison was run twice: with all leads, and with the leads overlapping the domain SNPs removed, to avoid circularity. A lead counted as overlapping if it was the same SNP as a domain SNP, or lay within 500 kb of one with r² ≥ 0.20. A lead within 500 kb of a domain SNP whose LD with it could not be evaluated was also removed, as a precaution.
+Before any comparison, the domain score and the published score were oriented in the same direction. Where the published score points in the opposite direction, the domain score was reversed: for skin colour, the published score increases with darker skin, and for tanning it increases as tanning becomes less ready. For hand grip strength, both scores were reversed, so that higher values mean weaker grip, the direction associated with ageing. Reversing one of the two scores changes only the sign of their correlation, not its magnitude, and reversing both leaves it unchanged.
+
+**Perceived facial age.** The summary statistics of Roberts et al. (2020) were processed in the following order:
+
+1. Variants with p < 5 × 10⁻⁸ were selected.
+2. Variants with a duplicated or invalid identifier, invalid alleles, an invalid p-value or allele frequency, a zero or non-finite effect, an imputation quality (INFO) below 0.8, or palindromic alleles were excluded.
+3. The remaining variants were mapped from GRCh37 to GRCh38 with the UCSC hg19-to-hg38 chain. Variants without a unique autosomal mapping were excluded.
+4. The mapped variants were harmonised against the reference panel. They had to have a call rate of at least 0.98 and to vary among the reference samples.
+5. The remaining variants were clumped at r² ≥ 0.20 within 500 kb, in order of their discovery p-value. This gave one lead variant per locus.
+
+Each comparison was run twice: with all leads, and with the leads that overlap the SNPs of the domain removed. A lead was removed in three cases:
+
+- it was itself one of the domain's SNPs;
+- it lay within 500 kb of a domain SNP with r² ≥ 0.20; or
+- it lay within 500 kb of a domain SNP whose LD with it could not be evaluated, as a precaution.
+
+The removal reduces the agreement that follows from shared loci by construction. It does not make the comparison independent, because both scores are still derived from the same GWAS (Section 5.7.1).
+
+**Thresholds.** The thresholds used in this section, and their purpose, are:
+
+- *LD r² ≥ 0.20 within 500 kb,* to reduce redundancy between correlated variants. This was a project-specific choice and was not varied in a sensitivity analysis. LD estimated in European individuals does not establish redundancy in other ancestries.
+- *Sample call rate ≥ 0.95 and variant call rate ≥ 0.98,* to limit missing genotypes per individual and per variant. Both values lie within the range used in genotype quality control (Anderson et al., 2010; Marees et al., 2018).
+- *INFO ≥ 0.8,* to retain sufficiently well-imputed perceived-age variants. This was a project-specific choice.
+- *p < 5 × 10⁻⁸,* to select genome-wide significant perceived-age leads. This is the conventional genome-wide significance threshold (Pe'er et al., 2008).
+
+None of these values was optimised for this study.
 
 ### Notes for 5.3 (delete before submission)
 
-- **Counts belong in Results, not here.** For reference:
+- **References to check:**
+  - Chang et al. (2015). *GigaScience* 4. https://doi.org/10.1186/s13742-015-0047-8
+  - Anderson et al. (2010). *Nat Protoc* 5:1564–1573. https://doi.org/10.1038/nprot.2010.116
+  - Marees et al. (2018). *Int J Methods Psychiatr Res* 27. https://doi.org/10.1002/mpr.1608
+  - Pe'er et al. (2008). *Genet Epidemiol* 32:381–385. https://doi.org/10.1002/gepi.20303
+  - Hinrichs et al. (2006) and Roberts et al. (2020), as in 5.2.
+- **Claims to check in the cited papers:**
+  - That a sample call rate of 0.95 and a variant call rate of 0.98 "lie within the range used" in Anderson et al. (2010) and Marees et al. (2018).
+  - The founder sentence: "Founder status excludes the parent–offspring relationships recorded in the pedigree." This is how the 1000 Genomes pedigree file defines founders; confirm that it matches your understanding.
+- **Draft text to fix:**
+  - The opening paragraph says each stage "writes an audit table listing every excluded item with its reason". 5.9 now describes the audits more cautiously.
+  - The list also omits the Step 9 candidate-panel audit (`results/09_final_candidate_panel_audit.tsv`). Align the two sections.
+- **For the Results chapter:**
   - Step 8: of 267 candidates, 237 were matched to the reference panel; 18 were missing, 12 ambiguous and 7 unevaluable. 141 SNPs were retained and 89 clumped.
   - 15 candidates and 11 panel SNPs have p > 5e-8.
-  - Perceived age: of 9,851,866 source rows, 5,395 reached p < 5e-8. Of these, 35 failed INFO ≥ 0.8, 817 were palindromic, 134 failed matching or identity checks, 2 were monomorphic and 4,230 were clumped, leaving 177 leads (`results/scores/perceived_age/benchmark_variant_audit.tsv`). (Corrected: this note first said 5,395 passed both p and INFO.)
+  - Perceived age: of 9,851,866 source rows, 5,395 reached p < 5e-8. Of these:
+    - 35 failed INFO ≥ 0.8;
+    - 817 were palindromic;
+    - 134 failed the matching or identity checks;
+    - 2 were monomorphic;
+    - 4,230 were clumped;
+    - 177 leads remained.
+
+    Source: `results/scores/perceived_age/benchmark_variant_audit.tsv`.
+  - All 4,409 variants evaluated in the perceived-age audit had a call rate of 1.0, so the 0.98 threshold removed none.
   - The Step 11 exclusion reasons per trait are in `results/scores/<trait>/11_eligibility/eligibility_audit.tsv`.
-- **Corrections appendix (added):** the sentence is at the end of the 5.3 opening paragraph. "Appendix X" is a placeholder; the appendix still needs to be built from [docs/corrections.md](../docs/corrections.md), keeping only changes that affected a reported number.
-- **Two additions while drafting 5.4:** the Step 8 clumping order now says that tied ranks were broken by GWAS p-value, then rsID (`ld_clumping.py` sorts this way, and ties are frequent: 85 of the 101 genomic-stability candidates share a rank with another candidate). The eligibility list now includes "effect estimate finite and non-zero" (the `invalid_or_zero_weight` reason in Step 10).
-- **5.2 fix:** the PubMed sentence now mentions the four shared skin-ageing terms. The query has 36 terms: 4 shared plus 4 per domain.
-- **"Excluding known parent–offspring relationships":** this is how the 1000 Genomes pedigree file defines founders. Please check that it matches your understanding, or drop the sentence.
-- **Citations to check:** Chang et al. (2015) for PLINK 2, Choi & O'Reilly (2019) for PRSice-2, Marees et al. (2018) and Pe'er et al. (2008).
-- **README inconsistency (not edited):** the README's follow-up table says the perceived-age comparison needs the UCSC **hg38ToHg19** chain. The code uses **hg19-to-hg38** (`CHAIN_SHA256` in [pipeline/perceived_age_source.py](../pipeline/perceived_age_source.py) matches the chain recorded in [data/skin_colour_benchmark/README.md](../data/skin_colour_benchmark/README.md)). The IL-6 and LOX-1 extracts are the ones that use hg38ToHg19.
-- **Moved to 5.4:** the max-over-genes rule, the evidence tiers and the pQTL significance cutoff are scoring choices, so 5.4 will describe them.
+- **Resolved:**
+  - the Appendix X sentence was added (the appendix itself is still open);
+  - the tie-break order of the Step 8 clumping;
+  - the "finite and non-zero effect" rule;
+  - the PubMed terms and evidence tiers, moved to 5.4;
+  - the matching method for AK, AST and grip;
+  - the direction of the score reversal;
+  - the inferred other allele and the exclusion of variants with no observed genotype.
 
 ## 5.4. Biological Analysis Methods
 
@@ -237,73 +380,96 @@ Explain the procedures used to investigate the biological questions, including a
 
 ### Draft
 
-Biological prioritisation asks which candidate SNPs have the most functional support for a role in skin biology. It ranks candidates and does not remove any: a candidate with no supporting evidence keeps the lowest score and stays in the ranking. Five evidence layers were scored on a common scale of 0 to 3 and combined into a weighted priority score. Candidates were then ranked within their domain. The ranking enters the rest of the workflow in two places: it sets the order of LD clumping, and so decides which SNP represents each locus in the panel (Section 5.3); and three of its layers supply the biological weights of the trait scores (see below).
+Biological prioritisation assessed how much functional support each candidate SNP has for a role in skin biology. It ranked the candidates but did not remove any: a candidate without supporting evidence received the lowest score and remained in the ranking. Five evidence layers were scored on a common scale from 0 to 3 and combined into a weighted priority score, and the candidates were then ranked within their domain. The ranking was used in two later places. It set the order of LD clumping, and so determined which SNP represents each locus (Section 5.3). Three of its layers also supplied the biological weights of the trait-specific scores, described at the end of this section.
 
-**Biological domains.** Eight domains of skin ageing were defined: genomic stability, mitochondrial function, cellular senescence, inflammation, oxidative stress, epidermal barrier maintenance, extracellular matrix and pigmentation. Each domain is defined by a list of genes (10 to 44 per domain) and a list of trait keywords (9 to 14 per domain). Seven general skin-ageing terms, such as "photoaging" and "skin ageing", were added to every domain's keyword list. Candidates were assigned to domains by these lists, as described in Section 5.3. The lists were assembled for this study. The sources used to compile them were not documented, so they are given in full in Appendix Y, where they can be checked and reused. Three genes appear in two domains (TP53 in genomic stability and cellular senescence; IL6 and CXCL8 in cellular senescence and inflammation). Because no association matched more than one domain (Section 5.3), this overlap did not affect any assignment. All eight domains are part of the design, including those to which no candidate was assigned; the number of candidates per domain is reported in the results.
+**Biological domains.** The eight domains were genomic stability, mitochondrial function, cellular senescence, inflammation, oxidative stress, barrier and epidermal maintenance, extracellular matrix (ECM) and pigmentation. Each domain was defined by a gene list of 10 to 44 genes and by a list of 9 to 14 trait keywords. Seven general skin-ageing terms, such as "photoageing" and "skin ageing", were added to the keywords of every domain. The lists are project-specific selections, compiled for this study. They were not derived from a systematic review or a validated framework, and the sources used to compile them were not documented. The complete gene lists, keywords, PubMed search terms and Reactome pathway identifiers are therefore given in Appendix Y, so that they can be checked and reused. Three genes appear in two domains: TP53 in genomic stability and cellular senescence, and IL6 and CXCL8 in cellular senescence and inflammation. Candidates were assigned to the domains as described in Section 5.3.
 
-**Evidence layers.** Two of the layers describe the variant itself (eQTL and pQTL). The other three describe the genes the GWAS Catalog maps to it (pathway membership, skin expression and literature). Table 5.4 summarises the scoring.
+**Evidence layers.** Two layers describe the variant itself (eQTL and pQTL). The other three describe the genes that the GWAS Catalog maps to it (pathway membership, skin expression and literature). Table 5.4 gives the scoring rules.
 
 *Table 5.4. Evidence layers and their scores.*
 
 | Layer | Level | Source | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|---|---|
-| Pathway | gene, per domain | Reactome | no human pathway, or gene not mapped to UniProt | any other human pathway | related pathway of the domain | direct pathway of the domain |
-| eQTL | variant | GTEx v10, three tissues | no significant pair | smallest p < 0.05 | smallest p < 10⁻⁵ | smallest p < 10⁻⁸ |
-| pQTL | variant | deCODE, 33 proteins | no match, or smallest p ≥ 5 × 10⁻⁸ | – | 10⁻⁸ ≤ p < 5 × 10⁻⁸ | p < 10⁻⁸ |
-| Skin expression | gene | Human Protein Atlas | nTPM < 1, or gene absent | 1 ≤ nTPM < 10 | 10 ≤ nTPM < 100 | nTPM ≥ 100 |
-| Literature | gene | PubMed | 0 publications | 1–10 | 11–100 | > 100 |
+| Pathway | Gene, domain-specific | Reactome | No human Reactome annotation, or no reviewed UniProt accession | Human annotation, but no direct or related pathway of the domain | Related pathway of the domain, no direct pathway | Direct pathway of the domain |
+| eQTL | Variant | GTEx v10, three tissues | No significant variant–gene pair, or smallest p ≥ 0.05 | 10⁻⁵ ≤ p < 0.05 | 10⁻⁸ ≤ p < 10⁻⁵ | p < 10⁻⁸ |
+| pQTL | Variant | deCODE, 33 proteins | No match, or smallest p ≥ 5 × 10⁻⁸ | – | 10⁻⁸ ≤ p < 5 × 10⁻⁸ | p < 10⁻⁸ |
+| Skin expression | Gene | Human Protein Atlas | nTPM < 1, or no skin record | 1 ≤ nTPM < 10 | 10 ≤ nTPM < 100 | nTPM ≥ 100 |
+| Literature | Gene | PubMed | 0 publications | 1–10 | 11–100 | ≥ 101 |
 
-*eQTL: one point is added, up to a maximum of 3, when the SNP is a significant eQTL in at least two of the three tissues.*
+*p denotes the smallest p-value among all matched records. eQTL: one point is added when the SNP has a significant variant–gene pair in at least two of the three tissues, with the score capped at 3.*
 
-- *Pathway.* Each gene symbol was mapped to its reviewed human UniProt accession, and isoform suffixes were removed before matching to Reactome. Because the Reactome export covers all levels of the pathway hierarchy, a gene annotated to a subpathway also counts for its ancestor pathways. For each domain, a small set of Reactome pathways was chosen as "direct", describing the domain's core process, and a second set as "related", describing an adjacent or broader process (Appendix Y). For example, DNA Repair and Telomere Maintenance are direct pathways of genomic stability, and DNA Replication and Cell Cycle Checkpoints are related ones. A gene was scored against the domain of its SNP only.
-- *eQTL.* Candidates were matched to the GTEx significant variant–gene pairs as described in Section 5.3. The score was based on the smallest nominal p-value among all matched pairs in the three tissues. Agreement across tissues was rewarded because an effect seen in more than one skin-related tissue is less likely to be a chance finding. The eQTL target gene does not have to be the gene the Catalog maps to the SNP; the layer rewards a regulatory effect of the variant, whatever gene it acts on.
-- *pQTL.* The score was based on the smallest p-value across the 33 deCODE protein files. Unlike the GTEx files, these contain summary statistics for every tested variant, so a nominal p < 0.05 in one of 33 proteins is expected by chance. Support was therefore counted only at genome-wide significance (p < 5 × 10⁻⁸), and the eQTL tiers were applied above that cut-off. A supported pQTL thus scores 2 or 3.
-- *Skin expression.* The nTPM value for skin was binned by order of magnitude, as is usual for expression data whose distribution spans several orders of magnitude. Genes absent from the file scored 0.
-- *Literature.* For each gene, PubMed was searched for the gene symbol in the title or abstract, combined with any of 36 terms: four general skin-ageing terms and four terms from each of the eight domains (Appendix Y). Using the same number of terms per domain keeps any one domain from dominating the count through a larger vocabulary. Publication counts are highly skewed, so they were binned by order of magnitude.
+- *Pathway.* Pathway membership links a gene to the mechanism of the domain, so it was scored against the domain of the SNP only. Each gene symbol was mapped to its reviewed human UniProt accession (UniProt Consortium, 2025). Isoform suffixes were removed before matching to the Reactome export (Milacic et al., 2024). The export covers all levels of the pathway hierarchy, so a gene annotated to a subpathway also counts for the pathways above it. For each domain, a small set of Reactome pathways was chosen as *direct*, describing the core process of the domain, and a second set as *related*, describing an adjacent or broader process. For example, DNA Repair and Telomere Maintenance are direct pathways of genomic stability, and DNA Replication and Cell Cycle Checkpoints are related ones. Any other human pathway annotation scores 1. This reflects that the gene has a characterised function, but not one linked to the domain. The selection of direct and related pathways is a project-specific choice (Appendix Y).
+- *eQTL.* An eQTL indicates that the variant is associated with the expression of a gene in a tissue relevant to skin. The score was based on the smallest nominal p-value among the matched GTEx pairs in the three tissues (GTEx Consortium, 2020). One point was added for evidence in at least two tissues, because an association observed in more than one tissue provides additional regulatory support. The tissues may share donors and related biological processes, so they are not fully independent observations. The eQTL target gene need not be the gene that the Catalog maps to the SNP: the layer rewards a regulatory association of the variant, whatever gene it involves.
+- *pQTL.* A pQTL indicates that the variant is associated with the level of a protein in plasma (Ferkingstad et al., 2021). The score was based on the smallest p-value across the 33 deCODE protein files. Unlike the GTEx files, which contain only significant pairs, these files contain summary statistics for every tested variant, so a nominal p < 0.05 in one of 33 proteins is expected by chance. Support was therefore counted only below the genome-wide significance threshold of p < 5 × 10⁻⁸ (Pe'er et al., 2008). The p-value tiers shared with the eQTL layer were applied only below this threshold, so a supported pQTL scores 2 (10⁻⁸ ≤ p < 5 × 10⁻⁸) or 3 (p < 10⁻⁸), and never 1.
+- *Skin expression.* Expression in skin shows that a gene is active in the tissue of interest, although not that the variant affects it. The nTPM value for skin was binned by order of magnitude, because expression values span several orders of magnitude.
+- *Literature.* For each gene, PubMed was searched for the gene symbol in the title or abstract, combined with any of 36 terms: four general skin-ageing terms and four terms from each of the eight domains (Appendix Y). The same number of terms per domain prevents a domain with a larger vocabulary from dominating the count. Publication counts are highly skewed, so they were also binned by order of magnitude.
 
-Where a SNP maps to several genes, each gene-level layer took the highest score among them, so a SNP is credited with its best-supported gene for each layer. Missing evidence was scored 0. A score of 0 therefore means that no supporting evidence was available, not that the variant or gene was shown to have no function.
+Where a SNP maps to several genes, each gene-level layer took the highest score among them, so a SNP was credited with its best-supported gene for each layer. Different layers can therefore draw on different genes of the same SNP. Absent evidence was scored 0, whether the source was not available for the SNP or gene or was available but showed no support. The evidence tables record which of the two applies: a failed database query was recorded as a failure, not as an absence of support. A score of 0 therefore means that no supporting evidence was found under these rules. It does not show that the variant or gene lacks a biological function.
 
-**Priority score.** The five layers were combined as
+**Priority score.** For candidate $i$, the five layers were combined as
 
-  priority score = 2 × pathway + 1.5 × eQTL + 1.5 × pQTL + 1 × skin expression + 0.5 × literature,
+$$
+S_i = 2P_i + 1.5E_i + 1.5Q_i + X_i + 0.5L_i ,
+$$
 
-which ranges from 0 to 19.5. The weights are an exploratory choice that expresses a prior order of preference, not a fitted model. Pathway evidence receives the most weight because it links the gene to the domain's mechanism. The two QTL layers follow because they are measured functional effects of the variant. Skin expression is weighted less, because expression shows that a gene is active in skin but not that the variant affects it. Literature is weighted least, because publication counts reflect research attention as much as biology. All layers share the 0–3 scale, so no further rescaling was needed. The weights were not tuned on any outcome, and the ranking was not tested under other weights.
+where $P_i$, $E_i$, $Q_i$, $X_i$ and $L_i$ are the pathway, eQTL, pQTL, skin-expression and literature scores of the candidate, each from 0 to 3 (Table 5.4). The score therefore ranges from 0, with no supporting evidence, to 19.5, with the highest score in every layer (2 × 3 + 1.5 × 3 + 1.5 × 3 + 3 + 0.5 × 3).
 
-The GWAS p-value is not part of the priority score. It is kept as a separate annotation, because p-values from traits and studies of very different sizes are not comparable measures of biological relevance.
+The weights are exploratory methodological choices, set before the analysis. They express a prior order of preference and were not fitted to any phenotype or outcome. Pathway membership received the highest weight because it links the gene to the mechanism of the domain. The two QTL layers followed because they are molecular associations of the variant itself. A QTL association does not show that the variant acts through that gene or protein, nor that the QTL and the GWAS signal share a causal variant (Giambartolomei et al., 2014). Skin expression received a lower weight because it describes the gene, not the variant. Literature received the lowest weight because publication counts reflect research attention as well as biology and favour genes that are already well studied (Stoeger et al., 2018). No claim is made that these weights are optimal, and alternative weights were not evaluated in the sensitivity analyses.
 
-For description only, the score-ranked list was divided into three labels: the top 40 % of candidates were labelled high priority, the next 35 % medium and the rest low. These labels do not affect the panel or the scores.
+The GWAS p-value is not part of the priority score, because p-values from traits and studies of very different sizes are not comparable measures of biological relevance. It was kept as a separate annotation and used only to break ties in the LD clumping (Section 5.3).
 
-**Within-domain ranking.** Candidates were ranked within their domain by priority score, from highest to lowest. Tied scores received the same rank, and the next rank was skipped accordingly (competition ranking). The rank r was also expressed as a percentile, 1 − (r − 1)/(n − 1), where n is the number of candidates in the domain, so that the best candidate in every domain has percentile 1 regardless of domain size. Ranking within domains rather than across all candidates prevents domains with more abundant annotation from filling the top of a single list.
+**Priority classes.** For description only, the candidates were sorted by priority score, from highest to lowest, with ties ordered by rsID. The first 40 % of the list, rounded up, were labelled high priority, the next 35 %, also rounded up, medium priority, and the remainder low priority. Because the labels are assigned by position, candidates with the same score at a class boundary can receive different labels. The labels refer to the global list across all domains. They do not affect panel inclusion, eligibility for the trait scores or the within-domain ranking.
 
-**Biological weighting of the trait scores.** Each trait score is a weighted sum of effect-allele dosages over the retained SNPs of one trait and domain (Section 5.3). Three sets of weights were applied to the same SNPs:
+**Within-domain ranking.** Candidates were ranked within their domain by priority score, from highest to lowest, using competition ranking: tied scores received the same rank, and the following rank was skipped by the number of ties. The rank was also expressed as a percentile,
 
-- *GWAS-weighted:* the weight is the signed effect estimate β from the discovery GWAS.
-- *Equal-weighted:* the weight is the sign of β, +1 or −1, so that every SNP counts equally.
-- *Biologically weighted:* the weight is β × (1 + 0.10 × k), where k (0 to 3) is the number of supported layers among eQTL, pQTL and skin expression, and a layer counts as supported if its score is above 0.
+$$
+\text{Percentile}_i = 1 - \frac{r_i - 1}{n - 1} ,
+$$
 
-The biological weight therefore raises a SNP's GWAS weight by 10 % for each supported layer, up to 30 %. It keeps the sign and the relative size of the GWAS effect and only shifts weight towards SNPs with measured functional support. Pathway and literature evidence were not counted, because they describe the curated role of a gene and the attention it has received, rather than molecular measurements of the variant or of the gene in tissue. The increment of 0.10 is an exploratory choice. Its influence was examined in a sensitivity analysis with increments of 0, 0.10, 0.25, 0.50 and 1.0 (Section 5.8). An increment of 0 reproduces the GWAS-weighted score.
+where $r_i$ is the within-domain rank of candidate $i$ and $n$ the number of candidates in its domain. The best-ranked candidates of every domain therefore have percentile 1, whatever the size of the domain, and tied candidates share a percentile. A domain with a single candidate has $n - 1 = 0$, and its candidate was assigned a percentile of 1. Ranking within domains rather than across all candidates prevents domains with more abundant annotation from filling the top of a single list. The rank reflects the relative support for a candidate within its domain. It does not establish biological validity, and it says nothing about the genetic independence of candidates, which is addressed by LD clumping (Section 5.3).
 
-**Assumptions.** The biological analysis rests on four assumptions, which are revisited in the discussion:
+**Biological weighting of the trait-specific scores.** The priority score of Step 6 ranks candidates. Separately, Step 12 adjusts the GWAS effect sizes of the trait-specific scores using part of the same evidence. Each trait-specific score is a weighted sum of effect-allele dosages over the retained SNPs of one trait and domain (Section 5.3). Three sets of weights were applied to the same SNPs:
 
-- The gene that the GWAS Catalog maps to a SNP is treated as the gene through which it acts. For intergenic SNPs and SNPs in gene-dense regions, this may be wrong.
-- GTEx eQTL in two skin sites and cultured fibroblasts, and deCODE pQTL measured in plasma, are used as proxies for regulatory effects in ageing skin. The pQTL layer is limited to the 33 proteins analysed, which belong mainly to the oxidative-stress and inflammation domains, so candidates in other domains can rarely earn pQTL support.
-- Publication counts measure research attention, not effect size, and favour well-studied genes.
-- The five layers are scored independently, although they are correlated: a well-studied gene that is highly expressed in skin is also more likely to be annotated in Reactome. Their sum may count related evidence more than once and should not be read as five independent confirmations.
+- GWAS-weighted: $w_i = \beta_i$
+- Equal-weighted: $w_i = \operatorname{sign}(\beta_i)$
+- Biologically weighted: $w_i = \beta_i(1 + \alpha k_i)$
+
+Here, $\beta_i$ is the signed effect estimate of SNP $i$ in the discovery GWAS. $\alpha = 0.10$ is the default biological increment. $k_i$, from 0 to 3, is the number of supported evidence layers among eQTL, pQTL and skin expression. A layer counted as supported when its score was greater than 0, whatever the positive tier. A layer that was unavailable for the SNP did not count as supported.
+
+The biological weighting preserves the direction of each effect but can change the relative magnitude of effects between SNPs, because SNPs with more supported layers gain more weight than SNPs with fewer. At the default increment, the absolute weight of a SNP increases by 10 % for each supported layer, and so by up to 30 %. Pathway and literature evidence contribute to the prioritisation but were not included in the multiplier. The increment of 0.10 is an exploratory parameter. Its influence was examined in a sensitivity analysis with increments of 0, 0.10, 0.25, 0.50 and 1.0 (Section 5.8); an increment of 0 reproduces the GWAS-weighted score. This sensitivity analysis varies only the biological increment of the trait-specific scores. The weights of the priority score were not varied.
+
+**Assumptions.** The biological analysis rests on the following assumptions, which are revisited in the Discussion:
+
+- *Gene mapping.* The genes that the GWAS Catalog maps to a SNP were treated as candidates for functional annotation. Mapping alone does not establish the causal gene through which a variant acts (Mountjoy et al., 2021).
+- *eQTL evidence.* Associations in several tissues were taken as additional regulatory support, although the tissues may share donors and correlated biological processes.
+- *pQTL evidence.* Plasma protein associations provide only indirect evidence for mechanisms in skin, and coverage is restricted to the 33 proteins analysed.
+- *Literature evidence.* Publication counts may favour well-studied genes.
+- *Independence of the layers.* The five layers are scored separately but may capture overlapping biological information, so their sum should not be read as five independent confirmations.
+- *Interpretation.* A higher priority score indicates stronger support under the predefined scoring rules. It does not establish causality, predictive performance or clinical relevance.
 
 ### Notes for 5.4 (delete before submission)
 
-- **Counts for the results chapter, not here:**
-  - Of the 267 candidates, 218 scored 3 for pathway and 197 scored 3 for literature, so these two layers discriminate little.
-  - 40 candidates have pQTL support, all at score 3: 26 oxidative stress, 12 inflammation, 1 ECM, 1 pigmentation. The supporting proteins are mostly GSTM1 and GSTM4 (17 SNPs each), then STAT3, NFKB1 and CRP.
-  - eQTL scores: 153 at 0, 22 at 1, 10 at 2, 82 at 3. Skin expression: 104 at 0, 94 at 1, 59 at 2, 10 at 3.
+- **References to check:**
+  - Giambartolomei et al. (2014). *PLoS Genet* 10:e1004383. https://doi.org/10.1371/journal.pgen.1004383
+  - Stoeger et al. (2018). *PLoS Biol* 16:e2006643. https://doi.org/10.1371/journal.pbio.2006643
+  - Mountjoy et al. (2021). *Nat Genet* 53:1527–1533. https://doi.org/10.1038/s41588-021-00945-5
+  - Ferkingstad et al. (2021), GTEx Consortium (2020), Milacic et al. (2024), UniProt Consortium (2025) and Pe'er et al. (2008), as in 5.2 and 5.3.
+- **Open decisions:**
+  - **Why pathway and literature are left out of k.** The draft says only that they "contribute to the prioritisation but were not included in the multiplier". The code documents no reason. One reason you could give: both layers are close to saturation (218 and 197 of 267 candidates score 3), so they would raise almost every SNP by the same amount.
+  - **Rationale for the weight order (2 / 1.5 / 1.5 / 1 / 0.5) and the multi-tissue bonus.** The wording follows your answer ("exploratory choices") and [docs/biological_prioritization.md](../docs/biological_prioritization.md). Check that it says what you mean.
+  - **Step 6 weights were not varied.** The draft states this as a limitation. The simplest check would be equal layer weights compared by Spearman correlation with the current ranks. Not run; it would be a new analysis.
+- **Still to build:** Appendix Y, with the full gene lists, keywords, PubMed terms and Reactome IDs.
+- **For the Results chapter:**
+  - 218 candidates score 3 for pathway and 197 for literature.
+  - 40 candidates have pQTL support, all at score 3: 26 oxidative stress, 12 inflammation, 1 ECM and 1 pigmentation. The supporting proteins are mostly GSTM1 and GSTM4 (17 SNPs each), then STAT3, NFKB1 and CRP.
+  - eQTL scores: 153 at 0, 22 at 1, 10 at 2 and 82 at 3.
+  - Skin expression: 104 at 0, 94 at 1, 59 at 2 and 10 at 3.
   - Priority score: median 8.5, range 0–18.5.
-- **QUESTION, my wording:** the code does not document why pathway and literature are left out of k. The draft says they "describe the curated role of a gene and the attention it has received, rather than molecular measurements". Is that your reason? A second reason you could add: both layers are near saturation (see the counts above), so they would raise almost every SNP by the same amount.
-- **QUESTION, my wording:** the reasons for the weight order (2 / 1.5 / 1.5 / 1 / 0.5) and for the multi-tissue bonus are written as I understand them from your answer ("exploratory choices") and from [docs/biological_prioritization.md](../docs/biological_prioritization.md). Please check that they say what you mean.
-- **Limitation already stated in the text:** the Step 6 weights were not varied. If you want a sensitivity check, the simplest one is equal layer weights (all 1) and a Spearman correlation with the current within-domain ranks. Not run; tell me if you want it.
-- **Appendix Y:** full gene lists, keyword lists, PubMed terms and Reactome IDs, from [pipeline/config.py](../pipeline/config.py). Not yet built.
-- **"Gene absent from HPA scores 0":** in the code such genes are skipped in Step 2 and receive 0 through the default in Step 6. The draft describes the effect, which is the same.
-- **5.5 can now refer back:** the GWAS-weighted and equal-weighted scores are defined here, so 5.5 only needs to say how they serve as comparators.
-- **Citations to add:** Reactome (as in 5.2), UniProt (UniProt Consortium, 2023), and optionally a review for the competition-ranking or percentile definition (not necessary).
+  - In the reported run, no association matched two domains.
+- **Resolved:**
+  - the "gene absent from HPA" wording;
+  - 5.5 now refers back to the weighting definitions;
+  - the UniProt citation now uses the 2025 paper.
 
 ## 5.5. Experimental Design and Validation Strategy
 
@@ -311,93 +477,130 @@ Describe how experiments and validation are organized. Where relevant, explain d
 
 ### Draft
 
-**Validation by agreement, not prediction.** The study has no phenotyped target sample. The 525 European founders from 1000 Genomes have genotypes but no measurements of skin ageing or of the benchmark traits. The domain scores therefore cannot be validated by predicting an outcome, and there is no training–test split. Instead, each domain score was compared with an established polygenic score for a related trait, computed in the same individuals. Agreement between the two, measured as a rank correlation across individuals (Section 5.8), indicates that the domain score captures part of the same polygenic signal. This is a test of convergent validity. It does not show that a score predicts skin ageing, and predictive validation is outside the scope of this thesis.
+**Validation strategy.** The study evaluated agreement between genetic scores, not the prediction of an outcome. All scores were computed from the genotypes of the 525 European-ancestry pedigree founders of the 1000 Genomes Project (Section 5.2). Individual-level measurements of skin ageing or of the benchmark traits were not available for these individuals. Each domain score was therefore compared with an established polygenic score for the same or a related trait, computed in the same individuals. Agreement was measured with Spearman's rank correlation across individuals (Section 5.8).
 
-The same 525 founders serve as the reference sample for LD estimation and standardisation and as the sample in which every score is compared. No phenotype is used at any of these stages, so the shared sample cannot leak outcome information into the scores. Standardisation in the same sample makes every score's mean 0 and standard deviation 1 by construction (Section 5.3); because this is a linear rescaling, it leaves the rank correlations unchanged.
+Agreement of this kind is exploratory evidence that two scoring approaches converge on part of the same polygenic signal, in the sense of convergent validity (Campbell & Fiske, 1959). It does not establish predictive accuracy, clinical validity or a causal biological mechanism. No predictive model was fitted with the reference individuals, so no training–test split was required. Predictive validation in an independent phenotyped cohort was outside the scope of this thesis.
 
-**Units of comparison.** A comparison pairs one domain score with one published score. The primary analysis consists of eight comparisons on seven traits: skin colour and tanning (pigmentation), gamma-glutamyltransferase (oxidative stress), C-reactive protein (inflammation), actinic keratosis (genomic stability, and separately extracellular matrix), and aspartate aminotransferase and hand grip strength (mitochondrial function). The two plasma-protein comparisons, LOX-1 (oxidative stress) and IL-6 (inflammation), are reported as a sensitivity analysis, because their domain scores and published scores derive from the same discovery data (see below).
+Two kinds of check are distinguished in this chapter:
 
-**Comparators within the design.** Each comparison was repeated with several versions of the domain score, which act as internal controls:
+- *Computational verification* confirms that each analysis reproduces the scores and agreement values it builds on (see "Verification checks" below).
+- *Validation* concerns whether the scores reflect biology or predict an outcome. The design addresses this only indirectly, through agreement with published scores.
 
-- The *GWAS-weighted* score is the conventional construction and serves as the baseline against which the other weightings are judged (Section 5.4).
-- The *equal-weighted* score keeps only the direction of each effect. If it agrees as well as the GWAS-weighted score, the effect sizes add little beyond the choice of SNPs.
-- The *biologically weighted* score tests whether shifting weight towards SNPs with functional support changes agreement. With an increment of 0 it is identical to the GWAS-weighted score, which was checked as part of the sensitivity analysis.
-- *Lead-SNP and top-k scores* test whether agreement depends on a few loci. The retained SNPs of each comparison were ordered by discovery p-value, and scores were built from the first k SNPs (k = 1, 2, 3, 5, 10, 20, 30 and all), with the same GWAS weights. k = 1 is the strongest single SNP; k = all is the GWAS-weighted score.
-- A *regional decomposition* tests where agreement comes from. Two scores built from independent loci are expected to be uncorrelated, so agreement should arise in the genomic regions they share. The published score was split into a regional part, its variants within 500 kb of any SNP of the domain score, and the remainder. The domain score was then correlated with each part. The analysis was repeated with a 1 Mb window to check that the result does not depend on the window width.
+**Use of the reference sample.** The same 525 individuals served as the reference for LD estimation, for allele frequencies and score standardisation, and as the sample in which all scores were compared. No phenotype of these individuals was used at any stage, and no effect estimate was fitted with their data. Standardisation in the same sample is a linear rescaling with a positive factor, so it leaves the rank correlations unchanged (Section 5.3). Whether any of these individuals also took part in the external discovery cohorts could not be independently verified.
 
-All versions of a domain score use the same SNPs, the same samples and the same published score, so their differences reflect only the construction being tested.
+**Units of comparison.** A comparison pairs one domain score with one published score. The ten comparisons cover nine traits:
 
-**Sample overlap.** The 1000 Genomes samples were not used to estimate any of the GWAS effects or published weights in this study, so the comparison sample is independent of the discovery data. The domain score and the published score of a comparison may, however, draw on the same discovery participants (Table 5.5). Where they do, the estimation errors in the two sets of weights are correlated, and agreement may be inflated. The overlap does not bias the scores towards the comparison sample, as overfitting to a target sample would; it means that some agreement may reflect shared data rather than shared biology.
+- *Primary benchmark analysis:* eight comparisons on seven traits. These are skin colour and tanning (pigmentation), gamma-glutamyltransferase (oxidative stress), C-reactive protein (inflammation), actinic keratosis, and aspartate aminotransferase and hand grip strength (mitochondrial function). Actinic keratosis was evaluated separately for the genomic stability and the ECM domains, which gives two comparisons for one trait.
+- *Sensitivity comparisons:* two comparisons on two traits, LOX-1 (oxidative stress) and IL-6 (inflammation). Their discovery effects and their published scores originate from the same SCALLOP meta-analysis. The shared discovery data may inflate agreement, although this need not have happened. They are therefore reported separately from the primary set.
+
+The perceived-age comparison is separate from these ten comparisons (Section 5.7.1). The choice of benchmark traits is justified in Section 5.7.
+
+**Internal comparators.** Each comparison was repeated with several versions of the domain score or of the published score. The weighting methods are defined in Section 5.4.
+
+- The *GWAS-weighted* score is the conventional baseline.
+- The *equal-weighted* score assesses how much the magnitudes of the effect sizes contribute to agreement, beyond the choice of SNPs and the direction of their effects.
+- The *biologically weighted* score assesses whether up-weighting SNPs with functional evidence changes agreement.
+- The *lead-SNP and top-k scores* assess how agreement depends on the most significant retained SNP and on increasing numbers of SNPs. The retained SNPs of each comparison were ordered by discovery p-value, and scores were built from the first k SNPs with the GWAS weights. The values of k were 1, 2, 3, 5, 10, 20 and 30, where fewer than k SNPs were not retained, and the full retained set. k = 1 is the lead-SNP score, and the full set is the GWAS-weighted score.
+- The *regional decomposition* examines whether agreement is concentrated in the genomic regions surrounding the retained SNPs. The published score was divided into a regional component, its variants within ±500 kb of any retained SNP of the domain score, and the remaining variants. The GWAS-weighted domain score was correlated with each component. The analysis was repeated with a ±1 Mb window as a sensitivity analysis.
+- The *biological-weight sensitivity analysis* assesses how robust the agreement of the biologically weighted score is to the choice of increment (Sections 5.4 and 5.8).
+
+These versions do not all use the same SNPs. Within each trait–domain comparison, the three weighting methods use the same SNPs and the same individuals, so their differences reflect only the weights. The lead-SNP and top-k scores deliberately use subsets of the retained SNPs. The regional decomposition changes the variants included in each component of the published score. All comparisons use the same reference individuals.
+
+The regional decomposition is descriptive. Agreement outside the windows does not have to be zero: LD beyond the window, population structure in the reference sample and correlated polygenic signal elsewhere in the genome can all contribute. The decomposition shows where agreement is located. It cannot resolve participant overlap, and it cannot distinguish shared biological mechanisms from shared discovery data.
+
+**Sources of dependence and bias.** Four sources of dependence are distinguished:
+
+- *Shared reference individuals.* The same individuals were used for LD estimation, standardisation and comparison, as described above.
+- *Possible participant overlap.* The discovery GWAS of a domain score and the development cohorts of its published score may include some of the same participants (Table 5.5). Where they do, errors in the two sets of weights may be correlated, and agreement may partly reflect shared data rather than shared biology.
+- *Identical discovery data.* For LOX-1 and IL-6, the domain score and the published score were both derived from the same SCALLOP summary statistics. This is why the two comparisons are reported as sensitivity comparisons.
+- *No independent phenotyped cohort.* No independent cohort with phenotypes was available in which overfitting or inflated agreement could be assessed.
+
+None of these sources can be excluded completely with the available documentation.
 
 *Table 5.5. Possible participant overlap between discovery GWAS and published score.*
 
-| Trait | Discovery GWAS | Published score | Overlap |
+| Trait | Discovery GWAS | Published score development | Overlap |
 |---|---|---|---|
-| Skin colour, tanning | GCAT (Iberian cohort) | UK Biobank | none expected |
-| Gamma-glutamyltransferase | UK Biobank | UK Biobank | possible |
-| C-reactive protein | UK Biobank and CHARGE | UK Biobank | possible |
-| Actinic keratosis | FinnGen R12 | includes FinnGen | possible |
-| Aspartate aminotransferase | UK Biobank and Biobank Japan | All of Us; input scores unknown | unknown |
-| Hand grip strength | UK Biobank | UK Biobank | possible |
-| LOX-1, IL-6 (sensitivity) | SCALLOP | same SCALLOP meta-analysis | shared discovery data |
+| Skin colour, tanning | GCAT (Iberian) | UK Biobank | None expected from the documented cohorts |
+| Gamma-glutamyltransferase | UK Biobank | UK Biobank | Possible |
+| C-reactive protein | UK Biobank and CHARGE | UK Biobank | Possible |
+| Actinic keratosis | FinnGen R12 | GWAS sources include FinnGen, UK Biobank, All of Us and MVP | Possible |
+| Aspartate aminotransferase | UK Biobank and Biobank Japan | Trained in All of Us; combines existing scores with undocumented development cohorts | Unknown |
+| Hand grip strength | UK Biobank | UK Biobank | Possible |
+| LOX-1, IL-6 (sensitivity) | SCALLOP CVD-I | Same SCALLOP meta-analysis | Shared discovery data |
 
-The regional decomposition addresses this concern in part: agreement that is confined to shared regions is consistent with both shared biology and shared data, whereas agreement outside them is not explained by the domain SNPs. For LOX-1 and IL-6, the published scores were built from the same meta-analysis that supplied the domain-score effects, so their agreement measures how two constructions differ given the same evidence. They are therefore kept out of the primary set.
+*Development cohorts as listed in the PGS Catalog records of the published scores (Table 5.3).*
 
-For the comparison with perceived facial age (Section 5.7.1), the comparison was repeated after removing the lead variants that overlap a domain SNP (Section 5.3), so that agreement cannot come only from the domain SNPs themselves.
+The classification distinguishes confirmed shared discovery data (LOX-1 and IL-6) from participant overlap that is possible or unknown. The aspartate aminotransferase score was built with PRSmixPlus, which combines existing polygenic scores (Truong et al., 2024). The cohorts behind those input scores were not documented, so overlap could not be assessed. The ancestry of the discovery studies also differs in part from that of the European reference sample: the skin colour and tanning effects come from an Iberian cohort, and the aspartate aminotransferase GWAS includes East Asian participants (Section 5.2).
 
-**Reproducibility checks.** Every bootstrap analysis used the fixed seed 20261207, with a new random-number generator for each comparison, so that results do not depend on the order in which comparisons are run. Each follow-up analysis verifies that it reproduces the main results before reporting anything new:
+**Perceived-age comparison.** The domain scores and the genome-wide comparison score of the perceived-age analysis both originate from the same perceived-age GWAS (Roberts et al., 2020). A domain SNP that is itself a genome-wide lead, or is in LD with one, contributes to both scores, so part of their agreement follows by construction. The comparison was therefore repeated after removing the leads that overlap or are correlated with the domain SNPs (Section 5.3). This reduces the agreement that arises directly from shared or correlated variants. It does not make the comparison an independent validation, because both scores still derive from the same GWAS (Section 5.7.1).
 
-- the scoring comparison must recover the pipeline's GWAS-weighted score exactly from the stored per-SNP contributions;
-- the sensitivity analysis must reproduce the reported agreement of the GWAS-weighted score, and of the biological score at an increment of 0.10;
-- the two parts of the regional decomposition must add up to the full published score.
+**Verification checks.** Each follow-up analysis checks that it reproduces the results it builds on before it reports anything new:
 
-Every scoring step and every follow-up analysis writes a manifest with the hashes of its inputs and outputs and its parameters (Section 5.9).
+- the scoring comparison reconstructs the GWAS-weighted score from the stored per-SNP contributions. The reconstructed score must agree with the pipeline's raw score within a relative tolerance of 5 × 10⁻⁶, and its agreement with the published score must match the reported value within 10⁻⁴;
+- the biological sensitivity analysis reruns the scoring. The reruns must reproduce the reported agreement of the GWAS-weighted score and of the biologically weighted score at the increment of 0.10. An increment of 0 must give exactly the GWAS-weighted score;
+- the regional decomposition rescores the regional component of the published score. The variants it uses must be the same as the variants within the windows in the original benchmark audit, and the reproduced domain scores must match those of the benchmark.
+
+The remaining component of the regional decomposition was calculated by subtracting the regional component from the full published score. The two components therefore add up to the full score by construction, so the sum is not an independent check. Bootstrap settings and random seeds are described in Section 5.8, and the recording of inputs, parameters and software in Section 5.9.
 
 ### Notes for 5.5 (delete before submission)
 
-- **Sources for Table 5.5:** the README in each benchmark data folder (`data/skin_colour_benchmark/`, `data/oxidative_stress_benchmark/`, `data/inflammation_benchmark/`, `data/ageing_domain_benchmarks/`). Two points to verify:
-  - **Skin colour and tanning: "none expected".** It rests on GCAT being an independent Catalan cohort and the Privé et al. (2022) scores being trained in UK Biobank. Please confirm against Privé et al.
-  - **AST: All of Us** is how the PGS Catalog lists training and evaluation for PGS004721. PRSmixPlus combines existing scores, whose cohorts the README calls unknown.
-- **1000 Genomes as an independent sample:** the draft says the samples were not used to estimate any effects "in this study". I can't verify that no 1000 Genomes sample is in GCAT, FinnGen or UK Biobank. It is very unlikely, but that's why the sentence is narrow. Some published methods also use 1000 Genomes as an LD reference. That uses no phenotypes, so it does not affect the argument.
-- **Jung et al. method:** [data/oxidative_stress_benchmark/README.md](../data/oxidative_stress_benchmark/README.md) says PGS004336 uses "LDpred2 weights from a UK Biobank training set". That may fill the [method] placeholder in Table 5.3 for both Jung scores. Please check it on the PGS Catalog page before using it.
-- **Ordering in the top-k analysis:** the SNPs are ordered by discovery p-value, not by biological rank ([scripts/scoring_comparison.py](../scripts/scoring_comparison.py)). The draft says so. If you would also like a biological-rank ordering, it would be a new analysis.
-- **Section numbers still to be fixed:** 5.7.1 (perceived age) and 5.9 are referenced as planned.
-- **Still open from before (not changed):** moving LOX-1 and IL-6 out of the primary set changes counts in the README ("nine traits in 10 comparisons"), in the CI table and forest plot in `results/thesis_figures/`, and in the results chapter. Decide when we reach the results.
+- **References to check:**
+  - Campbell & Fiske (1959). *Psychol Bull* 56:81–105. https://doi.org/10.1037/h0046016
+  - Truong et al. (2024) and Roberts et al. (2020), as in 5.2.
+- **Facts still to verify (Table 5.5):** the sources are the READMEs in each benchmark data folder.
+  - **Skin colour and tanning, "None expected":** this assumes that GCAT is independent of UK Biobank and that the Privé et al. (2022) scores were trained in UK Biobank. Confirm against Privé et al.
+  - **Actinic keratosis, "Possible":** the PGS Catalog lists FinnGen for PGS020001 with n = 498,569. That equals the FinnGen R12 discovery count (15,597 + 482,972), so overlap is probably more than possible. Consider "Likely".
+  - **Hand grip strength, "Possible":** both the discovery GWAS and the published score use UK Biobank. Consider "Likely".
+  - **AST:** the PGS Catalog lists All of Us for training and evaluation of PGS004721. The cohorts behind the input scores of PRSmixPlus are not documented.
+  - **1000 Genomes samples in the discovery cohorts:** cannot be verified. The draft states this.
+- **Draft text to fix:** the top-k bullet reads "where fewer than k SNPs were not retained", which is garbled. It means that values of k larger than the number of retained SNPs were omitted.
+- **Open decision:** the primary and sensitivity split also has to reach the README, the CI table, the forest plot and the Results chapter. See the chapter-level list.
+- **Resolved:**
+  - the Jung et al. method;
+  - the 5.7.1 and 5.9 cross-references now exist;
+  - the ordering of the top-k SNPs by discovery p-value is stated.
 
-## 5.6. How would you actually compare them?
+## 5.6. Comparison Framework
 
 There are three different types of comparison, and they answer different research questions.
 
 ### Draft
 
-The evaluation consists of three types of comparison, each tied to one of the research questions, and one separate comparison with a skin-ageing phenotype (Table 5.6). All of them are computed in the same 525 individuals, and all use the Spearman rank correlation between two scores as the basic measure (Section 5.8).
+The comparisons examine how the prioritised variants translate into trait-specific scores, how the choice of weights influences the results, and how robust the findings are to the methodological choices tested. They comprise three types of comparison, in the order introduced in Section 5.1, and one separate comparison with perceived facial age (Table 5.6). All comparisons were computed in the same 525 individuals. Agreement was measured with Spearman's rank correlation ρ (Section 5.8), that is, as the similarity in the ranking of individuals by two genetic scores. It does not establish predictive accuracy, clinical validity or causality (Section 5.5).
 
-1. **Weighting methods on the same SNPs.** For each comparison, the GWAS-weighted, equal-weighted and biologically weighted versions of a domain score (Section 5.4) are each correlated with the same published score. The differences in correlation between the versions show whether the choice of weights changes the result. Because the three versions share their SNPs, any difference is due to the weights alone. This comparison addresses how scoring strategies influence the profiles compared with the conventional, GWAS-weighted approach.
-2. **Agreement with published scores.** Each domain score is correlated with the published polygenic score for the same or a related trait (Section 5.7). Agreement indicates that the small, biologically selected set of SNPs captures part of the polygenic signal of a score built from up to several million variants. This comparison addresses whether functionally prioritised variants can be translated into trait-specific scores that reflect known genetic signal.
-3. **Contributors and sensitivity.** The third type examines what drives the agreement found in the second, and how robust it is. The lead-SNP and top-k scores show whether agreement depends on one or a few loci, and the regional decomposition shows whether it arises in the regions shared with the published score (Section 5.5). The sensitivity analyses vary the biological increment and add the two plasma-protein comparisons, LOX-1 and IL-6. This comparison addresses the robustness of the profiles to alternative scoring and selection choices.
+The three types of comparison should not be confused with the three weighting methods (Section 5.4), which are compared within the first type. That comparison correlates each of the three versions of a domain score with the same published score. Within each trait–domain comparison, the three versions use the same SNPs and the same individuals, so differences in agreement reflect the weights alone. The comparison framework relates mainly to the second and third parts of the research question: the translation of prioritised variants into trait-specific scores, and the influence and robustness of the scoring strategies. The first part, which traits and domains have sufficient evidence, is addressed by descriptive analyses of the candidates and of the domain candidate panel, not by these comparisons.
 
-*Table 5.6. Comparison types.*
+*Table 5.6. Comparison framework.*
 
-| Comparison | Question | Scores compared | Measure | Details |
+| Comparison type | Research question addressed | Scores or analyses compared | Evaluation measure | Section |
 |---|---|---|---|---|
-| 1. Weighting methods | Does the choice of weights change agreement? | GWAS-weighted, equal-weighted and biologically weighted domain score, each against the same published score | Difference in ρ from the GWAS-weighted score, with paired bootstrap CI | 5.4, 5.8 |
-| 2. Published scores | Does the domain score capture known polygenic signal? | Domain score against published score, 8 primary comparisons | ρ with 95 % CI | 5.7, 5.8 |
-| 3. Contributors and sensitivity | Is agreement driven by a few loci or regions, and is it robust? | Lead-SNP and top-k scores; regional and remaining parts of the published score; biological increments 0–1.0; LOX-1 and IL-6 | ρ by number of SNPs, by region and by increment | 5.5, 5.8 |
-| Perceived facial age | Do the domain SNPs carry signal for a skin-ageing phenotype? | Domain score weighted by perceived-age effects against a score from 177 genome-wide significant leads, with and without overlapping leads | ρ with 95 % CI | 5.3, 5.7.1 |
+| 1. Weighting methods | Do alternative weighting methods change agreement with the published score? | GWAS-weighted, equal-weighted and biologically weighted domain scores, each against the same published score | Δρ relative to the GWAS-weighted score, with paired bootstrap 95 % CI | 5.4, 5.8 |
+| 2. Agreement with published scores | How closely do the domain scores agree with established polygenic scores? | Domain score against a PGS Catalog score for the same or a related trait; 8 primary comparisons on 7 traits | ρ with 95 % CI | 5.7, 5.8 |
+| 3. Contributors and sensitivity | Which SNPs and regions contribute to agreement, and how sensitive is it to the choices tested? | Lead-SNP and top-k scores | ρ with 95 % CI; full minus lead-SNP Δρ with paired bootstrap 95 % CI | 5.5, 5.8 |
+| | | Regional decomposition of the published score, ±500 kb and ±1 Mb windows | ρ with each component, with 95 % CI | 5.5, 5.8 |
+| | | Biological increments 0, 0.10, 0.25, 0.50 and 1.0 | ρ with 95 % CI; Δρ relative to the GWAS-weighted score, with paired bootstrap 95 % CI | 5.4, 5.8 |
+| | | IL-6 and LOX-1, 2 sensitivity comparisons with shared discovery data | As for types 1 and 2 | 5.5 |
+| Separate: perceived facial age | Do the domain SNPs carry signal for a phenotype related to visible ageing? | Domain scores (Step 7 ranking and Step 9 panel) against a score from the genome-wide significant leads, with all leads and after removing overlapping leads | ρ with 95 % CI; Δρ between weighting methods, with paired bootstrap 95 % CI | 5.3, 5.7.1 |
 
-The comparison with perceived facial age differs from the other three in two ways. First, it uses a direct skin-ageing phenotype rather than a related trait: perceived facial age summarises visible ageing, whereas the published scores describe traits such as skin colour or C-reactive protein that are linked to only one domain. Second, both scores in this comparison are built from the same GWAS (Haworth et al., 2020). The domain score applies the perceived-age effects to the SNPs of one domain, and the comparison score applies them to the genome-wide significant leads. It is reported for the ranked candidates of Step 7, which also underlie the trait scores, and for the LD-clumped panel of Step 9. Because the two scores share their source, agreement after removing the overlapping leads is the more informative result.
+*ρ, Spearman's rank correlation; Δρ, difference in ρ; CI, confidence interval. In total, types 1 and 2 cover 10 comparisons on 9 traits.*
+
+The regional decomposition describes where in the genome the agreement is located. It does not establish why it arises. The sensitivity analyses show how the results change under the specific alternatives tested, not robustness to other choices.
+
+**Perceived facial age.** The separate comparison uses perceived facial age, a phenotype related to visible ageing. The original measure is self-reported perceived youthfulness (Roberts et al., 2020). The domain scores and the genome-wide comparison score both derive from this one GWAS: the domain scores apply its effects to the SNPs of each domain, and the comparison score applies them to its genome-wide significant leads. Both the ranked candidates of Step 7 and the domain candidate panel of Step 9 were evaluated. Each comparison was made with all leads and after removing the leads that overlap or are correlated with the domain SNPs. The removal reduces agreement that follows from shared variants, but it does not make the comparison an independent validation. The details are given in Section 5.7.1.
 
 ### Notes for 5.6 (delete before submission)
 
-- **Heading:** "How would you actually compare them?" is kept because you asked me to keep the headings. For submission I would rename it, for example "Comparison Framework". The guidance line under it can then go.
-- **Research questions:** the three comparisons are matched to the three parts of paragraph 2 of "Research Questions and Hypotheses" in Master_Thesis_V3 (sufficient evidence and domains / translating variants into scores / influence of strategies and robustness). The first part, which traits have sufficient evidence, is answered by the candidate and panel counts rather than by a comparison. Check that the mapping fits how you want to answer the questions in the discussion.
-- **Comparison order:** I kept your order (weighting methods, then published scores). Logically, 2 comes first because 1 compares the correlations that 2 produces. You could swap them; the table would only need renumbering.
-- **Perceived age, three corrections in earlier sections:**
-  - **5.1:** it said the "domain rankings" were compared with the perceived-age loci. In fact, domain scores weighted by perceived-age effects are compared with a score built from the leads.
-  - **5.3:** it said overlapping leads were removed before the comparison. In fact, both versions are reported. Leads near a domain SNP whose LD could not be evaluated are also removed (`ld_unevaluable` in [pipeline/perceived_age_comparison.py](../pipeline/perceived_age_comparison.py)).
-  - **5.5:** the sentence now says the comparison was repeated after removal.
-- **Step 7 and Step 9 panels:** the perceived-age comparison runs on both; the summary in `results/scores/perceived_age/summary.md` reports Step 7 as primary. The draft follows that.
-- **Direction:** the Haworth phenotype is coded so that higher scores mean a younger appearance. 5.7.1 should say so, because it is the opposite of "perceived age".
+- **References:** Roberts et al. (2020), as in 5.2.
+- **To check:**
+  - The mapping of the comparison types to the three parts of the research question follows paragraph 2 of "Research Questions and Hypotheses" in Master_Thesis_V3.docx. The draft notes that the first part is answered descriptively. Check that this matches how you will answer the questions in the Discussion.
+  - The outline numbering in the .docx lacks 5.6.
+- **Open decision:** the comparison order. Type 1 (weighting methods) compares the correlations that type 2 produces, so type 2 could come first. Swapping only needs renumbering.
+- **Resolved:**
+  - the heading was renamed "Comparison Framework" (the guidance line under it can go before submission);
+  - the perceived-age descriptions in 5.1, 5.3 and 5.5 were corrected;
+  - Step 7 is the primary perceived-age candidate set;
+  - the youthfulness coding is stated in 5.7.1.
 
 ## 5.7. Baseline Methods and Benchmarking
 
@@ -405,78 +608,92 @@ Identify the tools or reference approaches used for comparison and describe how 
 
 ### Draft
 
-**Reference approaches.** Two kinds of reference were used. The external reference is a published polygenic score from the PGS Catalog for a trait related to each domain (Table 5.3). These scores were developed with established methods, such as penalised regression, LDpred and SBayesRC, from up to several million variants, and represent the conventional genome-wide approach to polygenic scoring. The internal references are the GWAS-weighted version of each domain score, which corresponds to conventional clumping-based weighting, and the lead-SNP and top-k scores derived from it (Section 5.5). Comparing the domain scores with both kinds of reference separates two questions: how much of an established score's signal the domain SNPs capture, and whether the biological weighting improves on conventional weighting of the same SNPs.
+**Reference approaches.** Two kinds of reference were used.
 
-**Choice of benchmark traits.** No published polygenic score measures a biological domain directly. Each domain was therefore benchmarked against a score for a trait that reflects part of its biology (Table 5.7). The traits differ in how closely they reflect their domain. Skin colour and tanning are direct pigmentation phenotypes. C-reactive protein and IL-6 are standard circulating markers of systemic inflammation [ref]. Serum gamma-glutamyltransferase breaks down extracellular glutathione and is used as a marker of oxidative stress [ref]; LOX-1 is the receptor for oxidised LDL and is induced by oxidative stress [ref]. Actinic keratosis is a skin lesion caused by accumulated UV-induced DNA damage [ref], which makes it a plausible phenotype for genomic stability. The links for the remaining traits are weaker. No published score for an extracellular-matrix trait was found, so the actinic keratosis score was also used for the extracellular-matrix domain, on the grounds that chronic UV exposure also damages the dermal matrix [ref]. Aspartate aminotransferase has a mitochondrial isoenzyme, and grip strength depends on muscle energy metabolism and declines with age [ref]; both are indirect markers of mitochondrial function. Agreement for these weaker proxies is interpreted with corresponding caution.
+- *External benchmarks* are published polygenic scores from the PGS Catalog for traits related to the domains (Table 5.3). They are established reference approaches for the selected traits, developed with genome-wide methods from many more variants than the domain scores contain.
+- *Internal references* are the GWAS-weighted version of each domain score, which corresponds to conventional effect-size weighting of the same SNPs, and the lead-SNP and top-k scores derived from it (Section 5.5).
 
-*Table 5.7. Benchmark traits and their link to the domains.*
+Agreement with either kind of reference measures the similarity in the ranking of individuals by two genetic scores (Section 5.6). The published scores are not a gold standard for biological validity or for the prediction of skin ageing. They describe related traits rather than the domains themselves.
 
-| Domain | Benchmark trait | Published score | Link to the domain |
-|---|---|---|---|
-| Pigmentation | Skin colour | PGS001897 | direct phenotype |
-| Pigmentation | Ease of tanning | PGS001937 | direct phenotype |
-| Oxidative stress | Gamma-glutamyltransferase | PGS004336 | marker: glutathione turnover |
-| Inflammation | C-reactive protein | PGS004335 | marker: systemic inflammation |
-| Genomic stability | Actinic keratosis | PGS020001 | phenotype of accumulated UV DNA damage |
-| Extracellular matrix | Actinic keratosis | PGS020001 | indirect: chronic UV damage; no matrix-specific score found |
-| Mitochondrial function | Aspartate aminotransferase | PGS004721 | indirect: mitochondrial isoenzyme |
-| Mitochondrial function | Hand grip strength | PGS002143 | indirect: muscle energy metabolism |
-| Oxidative stress (sensitivity) | LOX-1 | PGS000260 | marker: oxidised LDL receptor |
-| Inflammation (sensitivity) | IL-6 | PGS000252 | marker: systemic inflammation |
+**Choice of benchmark traits.** No published polygenic score measures a biological domain directly. Each domain was therefore benchmarked against a score for a trait that reflects part of its biology (Table 5.7). Only domains with eligible candidates could be evaluated.
 
-The IL-6 score has a further feature that limits its interpretation: about half of its total absolute weight lies in the major histocompatibility complex on chromosome 6, although that region holds less than 1 % of its variants. Agreement with this score therefore depends largely on a single, highly polymorphic region.
+*Table 5.7. Benchmark traits and their relevance to the domains.*
 
-**Fair comparison.** All scores in a comparison were computed under the same conditions:
+| Biological domain | Benchmark trait | PGS ID | Biological relevance | Category |
+|---|---|---|---|---|
+| Pigmentation | Skin colour | PGS001897 | Direct pigmentation phenotype | Primary |
+| Pigmentation | Ease of tanning | PGS001937 | Direct pigmentation response to UV | Primary |
+| Oxidative stress | Gamma-glutamyltransferase | PGS004336 | Glutathione metabolism; proposed marker of oxidative stress (Whitfield, 2001; Lee et al., 2004) | Primary |
+| Inflammation | C-reactive protein | PGS004335 | Circulating marker of systemic inflammation (Pepys & Hirschfield, 2003) | Primary |
+| Genomic stability | Actinic keratosis | PGS020001 | Lesion arising from accumulated UV-induced DNA damage (Ziegler et al., 1994; Siegel et al., 2017) | Primary |
+| Extracellular matrix | Actinic keratosis | PGS020001 | Indirect: chronic UV exposure also degrades the dermal matrix (Fisher et al., 1996, 2002) | Primary |
+| Mitochondrial function | Aspartate aminotransferase | PGS004721 | Indirect: one of two isoenzymes is mitochondrial (Panteghini, 1990) | Primary |
+| Mitochondrial function | Hand grip strength | PGS002143 | Indirect: muscle strength is associated with mitochondrial capacity (Zane et al., 2017; Gonzalez-Freire et al., 2018) | Primary |
+| Oxidative stress | LOX-1 protein level | PGS000260 | Receptor for oxidised LDL (Sawamura et al., 1997) | Sensitivity |
+| Inflammation | IL-6 protein level | PGS000252 | Inflammatory cytokine signalling (Tanaka et al., 2014) | Sensitivity |
 
-- the same 525 individuals and the same GRCh38 reference genotypes;
-- the same allele harmonisation and matching rules (Section 5.3), with every excluded published variant recorded with its reason;
-- the same treatment of missing genotypes, replaced by twice the effect-allele frequency in the reference sample;
-- the published weights unchanged, so that each published score is evaluated as distributed;
-- the two scores oriented in the same direction before correlation (Section 5.3);
-- the same agreement measure and the same interval methods for every comparison (Section 5.8).
+The biological specificity of these proxies varies, and none of the traits measures an ageing mechanism directly. The literature cited supports the biological relationship between trait and domain. It does not validate the trait as a proxy for the domain. The links are weakest for three proxies:
 
-The number of published variants matched and used is reported for every score, because a score that loses many variants in matching is a weaker reference.
+- *Actinic keratosis for the ECM domain.* The same published score serves the genomic stability and ECM domains. Its link to the extracellular matrix rests only on the shared role of chronic UV exposure, which also induces matrix-degrading enzymes in the dermis (Fisher et al., 1996). It is therefore a particularly indirect proxy for matrix biology.
+- *Aspartate aminotransferase and hand grip strength for mitochondrial function.* Both are indirect and nonspecific proxies. Most circulating aspartate aminotransferase activity reflects tissue damage and the cytosolic isoenzyme, not mitochondrial function (Panteghini, 1990). Grip strength declines with age (Dodds et al., 2014) and is associated with mitochondrial capacity in skeletal muscle (Zane et al., 2017; Gonzalez-Freire et al., 2018), but it is not specific to mitochondrial function.
 
-**Reproducibility.** Each benchmark is run with a single command that takes the published scoring file and the finished domain scores as inputs. The SHA-256 hash of the scoring file and of every other input is recorded in the benchmark's manifest, and the run fails if the reference genotypes change during scoring. The per-variant matching audit and the per-person scores are written next to the agreement table, so that every correlation can be recomputed from the stored files.
+Agreement for these traits is interpreted with corresponding caution.
+
+**Inclusion and exclusion.** The primary benchmark set comprises eight comparisons on seven traits. LOX-1 and IL-6 are two additional sensitivity comparisons, because their discovery effects and published scores derive from the same SCALLOP meta-analysis (Section 5.5). The perceived-age comparison is separate (Section 5.7.1). Inflammatory bowel disease was excluded from the final benchmark set, because it represents a disease outcome, whereas systemic inflammation was already represented by the circulating biomarkers C-reactive protein and IL-6.
+
+**Conditions for comparison.** All comparisons were made under the following common conditions:
+
+- the same 525 European-ancestry pedigree founders and the same GRCh38 genotype reference panel;
+- consistent quality-control principles, with matching procedures specific to each source: by rsID or by position and allele pair, depending on the published score (Section 5.3);
+- consistent alignment of effect direction before correlation;
+- published numerical weights applied unchanged to the successfully matched variants, with missing genotypes imputed as for the domain scores (Section 5.3);
+- the same agreement measure and the same confidence-interval methods (Section 5.8).
+
+The domain scores and the published scores use different sets of SNPs, and their sizes differ substantially: a domain score contains the retained candidates of one trait and domain, while a published score contains up to several million variants. Within each trait–domain comparison, the three weighting methods use the same SNPs. Published variants that could not be matched to the reference panel were excluded. A reconstructed published score may therefore differ from its original version. The number of matched and used variants is reported for every score. A smaller number of excluded variants does not by itself make a benchmark more informative, because the effect depends on the weights and genomic location of the variants lost.
+
+**Reproducibility.** Each benchmark records the checksum of the published scoring file and of the upstream scoring manifests, and stops if the reference genotypes change during scoring. The individual-level domain and published scores are stored with each benchmark, so the reported correlations can be recomputed. The recording of inputs, parameters and software is described in Section 5.9 and Chapter 6.
 
 ### 5.7.1. Comparison with perceived facial age
 
 #### Draft
 
-The published scores describe traits related to the domains, not skin ageing itself. As a direct test against a skin-ageing phenotype, the domain SNPs were compared with the genome-wide significant loci for perceived facial age from Haworth et al. (2020). In that study, UK Biobank participants reported whether other people say they look younger than their age, about their age, or older. The phenotype was coded 1, 0.5 and 0 respectively, so higher values mean a younger appearance. Effects are reported as log odds per counted allele.
+The published benchmark scores describe traits related to the domains, not skin ageing itself. A further comparison therefore used perceived facial age, a phenotype related to visible ageing, from the GWAS of Roberts et al. (2020). In that UK Biobank study, participants reported whether other people say that they look younger than their age, older than their age or about their age. The phenotype therefore represents self-reported perceived youthfulness, not a measurement of biological skin ageing. In the released summary statistics, the responses are coded 1 (younger), 0.5 (about the same age) and 0 (older). Effects are given as log odds ratios per effect allele. Higher scores therefore correspond to a younger perceived appearance.
 
-Two kinds of score were built from these summary statistics, both in the same 525 individuals:
+Two kinds of score were constructed from these summary statistics, both in the same 525 individuals:
 
-- *A genome-wide comparison score* from the 177 lead variants (Section 5.3), weighted by their reported effects. Lead variants with a call rate below 0.98 in the reference sample would have been excluded, but all had a call rate of 1.0.
-- *Domain scores* that apply the perceived-age effects to the SNPs of each domain. They were built with the same procedure as the trait scores (effect curation, eligibility, LD clumping and standardisation; Section 5.3), in GWAS-weighted, equal-weighted and biologically weighted versions.
+- *A genome-wide comparison score* from the genome-wide significant, LD-clumped lead variants, weighted by their reported effects (Section 5.3).
+- *Domain scores* that apply the perceived-age effects to the SNPs of each domain. They were built with the same procedure as the trait-specific scores (effect curation, eligibility, LD clumping and standardisation; Section 5.3) and with the three weighting methods (Section 5.4).
 
-The domain scores were built twice: from the ranked candidates of Step 7, which also underlie the trait scores and form the primary analysis, and from the LD-clumped panel of Step 9. Each domain score was compared with the genome-wide score by Spearman correlation, with the intervals described in Section 5.8.
+The domain scores were evaluated for two candidate sets: the full Step 7 ranked candidates, which also underlie the trait-specific scores, as the primary analysis, and the Step 9 domain candidate panel as an additional comparison. Each domain score was compared with the genome-wide score by Spearman's rank correlation, with the intervals described in Section 5.8. Domains without eligible candidates could not be compared.
 
-Because both scores come from the same GWAS, a domain SNP that is itself a genome-wide lead, or is in LD with one, contributes to both scores, and agreement follows partly by construction. Each comparison was therefore repeated with a comparison score from which the leads overlapping the domain's SNPs had been removed (Section 5.3). Agreement that remains after this removal indicates that the domain SNPs carry perceived-age signal beyond the genome-wide significant loci. Domains to which no candidate was assigned could not be compared and are reported as such.
+Both score constructions originate from the same discovery GWAS. A domain SNP that is itself a genome-wide lead, or is correlated with one, contributes to both scores, so part of their agreement follows by construction. Each comparison was therefore repeated with a comparison score from which the leads that overlap or are correlated with the domain SNPs had been removed (Section 5.3). This removal reduces agreement that arises directly from shared or correlated variants. Agreement after overlap removal was examined to assess whether the correlation persisted beyond directly shared or closely correlated lead variants. It does not establish independent genetic evidence, predictive validity or biological causality.
 
 ### Notes for 5.7 and 5.7.1 (delete before submission)
 
-- **[ref] placeholders, one per proxy link:**
-  - **CRP and IL-6** as inflammation markers.
-  - **GGT** as an oxidative-stress marker. Lee et al. (2004), *Free Radic Res*, is the usual citation; please check it.
-  - **LOX-1** and oxidised LDL.
-  - **Actinic keratosis** and UV DNA damage.
-  - **UV damage to the dermal matrix** (photoageing).
-  - **AST** mitochondrial isoenzyme (GOT2).
-  - **Grip strength** and mitochondrial function or ageing.
-
-  I have not added specific papers, because I can't check them from here.
-- **"No published score for an extracellular-matrix trait was found":** this is my wording of the reason the AK score was reused. Please confirm that you searched the PGS Catalog for an ECM trait. If you didn't, write instead that the AK score was reused because it reflects chronic UV damage.
-- **IL-6 and the MHC: checked.**
-  - The used variants in `results/scores/il6/benchmarks/PGS000252/variant_audit.tsv.gz` include 3,307 of 411,965 inside the GRCh38 MHC (chr6:28.51–33.48 Mb). Together they carry 49.7 % of the total absolute weight, and the 10 largest weights are all there.
-  - "Absolute weight" is a rough measure of influence, because it ignores allele frequency and LD. Use "about half" as in the draft.
-- **Corrections to 5.3, found while drafting 5.7:**
-  - **Matching for three scores:** AK, AST and grip are matched by position and allele pair, not by rsID. An rsID is not required for them, but it must agree when present (`_match_position_batch` in [pipeline/pgs001897_benchmark.py](../pipeline/pgs001897_benchmark.py)).
-  - **Direction:** for skin colour and tanning, the *domain* score is reversed. For grip, *both* are reversed, so that higher means weaker grip. The old text said only the published grip score was inverted.
-  - **Two further rules now stated:** the inferred other allele, and the exclusion of variants with no observed reference genotype.
-- **Perceived age, call rate: checked.** Every one of the 4,409 variants evaluated in the perceived-age audit has a call rate of 1.0, so the 0.98 threshold removed nothing. The draft says so.
-- **Fair comparison, unequal score sizes:** a published score with a million variants is compared with domain scores of 2 to 40 SNPs. This is part of the design, not a fairness problem, but the discussion should come back to it.
-- **The [method] placeholder for Jung 2024 (Table 5.3)** also affects the first paragraph here, which lists "penalised regression, LDpred and SBayesRC".
+- **References to check.** The bibliographic details below are confirmed in Crossref. Still check that each paper supports the sentence it is cited for, especially Panteghini (1990), cited for most circulating AST being cytosolic, and Zane et al. (2017) and Gonzalez-Freire et al. (2018), cited for grip strength and mitochondrial capacity.
+  - Whitfield (2001). *Crit Rev Clin Lab Sci* 38:263–355. https://doi.org/10.1080/20014091084227
+  - Lee et al. (2004). *Free Radic Res* 38:535–539. https://doi.org/10.1080/10715760410001694026
+  - Pepys & Hirschfield (2003). *J Clin Invest* 111:1805–1812. https://doi.org/10.1172/JCI200318921
+  - Ziegler et al. (1994). *Nature* 372:773–776. https://doi.org/10.1038/372773a0
+  - Siegel et al. (2017). *Br J Dermatol* 177:350–358. https://doi.org/10.1111/bjd.14852 (online 2016)
+  - Fisher et al. (1996). *Nature* 379:335–339. https://doi.org/10.1038/379335a0
+  - Fisher et al. (2002). *Arch Dermatol* 138(11). https://doi.org/10.1001/archderm.138.11.1462. Crossref gives no page range; take it from the article.
+  - Panteghini (1990). *Clin Biochem* 23:311–319. https://doi.org/10.1016/0009-9120(90)80062-N
+  - Dodds et al. (2014). *PLoS One* 9:e113637. https://doi.org/10.1371/journal.pone.0113637
+  - Zane et al. (2017). *Aging Cell* 16:461–468. https://doi.org/10.1111/acel.12568
+  - Gonzalez-Freire et al. (2018). *Aging Cell* 17. https://doi.org/10.1111/acel.12725
+  - Sawamura et al. (1997). *Nature* 386:73–77. https://doi.org/10.1038/386073a0
+  - Tanaka et al. (2014). *Cold Spring Harb Perspect Biol* 6:a016295. https://doi.org/10.1101/cshperspect.a016295
+  - Roberts et al. (2020), as in 5.2.
+- **Optional:** say whether the PGS Catalog was searched for an extracellular-matrix trait. The draft explains why the AK score is a weak ECM proxy, but not whether an alternative was looked for.
+- **For the Results or Discussion chapters:**
+  - **IL-6 and the MHC:** about half (49.7 %) of the IL-6 score's total absolute weight lies in the GRCh38 MHC (chr6:28.51–33.48 Mb). That region holds 3,307 of the 411,965 used variants, and the 10 largest weights are all there. Absolute weight ignores allele frequency, LD and genotype variation, so it does not show that agreement depends on the MHC.
+  - **Unequal score sizes:** published scores of up to millions of variants are compared with domain scores of 2 to 40 SNPs. This is part of the design, but the Discussion should come back to it.
+- **Resolved:**
+  - the [ref] placeholders were filled;
+  - the corrections to 5.3 (matching, direction, extra rules);
+  - the perceived-age call-rate check (moved to the 5.3 notes);
+  - the Jung et al. method placeholder.
 
 ## 5.8. Evaluation Metrics and Statistical Analyses
 
@@ -484,46 +701,115 @@ Define the performance measures and statistical tests used. Explain uncertainty 
 
 ### Draft
 
-**Agreement measure.** Agreement between two scores was measured by Spearman's rank correlation coefficient ρ across the 525 individuals, computed as the Pearson correlation of the ranks, with tied values given their average rank. A rank correlation was chosen for three reasons:
+**Agreement measure.** Agreement between two scores was measured by Spearman's rank correlation coefficient, ρ, across the 525 individuals. ρ is the Pearson correlation of the ranks of the two scores, with tied values given the average of the ranks they occupy. The comparisons ask whether two genetic scores rank individuals similarly (Section 5.6). A rank-based measure suits this question for three reasons:
 
-- the scores compared are on different scales: log odds, standardised protein levels and untransformed effect sizes;
-- scores built from few SNPs take few distinct values and are not normally distributed;
-- the question is whether two scores order individuals in the same way, not whether they are linearly related.
+- the scores compared are on different scales and need not be linearly related;
+- scores built from few SNPs take few distinct values, so they contain many tied values and are far from normally distributed;
+- ρ depends only on the order of the individuals, which is the property being compared.
 
-Because ρ depends only on ranks, it is unaffected by the standardisation of the scores (Section 5.3).
+Standardisation (Section 5.3) subtracts a constant and divides by a positive constant, so it preserves the ranking of individuals and leaves ρ unchanged. A high ρ shows that two scores rank the reference individuals similarly. It does not establish predictive accuracy, clinical validity or a causal role of the variants (Section 5.5). Where a score was constant across individuals, ρ is undefined, and no estimate was reported.
 
-**Confidence intervals for ρ.** The primary 95 % confidence interval was computed on the Fisher z scale with the variance proposed by Bonett and Wright (2000) for Spearman's ρ:
+**Confidence interval for ρ.** The primary 95 % confidence interval was computed on the Fisher z scale, with the variance proposed by Bonett and Wright (2000) for Spearman's ρ:
 
-  z = atanh(ρ),  SE = √[(1 + ρ²/2)/(n − 3)],  CI = tanh(z ± 1.96 × SE),
+$$
+z = \operatorname{atanh}(\hat{\rho}) ,
+$$
 
-with n = 525. This variance is slightly larger than the Pearson variance 1/(n − 3), which gives intervals that are too narrow for rank correlations. As a check that makes no distributional assumption, a percentile bootstrap interval was also computed: individuals were resampled with replacement 10,000 times, each resample was ranked again, and the 2.5th and 97.5th percentiles of the resampled ρ formed the interval.
+$$
+SE = \sqrt{\frac{1 + \hat{\rho}^2/2}{n - 3}} ,
+$$
 
-**Differences between weighting methods.** The GWAS-weighted, equal-weighted and biologically weighted scores are compared with the same published score in the same individuals, so their correlations are dependent, and comparing their separate intervals would be misleading. The difference Δρ = ρ(method) − ρ(GWAS-weighted) was therefore estimated with a paired bootstrap: each resample used the same individuals for all three methods, and Δρ was computed within the resample. The 2.5th and 97.5th percentiles of the 10,000 differences formed the 95 % interval. Where every SNP of a domain score has the same number of supported evidence layers, the biological weights are a constant multiple of the GWAS weights, so the standardised scores are identical and Δρ is 0 by construction.
+$$
+CI_{95\%} = \tanh\left(z \pm 1.96 \times SE\right) ,
+$$
 
-All bootstrap analyses used the seed 20261207, with a new generator for each comparison (Section 5.5). Before any interval was calculated, every ρ was recomputed from the stored per-person scores and checked against the value reported by the pipeline.
+where $\hat{\rho}$ is the observed rank correlation, $z$ its Fisher transformation, $SE$ the approximate standard error of $z$, $n = 525$ the number of individuals, and 1.96 the 97.5th percentile of the standard normal distribution (1.959964 in the implementation). On the z scale the sampling distribution is approximately normal. Transforming the limits back keeps the interval within −1 and 1, and the interval is asymmetric around $\hat{\rho}$ whenever $\hat{\rho} \neq 0$. The Bonett–Wright variance is slightly larger than the variance $1/(n-3)$ used for Pearson's correlation. The interval is an approximation that relies on a sufficiently large sample. Its accuracy may be lower for scores built from one or a few SNPs, in which many individuals share the same value. A percentile bootstrap interval was therefore calculated as a complementary estimate (Efron & Tibshirani, 1993).
 
-**Follow-up measures.** The analyses of comparison type 3 (Section 5.6) use the same measure and intervals:
+**Bootstrap procedure.** The bootstrap estimates the sampling variability of ρ by repeatedly drawing new samples from the observed individuals (Table 5.8). In each replicate, 525 individuals were drawn with replacement from the 525 in the reference sample, so that some individuals appear more than once and others not at all. The scores of the drawn individuals were ranked again within the replicate, and ρ was computed from these ranks. The 2.5th and 97.5th percentiles of the replicate values formed the 95 % interval.
 
-- *Top-k scores:* ρ for the scores built from the k strongest SNPs, with Fisher-z intervals, and the difference between the full score and the lead-SNP score with a paired bootstrap interval. The fraction of the full ρ already reached by the lead SNP shows how much the remaining SNPs add.
-- *Regional decomposition:* ρ of the GWAS-weighted domain score with the regional part and with the remainder of the published score, with Fisher-z intervals, at windows of 500 kb and 1 Mb.
-- *Biological increment:* ρ of the biologically weighted score at increments of 0, 0.10, 0.25, 0.50 and 1.0, with Fisher-z intervals, and its difference from the GWAS-weighted score with a paired bootstrap interval.
-- *Perceived facial age:* ρ with Fisher-z and bootstrap intervals for each domain, weighting method and panel, before and after removing the overlapping leads, and the paired difference between the biological and GWAS-weighted scores.
+*Table 5.8. Bootstrap settings.*
 
-**Precision and interpretation.** With n = 525, the half-width of a 95 % interval around ρ = 0 is about 0.086, so correlations smaller than about 0.09 in absolute value cannot be distinguished from zero in a single comparison. The analysis is exploratory. Results are reported as estimates with 95 % intervals, and the interpretation rests on the size of ρ and the width of its interval rather than on a significance threshold. No p-values are reported, and no correction for multiple comparisons was applied. A reader who wants a family-wise view of the eight primary comparisons can apply a Bonferroni-adjusted level of 0.05/8, which corresponds to a 99.4 % interval and widens each interval by about 40 %. Interval bounds are reported to three decimals. A bound that rounds to zero at that precision is described as touching zero, not as excluding it.
+| Parameter | Value |
+|---|---|
+| Replicates | 10,000 |
+| Resampling unit | Individual |
+| Sampling procedure | With replacement |
+| Sample size per replicate | 525 |
+| Pairing | The same drawn individuals for all scores within a comparison |
+| Confidence level | 95 % |
+| Interval limits | 2.5th and 97.5th percentiles of the replicate values |
+| Random seed | 20261207, with a new generator for each comparison |
+| Undefined replicates | Excluded before the percentiles were taken |
 
-**Assumptions.** Both interval methods treat the 525 individuals as independent observations. They come from five European populations (CEU, FIN, GBR, IBS and TSI), and founder status does not guarantee that they are unrelated (Section 5.3). Population structure could therefore raise the agreement between two scores and make the intervals slightly too narrow. The intervals also reflect only the sampling of individuals: they do not include the uncertainty of the GWAS effect estimates or of the published weights.
+Within a comparison, every score compared with the same published score was evaluated on the same drawn individuals in each replicate. The replicates are therefore paired across the weighting methods, and likewise across the lead-SNP and full scores and across the biological increments. For each comparison, a new random-number generator was initialised with the same fixed seed. The intervals of a comparison therefore do not depend on the order in which the comparisons were processed or on which other comparisons were run. Because all comparisons use the same 525 individuals, they also share the same sequence of drawn samples, so the intervals of different comparisons are not based on independent resamples. A replicate correlation is undefined when the resampled values of a score are all equal. Such replicates were excluded before the percentiles were calculated.
+
+The bootstrap does not require the sampling distribution of ρ to be normal, but it is not free of assumptions. It treats the 525 individuals as independent draws from the population they represent, and its accuracy depends on the sample size and on the shape of the sampling distribution.
+
+**Differences between weighting methods.** The GWAS-weighted score served as the baseline. The equal-weighted and biologically weighted scores were compared with it through the difference
+
+$$
+\Delta\rho = \rho_{\mathrm{method}} - \rho_{\mathrm{GWAS\text{-}weighted}} ,
+$$
+
+where $\rho_{\mathrm{method}}$ is the rank correlation of the equal-weighted or biologically weighted score with the published score, and $\rho_{\mathrm{GWAS\text{-}weighted}}$ that of the GWAS-weighted score with the same published score. A positive Δρ indicates higher agreement with the published score than the baseline, and a negative Δρ lower agreement. The point estimate is the difference in the full sample.
+
+The two correlations are calculated in the same individuals against the same published score, so they are statistically dependent. Their separate confidence intervals therefore do not give a valid interval for the difference. The interval for Δρ was calculated with a paired bootstrap: in each replicate, both correlations were computed from the same drawn individuals and their difference was taken. The 2.5th and 97.5th percentiles of these differences formed the 95 % interval.
+
+When all SNPs of a domain score have the same biological multiplier (Section 5.4), the biologically weighted score is a constant positive multiple of the GWAS-weighted score. The two scores then rank individuals identically, so Δρ = 0 by construction, in the full sample and in every replicate.
+
+**Statistical measures by analysis.** Table 5.9 lists the measures reported for each analysis. The design of the analyses is described in Sections 5.5–5.7.
+
+*Table 5.9. Statistical measures by analysis.*
+
+| Analysis | Statistical measures |
+|---|---|
+| Main benchmark comparisons | ρ of each weighting method with the published score, with Fisher-z and percentile bootstrap 95 % CIs |
+| Weighting-method comparisons | Δρ of the equal-weighted and biologically weighted scores relative to the GWAS-weighted score, with paired bootstrap 95 % CIs |
+| Lead-SNP comparison | ρ of the lead-SNP score and of the full GWAS-weighted score, each with Fisher-z and bootstrap 95 % CIs; $\Delta\rho_{\mathrm{full-lead}}$ with paired bootstrap 95 % CI |
+| Top-k analysis | ρ of each top-k score, with Fisher-z 95 % CI |
+| Regional decomposition | ρ of the GWAS-weighted score with the full published score and with its regional and outside components, each with Fisher-z 95 % CI |
+| Biological-weight sensitivity | ρ at each increment, with Fisher-z 95 % CI; Δρ relative to the GWAS-weighted score, with paired bootstrap 95 % CI |
+| Perceived-age comparison | ρ of each weighting method, domain and candidate set, before and after overlap removal, with Fisher-z and bootstrap 95 % CIs; Δρ of the equal-weighted and biologically weighted scores relative to the GWAS-weighted score, with paired bootstrap 95 % CIs |
+
+For the lead-SNP comparison, the difference
+
+$$
+\Delta\rho_{\mathrm{full-lead}} = \rho_{\mathrm{full}} - \rho_{\mathrm{lead}}
+$$
+
+was calculated, where $\rho_{\mathrm{full}}$ is the rank correlation of the full GWAS-weighted domain score with the published score, and $\rho_{\mathrm{lead}}$ that of the score built from the lead SNP alone (Section 5.5). It measures the change in agreement when the remaining retained SNPs are added to the lead SNP. Its interval was calculated with the paired bootstrap described above. A difference between two correlations is not a proportion of explained variance or of genetic information.
+
+**Interpretation of uncertainty.** The analyses were exploratory. Estimates were reported with 95 % confidence intervals, without adjustment for multiple comparisons. Findings were interpreted with consideration of effect magnitude, statistical uncertainty and the number of comparisons performed. No hypothesis tests were carried out, and no p-values were calculated for the score-agreement comparisons. The GWAS p-values used in this study come from the discovery studies and served only to select and order variants (Sections 5.3–5.5).
+
+For orientation, at $\hat{\rho} = 0$ and $n = 525$ the Fisher-z interval extends about 0.086 on either side of zero. This figure describes the precision of a single estimate. It is not a detection threshold or a minimum detectable effect.
+
+Whether an interval includes zero was determined from the unrounded values. Where rounding to three decimal places would obscure this, more decimal places were reported. Interval limits that lie very close to zero were described with caution, because their position relative to zero can depend on the random resampling. Conclusions were not based solely on whether an interval includes zero, and marginal differences around zero were not taken as evidence for or against a difference.
+
+**Assumptions and limitations.** Both interval methods treat the 525 individuals as independent observations. Founder status excludes the parent–offspring relationships recorded in the pedigree, but it does not guarantee that the individuals are genetically unrelated (Section 5.3). The individuals also come from five European populations (CEU, FIN, GBR, IBS and TSI), and differences in allele frequency between them can contribute to covariation between two scores. Relatedness and population structure can violate the independence assumption, in which case the intervals may not have their nominal coverage. The direction and size of any such effect were not assessed. The sample of 525 individuals limits the precision with which small correlations can be estimated. Tied ranks and discrete score distributions can reduce the accuracy of both the Fisher-z approximation and the bootstrap percentiles. Finally, the intervals reflect only the uncertainty from sampling individuals. Uncertainty in the GWAS effect estimates, in the published weights and in the selection of variants is not propagated through the bootstrap.
 
 ### Notes for 5.8 (delete before submission)
 
-- **Sources:**
-  - Formulas and checks: [scripts/thesis_figures.py](../scripts/thesis_figures.py) and [docs/benchmark_confidence_intervals.md](../docs/benchmark_confidence_intervals.md).
-  - Follow-up measures: [scripts/scoring_comparison.py](../scripts/scoring_comparison.py), [scripts/regional_overlap.py](../scripts/regional_overlap.py), [scripts/biological_sensitivity.py](../scripts/biological_sensitivity.py) and [pipeline/perceived_age_comparison.py](../pipeline/perceived_age_comparison.py).
-- **PROPOSAL, please confirm:** the "touching zero" rule is new. Your earlier note asked whether to state a rule for borderline intervals, so I wrote one: report to three decimals; a bound that rounds to 0.000 "touches zero". This fits the tanning and skin-colour intervals at increment 0.5, which have a bound within 0.0003 of zero. Change or drop it as you like.
-- **Precision figure:** 1.96 × √(1/522) = 0.0858 at ρ = 0, using the Bonett–Wright SE.
-- **Bonferroni sentence:** 0.05/8 gives z = 2.73 instead of 1.96, so each interval is about 40 % wider. It is offered as a reading aid, not applied. [docs/benchmark_confidence_intervals.md](../docs/benchmark_confidence_intervals.md) still says "10 comparisons … 99.5 %", which assumes LOX-1 and IL-6 are in the primary set. Not changed.
-- **Fresh generator, what it means:** each comparison creates `np.random.default_rng(20261207)` again. As a result, all comparisons use the same resampled individuals. That is legitimate and makes the results independent of order, but if an examiner asks, it means the bootstrap draws are shared across comparisons, not independent.
-- **ECM Δρ = 0 by construction** applies to actinic keratosis in the extracellular-matrix domain: both of its SNPs have the same evidence count. The draft states the general rule; the results chapter can name the case.
-- **Bonett & Wright (2000), Psychometrika 65:23–28:** please check the citation.
+- **References to check:**
+  - Bonett & Wright (2000). *Psychometrika* 65(1):23–28. https://doi.org/10.1007/BF02294183 (verified)
+  - Efron & Tibshirani (1993). *An Introduction to the Bootstrap*. Chapman & Hall. https://doi.org/10.1201/9780429246593. The DOI is for the 1994 CRC reprint. Use the same year as in chapter 6.
+- **Verified against the code:**
+  - `fisher_ci`, `bootstrap_spearman` and `percentile_ci` in [scripts/thesis_figures.py](../scripts/thesis_figures.py). z is 1.959963984540054. Percentiles use `np.quantile` with linear interpolation.
+  - A new generator with seed 20261207 is created for each comparison in all four scripts and in [pipeline/perceived_age_comparison.py](../pipeline/perceived_age_comparison.py). As a consequence, all comparisons share the same resampled individuals; the draft states this.
+- **Still open:**
+  - **Undefined bootstrap replicates:**
+    - main benchmark: none (`undefined_bootstrap_replicates: {}` in [results/thesis_figures/manifest.json](../results/thesis_figures/manifest.json));
+    - perceived age: 10,000 valid draws in every defined row;
+    - [scripts/scoring_comparison.py](../scripts/scoring_comparison.py) and [scripts/biological_sensitivity.py](../scripts/biological_sensitivity.py) drop them without counting.
+
+    The draft states the rule only.
+  - **Table 5.9:** add the two descriptive measures without intervals if the Results chapter uses them. These are the rank correlation of the biologically weighted with the GWAS-weighted score (sensitivity analysis), and of the regional component with the full published score (regional decomposition).
+- **For the Results or Discussion chapters:**
+  - **Borderline intervals at increment 0.50:** for ease of tanning the lower limit is +0.000297142, which excludes zero. For skin colour the upper limit is +0.0000973669, which includes zero. Both round to 0.000. The perceived-age pigmentation interval (Step 7, biological minus GWAS-weighted) has a lower limit of −0.0002. Sources: [results/biological_sensitivity/sensitivity.tsv](../results/biological_sensitivity/sensitivity.tsv) and [results/scores/perceived_age/summary.md](../results/scores/perceived_age/summary.md).
+  - **Lead-SNP and full ρ with opposite signs:** hand grip strength (lead +0.047, full −0.023) and IL-6 (lead −0.028, full +0.064). This is why no ratio is reported.
+  - **Δρ = 0 by construction:** actinic keratosis in the ECM domain, where both SNPs have the same evidence count.
+  - **Precision:** 1.96 × √(1/522) = 0.0858 at ρ = 0.
+- **Repository:** [results/scoring_comparison/manifest.json](../results/scoring_comparison/manifest.json) records numpy 2.0.2 and pandas 2.2.3. The other manifests record numpy 2.5.5 and pandas 2.3.3, so the scoring comparison ran in a different environment. This is relevant to 5.9 and 6.8.
+- **Resolved:** the following were removed on request: the "touching zero" rule, the Bonferroni sentence, and the fraction of ρ reached by the lead SNP.
 
 ## 5.9. Ethics, Data Access, and Reproducibility
 
@@ -531,48 +817,140 @@ Describe relevant approvals, privacy protections, access restrictions, and licen
 
 ### Draft
 
-**Ethics and privacy.** The study used only publicly available GWAS summary statistics, published polygenic scores, public annotation resources and the open-access 1000 Genomes genotype data. No individual-level data were collected, no phenotype data on individuals were used, and no ethics approval was required. The 1000 Genomes participants consented to the open release of their genotypes for research (The 1000 Genomes Project Consortium, 2015). Their samples appear in this study only under their public sample identifiers, and the per-person scores computed for them carry no phenotypic or health information.
+**Ethics and privacy.** No new participant data were collected for this study, and no individual-level phenotype measurements were used. The study did, however, use existing individual-level genotype data: the openly released genotypes of the 1000 Genomes Project (The 1000 Genomes Project Consortium, 2015; Byrska-Bishop et al., 2022). Individual genetic scores were calculated from the genotypes of the 525 European-ancestry pedigree founders of this collection (Section 5.2). These individuals were identified only by their publicly available sample identifiers. According to the project's sample collection principles, participants consented to the public release of their data, without individual identifiers or medical information, for use by researchers worldwide (IGSR, 2015). All other inputs were summary-level association data, published polygenic scores or annotation resources.
 
-**Data access and terms of use.** All resources were obtained from their public distribution points and used under the providers' terms of use, which require citation of the source (Table 5.1). Published polygenic scores were used under the licence stated for each score in the PGS Catalog. Summary statistics from deCODE, FinnGen, SCALLOP and Haworth et al. (2020) were used under the release terms of each provider. The raw files are not included in the code repository, mainly because of their size, and can be obtained from their sources (Section 5.9.1).
+The genetic scores were calculated for research purposes only, to compare scoring methods in a reference sample. They were not interpreted for any individual, have not been clinically validated, and were not used for diagnosis or any other clinical purpose. Because they are derived from individual genotypes, they are treated as individual-level derived data. [Ethics: whether this use of the 1000 Genomes data required ethics approval or a formal exemption under the applicable institutional requirements is to be confirmed.]
 
-**Recorded for reproducibility.** The analysis was designed so that every result can be traced to the exact inputs and parameters that produced it:
+**Data access and terms of use.** The resources and their provenance are listed in Table 5.1. Their access and reuse conditions differ (Table 5.10). Most resources can be downloaded or queried without registration. The FinnGen summary statistics are released after an online request, and the deCODE files are downloaded through a form on the provider's website. Some resources are released under a standard open licence. Others are governed by provider-specific terms of use, which in some cases add conditions set by the original data owners. The conditions in Table 5.10 are those published by the providers at the time of writing. The terms in force when the files were obtained were not recorded and may have differed. Each resource was cited as its provider requests. The licences of these external resources are separate from the software licence of the project code (Section 5.9.1).
 
-- *Manifests.* From LD clumping (Step 8) onwards, every step, every benchmark and every follow-up analysis writes a manifest that records the SHA-256 hash of each input and output file, the parameters used and the external commands run. The ranked candidate table produced by Steps 1 to 7 is sealed by its hash in Step 8 and checked again by the scoring steps, so a score cannot silently be combined with a ranking from a different run. The manifests also record local file paths, which are specific to the machine used; the hashes, not the paths, identify the inputs.
-- *Fixed parameters and seeds.* Thresholds and weights are defined in the pipeline's configuration module, in the per-trait settings files and as named constants in the code, never entered by hand. All random resampling uses the fixed seed 20261207 (Section 5.8).
-- *Exclusion audits.* Every excluded candidate, variant or sample is recorded with its reason (Section 5.3).
-- *Software.* The analysis ran on Python 3.13.7 with PLINK v2.0.0-a.7.10 (Chang et al., 2015). Python dependencies are specified as version ranges, for example pandas ≥ 2.0 and < 3.0; no lock file of exact versions was kept.
-- *Tests.* The code is covered by 433 automated tests on small synthetic data, which run on Python 3.10, 3.11 and 3.12 at every change. Tests that need PLINK are skipped where it is not installed, as in the automated runs.
-- *Corrections.* Errors found during development, the affected steps and the effect of each correction are listed in Appendix X (Section 5.3).
+*Table 5.10. Access and reuse conditions of the external resources, as published by the providers.*
 
-How the manifests, checks and tests are implemented is described in Chapter 6.
+| Resource | Access | Terms stated by the provider |
+|---|---|---|
+| GWAS Catalog, including discovery summary statistics obtained through it | Open download | EMBL-EBI Terms of Use, with attribution expected; summary statistics released under CC0 unless otherwise stated (GWAS Catalog, 2026) |
+| Human Protein Atlas | Open download | CC BY 4.0 (Human Protein Atlas, 2026) |
+| GTEx v10 QTL tables | Open-access tier of the GTEx Portal; individual-level GTEx data are available only through controlled access | [Portal terms not verified] |
+| deCODE pQTL summary statistics | Download through a form on the provider's website | [Terms not verified] |
+| PubMed, through NCBI E-utilities | Public web service | NCBI usage policies, including request-rate limits; NCBI places no restrictions on the use of the data it holds, but third-party rights may apply (NCBI, 2026) |
+| UniProt REST API | Public web service | CC BY 4.0 (UniProt Consortium, 2026) |
+| Reactome | Open download | Data released under CC0 (Reactome, 2026) |
+| 1000 Genomes Project high-coverage collection | Open access, without embargo; obtained as PLINK 2 files from the PLINK resources page | EMBL-EBI Terms of Use; reuse conditions vary between data collections; citation required (IGSR, 2026) |
+| PGS Catalog scoring files | Open download | EMBL-EBI Terms of Use, plus any score-specific terms set by the authors (PGS Catalog, 2026) |
+| FinnGen R12 summary statistics | Released after an online request | FinnGen terms of usage: free use by the scientific community, with acknowledgement and citation; not intended as a basis for product development, marketing or health-related claims (FinnGen, 2026) |
+| SCALLOP CVD1 summary statistics | Open download from Zenodo | CC BY 2.0 (Folkersen, 2020) |
+| Perceived-age summary statistics, University of Bristol data repository | Open download | CC BY 4.0 (Haworth, 2020) |
+| UCSC liftOver chain files | Open download | [Terms not verified] |
+
+The raw input files are not included in the code repository. The main reason is their size; for the resources accessed through a request or form, redistribution conditions were also not established. The repository does contain small derived extracts, such as the curated effect sizes of the trait-specific scores and the evidence tables of Steps 2 to 5 (Section 5.9.1). [Data redistribution: whether the provider terms permit these extracts to be shared, in particular for deCODE and FinnGen, is to be confirmed.] The perceived-age publication is Roberts et al. (2020), and the summary statistics are cited as the deposited dataset (Haworth, 2020).
+
+**Traceability and reproducibility.** Three levels are distinguished here. *Traceability* means that the recorded inputs, settings and processing steps that produced a result can be identified. *Computational reproducibility* means that the reported results can be recreated from the same inputs with the same software. *Scientific replication* means that the findings are evaluated in independent data. The measures below support traceability and, within the limits stated at the end of this section, computational reproducibility. Scientific replication was outside the scope of the study (Section 5.5).
+
+Many intermediate files are identified by SHA-256 checksums. A checksum is a fixed-length fingerprint of the exact content of a file: any change to the file changes the checksum. Recorded checksums allow a later run to confirm that it uses identical files and allow a step to reject an input that has changed since it was recorded. The checksums in this study were calculated locally from the files as they were used. They show that a file has not changed since it was recorded, but they do not show that it matches the provider's original release, which would require a checksum published by the provider. In particular, no upstream checksum or download record was available for the original 1000 Genomes download, so its exact release could not be authenticated (Section 5.2). The prepared European reference panel is identified by locally recorded SHA-256 checksums of its three genotype files. Not every original input has a recorded checksum: the raw files used in Steps 2 to 5 do not, and the PubMed and UniProt queries are identified only by the values stored in the results.
+
+What is recorded differs between the stages of the pipeline (Table 5.11). The implementation of the manifests and of the checks between steps is described in Chapter 6 (Sections 6.3 and 6.4).
+
+*Table 5.11. Records kept for traceability, by pipeline stage.*
+
+| Pipeline stage | Records kept |
+|---|---|
+| Steps 1–7 | The result table of each step. Step 1 records the SHA-256 checksum of the GWAS Catalog file in its association ledger. Steps 1 to 7 write no manifest. |
+| Step 8 | A manifest with the checksum of the Step 7 ranked table, the LD settings, the PLINK command and version, the reference sample identifiers and the checksums of the reference genotype files |
+| Step 9 | A report that records the checksum of its Step 8 input and confirms that the Step 8 manifest was verified |
+| Steps 10–13 | A manifest for each stage, with checksums of its inputs and outputs. Each stage verifies the records of the stages it builds on before use |
+| Published-score benchmarks | A manifest with the checksum of the scoring file, the reference checks, the exclusion counts and the PLINK commands, and an audit of the matching of each published variant |
+| Follow-up analyses | A manifest for each analysis, with its parameters, random seed, input and output checksums and, where recorded, the versions of the libraries used |
+
+**Parameters and random seeds.** The domain definitions, the scoring thresholds and the weights of the priority score are defined in the pipeline's configuration module (`pipeline/config.py`). The trait-specific settings of the scores are stored in one JSON file per trait. Further analysis parameters are defined as named constants in the code or as command-line arguments with recorded defaults, and the values used are written to the manifests. All bootstrap analyses used the fixed seed 20261207, with a separate random-number generator initialised for each comparison (Section 5.8).
+
+**Software and dependencies.** The documented environment for the reported analyses comprised Python 3.13.7 and PLINK v2.0.0-a.7.10 (Chang et al., 2015), with the Python libraries pandas, NumPy, PyArrow, Matplotlib and Requests (Section 6.5). The PLINK version is recorded in every manifest that involves PLINK, and some analysis manifests also record the exact versions of individual libraries. The Python dependencies are specified as version ranges in the requirements file and the package metadata. NumPy is listed explicitly. No complete lock file of exact versions and no container image were kept for the original analysis, so an installation made later may receive different versions within the specified ranges (Sections 6.5 and 6.8).
+
+**Automated testing.** The code is covered by 433 automated tests that use small synthetic data sets, built inside the tests or written by hand in the formats of the real resources with invented values. The tests run automatically on Python 3.10, 3.11 and 3.12 for every push to the main branch and every pull request that targets it. Python 3.13, which produced the reported results, is not part of this automated environment. Tests that require PLINK 2 are skipped when it is not installed, as in the automated runs, and test coverage was not measured. Passing tests show that the code behaves as specified on these test data. They do not establish the scientific validity of the results or their complete reproducibility (Section 6.7).
+
+**Audit trails and corrections.** The exclusions made by the main selection steps are recorded in audit tables, together with their reasons. These include the candidate-panel audit of Step 9, the eligibility and sample-quality audits of each trait-specific score, and the variant-matching audits of the published-score benchmarks (Section 5.3). The large benchmark matching audits are kept locally and are not part of the repository (Section 5.9.1). Methodological corrections made during development are recorded in a correction log. For each correction, it describes the change, the affected steps and outputs, and the Git commit at which the earlier results can be found. The corrections are summarised in Appendix X.
+
+**Limitations.** Several aspects of the analysis cannot be reproduced exactly:
+
+- release versions and retrieval dates were not recorded for several resources (Table 5.1);
+- the original 1000 Genomes download could not be authenticated against an upstream checksum;
+- resources queried at run time, such as PubMed and UniProt, change over time, so a new query can return different values from those stored in the results;
+- the Python dependencies are specified as version ranges, without a complete lock file;
+- the full analysis requires several documented commands rather than a single reproduction script (Section 6.8);
+- the environment of the automated tests differs from the local environment that produced the reported results.
+
+The recorded inputs, settings and checksums therefore support the traceability of each result, but they do not guarantee that every result can be recreated exactly.
 
 ### 5.9.1. Data and code availability
 
 #### Draft
 
-The code, configuration files and results are available at https://github.com/michelepfister/skin-ageing-polygenic-scores under the MIT licence. The version used for this thesis is [release tag or commit, and DOI if archived].
+The code, configuration files and results are held in a Git repository at https://github.com/michelepfister/skin-ageing-polygenic-scores. At the time of writing, the repository is private. [Repository access: to be decided before submission, either public release or access for the examiners.] The package metadata (`pyproject.toml`) declares the MIT licence for the project code, but the repository does not yet contain a separate licence file. [Licence file: to be decided.] No release tag, archived version or DOI exists yet. The package version number, 1.0.0, is not linked to a specific commit and therefore does not identify the thesis version on its own. The version used for this thesis is [release tag or commit, and DOI if archived].
 
 The repository includes:
 
-- the pipeline and analysis code, with the tests and their synthetic data;
-- the per-trait settings and the curated effect extracts used for the trait scores;
-- the result tables of every step, including the per-person scores of the 525 reference individuals, the benchmark agreement tables, and the figures;
-- the manifests and exclusion audits;
-- the list of reference samples and the script that builds the reference panel from the public 1000 Genomes files, with the expected hashes of its output.
+- the pipeline and analysis source code, with the automated tests and their small synthetic test data;
+- the configuration module and the trait-specific settings;
+- the curated effect extracts used for the trait-specific scores;
+- the result tables of Steps 1 to 9, including the ranked candidates and the final candidate panel;
+- the checkpoints of Steps 10 to 13 for each trait, including the individual genetic scores of the 525 reference individuals under their public sample identifiers;
+- the benchmark agreement tables and the tables of the follow-up and sensitivity analyses, with their manifests;
+- the available manifests and exclusion audits, except the large benchmark matching audits;
+- the summary figures of the benchmark and follow-up analyses, in PNG and PDF format;
+- the script that prepares the European reference panel, the list of selected samples, its validation counts and the locally recorded checksums of the prepared genotype files.
 
-The following inputs are not redistributed, because of their size or their terms of use: the GWAS Catalog associations, the Human Protein Atlas expression table, the GTEx eQTL files, the deCODE pQTL files, the Reactome mapping file, the 1000 Genomes genotypes, the published scoring files, and the perceived-age summary statistics. Each can be obtained from the source given in Table 5.1, and the expected SHA-256 hash of each file is recorded in the manifests, so that a downloaded copy can be checked before use. PubMed counts and UniProt mappings are retrieved at run time; the values used are stored in the results.
+Several locally generated files are excluded from the repository by its ignore rules. They include the LD working files of Step 8, the variant-matching audits of the benchmarks and most of the per-trait figures of Step 13, which are PDF files. These files can be regenerated with the documented commands (Section 6.8).
+
+To reproduce the analysis, the following resources must be obtained separately from the sources in Table 5.1: the GWAS Catalog associations file, the Human Protein Atlas expression table, the GTEx eQTL tables, the deCODE pQTL files, the Reactome mapping file, the 1000 Genomes genotypes, the PGS Catalog scoring files, the perceived-age summary statistics and the UCSC chain file. The full discovery GWAS summary statistics are needed only to regenerate the curated effect extracts. PubMed and UniProt are queried at run time, and the values used in the reported analysis are stored in the result tables. Local copies of the raw files can be compared with the checksums recorded in the manifests, where such checksums exist (Table 5.11).
 
 ### Notes for 5.9 and 5.9.1 (delete before submission)
 
-- **MUST resolve before submission: private repository.** Examiners can't open a private repository. Make it public, or give the examiners access, and adjust the first sentence of 5.9.1. A release tag, ideally archived on Zenodo for a DOI, fills the [release tag] placeholder. The current head of this branch is not a good choice, because it contains draft notes.
-- **No LICENSE file:** MIT is declared only in [pyproject.toml](../pyproject.toml), and the repository has no `LICENSE` file. GitHub and most readers look for the file, so add one before you make the repository public. I haven't added it.
-- **Ethics sentence:** your answer was "not that I know of". The draft states it plainly; please confirm with your supervisor. The sentence about per-person scores is new. They are stored in the repository (36 `individual_scores.tsv` files) under the public 1000 Genomes sample IDs. 1000 Genomes consent permits this, but your supervisor may want to know.
-- **1000 Genomes citation:** the consent sentence cites the 2015 phase 3 paper; Byrska-Bishop et al. (2022) is the high-coverage data you used (5.2). Cite both, or only Byrska-Bishop if you prefer.
-- **Terms of use, deliberately general:** I haven't checked each provider's exact licence, so the draft says "release terms of each provider" and "the licence stated for each score". The old bullet's list (GWAS Catalog / Reactome / HPA "open with citation", GTEx "open access", PGS Catalog "varies per score") is plausible, but I haven't verified it. If Table 5.1 gets a licence column, that is the place for it.
-- **Three draft sentences already corrected, so you don't need to act:**
-  - **Redistribution:** I first wrote that no provider's terms allow redistribution. Several sources are CC0 or CC BY, so the draft now says the files are left out mainly because of their size.
-  - **Manifests:** Steps 1–7 write no manifest; the first is Step 8's, which seals the Step 7 table by its hash. Steps 11 and 12 check that hash again. I changed "every step" to "from LD clumping onwards" here and in 5.1, and narrowed the same claim in 5.5. Step 9 records its input hash in its report rather than in a manifest.
-  - **Parameters:** they live in `config.py`, in the per-trait JSON settings and in named constants such as `BIOLOGICAL_INCREMENT` and `TOP_K`, not in "a single configuration file".
-- **PLINK in CI:** CI installs only the Python dependencies, so the PLINK tests are skipped there. The draft says so.
-- **Figures:** PDFs are git-ignored (`*.pdf`), so only the PNG figures are in the repository. The draft says "the figures", which is true for the PNGs.
-
+- **Outstanding decisions (bracketed in the draft):**
+  1. **Ethics approval or exemption.** Confirm with your supervisor. The repository holds 36 `individual_scores.tsv` files under public 1000 Genomes sample IDs.
+  2. **Repository access.** The repository is private; confirmed with `gh` on 16 Dec 2026. Make it public or give the examiners access.
+  3. **Licence file.** MIT is declared only in [pyproject.toml](../pyproject.toml).
+  4. **Thesis release.** There is no tag, release or DOI. Version 1.0.0 is not tied to a commit, and the current branch head contains draft notes.
+  5. **Redistribution of derived extracts.** These include the deCODE-derived minimum p-values in [results/03_eqtl_pqtl_evidence.tsv](../results/03_eqtl_pqtl_evidence.tsv) and the FinnGen (actinic keratosis) and SCALLOP (IL-6, LOX-1) values in the `data/` effect extracts. SCALLOP is CC BY 2.0; FinnGen states no redistribution rule.
+- **References to check:**
+  - The 1000 Genomes Project Consortium (2015). *Nature* 526:68–74. https://doi.org/10.1038/nature15393
+  - Byrska-Bishop et al. (2022), Roberts et al. (2020) and Chang et al. (2015), as in 5.2 and 5.3.
+  - Haworth, S. (2020). *Summary results of GWAS for perceived age (02/2020)*. University of Bristol. https://doi.org/10.5523/bris.21crwsnj4xwjm2g4qi8chathha
+  - Folkersen, L. (2020). *SCALLOP CVD1* [dataset]. Zenodo. https://doi.org/10.5281/zenodo.2615265
+  - Provider pages, all accessed 16 Dec 2026:
+    - IGSR (2015), https://www.internationalgenome.org/sample_collection_principles
+    - IGSR (2026), https://www.internationalgenome.org/IGSR_disclaimer
+    - GWAS Catalog (2026), https://www.ebi.ac.uk/gwas/docs/about
+    - Human Protein Atlas (2026), https://www.proteinatlas.org/about/licence
+    - NCBI (2026), https://www.ncbi.nlm.nih.gov/home/about/policies/
+    - UniProt Consortium (2026), https://www.uniprot.org/help/license
+    - Reactome (2026), https://reactome.org/license
+    - PGS Catalog (2026), https://www.pgscatalog.org/about/
+    - FinnGen (2026), https://www.finngen.fi/en/access_results
+  - The EMBL-EBI terms that several of these refer to: https://www.ebi.ac.uk/about/terms-of-use
+- **Draft text to fix:** the licence page is cited as "UniProt Consortium (2026)" and the paper as "UniProt Consortium (2025)". They are easy to confuse; consider "UniProt (2026)" for the page.
+- **Facts still to verify (marked [ ] in Table 5.10):**
+  - **GTEx:** the portal pages are rendered by JavaScript. The split between open access and dbGaP is confirmed, but not the licence name.
+  - **deCODE:** neither the summary-data page nor the form page shows any terms.
+  - **UCSC chain files:** not checked.
+- **1000 Genomes consent:**
+  - The sample collection principles page (approved 30 June 2015) gives the consent criteria of the project's ELSI group, including public release "but no individual identifiers or medical information".
+  - It does not say directly that no phenotypes were collected.
+  - No explicit IGSR statement prohibiting re-identification was found.
+- **Repository contents (checked with `git ls-files`):**
+  - Eight PDFs are tracked despite the `*.pdf` rule, because they were force-added: the four summary figures and four Step 13 figures for tanning and skin colour.
+  - On disk there are 37 Step 13 figures; 4 are tracked.
+  - Before making the repository public, also check:
+    - `Thesis doc/Master_Thesis_V3.docx` and the chapter drafts;
+    - the presentation;
+    - the tracked Office lock file `presentations/skin_ageing_progress_meeting/~$skin_ageing_progress_meeting.pptx`. `.gitignore` only covers `~$*.docx`.
+- **Provenance gaps:**
+  - The raw inputs of Steps 2 to 5 (HPA, GTEx, deCODE, Reactome) have no checksum in any manifest.
+  - Step 1 records the GWAS Catalog checksum in every row of `01_gwas_associations.tsv`, and Step 10 records it as `catalog_sha256`.
+  - No manifest records the Python version; 3.13.7 comes from the documented environment (Section 6.5).
+- **Other:**
+  - CI installs `requirements-dev.txt`, which is `requirements.txt` plus pytest and ruff.
+  - The FinnGen access page lists DF13 as the latest release; R12 was used.
+  - Appendix X still needs to be written, from [docs/corrections.md](../docs/corrections.md).
+- **Resolved:**
+  - **PGS Catalog licences:** the "Terms and Licenses" field of all nine benchmark scores holds only the default statement: cite appropriately, and follow any licensing restrictions set by the authors. This was checked through the PGS Catalog API on 16 Dec 2026. No score has its own licence, so the Table 5.10 row stands.
+  - The ethics sentence, the "no health information" claim and the generic terms sentence were replaced.
+  - The note saying PDFs are gitignored was corrected.
+  - "Small sampled and synthetic" test data, in the Automated testing paragraph of 5.9 and in the 5.9.1 list, now reads "synthetic". This is consistent with Section 6.7: the fixtures are written by hand with invented values and contain no samples of the real resources.
