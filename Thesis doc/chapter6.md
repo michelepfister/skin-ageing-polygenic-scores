@@ -444,42 +444,106 @@ Where a value is unusable but should not stop the run, it is kept and marked rat
 
 Explain installation, dependency management, environment setup, versioning, and user documentation. Describe how another researcher can execute the workflow consistently.
 
-- **Cover:** installation: clone the repository, run `make install-dev` (or create a venv and `pip install -r requirements-dev.txt`), then install PLINK 2 separately ("Requirements" and "Setup" in [README.md](README.md)).
-- **Cover:** data setup:
-  - Download the raw inputs ("Input data" in [README.md](README.md)).
-  - Build the reference panel (`European GRCh38 reference panel/output/README.md`).
-  - Follow the per-domain benchmark READMEs: [pigmentation](data/skin_colour_benchmark/README.md), [inflammation](data/inflammation_benchmark/README.md), [oxidative stress](data/oxidative_stress_benchmark/README.md), [other domains](data/ageing_domain_benchmarks/README.md).
-- **Cover:** documentation:
-  - The README (repository layout, steps, commands, main results).
-  - The method notes in [docs/](docs/): `biological_prioritization.md`, `ld_clumping.md`, `final_candidate_panel.md`, `benchmark_confidence_intervals.md` and `corrections.md`.
-  - Module docstrings and the `--help` output of each command.
-- **Cover:** versioning:
-  - Git history on GitHub, with changes merged through pull requests (#6–#10).
-  - Package version `1.0.0` in [pyproject.toml](pyproject.toml).
-  - The correction log ties output changes to commits.
-- **Cover:** reproducing the results:
-  - Run order: Steps 1–9, then Steps 10–13 per trait, then the follow-up scripts.
-  - Expected run times: about 18 minutes for the sensitivity analysis and about 5 minutes per regional-overlap run.
-  - Compare the output hashes with the manifests.
-  - The seeds are fixed.
-- **FLAG (missing):** there is no release tag for the thesis version, and `1.0.0` is not tied to a commit. I suggest tagging the final commit (for example `thesis-v1.0`) and adding a Zenodo DOI (see 5.9.1).
-- **FLAG (missing):** there is no container, conda environment file or lock file, and PLINK 2 is installed by hand. State this as a limitation, or add an environment file that pins Python and PLINK 2.
-- **FLAG:** the manifests contain absolute local paths, which you decided to keep. Say that on another machine the hashes, not the paths, identify the inputs.
-- **FLAG (missing):** no single command reproduces everything in the thesis (Steps 1–9, Steps 10–13 for all nine traits, the benchmarks and the scripts). The commands are spread across the README and four data READMEs. A command table in an appendix would close this gap.
-- **QUESTION:** do you want to add a reproduction script or a lock file before submission, or describe the current state as a limitation?
+### Draft
+
+The workflow is distributed as a Git repository that contains the code, the tests, the documentation, the per-trait settings and the results reported in this thesis. It is not installed as a package: a user works in a copy of the repository and runs every command from its top-level folder.
+
+**Installation.** The repository is cloned, and a virtual environment is created with Python 3.10 or later. The Python dependencies are then installed from the requirements file, which contains the version ranges listed in Table 6.5. A second requirements file adds the test and style-check tools. The Makefile combines these steps into a single command (Section 6.6). The package metadata in `pyproject.toml` record the name, the version, the required Python version, the licence and the same dependency ranges. PLINK 2 is not a Python package and was installed separately. The workflow finds it on the system path or through an environment variable, and its version can be checked with `plink2 --version`.
+
+**Data setup.** The raw inputs are not part of the repository (Section 5.9.1). A user downloads them from the sources given in the README and places them in the data folder under the expected file names. Inputs kept elsewhere can be named through environment variables instead (Section 6.6). The reference panel is built from three files from the PLINK 2 resources page by a shell script in the repository. The script selects the 633 European individuals, checks the sample identifiers and populations, and writes the PLINK 2 fileset together with counts and validation reports. The SHA-256 checksums of the prepared files are kept in the repository, so a rebuilt panel can be compared with the one used here. No checksums of the original downloads were available, so a rebuilt panel can be shown to match the prepared files, but not to come from the same upstream release (Section 5.2). The per-trait settings and the curated effect extracts are included in the repository. The published scoring files are downloaded from the PGS Catalog into a separate folder.
+
+**Documentation.** The documentation is kept in the repository as Markdown files next to the code (Table 6.8).
+
+*Table 6.8. User documentation in the repository.*
+
+| Document | Content |
+|---|---|
+| README | Repository layout, requirements, installation, input data and their sources, the commands for every step and analysis, tests, and a summary of the main results |
+| Method notes (`docs/`) | Biological prioritisation and ranking, LD clumping, panel assembly, benchmark confidence intervals, and the correction log |
+| Benchmark guides (`data/`) | One per group of domains: the discovery GWAS of each trait, how its effects were extracted and checked, and the commands for its scores and benchmark |
+| Reference panel guide | Origin of the genotype files, how the panel was prepared, and how to rebuild it |
+| Module docstrings and `--help` | Purpose, inputs, outputs and options of each step and script |
+
+The README is the entry point and links to the other documents. The method notes explain the reasons for the main design decisions in more detail than the code comments. The correction log lists every change that altered the results of Steps 1 to 9 (Section 6.7).
+
+**Versioning.** Git tracked changes to the source code throughout development, and the repository was hosted on GitHub. The automated tests ran on every change submitted to the main branch (Section 6.7). The package carries the version number 1.0.0. The results are stored in the repository together with the code, so the code version that produced each result can be identified from the Git history. The correction log documents the methodological changes and their effects on the results, with references to the corresponding Git commits. The version used for this thesis is identified in Section 5.9.1.
+
+**Reproducing the results.** Another researcher reproduces the results in the following order:
+
+1. Install the environment and PLINK 2, obtain the raw inputs and build the reference panel.
+2. Run Steps 1 to 9 with the runner, without options.
+3. For each of the nine traits, run Steps 10 to 13 and the benchmark against the published score with the commands in that trait's benchmark guide, then rebuild the benchmark summary.
+4. Run the analysis scripts for the confidence intervals and figures, the sensitivity analysis, the comparison with single SNPs and the regional decomposition, and run the perceived-age comparison.
+
+Whether a rerun reproduced the reported results can be checked without comparing every table by hand. The SHA-256 hashes in the manifests identify each input and output file, so a rerun matches the reported one when its hashes are the same (Section 6.3). The manifests also record local file paths, which differ between computers; the hashes, not the paths, identify the files. All random resampling uses a fixed seed (Section 5.8), so the bootstrap intervals are reproduced exactly. Steps 4 and 5 query PubMed and UniProt at the time of the run, and the databases read by Steps 1 to 5 are updated regularly. A complete rerun at a later date can therefore give different evidence and a different ranking. To reproduce the reported panel exactly, Steps 6 to 9 can be rerun from the evidence tables stored in the repository, and the runner offers this through its option for the first step (Section 6.6).
+
+**Limitations.** Three properties of the current setup limit how easily and how exactly the results can be reproduced:
+
+- *No single command.* The analysis needs several documented commands. The trait commands are spread across the README and four benchmark guides and must be repeated for each trait. No script runs the whole analysis in one step.
+- *Version ranges instead of exact versions.* The Python dependencies are specified as version ranges, and no lock file of exact versions was kept (Section 6.5). An installation made later can receive newer versions within the ranges. The manifests of the analysis scripts record the library versions that produced each result, which shows whether a difference could come from a version change.
+- *No captured environment.* No container or environment file captures the operating system, the Python version and PLINK 2 together. PLINK 2 is installed by hand. Its version is recorded in the manifests of the steps that call it, but it is not enforced.
+
+These limitations affect the effort and the exact library versions needed to repeat the analysis. They do not affect the traceability of the reported results: every result is stored with the checksums of its inputs and the parameters that produced it.
+
+### Notes for 6.8 (delete before submission)
+
+- **Your answer:** the current state is described as a limitation. No reproduction script, lock file or container is added. The three limitations at the end of the draft cover the questions and the two "missing" flags from the review bullets.
+- **Your wording for versioning** is kept, with one sentence added: the automated tests ran on every change submitted to `main`, as in 6.7. I didn't write "before they were added", because PR #11 was merged while CI was still running. Pull requests #2–#11 were used from October onwards, but you took that out of the bullet, so the draft doesn't mention them.
+- **Run times left out:** the review bullet gave about 18 minutes for the sensitivity analysis and about 5 minutes per regional-overlap run. I can't find these numbers in the README, the docs or the manifests, so the draft leaves them out. If you timed the runs, add them to step 4 of the list.
+- **Still open, from 5.9.1:** there is no release tag for the thesis version, and the version `1.0.0` isn't tied to a commit. The draft points to Section 5.9.1 for the version used. That section still has the placeholder.
+- **Not installable as a package:** [pyproject.toml](../pyproject.toml) has no `[build-system]` section, and the repository has several top-level folders, so `pip install .` is not the intended route. The draft says the workflow is run from the repository and not installed. This matches the README.
+- **New point, worth checking:** the draft says a later full rerun of Steps 1 to 5 can give different evidence (PubMed counts grow, and the databases are updated). The `.cache/` folder is not in Git, and the evidence tables in `results/` are. Reproducing from Step 6 is documented in the README (`--start-from 6 --stop-after 7` "from the evidence snapshots").
+- **Section 5.2** is cited for the missing upstream checksums of the reference panel. That is where chapter 5 states it (line 88).
 
 ## 6.9. Use of AI tools
 
-- **Cover:** which tools were used, for what, and how their output was checked. From the git history:
-  - 22 commits are co-authored by Claude (via Claude Code).
-  - 3 commits are by the GitHub Copilot coding agent.
-  - Codex also worked in this repository, on branches and checkpoints.
-- **Cover:** the kinds of task: implementation and refactoring, tests, review passes, documentation, reruns of analyses, and support with thesis outlines and drafting. State which chapters, if any.
-- **Cover:** how you kept responsibility:
-  - You made all the analytical decisions: domains, thresholds, benchmark choice.
-  - AI-written code was accepted only after review, tests and CI.
-  - Outputs were checked against the manifests and the correction log.
-  - Errors made by the AI tools were caught and documented, for example in [docs/corrections.md](docs/corrections.md).
-- **Cover:** whether, and how far, AI tools were used for the thesis text itself, as your university's rules require.
-- **QUESTION:** what is your institution's policy: required wording, a declaration form, an appendix? Should the section name model versions (for example Claude Opus 5.5) and the period of use?
-- **QUESTION:** one commit has a human co-author, "Floriel". Who is this, and should their contribution be acknowledged here or in the acknowledgements?
+### Draft
+
+AI tools were used to support the implementation, the documentation and the drafting of parts of this thesis. Table 6.9 lists the tools, the versions and periods recorded, and what each was used for. The analytical decisions, and the responsibility for the code, the results and the text, remained with the author.
+
+*Table 6.9. AI tools used in this thesis.*
+
+| Tool | Model | Period of use | Use |
+|---|---|---|---|
+| Claude Code (Anthropic) | Claude Opus 5.5 | 6–16 December 2026 | Implementation, tests, reruns of analyses, documentation and drafts of Chapters 5 and 6 |
+| GitHub Copilot coding agent | Not recorded | 16 November – 6 December 2026 | Three changes: fixes for the automated tests and style check, and updated test expectations |
+| Codex (OpenAI) | Not recorded | [period] | [use] |
+
+The periods are taken from the Git history, which records the AI tool as co-author for each change it contributed to. [Add any use that is not recorded there.]
+
+**Code and analyses.** Claude Code worked in the repository, under the author's instructions. It contributed to 29 of the 61 commits in the main history. Three further commits on 16 December were made the same way without the co-author entry. The work included:
+
+- implementing new analyses and checks, among them the bootstrap intervals, the perceived-age comparison, the sensitivity analysis and the regional decomposition;
+- the corrections of Steps 1 and 3 listed in the correction log, and the reruns of the affected steps;
+- writing and updating tests;
+- documentation: the README, the method notes and the benchmark guides.
+
+The GitHub Copilot coding agent made three small changes that let the automated tests and the style check pass again after earlier changes. [Describe what Codex was used for.]
+
+**Thesis text.** Claude Code was used to draft Chapters 5 and 6 section by section. Each draft was based on the review notes for that section, the author's answers to open questions, the code, the results and the Git history. The author reviewed and revised the drafts, and decided on all content. [State whether AI tools were used for any other chapter, for language editing only, or not at all.]
+
+**Verification.** The output of the AI tools was checked in the same way as code and text written by hand, and some checks were added specifically for it:
+
+- *Code* was run through the automated tests and the style check (Section 6.7), and new analyses received their own tests on small inputs with known results.
+- *Results* were checked against the manifests, and every change to the results of Steps 1 to 9 was recorded with its effect in the correction log (Section 6.7).
+- *Statements in the text* about the workflow were checked against the code, the results and the Git history. Several statements in the review notes and in the code documentation were found to be wrong in this way and were corrected. For example, one claimed that all three weighting methods always run, although the biological weighting is optional.
+- *References* were checked against the original publications. [Confirm.]
+
+**Responsibility.** The scientific decisions were made by the author: the choice of the eight domains and their genes and keywords, the evidence layers, thresholds and weights, the choice of the benchmark traits and published scores, and the interpretation of the results. The AI tools carried out tasks within these decisions and proposed changes, which the author accepted, changed or rejected.
+
+[Declaration as required by the institution: wording, form or appendix, to be added once confirmed.]
+
+### Notes for 6.9 (delete before submission)
+
+- **Sources of the facts:**
+  - *Claude:* 29 commits carry the co-author line "Claude Opus 5.5" (6–15 Dec 2026). The three commits of 16 Dec have no co-author line because you asked me not to add it, so the draft mentions them separately. Total: 61 non-merge commits on the current branch. I haven't checked whether Claude Code was used before 6 Dec without a co-author line; add it if so.
+  - *Copilot:* the coding agent is co-author of `41bf992` (16 Nov), `6396052` (29 Nov) and `238cb58` (6 Dec). The model isn't recorded.
+  - *Codex:* the only trace is one local checkpoint, `refs/codex/...`, written on 16 Dec 2026 at 01:50. It isn't a commit and records no model or task. Fill in the row and the sentence, or remove Codex from the table if you didn't use it for thesis work.
+  - *Floriel:* left out, as you asked.
+- **Things only you can confirm** (marked with brackets in the draft):
+  - whether AI tools were used for other chapters or for language editing;
+  - whether references were checked;
+  - that you revised the drafts. The sentence "The author reviewed and revised the drafts" should be true as written.
+- **Corrections:** the old bullet said errors made by AI tools were documented in `docs/corrections.md`. The log doesn't say who caused each error, and Steps 1–6 come from your earlier workflow, so the draft only says every change was recorded. The example of a wrong statement (Step 12, the three weightings) comes from the runner docstring. Two wrong statements in the review notes were also found and corrected: the runner tests running Steps 10–13 end to end, and every step reading the previous step's table.
+- **Your institution's requirements:** still open. The placeholder at the end of the draft holds the declaration. If an appendix is needed, Table 6.9 could move there, and this section could keep a short summary. `Thesis doc/N_AA_Writing_student_assignments.pdf` may contain the ZHAW rules; I haven't read it.
+- **Model naming:** "Claude Opus 5.5" is the name recorded in the commits. Claude Code is the tool, and Claude Opus 5.5 is the model.
