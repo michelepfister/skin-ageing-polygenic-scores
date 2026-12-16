@@ -1,12 +1,13 @@
 [project]
 name = "skin-genetics-prioritization"
 version = "1.0.0"
-description = "Multi-domain evidence-based pipeline for prioritizing SNPs related to skin aging and longevity"
+description = "Domain-specific SNP prioritisation and multi-trait polygenic scoring for skin ageing"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
     "pandas>=2.0,<3.0",
+    "numpy>=1.23,<3.0",
     "pyarrow>=14.0",
     "requests>=2.31,<3.0",
     "matplotlib>=3.6,<4.0",

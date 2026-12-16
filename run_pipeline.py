@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
-"""Run the full skin-aging and longevity SNP prioritization pipeline end to end.
+"""Run the domain-specific SNP prioritisation and polygenic scoring workflow for skin ageing.
 
-Executes, in order, every step described in the Methods section:
+Candidate SNPs for the eight biological domains of skin ageing are selected
+from the GWAS Catalog, annotated with biological evidence and ranked within
+their domain. The ranking feeds two products: the domain candidate panel
+(Steps 8-9) and, on request, trait-specific polygenic scores (Steps 10-13).
 
-    1. filter_gwas_catalog  (2.1)
-    2. skin_expression      (2.2)
-    3. eQTL_pQTL            (2.3)
-    4. literature_evidence  (2.4a)
-    5. pathway_evidence     (2.4b)
-    6. snp_priority_score          (2.5)
-    7. domain_ranking      (within-primary-domain rank / percentile)
-    8. ld_clumping
-    9. final_candidate_panel
-    10. gwas_effects         (opt-in, one documented discovery analysis)
-    11. score_eligibility   (opt-in, shared sample and variant inputs)
-    12. paired_scores      (opt-in, paired raw scores)
-    13. score_standardization (opt-in, calibrated scores and thesis figures)
+Candidate selection and prioritisation:
+    1. filter_gwas_catalog     candidate SNPs matching a domain's genes and trait keywords
+    2. skin_expression         skin expression evidence (Human Protein Atlas)
+    3. eQTL_pQTL               eQTL (GTEx) and pQTL (deCODE) evidence
+    4. literature_evidence     literature evidence (PubMed)
+    5. pathway_evidence        pathway evidence (Reactome)
+    6. snp_priority_score      weighted priority score and priority tiers
+    7. domain_ranking          within-domain rank and percentile
 
-Each step reads the previous step's output (or a raw database file) and
-writes a TSV file to ``results/``. Use ``--start-from`` / ``--stop-after`` to
-run a subset of steps (e.g. while iterating on one step during development).
+Domain candidate panel:
+    8. ld_clumping             within-domain LD clumping in order of biological rank
+    9. final_candidate_panel   final candidate panel and audit
+
+Trait-specific polygenic scores (opt-in, run once per trait):
+    10. gwas_effects           curated effects from the trait's discovery GWAS
+    11. score_eligibility      reference samples and eligible variants
+    12. paired_scores          raw scores with effect-size and equal weights
+                               (biological weighting with --biological-evidence)
+    13. score_standardization  standardised scores, sensitivity tables and score figures
+
+Steps 2-5 each read the Step 1 candidates, Step 6 combines their results,
+and Step 10 starts from the Step 7 ranking. Steps 1-9 write TSV files to
+``results/``; Steps 10-13 write to new checkpoint directories. Use
+``--start-from`` / ``--stop-after`` to run a subset of steps; by default the
+run stops after Step 9.
 
 Example:
     python run_pipeline.py
@@ -53,12 +64,12 @@ from pipeline.utils import ensure_parent_dir, get_logger, read_snp_table
 logger = get_logger("run_pipeline")
 
 STEPS = {
-    1: "Filter GWAS Catalog (2.1)",
-    2: "Skin expression evidence (2.2)",
-    3: "Combined eQTL/pQTL evidence (2.3)",
-    4: "Literature evidence (2.4a)",
-    5: "Pathway evidence (2.4b)",
-    6: "SNP priority score and ranking (2.5)",
+    1: "Filter GWAS Catalog",
+    2: "Skin expression evidence",
+    3: "Combined eQTL/pQTL evidence",
+    4: "Literature evidence",
+    5: "Pathway evidence",
+    6: "SNP priority score and ranking",
     7: "Within-domain ranking and percentiles",
     8: "Within-domain LD clumping",
     9: "Final candidate panel and audit",
