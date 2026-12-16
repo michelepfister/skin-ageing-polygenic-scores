@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="212mm" viewBox="0 0 480 636" role="img" aria-labelledby="title desc">
+<title id="title">Figure 6.1. Software architecture</title>
+<desc id="desc">The Python runner calls the pipeline modules. Steps 2 to 5 independently annotate the candidates from Step 1. The ranking from Step 7 feeds separate trait score and candidate panel modules. Both branches use PLINK 2 with a 1000 Genomes reference. Separate commands and analysis scripts read saved results and reuse selected modules.</desc>
+<g id="Background">
+<rect x="0" y="0" width="480" height="636" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.85"/>
+</g>
+<g id="Execution_and_legend">
+<text x="5" y="16" font-family="Arial, sans-serif" font-size="12.8" font-weight="700" fill="#17364B" text-anchor="start">Execution and shared code</text>
+<polyline points="180.444,12 205,12" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="216,12.5 237.25,12.5" fill="none" stroke="#17364B" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="241,12.5 236,9.9 236,15.1" fill="#17364B" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<text x="248" y="16" font-family="Arial, sans-serif" font-size="9.55" font-weight="400" fill="#223E52" text-anchor="start">Component call</text>
+<polyline points="326,12.5 347.25,12.5" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="351,12.5 346,9.9 346,15.1" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<text x="358" y="16" font-family="Arial, sans-serif" font-size="9.55" font-weight="400" fill="#223E52" text-anchor="start">Data or shared resource</text>
+<g id="Runner">
+<rect x="5" y="27" width="303" height="43" rx="5" fill="#17364B" stroke="none" stroke-width="0.85"/>
+<polyline points="16,43 21,48 16,53" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="24,53 31,53" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="42" y="44" font-family="Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="start">Python command-line runner</text>
+<text x="42" y="59" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#FFFFFF" text-anchor="start">run_pipeline.py   ·   Steps 1–13</text>
+<polyline points="211,35 211,62" fill="none" stroke="#668499" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="259" y="45" font-family="Arial, sans-serif" font-size="10.3" font-weight="700" fill="#FFFFFF" text-anchor="middle">Steps 1–9</text>
+<text x="259" y="58" font-family="Arial, sans-serif" font-size="9.6" font-weight="400" fill="#FFFFFF" text-anchor="middle">by default</text>
+</g>
+<g id="Shared_python_modules">
+<rect x="330" y="27" width="145" height="43" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="402.5" y="44" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17364B" text-anchor="middle">Shared modules</text>
+<text x="402.5" y="59" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="middle">config.py  ·  utils.py</text>
+<polyline points="330,48.5 311.75,48.5" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="308,48.5 313,51.1 313,45.9" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="Pipeline_and_resources">
+<polyline points="23,70 23,87 36.25,87" fill="none" stroke="#17364B" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="40,87 35,84.4 35,89.6" fill="#17364B" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<text x="47" y="91" font-family="Arial, sans-serif" font-size="12.8" font-weight="700" fill="#17364B" text-anchor="start">Pipeline modules</text>
+<polyline points="161.269,87 308,87" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="330" y="91" font-family="Arial, sans-serif" font-size="12.8" font-weight="700" fill="#17364B" text-anchor="start">External resources</text>
+<polyline points="454.262,87 475,87" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="Candidate_selection">
+<rect x="5" y="101" width="303" height="37" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="17" y="116" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17364B" text-anchor="start">Candidate selection</text>
+<text x="296" y="116" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#11695F" text-anchor="end">Step 1</text>
+<text x="17" y="130" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Match genes and traits to select candidate SNPs.</text>
+</g>
+<g id="Evidence_modules">
+<polyline points="156.5,138 156.5,149.25" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="156.5,153 159.1,148 153.9,148" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="5" y="153" width="303" height="49" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="17" y="168" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17364B" text-anchor="start">Biological evidence</text>
+<text x="296" y="168" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#11695F" text-anchor="end">Steps 2–5</text>
+<text x="17" y="182" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Four modules read the Step 1 candidates independently.</text>
+<text x="17" y="194.5" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Together they produce five evidence layers.</text>
+</g>
+<g id="Local_files">
+<rect x="330" y="101" width="145" height="67" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="341" y="117" font-family="Arial, sans-serif" font-size="10.8" font-weight="700" fill="#17364B" text-anchor="start">Local data files</text>
+<text x="341" y="131" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="start">GWAS Catalog</text>
+<polyline points="341,137 464,137" fill="none" stroke="#C3D1DA" stroke-width="0.75" stroke-linejoin="round"/>
+<text x="341" y="150" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="start">HPA, GTEx, deCODE</text>
+<text x="341" y="162" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="start">and Reactome</text>
+<polyline points="330,124 311.75,124" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="308,124 313,126.6 313,121.4" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<polyline points="330,160 311.75,160" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="308,160 313,162.6 313,157.4" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g>
+<g id="Web_services">
+<rect x="330" y="181" width="145" height="66" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="341" y="196" font-family="Arial, sans-serif" font-size="10.65" font-weight="700" fill="#17364B" text-anchor="start">Web service clients</text>
+<text x="341" y="211" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#11695F" text-anchor="start">Step 4</text>
+<text x="386" y="211" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">PubMed</text>
+<text x="341" y="225" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#11695F" text-anchor="start">Step 5</text>
+<text x="386" y="225" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">UniProt</text>
+<text x="341" y="239" font-family="Arial, sans-serif" font-size="9.5" font-weight="400" fill="#476274" text-anchor="start">Local JSON caches</text>
+<polyline points="308,193 326.25,193" fill="none" stroke="#17364B" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="330,193 325,190.4 325,195.6" fill="#17364B" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g>
+<g id="Prioritisation">
+<polyline points="156.5,202 156.5,213.25" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="156.5,217 159.1,212 153.9,212" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="5" y="217" width="303" height="43" rx="5" fill="#17364B" stroke="none" stroke-width="0.85"/>
+<text x="156.5" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#FFFFFF" text-anchor="middle">Step 6    ·    Combine the five evidence layers</text>
+<text x="156.5" y="249" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 7    ·    Rank SNPs within each domain</text>
+</g>
+<g id="Ranking_dependencies">
+<polyline points="156.5,260 156.5,269" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polyline points="156.5,269 76.5,269 76.5,276.25" fill="none" stroke="#11695F" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="76.5,280 79.1,275 73.9,275" fill="#11695F" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<polyline points="156.5,269 236.5,269 236.5,276.25" fill="none" stroke="#285984" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="236.5,280 239.1,275 233.9,275" fill="#285984" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g>
+<g id="Panel_modules">
+<rect x="5" y="280" width="143" height="61" rx="5" fill="#ECF6F3" stroke="#9FCAC1" stroke-width="0.85"/>
+<text x="76.5" y="295" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#11695F" text-anchor="middle">Domain panel</text>
+<text x="76.5" y="308" font-family="Arial, sans-serif" font-size="9.65" font-weight="700" fill="#11695F" text-anchor="middle">Steps 8–9</text>
+<text x="76.5" y="322" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">Clump SNPs by rank</text>
+<text x="76.5" y="334" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">and check the panel.</text>
+</g>
+<g id="Scoring_modules">
+<rect x="165" y="280" width="143" height="61" rx="5" fill="#F1F6FB" stroke="#ACC5DC" stroke-width="0.85"/>
+<text x="236.5" y="295" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#285984" text-anchor="middle">Trait-specific scores</text>
+<text x="236.5" y="308" font-family="Arial, sans-serif" font-size="9.65" font-weight="700" fill="#285984" text-anchor="middle">Steps 10–13</text>
+<text x="236.5" y="322" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">Check eligibility and LD,</text>
+<text x="236.5" y="334" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">score and standardise.</text>
+</g>
+<g id="Study_inputs">
+<rect x="330" y="280" width="145" height="61" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="341" y="297" font-family="Arial, sans-serif" font-size="10.8" font-weight="700" fill="#17364B" text-anchor="start">Trait inputs</text>
+<text x="341" y="314" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="start">Discovery GWAS effects</text>
+<text x="341" y="328" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="start">and study settings</text>
+<polyline points="330,310 311.75,310" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="308,310 313,312.6 313,307.4" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g>
+<g id="Shared_genotype_software">
+<polyline points="76.5,341 76.5,353.25" fill="none" stroke="#11695F" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="76.5,357 79.1,352 73.9,352" fill="#11695F" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<polyline points="236.5,341 236.5,353.25" fill="none" stroke="#285984" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="236.5,357 239.1,352 233.9,352" fill="#285984" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="5" y="357" width="303" height="44" rx="5" fill="#F7F6EF" stroke="#CFC7AD" stroke-width="0.85"/>
+<text x="17" y="374" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#6D5726" text-anchor="start">PLINK 2</text>
+<text x="296" y="374" font-family="Arial, sans-serif" font-size="9.55" font-weight="700" fill="#6D5726" text-anchor="end">Steps 8 and 11–13</text>
+<text x="17" y="390" font-family="Arial, sans-serif" font-size="9.65" font-weight="400" fill="#223E52" text-anchor="start">Genotype export, LD in Step 8 and weighted dosage sums</text>
+<rect x="330" y="357" width="145" height="44" rx="5" fill="#F7F6EF" stroke="#CFC7AD" stroke-width="0.85"/>
+<text x="402.5" y="374" font-family="Arial, sans-serif" font-size="10.9" font-weight="700" fill="#6D5726" text-anchor="middle">1000 Genomes</text>
+<text x="402.5" y="390" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">Reference genotypes</text>
+<polyline points="330,379 311.75,379" fill="none" stroke="#6D5726" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="308,379 313,381.6 313,376.4" fill="#6D5726" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="Results_and_follow_up">
+<g id="File_interface">
+<text x="5" y="423" font-family="Arial, sans-serif" font-size="12.8" font-weight="700" fill="#17364B" text-anchor="start">Stored results and standalone analyses</text>
+<polyline points="255.15,419 475,419" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="5" y="434" width="470" height="35" rx="5" fill="#17364B" stroke="none" stroke-width="0.85"/>
+<text x="17" y="455.5" font-family="Arial, sans-serif" font-size="11.1" font-weight="700" fill="#FFFFFF" text-anchor="start">results/</text>
+<polyline points="70,442 70,461" fill="none" stroke="#668499" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="82" y="455.5" font-family="Arial, sans-serif" font-size="10.1" font-weight="400" fill="#FFFFFF" text-anchor="start">SNP tables, score checkpoints, manifests and exclusion audits</text>
+</g>
+<g id="Published_score_benchmark">
+<polyline points="119,469 119,481.25" fill="none" stroke="#285984" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="119,485 121.6,480 116.4,480" fill="#285984" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="5" y="485" width="228" height="63" rx="5" fill="#F1F6FB" stroke="#ACC5DC" stroke-width="0.85"/>
+<text x="16" y="501" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#285984" text-anchor="start">Published PGS benchmarks</text>
+<text x="16" y="516" font-family="Arial, sans-serif" font-size="9.85" font-weight="400" fill="#223E52" text-anchor="start">Compare the study scores with published</text>
+<text x="16" y="528.5" font-family="Arial, sans-serif" font-size="9.85" font-weight="400" fill="#223E52" text-anchor="start">scores calculated using PLINK 2.</text>
+<text x="16" y="541" font-family="Arial, sans-serif" font-size="9.3" font-weight="700" fill="#285984" text-anchor="start">Uses a Step 13 checkpoint and a PGS file</text>
+</g>
+<g id="Perceived_age_comparison">
+<polyline points="361,469 361,481.25" fill="none" stroke="#11695F" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="361,485 363.6,480 358.4,480" fill="#11695F" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="247" y="485" width="228" height="63" rx="5" fill="#ECF6F3" stroke="#9FCAC1" stroke-width="0.85"/>
+<text x="258" y="501" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#11695F" text-anchor="start">Perceived-age comparison</text>
+<text x="258" y="516" font-family="Arial, sans-serif" font-size="9.85" font-weight="400" fill="#223E52" text-anchor="start">Reuse Steps 10–13 and PLINK 2 for the</text>
+<text x="258" y="528.5" font-family="Arial, sans-serif" font-size="9.85" font-weight="400" fill="#223E52" text-anchor="start">Step 7 ranking and the Step 9 panel.</text>
+<text x="258" y="541" font-family="Arial, sans-serif" font-size="9.3" font-weight="700" fill="#11695F" text-anchor="start">Uses GWAS summary data and a chain file</text>
+</g>
+<g id="Standalone_scripts">
+<polyline points="119,548 119,560.25" fill="none" stroke="#285984" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="119,564 121.6,559 116.4,559" fill="#285984" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<rect x="5" y="564" width="470" height="67" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
+<text x="17" y="580" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17364B" text-anchor="start">Four analysis scripts</text>
+<polyline points="17,587 463,587" fill="none" stroke="#C3D1DA" stroke-width="0.75" stroke-linejoin="round"/>
+<polyline points="239,594 239,624" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="17" y="602" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Confidence intervals and figures</text>
+<text x="17" y="618" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="start">Lead-SNP and top-k comparisons</text>
+<text x="252" y="602" font-family="Arial, sans-serif" font-size="9.8" font-weight="400" fill="#223E52" text-anchor="start">Regional decomposition</text>
+<polyline points="378,599 390.25,599" fill="none" stroke="#17364B" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="394,599 389,596.4 389,601.6" fill="#17364B" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<text x="400" y="602" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#285984" text-anchor="start">Benchmark</text>
+<text x="252" y="618" font-family="Arial, sans-serif" font-size="9.8" font-weight="400" fill="#223E52" text-anchor="start">Biological-weight sensitivity</text>
+<polyline points="378,615 390.25,615" fill="none" stroke="#17364B" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="394,615 389,612.4 389,617.6" fill="#17364B" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<text x="400" y="618" font-family="Arial, sans-serif" font-size="9.6" font-weight="700" fill="#285984" text-anchor="start">Step 12</text>
+</g>
+</g>
+</svg>
