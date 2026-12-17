@@ -1,0 +1,1 @@
+Figure 7.3. Agreement with the published polygenic score as SNPs are added to the GWAS-weighted score in order of their discovery p-value. The first point is the lead SNP and the last point the complete score. Bands show 95% confidence intervals; all panels share one y-axis. IL-6 and LOX-1 are shown separately because their scores and published benchmarks share discovery data.
