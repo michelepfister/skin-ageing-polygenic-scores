@@ -1,0 +1,1 @@
+Figure 7.1. Selection of SNPs for each trait-specific score, from the prioritised candidates of the domain to the SNPs retained after linkage disequilibrium (LD) clumping. IL-6 and LOX-1 are shown separately because their scores and published benchmarks share discovery data.

@@ -1,0 +1,1 @@
+Figure 7.2. Agreement of the GWAS-weighted, equal-weighted and biologically weighted trait scores with the published polygenic scores. Points show Spearman's ρ with 95% confidence intervals (CIs) in the 525 reference individuals. IL-6 and LOX-1 are shown separately because their scores and published benchmarks share discovery data.

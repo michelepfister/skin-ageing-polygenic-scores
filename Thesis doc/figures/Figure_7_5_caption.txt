@@ -1,0 +1,1 @@
+Figure 7.5. Functional evidence for the 141 SNPs of the candidate panel, by biological domain. Each cell gives the percentage and number of panel SNPs with a positive score in that evidence layer. Cellular senescence and barrier and epidermal maintenance had no candidates. eQTL, expression quantitative trait locus; pQTL, protein quantitative trait locus.
