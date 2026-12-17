@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="212mm" viewBox="0 0 480 636" role="img" aria-labelledby="title desc">
 <title id="title">Figure 6.1. Software architecture</title>
-<desc id="desc">The Python runner calls the pipeline modules. Steps 2 to 5 independently annotate the candidates from Step 1. The ranking from Step 7 feeds separate trait score and candidate panel modules. Both branches use PLINK 2 with a 1000 Genomes reference. Separate commands and analysis scripts read saved results and reuse selected modules.</desc>
+<desc id="desc">The Python runner calls the pipeline modules. Steps 2 to 5 independently annotate the candidates from Step 1. The ranking from Step 7 feeds separate candidate panel and trait score modules. Both branches use PLINK 2 with a 1000 Genomes reference. The pipeline writes its outputs to results/. Separate commands and analysis scripts read saved results and reuse selected modules.</desc>
 <g id="Background">
 <rect x="0" y="0" width="480" height="636" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.85"/>
 </g>
@@ -18,7 +18,7 @@
 <polyline points="16,43 21,48 16,53" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
 <polyline points="24,53 31,53" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
 <text x="42" y="44" font-family="Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="start">Python command-line runner</text>
-<text x="42" y="59" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#FFFFFF" text-anchor="start">run_pipeline.py   ·   Steps 1–13</text>
+<text x="42" y="59" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#FFFFFF" text-anchor="start">run_pipeline.py&#160;&#160;&#160;·&#160;&#160;&#160;Steps 1–13</text>
 <polyline points="211,35 211,62" fill="none" stroke="#668499" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="259" y="45" font-family="Arial, sans-serif" font-size="10.3" font-weight="700" fill="#FFFFFF" text-anchor="middle">Steps 1–9</text>
 <text x="259" y="58" font-family="Arial, sans-serif" font-size="9.6" font-weight="400" fill="#FFFFFF" text-anchor="middle">by default</text>
@@ -26,7 +26,7 @@
 <g id="Shared_python_modules">
 <rect x="330" y="27" width="145" height="43" rx="5" fill="#F4F7FA" stroke="#C3D1DA" stroke-width="0.85"/>
 <text x="402.5" y="44" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17364B" text-anchor="middle">Shared modules</text>
-<text x="402.5" y="59" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="middle">config.py  ·  utils.py</text>
+<text x="402.5" y="59" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#223E52" text-anchor="middle">config.py&#160;&#160;·&#160;&#160;utils.py</text>
 <polyline points="330,48.5 311.75,48.5" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
 <polygon points="308,48.5 313,51.1 313,45.9" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 </g>
@@ -80,8 +80,8 @@
 <polyline points="156.5,202 156.5,213.25" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
 <polygon points="156.5,217 159.1,212 153.9,212" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <rect x="5" y="217" width="303" height="43" rx="5" fill="#17364B" stroke="none" stroke-width="0.85"/>
-<text x="156.5" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#FFFFFF" text-anchor="middle">Step 6    ·    Combine the five evidence layers</text>
-<text x="156.5" y="249" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 7    ·    Rank SNPs within each domain</text>
+<text x="156.5" y="234" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#FFFFFF" text-anchor="middle">Step 6&#160;&#160;&#160;&#160;·&#160;&#160;&#160;&#160;Weighted priority score</text>
+<text x="156.5" y="249" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 7&#160;&#160;&#160;&#160;·&#160;&#160;&#160;&#160;Rank SNPs within each domain</text>
 </g>
 <g id="Ranking_dependencies">
 <polyline points="156.5,260 156.5,269" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
@@ -92,7 +92,7 @@
 </g>
 <g id="Panel_modules">
 <rect x="5" y="280" width="143" height="61" rx="5" fill="#ECF6F3" stroke="#9FCAC1" stroke-width="0.85"/>
-<text x="76.5" y="295" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#11695F" text-anchor="middle">Domain panel</text>
+<text x="76.5" y="295" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#11695F" text-anchor="middle">Domain candidate panel</text>
 <text x="76.5" y="308" font-family="Arial, sans-serif" font-size="9.65" font-weight="700" fill="#11695F" text-anchor="middle">Steps 8–9</text>
 <text x="76.5" y="322" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">Clump SNPs by rank</text>
 <text x="76.5" y="334" font-family="Arial, sans-serif" font-size="9.9" font-weight="400" fill="#223E52" text-anchor="middle">and check the panel.</text>
@@ -131,7 +131,9 @@
 <g id="Results_and_follow_up">
 <g id="File_interface">
 <text x="5" y="423" font-family="Arial, sans-serif" font-size="12.8" font-weight="700" fill="#17364B" text-anchor="start">Stored results and standalone analyses</text>
-<polyline points="255.15,419 475,419" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="292,419 475,419" fill="none" stroke="#C3D1DA" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="270,401 270,430.25" fill="none" stroke="#476274" stroke-width="1.1" stroke-dasharray="3.4 2.65" stroke-linejoin="round"/>
+<polygon points="270,434 272.6,429 267.4,429" fill="#476274" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <rect x="5" y="434" width="470" height="35" rx="5" fill="#17364B" stroke="none" stroke-width="0.85"/>
 <text x="17" y="455.5" font-family="Arial, sans-serif" font-size="11.1" font-weight="700" fill="#FFFFFF" text-anchor="start">results/</text>
 <polyline points="70,442 70,461" fill="none" stroke="#668499" stroke-width="0.9" stroke-linejoin="round"/>

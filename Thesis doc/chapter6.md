@@ -1,8 +1,4 @@
-	
-
 # 6. System Design and Implementation
-
-Describe the tool or pipeline you developed, how it works, and the reasoning behind its design.
 
 > Key for the review bullets below: **Cover** = content to write; **Files** = where the facts live; **FLAG** = outdated, missing or inconsistent; **QUESTION** = a decision whose rationale I could not find in the repository. Delete this block and the bullets once the text is drafted.
 >
@@ -10,71 +6,58 @@ Describe the tool or pipeline you developed, how it works, and the reasoning beh
 
 ## 6.1. Requirements and Design Goals
 
-Define what the system must do and the qualities it should have, such as reliability, usability, speed, or compatibility with existing tools.
-
-### Draft
-
-The requirements of the system were not fixed in full at the outset. The project extends an earlier SNP-prioritisation workflow (Pfister, 2026). That workflow was imported into the project repository at the start of the thesis and covered candidate selection, the five evidence layers and the priority score (Steps 1–6; Section 6.4). The within-domain ranking, the domain candidate panel, the trait-specific scores, the benchmarks and the follow-up analyses were added during the thesis. Several safeguards were introduced or tightened when errors were found during development (Appendix X). This section describes the requirements and quality goals of the final system, and states which mechanisms were already part of the imported workflow.
+The requirements were not fixed in full at the outset. The project extends an earlier SNP-prioritisation workflow (Pfister, 2026), which covered candidate selection, the five evidence layers and the priority score (Steps 1–6). The within-domain ranking, the candidate panel, the trait-specific scores, the benchmarks and the follow-up analyses were added during the thesis, and several safeguards were added or tightened when errors were found (Appendix X).
 
 **Functional requirements.** The system must:
 
-1. extract from the GWAS Catalog association file the associations that match the gene lists and trait keywords of the eight biological domains (Section 5.3);
-2. annotate each candidate with five evidence layers, drawn from local files and two web services, and combine them into a priority score (Section 5.4);
-3. rank the candidates within each domain (Step 7). The ranking is the common starting point of two separate branches:
-   - a *domain candidate panel*, obtained by LD clumping the ranked candidates within each domain (Steps 8–9);
-   - *trait-specific scores*, obtained by curating discovery GWAS effects for the ranked candidates, checking the eligibility of each variant, clumping again within each trait and domain, and calculating and standardising the scores in the reference sample (Steps 10–13);
-4. calculate each trait-specific score with GWAS weights and with equal weights and, optionally, with biological weights. Biological weighting is switched on by a command-line option and was used in all reported analyses (Section 5.4);
-5. calculate published polygenic scores in the same reference sample and measure their agreement with the trait-specific scores (Sections 5.7 and 5.8);
-6. compare domain scores weighted by perceived-age effects with a score built from the genome-wide significant perceived-age leads, with and without the leads that overlap the domain SNPs (Section 5.7.1);
-7. support follow-up analyses that read the stored results without changing them: confidence intervals, lead-SNP and top-k scores, regional decomposition and the biological-weight sensitivity analysis (Section 5.8).
+1. extract the GWAS Catalog associations that match the domain genes and keywords (Section 5.3);
+2. annotate each candidate with five evidence layers and combine them into a priority score (Section 5.4);
+3. rank candidates within each domain and, from this ranking, build both the domain candidate panel (Steps 8–9) and the trait-specific scores (Steps 10–13);
+4. calculate each trait-specific score with GWAS and equal weights and, optionally, biological weights, which were used in all reported analyses;
+5. score the published PGS in the same sample and measure agreement (Sections 5.7 and 5.8);
+6. run the perceived-age comparison with and without overlapping leads (Section 5.7.1);
+7. support follow-up analyses that read the stored results without changing them (Section 5.8).
 
-**Quality goals.** Table 6.1 lists the qualities the system was designed to have and the main mechanisms that support them. The goals describe what the design aims for. The extent to which the current implementation achieves them is stated after the table.
+**Quality goals.** Table 6.1 lists the qualities the design aims for and the mechanisms that support them.
 
 *Table 6.1. Quality goals and the mechanisms that support them.*
 
-| Goal | Meaning in this system | Mechanism |
-|---|---|---|
-| Reproducibility | A rerun with the same inputs, software and settings should give the same outputs, and each result can be traced to the inputs that produced it. | SHA-256 checksums of key inputs and outputs, recorded from Step 8 onwards and for the GWAS Catalog file in Step 1 (Section 6.3); a fixed bootstrap seed; Steps 10–13 and the benchmarks refuse to write into an existing output directory |
-| Traceability | Candidates, variants and samples excluded by the main selection steps are recorded with a reason. | Audit tables next to the outputs, such as the panel audit and the eligibility audits; a ledger of the matched GWAS Catalog associations, with multi-SNP records in a separate table |
-| Transparent settings | Thresholds, weights and file locations are defined as named, documented settings rather than as unexplained numbers in the analysis code. | Domain definitions, scoring thresholds and weights in a configuration module; trait-specific settings files; file locations, the PLINK 2 executable and the LD parameters adjustable through environment variables; further parameters as named constants in individual modules or as command-line options (Section 6.6) |
-| Fail rather than guess | Inconsistent or ambiguous input is not resolved silently: it either stops the run or is excluded with a recorded reason. | Errors for missing columns, duplicate identifiers, invalid values and mismatched upstream checksums; ambiguous or unevaluable variants are left unresolved or excluded, and recorded (Section 5.3) |
-| Modest hardware | The full analysis runs on a single computer without a cluster. | The GWAS Catalog is read in chunks, files are hashed in blocks, and the largest published scores are matched one chromosome at a time |
-| Compatibility | Inputs are read in the formats in which they are distributed, and an established tool is used for the main genotype operations. | GWAS Catalog, GTEx and PGS Catalog files read as distributed; PLINK 2 for the LD of Step 8, genotype export, allele frequencies and score calculation. Other calculations are made in Python, such as the trait-level LD of Step 11 from exported genotype dosages (Section 6.5) |
-| Considerate use of web services | Repeated runs reuse earlier responses where available and limit the load on external services. | PubMed and UniProt responses cached locally; request-rate limit for PubMed only; failed requests are not cached and are marked in the evidence tables |
+| Goal                            | Meaning in this system                                                              | Mechanism                                                                                                                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Reproducibility                 | Same inputs, software and settings give the same outputs, traceable to their inputs | SHA-256 checksums from Step 8 onwards and for the GWAS Catalog file (Section 6.3); fixed bootstrap seed; Steps 10–13 and benchmarks never overwrite an output directory |
+| Traceability                    | Excluded candidates, variants and samples are recorded with a reason                | Audit tables next to the outputs; ledger of matched GWAS Catalog associations                                                                                            |
+| Transparent settings            | Thresholds, weights and paths are named settings, not unexplained numbers           | Configuration module; trait settings files; environment variables; named constants and command-line options (Section 6.6)                                                |
+| Fail rather than guess          | Inconsistent or ambiguous input stops the run or is excluded and recorded           | Errors for missing columns, duplicates, invalid values and changed checksums (Section 5.3)                                                                               |
+| Modest hardware                 | The full analysis runs on one computer                                              | Chunked reading, block-wise hashing, chromosome-wise matching of the largest scores                                                                                      |
+| Compatibility                   | Inputs are read as distributed; an established tool handles genotypes               | PLINK 2 for Step 8 LD, genotype export, frequencies and scoring; other calculations in Python (Section 6.5)                                                              |
+| Considerate use of web services | Repeated runs limit the load on external services                                   | Local caches for PubMed and UniProt; PubMed rate limit; failed requests marked, not cached                                                                               |
 
-Of these mechanisms, the central configuration module, the chunked reading of the GWAS Catalog, the local caching of web requests and the PubMed rate limit were already part of the imported workflow. The checksums, the audit tables and the protection against overwriting were added during the thesis. Some mechanisms were introduced together with corrections. For example, after records describing haplotypes or SNP–SNP interactions were found to be treated like single-SNP associations, they were kept in a separate table and excluded from selection (Section 5.3; Appendix X).
+The configuration module, chunked reading, caching and rate limit come from the earlier workflow; the checksums, audit tables and overwrite protection were added during the thesis, some together with corrections (Appendix X). The goals are not guarantees: uncached genes are queried again and the web services change, a failed request is scored as absent evidence (none occurred in the reported run), the raw inputs of Steps 2–5 have no checksums, and dependencies are specified as version ranges (Sections 5.9 and 6.8).
 
-The goals are not guarantees. A rerun can differ from the reported results for several reasons:
-
-- genes without a cached response are queried again, and PubMed and UniProt change over time;
-- a failed request is marked but scored as absent evidence, so the run continues with a lower score for that gene;
-- the raw inputs of Steps 2 to 5 have no recorded checksums;
-- the Python dependencies are specified as version ranges.
-
-No failed request occurred in the reported run. These limitations are discussed in Sections 5.9 and 6.8.
-
-**Out of scope.** The system is a command-line research tool for a single user. It has no graphical interface and is not a web service. It does not use individual-level phenotypes, and it does not fit or train any model: all weights come from published GWAS results or from fixed rules (Chapter 5).
+**Out of scope.** The system is a single-user command-line research tool. It has no graphical interface, uses no individual-level phenotypes and fits no model: all weights come from published GWAS results or fixed rules.
 
 ### Notes for 6.1 (delete before submission)
 
 - **Revised 16 December 2026** against the code, the Git history and the revised chapter 5.
 - **Please confirm:**
+
   - **The imported workflow is Pfister (2026).** The Git history begins on 28 Sep 2026 (commits `817de40` and `8c4e55c`) with Steps 1–6: Catalog filtering, the four evidence modules, the PubMed and UniProt clients, `final_score.py`, `config.py`, tests and CI. The new modules were added on these dates:
 
-    | Steps | Component | Added | Commit |
-    |---|---|---|---|
-    | 7 | Ranking | 30 Sep | `a954ae8` |
-    | 8 | LD clumping | 1 Oct | `7739b1c` |
-    | 9 | Panel | 5 Oct | `cc734fd` |
-    | 10 | Effect curation | 29 Nov | `9031fba` |
-    | 11–12 | Eligibility and scoring | 2 Dec | `bfc8294` |
-    | 13 | Standardisation | 3 Dec | `0de8698` |
-    | – | Benchmarks | 3 Dec | `552817a` |
-    | – | Follow-up scripts and perceived age | 7–11 Dec | – |
+    | Steps  | Component                           | Added     | Commit      |
+    | ------ | ----------------------------------- | --------- | ----------- |
+    | 7      | Ranking                             | 30 Sep    | `a954ae8` |
+    | 8      | LD clumping                         | 1 Oct     | `7739b1c` |
+    | 9      | Panel                               | 5 Oct     | `cc734fd` |
+    | 10     | Effect curation                     | 29 Nov    | `9031fba` |
+    | 11–12 | Eligibility and scoring             | 2 Dec     | `bfc8294` |
+    | 13     | Standardisation                     | 3 Dec     | `0de8698` |
+    | –     | Benchmarks                          | 3 Dec     | `552817a` |
+    | –     | Follow-up scripts and perceived age | 7–11 Dec | –          |
 
     The draft assumes that the import on 28 Sep is the workflow cited as Pfister (2026), as Table 6.4 also does.
   - **"Single computer without a cluster":** change it to "laptop" if that is accurate.
 - **Verified against the code and records:**
+
   - **Already in the imported workflow** (checked in `8c4e55c`):
     - the PubMed delay of 0.34 s without a key and 0.11 s with one;
     - the PubMed and UniProt caches;
@@ -96,6 +79,7 @@ No failed request occurred in the reported run. These limitations are discussed 
     - standardisation;
     - all statistics.
 - **Removed or narrowed:**
+
   - "The same inputs give the same outputs" is now a design aim, with the limits listed after the table.
   - "Every threshold and weight in one place" is replaced by the actual levels of configuration.
   - "PLINK 2 for all genotype operations" is narrowed.
@@ -104,6 +88,7 @@ No failed request occurred in the reported run. These limitations are discussed 
   - The Catalog file size, the chunk size and the hashing block size were dropped as too technical for 6.1.
   - The interpretation that the multi-SNP correction was "one source of the traceability goal" is replaced by a factual statement.
 - **Inconsistencies in other sections (not edited):**
+
   - **6.6:** "each threshold and weight is defined once and can be found in one place (Section 6.1)" now contradicts 6.1.
   - **6.2:** around line 89, all genotype operations are said to be delegated to PLINK 2.
   - **6.5:** LD is said to be computed by PLINK 2.
@@ -113,59 +98,38 @@ No failed request occurred in the reported run. These limitations are discussed 
 
 ## 6.2. Design Overview and System Architecture
 
-Present the main components and their relationships. Explain the overall design and major architectural decisions, supported by a diagram.
-
-### Draft
-
-The workflow was implemented as a Python package of 23 modules, a command-line runner and four standalone analysis scripts. PLINK 2 (Chang et al., 2015) is the only external program. Table 6.2 groups the modules by the scientific task they perform, in the order of the workflow. A full inventory with the inputs and outputs of each module is given in Appendix Z. Figure 6.1 shows how the components depend on one another.
+The workflow was implemented as a Python package of 23 modules, a command-line runner and four analysis scripts, with PLINK 2 (Chang et al., 2015) as the only external program. Table 6.2 groups the modules by task; Appendix Z lists the inputs and outputs of each module, and Figure 6.1 shows their dependencies.
 
 *Table 6.2. Modules grouped by scientific task.*
 
-| Scientific task | Steps | Modules | Role |
-|---|---|---|---|
-| Candidate selection | 1 | `filter_gwas_catalog` | Extracts the associations that match a domain's genes and keywords and keeps one association per SNP (Section 5.3) |
-| Biological evidence | 2–5 | `skin_expression`, `eQTL_pQTL`, `literature_evidence`, `pathway_evidence`, `pubmed_client`, `uniprot_mapping` | Produce the five evidence layers: skin expression, eQTL and pQTL (both from Step 3), literature and pathways. The two clients query PubMed and UniProt (Section 5.4) |
-| Prioritisation | 6–7 | `snp_priority_score`, `domain_ranking` | Combine the evidence layers into the priority score and rank the candidates within their domain |
-| Domain candidate panel | 8–9 | `ld_clumping`, `final_candidate_panel` | Clump the ranked candidates in order of rank and assemble and check the panel |
-| Trait-specific scores | 10–13 | `gwas_effects`, `reference_samples`, `score_eligibility`, `paired_scores`, `score_standardization`, `score_figures` | Curate the discovery GWAS effects of one trait, select the reference samples and eligible variants, calculate the score versions and standardise them |
-| Benchmarking | – | `pgs001897_benchmark` | Calculates a published score in the reference sample and its agreement with the trait-specific scores (Section 5.7) |
-| Perceived-age comparison | – | `perceived_age_source`, `perceived_age`, `perceived_age_comparison` | Prepare the perceived-age summary statistics, build the scores and run the comparison (Section 5.7.1) |
-| Shared infrastructure | all | `config`, `utils` | Domain definitions, thresholds, weights and default paths; shared functions for reading tables, splitting gene fields and hashing files |
+| Scientific task          | Steps  | Modules                                                                                                                         | Role                                                                                     |
+| ------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Candidate selection      | 1      | `filter_gwas_catalog`                                                                                                         | Extracts matching associations, one per SNP (Section 5.3)                                |
+| Biological evidence      | 2–5   | `skin_expression`, `eQTL_pQTL`, `literature_evidence`, `pathway_evidence`, `pubmed_client`, `uniprot_mapping`       | Produce the five evidence layers; the two clients query PubMed and UniProt (Section 5.4) |
+| Prioritisation           | 6–7   | `snp_priority_score`, `domain_ranking`                                                                                      | Priority score and within-domain ranking                                                 |
+| Domain candidate panel   | 8–9   | `ld_clumping`, `final_candidate_panel`                                                                                      | Rank-ordered clumping; panel assembly and checks                                         |
+| Trait-specific scores    | 10–13 | `gwas_effects`, `reference_samples`, `score_eligibility`, `paired_scores`, `score_standardization`, `score_figures` | Effect curation, sample and variant eligibility, score versions, standardisation         |
+| Benchmarking             | –     | `pgs001897_benchmark`                                                                                                         | Scores a published PGS and measures agreement (Section 5.7)                              |
+| Perceived-age comparison | –     | `perceived_age_source`, `perceived_age`, `perceived_age_comparison`                                                       | Source preparation, scores and comparison (Section 5.7.1)                                |
+| Shared infrastructure    | all    | `config`, `utils`                                                                                                           | Domain definitions, thresholds, weights, paths; table reading, gene splitting, hashing   |
 
-**Components and their relationships.** The runner, `run_pipeline.py`, calls the main function of each of Steps 1 to 13. Each of these steps can also be run directly from its own module. The modules share the configuration and helper modules. Later modules also reuse functions of earlier ones, for example the PLINK 2 call of the LD clumping module and the genotype functions of the eligibility module. Only the evidence modules of Steps 4 and 5 contact external services, through the PubMed and UniProt clients. The other evidence modules read local files.
+**Components.** The runner, `run_pipeline.py`, calls Steps 1–13, each of which can also be run from its own module. All modules share the configuration and helper modules, and later modules reuse earlier functions, such as the PLINK 2 call of the clumping module. Only Steps 4 and 5 contact external services. PLINK 2 is called by Steps 8 and 11–13, the benchmark module and the perceived-age comparison to extract samples and variants, export dosages, estimate frequencies, compute the Step 8 LD and sum weighted dosages. Study-specific decisions, such as rank-ordered clumping and the Step 11 LD from exported dosages, are implemented in Python (Section 6.4).
 
-PLINK 2 is called by the modules of Steps 8 and 11 to 13, by the benchmark module and by the perceived-age comparison. It extracts samples and variants, exports genotype dosages, estimates allele frequencies, computes the LD of Step 8 and sums weighted dosages into scores. The decisions specific to this study are implemented in Python. These include the clumping in order of biological rank and the trait-level LD of Step 11, which is computed from the genotype dosages exported by PLINK 2 (Section 6.4).
+The follow-up components are separate from Steps 1–13. The benchmark module and the perceived-age comparison have their own entry points; the latter reuses the functions of Steps 10–13. The analysis scripts compute the confidence intervals and figures, the lead-SNP and top-k comparison, the regional decomposition and the sensitivity analysis. They read stored results and write to their own folders; the decomposition reruns the benchmark, and the sensitivity analysis reruns Step 12, in temporary folders.
 
-The main pipeline and the follow-up analyses are separate:
+![Figure 6.1. Software architecture](figures/Figure_6_1_Software_architecture.png)
 
-- The *main pipeline* consists of Steps 1 to 13 and is run through the runner. The runner can also run the benchmark of one of the two pigmentation scores directly after Step 13.
-- The *benchmark module* and the *perceived-age comparison* have their own command-line entry points. The perceived-age comparison reuses the functions of Steps 10 to 13 to build its scores.
-- The *analysis scripts* calculate the confidence intervals and summary figures, the lead-SNP and top-k comparison, the regional decomposition and the biological-weight sensitivity analysis (Sections 5.5 and 5.8). They read the stored results and write to their own folders. Two of them rerun parts of the pipeline in temporary folders: the regional decomposition reruns the benchmark on a subset of the published variants, and the sensitivity analysis reruns Step 12 with other increments.
+*Figure 6.1. Software architecture. PLINK 2 calculates linkage disequilibrium (LD) in Step 8 and exports the dosages from which Python calculates LD in Step 11. Figure 5.1 shows the corresponding study workflow.*
 
-*Figure 6.1 (to draw)*
+**Structure of the workflow.** Steps 2–5 each read the Step 1 candidates, and Step 6 combines their five layers. The full Step 7 ranking feeds the panel (Steps 8–9) and the trait-specific scores (Steps 10–13). The runner runs Steps 1–9 by default; options select the first and last step, and later steps read earlier outputs from the results folder or from checkpoint directories. Steps 10–13 were run separately for each of the nine traits. For skin colour and tanning, Steps 12 and 13 were rerun in a separate folder to add the biologically weighted scores. The perceived-age comparison ran Steps 10–13 for the Step 7 ranking and the Step 9 panel.
 
-*Figure 6.1. Software architecture. The runner calls the modules of Steps 1 to 13, which share the configuration and helper modules. The evidence modules read local databases, and the modules of Steps 4 and 5 query PubMed and UniProt through two clients with local caches. The modules of Steps 8 and 11 to 13, the benchmark module and the perceived-age comparison call PLINK 2. The benchmark module, the perceived-age modules and the analysis scripts read the stored results, reuse pipeline functions where needed, and write to separate folders. Figure 5.1 shows the corresponding flow of data and analyses.*
+**Architectural decisions.**
 
-**Structure of the workflow.** The steps do not form a single chain. Steps 2 to 5 each read the Step 1 candidates independently and together produce five evidence layers, because Step 3 provides both the eQTL and the pQTL layer. Step 6 combines their outputs. The full Step 7 ranking is the common starting point of two separate branches (Section 5.1):
-
-- Steps 8 and 9 build the domain candidate panel.
-- Steps 10 to 13 build the trait-specific scores from the full ranking, so the scores are not restricted to the SNPs of the panel (Section 5.3).
-
-The runner runs Steps 1 to 9 by default. Options select the first and last step, so a subset of steps can be run or rerun. Starting from an intermediate step requires the outputs of the earlier steps to exist. Steps 1 to 9 read them from the results folder, and Steps 11 to 13 read the checkpoint directories that are passed to them as options. Biological weighting is optional and is switched on in Step 12 by a command-line option.
-
-In the reported analyses, Steps 10 to 13 were run separately for each of the nine benchmark traits, each with a settings file that names the trait's discovery GWAS. For seven traits, one run of Step 12 produced all three weighting methods. For skin colour and tanning, Steps 12 and 13 were run a second time, in a separate folder, to add the biologically weighted scores. The perceived-age comparison ran Steps 10 to 13 for two candidate sets, the Step 7 ranking and the Step 9 panel.
-
-**Architectural decisions.** A plain Python runner was sufficient because the main analysis follows a defined sequence of steps and individual steps can be rerun with command-line options. The dependencies between the steps are few and fixed, and the full analysis ran on a single computer. A workflow manager such as Snakemake or Nextflow was therefore not used.
-
-The steps exchange their results as files. Steps 1 to 9 write tables, reports and audits to the results folder, and Steps 10 to 13 write to new checkpoint directories (Section 6.3). This makes every intermediate result available for inspection and for comparison between runs, and allows a single step to be rerun without repeating the earlier ones. Each step is a separate module with its own entry point, so it can be tested and run on its own (Section 6.7).
-
-The domain candidate panel and the trait-specific scores were built in two phases. Steps 1 to 9 need no trait information and run by default. Steps 10 to 13 are run on request for each trait. A trait can therefore be added without rerunning the prioritisation, and each trait's checkpoints record the ranking they were built from (Section 6.3).
-
-PLINK 2, an established and widely used program, was used for the main genotype operations rather than reimplementing them. The calculations specific to this study were written in Python on top of its output (Section 6.5).
-
-The follow-up analyses are kept apart from the main pipeline. They read the finished results and write to their own folders or to temporary folders, so they are not intended to modify the results of the pipeline.
-
-The settings of the workflow are described in Section 6.6, the software versions and reproducibility limitations in Section 6.8, and the version of the code used for the thesis in Section 5.9.1.
+- *Plain Python runner:* the steps follow a fixed sequence with few dependencies, and the analysis ran on one computer, so a workflow manager such as Snakemake or Nextflow was not needed.
+- *Files between steps:* every intermediate result can be inspected and compared between runs, and a single step can be rerun (Section 6.3). Each step is a module with its own entry point, so it can be tested on its own (Section 6.7).
+- *Two phases:* Steps 1–9 need no trait information; Steps 10–13 run on request per trait, so a trait can be added without rerunning the prioritisation.
+- *PLINK 2 for genotype operations:* an established tool rather than a reimplementation, with study-specific calculations in Python (Section 6.5).
+- *Separate follow-up analyses:* they read finished results and write elsewhere, so they do not modify the pipeline outputs.
 
 ### Notes for 6.2 (delete before submission)
 
@@ -199,7 +163,7 @@ The settings of the workflow are described in Section 6.6, the software versions
 - **Architecture point for 6.4 or the Discussion (not in the draft):** [pipeline/perceived_age_comparison.py](../pipeline/perceived_age_comparison.py) imports its statistics from `scripts.thesis_figures`. A pipeline module therefore depends on an analysis script, which reverses the usual direction of dependency. It works because the scripts are run from the repository root.
 - **Still open:**
   - **Appendix Z** (module inventory with inputs and outputs) still has to be written.
-  - **Figure 6.1** is deferred. The caption was revised, and the figure should complement Figure 5.1: software components and dependencies here, data and analysis flow there.
+- **Figure 6.1:** placed with the caption from `Thesis doc/figures/Figure_6_1_caption.txt`. On 17 December its labels were checked against the text and the code: the panel box is now called "Domain candidate panel", as in Table 6.2, and a dashed arrow shows the pipeline writing to `results/`.
 - **Out of date in the code (not changed):**
   - The Step 13 label in `STEPS` still says "and generate thesis figures"; those come from `scripts/thesis_figures.py`.
   - The `--domains` help text says "all longevity domains".
@@ -207,90 +171,49 @@ The settings of the workflow are described in Section 6.6, the software versions
 
 ## 6.3. Data Flow and Processing Pipeline
 
-Trace data through the system, showing inputs, processing stages, intermediate outputs, and final results. Identify important formats and interfaces.
+Most data pass between steps as tab-separated tables (Table 6.3). Steps 2–5 each read the Step 1 candidates, and the full Step 7 ranking feeds both the panel (Steps 8–9) and the trait-specific scores (Steps 10–13); Figure 5.1 shows the same flow from the side of the analysis.
 
-### Draft
+*Table 6.3. Main inputs, outputs and added content of each step. Outputs of Steps 1–9 are in `results/`; those of Steps 10–13 in a run directory under `results/scores/`.*
 
-Most data pass between the steps as tab-separated tables. Table 6.3 lists, for each step, its main inputs, its main outputs and the content it adds. The steps do not simply read the output of the step before them (Section 6.2). Steps 2 to 5 each read the Step 1 candidates. The full Step 7 ranking is the starting point both of the domain candidate panel (Steps 8–9) and of the trait-specific scores (Steps 10–13). Figure 5.1 shows the same flow from the side of the analysis.
+| Step and module                                 | Main inputs                                                           | Main outputs                                                                           | Added content                                                                                       |
+| ----------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 1 `filter_gwas_catalog`                       | GWAS Catalog file                                                     | `01_filtered_gwas_snps.tsv` (one row per SNP); association ledger; multi-SNP records | `SNP`, `GENE(S)`, domain tags, `PRIMARY_DOMAIN`, trait, p-value, position, risk allele, study |
+| 2 `skin_expression`                           | Step 1 genes; HPA table                                               | `02_skin_expression_scores.tsv` (per gene)                                           | nTPM, `SKIN_EXPRESSION_SCORE`                                                                     |
+| 3 `eQTL_pQTL`                                 | Step 1 table; GTEx; deCODE                                            | `03_eqtl_pqtl_evidence.tsv` (per SNP)                                                | `EQTL_SCORE`, `PQTL_SCORE`, matches, minimum p-values, source status                            |
+| 4 `literature_evidence`                       | Step 1 genes; PubMed                                                  | `04_literature_evidence.tsv` (per gene)                                              | Hit count, `LITERATURE_SCORE`, lookup status                                                      |
+| 5 `pathway_evidence`                          | Step 1 genes; UniProt; Reactome                                       | `05_pathway_evidence.tsv` (per gene and domain)                                      | Accession, pathways, `PATHWAY_SCORE`, lookup status                                               |
+| 6 `snp_priority_score`                        | Tables of Steps 2–5                                                  | `06_snp_priority_score.tsv`                                                          | Gene-level scores per SNP, `SNP_PRIORITY_SCORE`, global rank, `PRIORITY`                        |
+| 7 `domain_ranking`                            | Step 6 table                                                          | `07_domain_normalized_ranked_snps.tsv`                                               | `DOMAIN_RANK`, `DOMAIN_PERCENTILE`, `DOMAIN_SIZE`                                             |
+| 8 `ld_clumping`                               | Step 7 table; reference panel                                         | `08_domain_ld_clumped_snps.tsv`; manifest; report; matching audit                    | Reference match, `LD_STATUS`, index SNP, r², distance                                            |
+| 9 `final_candidate_panel`                     | Step 8 table and manifest                                             | `09_final_candidate_panel.tsv`; audit of all candidates; report                      | Panel status and reason, final rank                                                                 |
+| 10 `gwas_effects`                             | Step 7 table; Step 1 table and ledger; trait settings; effect extract | `10_effects/`: verified effects, audits, manifest                                    | Alleles, signed effect, position, discovery p-value, verification evidence                          |
+| 11 `score_eligibility`, `reference_samples` | Step 10 checkpoint; Step 7 table; reference panel                     | `11_eligibility/`: eligible variants, samples, frequencies, audits, manifest         | Counted allele, GWAS and equal weights, reference frequency                                         |
+| 12 `paired_scores`                            | Step 11 checkpoint; Steps 7 and 2 tables if biologically weighted     | `12_raw_scores/`: raw scores, summary, manifest                                      | Raw scores per model, observed and imputed loci                                                     |
+| 13 `score_standardization`, `score_figures` | Steps 11 and 12 checkpoints                                           | `13_standardized/`: z-scores, summaries, locus contributions, figures, manifest      | z-scores and rank comparisons between weightings                                                    |
 
-*Table 6.3. Main inputs, outputs and added content of each step. The outputs of Steps 1 to 9 are in `results/`; those of Steps 10 to 13 are in a run directory under `results/scores/`.*
+**Input formats.** The GWAS Catalog, HPA, Reactome and (compressed, one protein per file) deCODE files are tab-separated text; the GTEx pairs are Parquet, read through `pyarrow`. PubMed and UniProt are queried through their web interfaces. The reference genotypes are a PLINK 2 fileset, the published scores PGS Catalog harmonised files, and the build conversion uses a UCSC chain file. For each trait, a JSON settings file and a tab-separated effect extract were prepared by hand (Section 5.2).
 
-| Step and module | Main inputs | Main outputs | Added content |
-|---|---|---|---|
-| 1 `filter_gwas_catalog` | GWAS Catalog association file | `01_filtered_gwas_snps.tsv` (one row per SNP); ledger of matched associations; table of multi-SNP records | `SNP`, `GENE(S)`, domain tags, `PRIMARY_DOMAIN`, trait, p-value, position, risk allele, study, match reason |
-| 2 `skin_expression` | Step 1 genes; HPA tissue table | `02_skin_expression_scores.tsv` (one row per gene with a skin record) | nTPM, `SKIN_EXPRESSION_SCORE` |
-| 3 `eQTL_pQTL` | Step 1 table; GTEx v10 pairs; deCODE files | `03_eqtl_pqtl_evidence.tsv` (one row per SNP) | `EQTL_SCORE`, `PQTL_SCORE`, matched tissues or proteins, minimum p-values, source status |
-| 4 `literature_evidence` | Step 1 genes; PubMed | `04_literature_evidence.tsv` (one row per gene) | Hit count, `LITERATURE_SCORE`, lookup status |
-| 5 `pathway_evidence` | Step 1 genes; UniProt; Reactome file | `05_pathway_evidence.tsv` (one row per gene and domain) | UniProt accession, matched pathways, `PATHWAY_SCORE`, lookup status |
-| 6 `snp_priority_score` | Tables of Steps 2–5 | `06_snp_priority_score.tsv` | Gene-level scores per SNP, `SNP_PRIORITY_SCORE`, global rank, `PRIORITY`, main reason |
-| 7 `domain_ranking` | Step 6 table | `07_domain_normalized_ranked_snps.tsv` | `DOMAIN_RANK`, `DOMAIN_PERCENTILE`, `DOMAIN_SIZE` |
-| 8 `ld_clumping` | Step 7 table; reference panel | `08_domain_ld_clumped_snps.tsv`; manifest; report; reference-matching audit | Reference match, `LD_STATUS`, index SNP, r², distance |
-| 9 `final_candidate_panel` | Step 8 table and manifest | `09_final_candidate_panel.tsv` (panel only); audit of all candidates; report | Panel status and reason, final rank and domain size |
-| 10 `gwas_effects` | Step 7 table; Step 1 table and ledger; GWAS Catalog; trait settings; effect extract | `10_effects/`: verified effects, coverage and lineage audits, manifest | Effect and other allele, signed effect, position, discovery p-value, source and verification evidence |
-| 11 `score_eligibility`, `reference_samples` | Step 10 checkpoint(s); Step 7 table; reference panel; eligibility settings | `11_eligibility/`: eligible variants per model, sample lists, reference frequencies, audits, manifest | Counted allele, GWAS and equal weights, harmonisation, effect-allele frequency in the reference |
-| 12 `paired_scores` | Step 11 checkpoint; with biological weighting also the Step 7 and Step 2 tables | `12_raw_scores/`: raw scores per individual, model summary, manifest | Raw GWAS-weighted and equal-weighted scores, biologically weighted score if requested, observed and imputed loci, coverage status |
-| 13 `score_standardization`, `score_figures` | Step 11 and Step 12 checkpoints | `13_standardized/`: standardised scores, summary per model (`sensitivity.tsv`), locus contributions, SNP counts, figures, manifest | z-scores; difference, ranks and rank change between GWAS-weighted and equal-weighted scores; biologically weighted z-score and its rank correlation with the GWAS-weighted score, if present |
+The GWAS Catalog file and the variant-level tables of Steps 1–9 are read with every column as text, and each step converts only the values it uses. This preserves identifiers, alleles and p-values in scientific notation exactly. Derived values are added as new columns and never replace source values.
 
-**Input formats.** The sources and versions of the input data are given in Table 5.1; only their formats are described here.
+**Interfaces between steps.** Variant-level tables (Steps 1, 3, 6–9) are keyed by rsID, gene-level tables (Steps 2 and 4) by gene symbol, and the Step 5 table by gene and domain. Step 6 attaches gene-level scores through the `GENE(S)` field (Section 5.4). Steps 3 and 6–8 keep every candidate and add columns, so the Step 8 table holds each candidate's full record. Step 9 writes the panel and an audit of all candidates. Steps 10 and 11 select variants and record the reasons for the others; from Step 12, tables hold one row per individual and model.
 
-- *Tab-separated text:* the GWAS Catalog association file, the HPA tissue table, the Reactome mapping file and the deCODE pQTL files. The deCODE files are compressed and hold one protein each.
-- *Parquet:* the GTEx v10 significant pairs, which pandas reads through the `pyarrow` library (Section 6.5).
-- *Web services:* PubMed and UniProt, queried through NCBI E-utilities and the UniProt REST interface.
-- *Genotypes and scores:* the reference genotypes are a PLINK 2 fileset (`.pgen`, `.pvar`, `.psam`), and the published scores are the harmonised GRCh38 scoring files of the PGS Catalog.
-- *Coordinate mapping:* the UCSC chain file used for the build conversions described in Section 5.3.
-- *Prepared by hand for each trait:* a JSON settings file that identifies the discovery GWAS and records how its effects were verified, and a tab-separated extract of its effects (Section 5.2).
+**Checkpoints.** Steps 10–13 hand over directories, called checkpoints, which the runner passes on or which can be named on the command line. These steps and the benchmark module build their output in a temporary directory and rename it only when all files and the manifest are written, and they refuse to write into an existing directory. A checkpoint is therefore never overwritten, and a failed step normally leaves nothing behind. The exception is Step 12, which publishes a diagnostic directory with status `scoring_failed` that Step 13 rejects. Steps 1–9 replace the files of an earlier run; Step 8 replaces its table and manifest only when both are complete.
 
-How a table is read depends on its content. The GWAS Catalog file and the variant-level candidate tables passed between Steps 1 and 9 are read with every column as text, and each step converts only the values it uses into numbers. This preserves identifiers, alleles and p-values written in scientific notation exactly as they appear in the source. Other inputs are read with numerical types where the step needs them: the expression values of the HPA table and the p-values of the GTEx pairs are read as numbers. In Step 6, the gene-level tables of Steps 2, 4 and 5 are read with automatic type inference. The values that later steps derive from the source data, such as scores, weights and harmonised alleles, are new columns. They do not replace the source values.
+**Manifests and checksums.** A manifest is a JSON file with the parameters, PLINK 2 version and commands, and SHA-256 checksums of selected inputs and outputs. Some checksums are only *recorded*; others are *verified* before use, and a mismatch stops the step:
 
-**Interfaces between steps.** Three kinds of table are linked:
+- *Step 1* records the GWAS Catalog checksum in its ledger.
+- *Step 8* records the checksums of its input, output and reference genotypes.
+- *Step 9* verifies its Step 8 input against the Step 8 manifest.
+- *Step 10* verifies the effect extract against the trait settings and records its inputs, but not its outputs.
+- *Step 11* verifies that Step 10 used the same Step 7 table and records its inputs and outputs.
+- *Step 12* verifies the Step 11 files and, with biological weighting, the Step 7 table; the Step 2 table is only recorded.
+- *Step 13* verifies that Step 12 used the same Step 11 checkpoint.
 
-- *variant-level tables* (Steps 1, 3 and 6 to 9), keyed by the rsID in the `SNP` column;
-- *gene-level tables* (Steps 2 and 4), keyed by the gene symbol;
-- *the gene–domain table* (Step 5), keyed by gene symbol and primary domain.
+Steps 11–13 and the benchmark module also check that the reference genotypes did not change during the run, and the benchmark verifies that it uses the same reference as Step 11. The follow-up analyses record their parameters, seeds, input and output checksums and, for the scripts, package versions. The raw inputs of Steps 2–5 have no checksums, and checksums do not show that another software environment would give the same results (Section 6.8).
 
-Step 6 attaches the gene-level scores to each SNP through the genes named in its `GENE(S)` field. Where several genes are named, it takes the highest score among them, and the pathway score is looked up within the SNP's primary domain (Section 5.4).
+**Local cache.** PubMed hit counts (keyed by gene and query vocabulary) and UniProt accessions (or their confirmed absence) are cached as JSON files. Repeated runs use the cache, but uncached genes are queried and failed requests are not stored, so results can still change with the online databases. `--no-cache` bypasses the cache (Section 6.6).
 
-The steps differ in whether they keep all candidates:
-
-- Steps 3 and 6 to 8 keep every candidate and add columns to the table of the step before. The Step 8 table therefore holds the complete record of how each candidate was scored, ranked and clumped.
-- Step 9 writes the selected candidates to the panel and all candidates, with the panel decision, to its audit.
-- Steps 10 and 11 select variants: Step 10 those with a verified effect in the discovery GWAS, and Step 11 those that pass the eligibility checks and the trait-level clumping. Their audits record the reasons for the variants that were not selected (Section 5.3).
-- From Step 12 on, the tables hold one row per individual and model.
-
-**Checkpoints.** Steps 10 to 13 hand over whole directories, called checkpoints, rather than single files, because each step produces several related files. The runner passes each checkpoint to the next step, and a step can also be started from an existing checkpoint by naming it on the command line.
-
-Each of these steps, and the benchmark module, builds its output in a temporary directory next to the final location. It gives the directory its final name only after all files and the manifest have been written, and it refuses to write into a directory that already exists. A published checkpoint is therefore never overwritten, and a step that stops with an error normally leaves no partial checkpoint. A checkpoint can be complete but record that no model could be scored, for example when no variant was eligible; its manifest then states this status. Step 12 is an exception to the rule that failures leave nothing behind. If scoring fails, it publishes a diagnostic directory under the requested name, containing the PLINK 2 logs and a manifest with the status `scoring_failed` and the error message. Such a directory is not a valid checkpoint, and Step 13 does not accept it.
-
-Steps 1 to 9 write into the results folder and replace the files of an earlier run. Step 8 writes its table and manifest to temporary files first and replaces the old files only when both are complete. It keeps the working files of a failed run for diagnosis in an intermediate folder.
-
-**Manifests and checksums.** A manifest is a JSON file written alongside the output of a step. It records the parameters, the PLINK 2 version and commands where PLINK 2 is used, and SHA-256 checksums of selected inputs and outputs. A checksum identifies the exact content of a file (Section 5.9). Two uses are distinguished below. Some checksums are only *recorded*, for later comparison. Others are *verified*: the step recomputes the checksum before using the file and stops if it differs.
-
-- *Step 1* records the checksum of the GWAS Catalog file in every row of its association ledger.
-- *Step 8* records the checksums of its Step 7 input, its output table and the reference genotype files.
-- *Step 9* writes no manifest. It verifies that the Step 8 table matches the checksum in the Step 8 manifest and records that checksum in its report.
-- *Step 10* verifies the effect extract against the checksum in the trait settings. It records the checksums of the Step 7 table, the association ledger, the GWAS Catalog file and the settings, but not of its own outputs.
-- *Step 11* verifies that the Step 10 checkpoint was built from the same Step 7 table. It records the checksums of the Step 10 files it reads and of all its own outputs.
-- *Step 12* verifies every Step 11 file it reads against the Step 11 manifest. With biological weighting, it also verifies that the Step 7 table matches the checksum recorded by Step 11. The Step 2 table is recorded but not verified.
-- *Step 13* verifies that the Step 12 checkpoint was built from the same Step 11 checkpoint and checks the files it reads against their manifests.
-
-Steps 11 to 13 and the benchmark module also check that the reference genotype files did not change while they were running. The benchmark module verifies that it uses the same reference genotypes as Step 11. It records the checksum of the published scoring file and of the Step 13 manifest.
-
-The follow-up analyses write their own manifests with their parameters and the checksums of their inputs and outputs. Where a bootstrap is used, the manifest also records the random seed. The manifests of the analysis scripts record the versions of the main Python packages, and some also record the PLINK 2 version. The raw inputs of Steps 2 to 5 have no recorded checksums. The checksums show that a file is the one recorded. They do not show that the analysis would give the same result in another software environment (Section 6.8).
-
-**Local cache.** The PubMed and UniProt clients store their responses as JSON files in a local cache directory:
-
-- *PubMed:* the hit count and the identifiers of the top publications, keyed by gene and by the query vocabulary, so that a change to the search terms leads to new queries.
-- *UniProt:* the reviewed accession for each gene, or the confirmed absence of one.
-
-A repeated run reads stored responses instead of querying the services again. Genes without a stored response are queried, and failed requests are not stored, so a repeated run can still depend on the services and can return different evidence if the online databases have changed. The `--no-cache` option of the runner neither reads nor writes the cache, so every gene is queried again (Section 6.6).
-
-**Outputs.** Steps 1 to 9 write to the results folder, and their numbered file names (`01_` to `09_`) follow the order of the steps.
-
-- *Trait runs:* each trait has its own run directory under `results/scores/`, with one subfolder for each of Steps 10 to 13 and one for each benchmark. For skin colour and tanning, a further `biological/` subfolder holds the second runs of Steps 12 and 13 that added the biologically weighted scores (Section 6.2).
-- *Perceived age:* the comparison has its own directory, with a subfolder for each of its two candidate sets.
-- *Follow-up analyses:* the benchmark summary with its confidence intervals and figures, the top-k comparison, the regional decomposition (at both window sizes) and the sensitivity analysis are written to separate folders.
-
-The stored results, the large intermediate files and the raw inputs are treated differently. The reported results are kept under version control (Section 5.9.1). Large intermediate files are excluded: the PLINK 2 working files of Step 8 and the compressed variant audits of most benchmarks. The uncompressed audits of the two pigmentation benchmarks and of the perceived-age comparison are tracked. The raw inputs are obtained from their sources and are not part of the repository (Section 5.9.1).
+**Outputs.** Steps 1–9 write numbered files to `results/`. Each trait has a run directory under `results/scores/` with one subfolder per step and benchmark, plus `biological/` for the second skin colour and tanning runs. The perceived-age comparison and each follow-up analysis have their own folders. The reported results are under version control (Section 5.9.1); the Step 8 working files and most compressed benchmark audits are excluded, and the raw inputs are obtained from their sources.
 
 ### Notes for 6.3 (delete before submission)
 
@@ -344,36 +267,24 @@ The stored results, the large intermediate files and the raw inputs are treated 
 
 ## 6.4. Detailed Algorithm and Component Design
 
-Explain the internal logic of your main components and any new algorithms. Use pseudocode, equations, or diagrams where they clarify your contribution.
+This section describes the internal logic of the main components; parameter values are justified in Chapter 5. Candidate selection, biology-first LD clumping and paired scoring are given as pseudocode (Algorithms 6.1–6.3).
 
-### Draft
-
-This section describes the internal logic of the main components. Parameter values and their justification are given in Chapter 5, the technologies in Section 6.5 and the tests in Section 6.7. Three components are given as pseudocode: candidate selection from the GWAS Catalog (Algorithm 6.1), biology-first LD clumping (Algorithm 6.2) and paired scoring of the three weighting methods (Algorithm 6.3). The remaining components apply established procedures or simple rules and are described in prose.
-
-**Origin of the components.** The workflow extends an earlier SNP-prioritisation workflow (Pfister, 2026), which was imported into the project repository at the start of the thesis. Table 6.4 shows which components were adapted from it and which were developed for this thesis.
+**Origin of the components.** Table 6.4 shows which components were adapted from the earlier workflow (Pfister, 2026) and which were developed for this thesis. The corrections to Steps 1, 3 and 5 are listed in Appendix X.
 
 *Table 6.4. Components adapted from the earlier workflow and components developed for this thesis.*
 
-| Component                                                                    | Steps  | Origin  | Changes made for this thesis                                                                                                                                                                                                               |
-| ---------------------------------------------------------------------------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Domain definitions, gene-and-trait matching, chunked reading of the Catalog, deduplication by lowest p-value, primary domain and domain tags | 1      | Adapted | Keywords matched as whole words or phrases instead of as substrings; multi-SNP records excluded from selection and kept in a separate table; every matched association recorded in a ledger with an identifier derived from the Catalog checksum, the record number and the record content; the run stops if the Catalog changes while it is read |
-| Evidence layers                                                              | 2–5   | Adapted | Reactome pathways defined per domain; eQTLs taken from all significant GTEx variant–gene pairs instead of lead variants; pQTL support restricted to genome-wide significance; 33 instead of 11 deCODE protein files                       |
-| Priority score, global rank and priority classes                             | 6      | Adapted | Weights, global rank and priority classes unchanged; pathway score looked up for the primary domain of the SNP                                                                                                                             |
-| Within-domain ranking                                                        | 7      | New     | –                                                                                                                                                                                                                                         |
-| Biology-first LD clumping                                                    | 8      | New     | –                                                                                                                                                                                                                                         |
-| Panel assembly and consistency checks                                        | 9      | New     | –                                                                                                                                                                                                                                         |
-| Effect curation, eligibility, paired scoring, standardisation                | 10–13 | New     | –                                                                                                                                                                                                                                         |
-| Benchmarking, perceived-age comparison, analysis scripts                     | –     | New     | –                                                                                                                                                                                                                                         |
+| Component                                                                                                              | Steps  | Origin  | Changes made for this thesis                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain definitions, gene-and-trait matching, chunked reading, deduplication by lowest p-value, primary domain and tags | 1      | Adapted | Whole-word keyword matching; multi-SNP records excluded and kept separately; ledger of matched associations; stop if the Catalog changes while read                     |
+| Evidence layers                                                                                                        | 2–5   | Adapted | Domain-specific Reactome pathways; all significant GTEx pairs instead of lead variants; pQTL support only at genome-wide significance; 33 instead of 11 deCODE proteins |
+| Priority score, global rank, priority classes                                                                          | 6      | Adapted | Pathway score looked up for the SNP's primary domain                                                                                                                    |
+| Within-domain ranking; biology-first clumping; panel assembly                                                          | 7–9   | New     | –                                                                                                                                                                      |
+| Effect curation, eligibility, paired scoring, standardisation                                                          | 10–13 | New     | –                                                                                                                                                                      |
+| Benchmarking, perceived-age comparison, analysis scripts                                                               | –     | New     | –                                                                                                                                                                      |
 
-The corrections to Steps 1, 3 and 5, and their effect on the results, are listed in Appendix X.
+The table records where code originated, not what is methodologically new. The *methodological* contributions are the within-domain ranking, its use as the clumping order (Steps 8 and 11) and the paired comparison of three weightings on identical variants, samples and dosages (Steps 12–13); the underlying operations are standard. The ledgers, checkpoints, manifests, audits and benchmark registry are *software* contributions that add traceability without changing the method. Matching, harmonisation, call-rate filters, PLINK 2 scoring, standardisation and the confidence intervals follow *established* practice.
 
-Table 6.4 records where the code originated; it does not by itself indicate which parts are new as methods. Three kinds of contribution can be distinguished:
-
-- *Methodological:* the within-domain ranking (Step 7), its use as the selection order in LD clumping (Steps 8 and 11), and the paired comparison of GWAS-weighted, equal-weighted and biologically weighted scores computed from identical variants, samples and dosages (Steps 12 and 13). The individual operations, such as greedy clumping and weighted dosage sums, are standard; what is specific to this workflow is the order in which candidates are considered and the way the scores are paired.
-- *Software:* the association and multi-SNP ledgers, the checkpoints, manifests and audit tables, and the benchmark registry. They make the workflow traceable and stop it on inconsistent inputs, but they do not change the method.
-- *Established:* gene-and-trait matching and deduplication (inherited from the earlier workflow), allele harmonisation, call-rate filters, PLINK 2 scoring, standardisation and the confidence intervals, which follow standard practice and are implemented rather than proposed here.
-
-**Candidate selection (Step 1).** Algorithm 6.1 shows how candidates are extracted from the GWAS Catalog and assigned to domains. The selection criteria are given in Section 5.3.
+**Candidate selection (Step 1).** The criteria are given in Section 5.3.
 
 *Algorithm 6.1. Domain-specific candidate selection (Step 1).*
 
@@ -402,11 +313,11 @@ Output: candidate table (one row per SNP), association ledger, multi-SNP table
 16  for each row of the multi-SNP table: record whether its rsID has a row in the candidate table
 ```
 
-Reading in chunks means that the Catalog file is never held in memory as a whole. The matched associations are kept in memory, so memory use grows with the number of matches rather than with the size of the file. Records without an rsID enter the ledger but contribute no candidate. The candidate table has one row per SNP, and Steps 3, 6 and 7 keep this unit. Steps 2 and 4, by contrast, produce gene-level tables and Step 5 a table per gene and domain, which Step 6 joins back to the SNPs (Section 6.3). All later domain-specific operations use the primary domain; the domain tags are kept as an annotation. In the reported run, each of the 409 matched associations matched a single domain, so no SNP carried more than one domain tag and the domain order in line 14 did not affect any assignment.
+Chunked reading keeps memory use proportional to the number of matches rather than the file size. Records without an rsID enter the ledger but yield no candidate. In the reported run, each of the 409 matched associations matched a single domain, so the domain order in line 14 never mattered.
 
-**Priority score and within-domain ranking (Steps 6 and 7).** Step 6 combines the five evidence scores with the weights of Section 5.4. The eQTL and pQTL scores are taken per SNP from Step 3. The pathway, skin-expression and literature scores are gene-level: for each SNP, the highest score among the genes in its gene field is used, and the pathway score is looked up for the SNP's primary domain. Step 6 also sorts all candidates by score, with ties ordered by rsID, numbers them consecutively as a global rank and assigns the descriptive priority classes of Section 5.4. Step 7 adds, within each primary domain, the competition rank, the percentile and the domain size defined in Section 5.4. Neither step removes a candidate. The global rank and the priority classes are descriptive and are not used by any later step. The within-domain rank sets the order of LD clumping in Steps 8 and 11 and the order of the panel in Step 9.
+**Priority score and ranking (Steps 6 and 7).** Step 6 combines the five scores with the weights of Section 5.4, taking eQTL and pQTL per SNP and the gene-level scores from the best gene, with the pathway score looked up for the primary domain. It also assigns the descriptive global rank and priority classes, which no later step uses. Step 7 adds the within-domain rank, percentile and domain size. Neither step removes candidates. The within-domain rank sets the order of clumping in Steps 8 and 11 and of the panel in Step 9.
 
-**Biology-first LD clumping (Step 8).** Standard clumping, as implemented in PLINK's `--clump` (Chang et al., 2015), considers variants in order of their association p-value, subject to p-value thresholds, and keeps the most significant variant of each correlated group. In Step 8 the order is set by the within-domain rank instead, and the GWAS Catalog p-value only breaks ties. PLINK 2 computes the allele counts and the pairwise r²; the selection is implemented in Python (Algorithm 6.2).
+**Biology-first LD clumping (Step 8).** Standard clumping, such as PLINK's `--clump` (Chang et al., 2015), keeps the most significant variant of each correlated group. Step 8 uses the within-domain rank instead, with the p-value only breaking ties. PLINK 2 computes allele counts and r²; the selection is in Python.
 
 *Algorithm 6.2. Biology-first LD clumping within domains (Step 8).*
 
@@ -436,26 +347,19 @@ Output: LD status of every candidate; index SNP, r² and distance for clumped ca
 17              status(c) ← retained; append c to kept
 ```
 
-Algorithm 6.2 differs from standard clumping in four respects. The selection order is biological, and no p-value threshold is applied. Candidates are compared only within their domain, so that each domain panel is complete in itself. A missing r² stops the run instead of being read as independence. Candidates whose LD cannot be evaluated receive their own status instead of being dropped silently. As in PLINK's default clumping, a clumped SNP never becomes the index of another. The retained SNP of each correlated group is the highest-ranked evaluable candidate that is not already clumped. A better-supported SNP at the same locus is therefore not represented if it has no unique reference record or its LD cannot be evaluated.
+Unlike standard clumping, the order is biological with no p-value threshold, candidates are compared only within their domain, a missing r² stops the run, and unevaluable candidates receive their own status. A better-supported SNP at a locus is therefore not represented if it has no unique reference record or its LD cannot be evaluated.
 
-**Panel assembly (Step 9).** Step 9 checks that the Step 8 table matches the checksum in the Step 8 manifest and that it is internally consistent before writing anything. Every status must be known, and every retained SNP must name itself as index. An r² and a distance must be recorded for clumped SNPs only, and must lie within the threshold and window recorded in the manifest. Every clumped SNP must name a retained index SNP of the same domain that precedes it in the order of Algorithm 6.2. Any violation stops the run. The retained SNPs form the panel and are numbered consecutively within each domain. Every candidate remains in the audit with its status and reason.
+**Panel assembly (Step 9).** Before writing, Step 9 verifies the Step 8 table against its manifest and checks its consistency: known statuses, retained SNPs indexing themselves, r² and distance only for clumped SNPs and within the recorded limits, and each clumped SNP indexed by an earlier retained SNP of its domain. Any violation stops the run. Retained SNPs form the panel; all candidates remain in the audit.
 
-**Effect curation and eligibility (Steps 10 and 11).** Step 10 curates effects and Step 11 decides eligibility. Step 10 looks up every candidate of the full Step 7 ranking by rsID in one chosen discovery GWAS, whose file must match the checksum recorded in its settings. It records the effect allele, the other allele and the signed effect, with odds ratios converted to log odds. It excludes records with invalid coordinates, alleles or effects, and uses no effect for a SNP whose records give conflicting effects. Every candidate appears in the effect audit with its outcome. Step 11 applies the eligibility criteria of Section 5.3 to the curated effects and follows established practice for polygenic scores (Choi et al., 2020; Marees et al., 2018). Its matching starts from the rsID, not from the position. The rsID must identify a single reference-panel record, whose GRCh38 position must equal the expected position and whose two alleles must match the effect and other alleles directly or on the opposite strand. A variant from a source on another build, or a palindromic variant, is accepted only with an entry in a harmonisation-evidence file, and such a variant must then match the panel's alleles directly. The call rates are computed from genotype dosages exported once by PLINK 2.
+**Effect curation and eligibility (Steps 10 and 11).** Step 10 looks up every Step 7 candidate by rsID in the discovery GWAS, whose checksum must match the trait settings. It records alleles and signed effects (odds ratios as log odds) and drops SNPs with invalid or conflicting records, recording every outcome. Step 11 applies the criteria of Section 5.3 (Choi et al., 2020; Marees et al., 2018). Matching starts from the rsID, which must identify one panel record at the expected position with matching alleles. Cross-build and palindromic variants require an entry in a harmonisation-evidence file. Call rates are computed from dosages exported once by PLINK 2. The second clumping follows lines 10–17 of Algorithm 6.2, except that r² is computed in Python from the dosages, ties are broken by discovery p-value and GRCh38 key, an unevaluable r² excludes the variant instead of stopping the run, and cross-domain LD is only recorded.
 
-The eligible variants are then clumped again, separately for each trait and domain (Section 5.3). This second clumping follows the greedy rule of lines 10–17 of Algorithm 6.2, with four differences:
-
-- *r²:* computed in Python as the squared correlation of the exported dosages in the reference samples, using the individuals observed for both variants, instead of by PLINK 2.
-- *Tie-breaks:* after the within-domain rank, the discovery p-value (missing or unusable values last) and then the GRCh38 variant key, instead of the GWAS Catalog p-value and the rsID.
-- *Missing r²:* a variant whose r² with a retained variant in the window cannot be calculated, and which is not clumped by another retained variant, is excluded as unevaluable; the run does not stop.
-- *Scope:* only variants that passed the eligibility checks take part, and the r² between retained variants of different domains of the same trait is recorded but not used for exclusion.
-
-**Paired scoring (Step 12).** The comparison of the three weighting methods relies on scores that differ only in their weights. For individual $i$ and weighting method $m$, the raw score of a model, that is, of one trait and one domain, is
+**Paired scoring (Step 12).** For individual $i$ and weighting method $m$, the raw score of a model (one trait and domain) is
 
 $$
 S_i^{(m)} = \sum_{j=1}^{J} w_j^{(m)} G_{ij} ,
 $$
 
-where $J$ is the number of eligible variants of the model, $G_{ij}$ the dosage of the counted allele of variant $j$, that is, the effect allele aligned to the reference panel, and $w_j^{(m)}$ the GWAS-weighted, equal-weighted or biologically weighted weight of Section 5.4. A missing dosage is replaced by $2\hat{p}_j$, where $\hat{p}_j$ is the frequency of the counted allele in the reference sample, as frozen by Step 11.
+where $G_{ij}$ is the dosage of the counted allele of variant $j$ and $w_j^{(m)}$ the weight of Section 5.4. A missing dosage is replaced by $2\hat{p}_j$, using the reference frequency frozen by Step 11.
 
 *Algorithm 6.3. Paired scoring of the three weighting methods (Step 12).*
 
@@ -482,21 +386,11 @@ Output: raw scores per individual, model and weighting method; model summary; ma
 14  publish the checkpoint and its manifest
 ```
 
-The equal and GWAS weights are fixed by Step 11; only the biological weights are computed in Step 12. The Step 2 table is used to check the skin-expression scores of the Step 7 table and to distinguish evidence that is absent from evidence that is unavailable; only a score above 0 counts towards $k_j$. Because the scores of a model share every input except the weights, their differences can be attributed to the weighting alone. For skin colour and tanning, the biologically weighted scores come from a second run of Steps 12 and 13 on the same Step 11 checkpoint (Section 6.2).
+Because the scores of a model share every input except the weights, their differences reflect the weighting alone. The Step 2 table distinguishes absent from unavailable skin-expression evidence. Step 13 standardises each score (Section 5.3), checks it against a recomputation from the dosages and, for the GWAS-weighted and equal-weighted scores, records the differences in standardised score, rank and per-variant contribution.
 
-Step 13 standardises every score in the reference sample (Section 5.3) and checks each raw score against a recomputation from the exported dosages. For the GWAS-weighted and equal-weighted scores only, it computes the difference of the standardised scores, the change in each individual's rank and the contribution of each variant to the difference. The biologically weighted score is standardised but not included in these differences; it is compared with the published scores in the benchmark stage.
+**Benchmark matching.** The benchmark module scores each published PGS with PLINK 2 using the rules of Section 5.3. A registry records, for each score, its trait and domains, the directions of both scores, the declared weight type and whether it is matched by position. The scoring-file header must match this entry. The three position-matched scores are split and scored one chromosome at a time, and the partial sums are added, so only one chromosome is held in memory.
 
-**Benchmark matching.** The benchmark module computes each published score in the same samples with PLINK 2. Its matching rules are given in Section 5.3. A registry in the module records, for each published score:
-
-- the trait and the domain or domains it is compared with;
-- the direction of the study score and of the published score;
-- the weight type declared in the PGS Catalog;
-- whether the score is matched by position and allele pair instead of by rsID;
-- whether the published score itself is reversed.
-
-The header of the scoring file must agree with this entry, giving the PGS identifier, GRCh38 harmonised positions and the declared weight type, and the declared number of variants must equal the number of rows. The three scores matched by position and allele pair (actinic keratosis, aspartate aminotransferase and hand grip strength) are also processed one chromosome at a time. The scoring file and the reference variant file are split by chromosome, each chromosome is matched and scored separately, and the partial sums are added for each individual. Only one chromosome's matching is therefore held in memory at a time. The orientation of the domain score and the published score is then aligned from the registered directions (Section 5.3).
-
-**Confidence intervals.** The interval methods are described in Section 5.8. The primary interval for each ρ uses the Fisher z transformation with the variance of Bonett and Wright (2000). The paired percentile bootstrap gives an additional interval for ρ and the interval for Δρ. In the implementation, a comparison consists of one published score and all domain scores compared with it, and in each replicate all of these scores are evaluated on the same resampled individuals. A new random-number generator is created for every comparison from the same fixed seed. The intervals of a comparison therefore do not depend on the order in which comparisons are processed or on which other comparisons are run, and an automated test checks this property. This order independence is not statistical independence: all comparisons use the same individuals and the same resampling sequence.
+**Confidence intervals.** The methods are given in Section 5.8. In each bootstrap replicate, one published score and all domain scores compared with it are evaluated on the same resampled individuals. A new generator is seeded for every comparison, so its intervals do not depend on which other comparisons are run; an automated test checks this.
 
 ### Notes for 6.4 (delete before submission)
 
@@ -535,78 +429,36 @@ The header of the scoring file must agree with this entry, giving the PGS identi
 
 ## 6.5. Implementation and Technology Choices
 
-Describe the programming languages, libraries, frameworks, and storage solutions used. Explain choices that materially affect the system.
-
-### Draft
-
-The workflow is written in Python, and the package metadata requires Python 3.10 or later. The documented environment for the reported analyses used Python 3.13.7 (Section 5.9). No manifest records the Python version, however, and two analysis scripts recorded library versions that differ from this environment (see *Dependency versions* below). The automated tests run on Python 3.10, 3.11 and 3.12 (Section 6.7). Table 6.5 lists the libraries and external tools, the versions the package permits and the versions recorded for the reported analyses.
+The workflow is written in Python (3.10 or later). The reported analyses used Python 3.13.7 (Section 5.9), although no manifest records the Python version; the automated tests run on Python 3.10–3.12 (Section 6.7). Table 6.5 lists the libraries and tools.
 
 *Table 6.5. Libraries and external tools.*
 
-| Component  | Type                  | Permitted versions                      | Recorded in the reported analyses                 | Use                                                                                                                                              |
-| ---------- | --------------------- | --------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| pandas     | Runtime library       | ≥ 2.0, < 3.0                           | 2.3.3 or 2.2.3 (analysis scripts only)            | Table operations in Steps 1–9 and 13 and in the analysis scripts                                                                                 |
-| NumPy      | Runtime library       | ≥ 1.23, < 3.0                          | 2.5.5 or 2.0.2 (analysis scripts only)            | Array operations in the perceived-age comparison; rank correlations and bootstrap resampling in the analysis scripts                              |
-| pyarrow    | Runtime library       | ≥ 14.0, no upper bound                 | Not recorded                                      | Reading the GTEx v10 Parquet files through pandas (Step 3)                                                                                        |
-| requests   | Runtime library       | ≥ 2.31, < 3.0                          | Not recorded                                      | Queries to NCBI E-utilities (PubMed) and the UniProt REST interface (Steps 4 and 5)                                                               |
-| matplotlib | Runtime library       | ≥ 3.6, < 4.0                           | 3.11.2 or 3.10.0 (analysis scripts only)          | Figures of Step 13 and the analysis scripts                                                                                                       |
-| pytest     | Development tool      | ≥ 8.0, < 9.0                           | –                                                 | Automated tests                                                                                                                                  |
-| ruff       | Development tool      | ≥ 0.6, < 1.0                           | –                                                 | Code style checks                                                                                                                                |
-| PLINK 2    | External program      | Not fixed; required options are checked | v2.0.0-a.7.10 (29 Sep 2026), M1 build             | Variant and sample extraction, allele counts and frequencies, Step 8 LD, dosage export and weighted dosage sums (Chang et al., 2015)              |
+| Component  | Type             | Permitted versions                  | Recorded in the reported analyses        | Use                                                                                                     |
+| ---------- | ---------------- | ----------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| pandas     | Runtime library  | ≥ 2.0, < 3.0                       | 2.3.3 or 2.2.3 (analysis scripts only)   | Table operations in Steps 1–9, 13 and the scripts                                                      |
+| NumPy      | Runtime library  | ≥ 1.23, < 3.0                      | 2.5.5 or 2.0.2 (analysis scripts only)   | Perceived-age arrays; correlations and bootstrap                                                        |
+| pyarrow    | Runtime library  | ≥ 14.0, no upper bound             | Not recorded                             | Reading GTEx Parquet files (Step 3)                                                                     |
+| requests   | Runtime library  | ≥ 2.31, < 3.0                      | Not recorded                             | PubMed and UniProt queries (Steps 4 and 5)                                                              |
+| matplotlib | Runtime library  | ≥ 3.6, < 4.0                       | 3.11.2 or 3.10.0 (analysis scripts only) | Figures                                                                                                 |
+| pytest     | Development tool | ≥ 8.0, < 9.0                       | –                                       | Automated tests                                                                                         |
+| ruff       | Development tool | ≥ 0.6, < 1.0                       | –                                       | Style checks                                                                                            |
+| PLINK 2    | External program | Not fixed; required options checked | v2.0.0-a.7.10 (29 Sep 2026), M1 build    | Extraction, allele counts and frequencies, Step 8 LD, dosage export, weighted sums (Chang et al., 2015) |
 
-The runtime libraries are installed with the package; the development tools are listed in a separate requirements file. Steps 10–12, the benchmark and the perceived-age modules read and write their tables with Python's standard `csv` module rather than with pandas. PLINK 2 is an external program and is not installed with the package. It is found on the system path or through an environment variable (Section 6.6), and its version is recorded in the manifests of the steps that call it (Section 6.3). The exact version is not enforced. Steps 8 and 12 and the benchmark check that the installed program supports the options they use, and Step 11 checks that it reports itself as PLINK 2.
+Steps 10–12, the benchmark and the perceived-age modules use Python's `csv` module instead of pandas. PLINK 2 is not installed with the package; it is found on the system path or through an environment variable (Section 6.6), and its version is recorded in the manifests but not enforced. Steps 8 and 12 and the benchmark check that it supports the options they use, and Step 11 checks that it reports itself as PLINK 2.
 
-**Choice of tools.** The workflow combines a general-purpose language and table library with an established command-line genetics program. The data analysed in detail are small: 267 candidate SNPs, at most 40 eligible variants per score and 525 reference samples. The external inputs from which they are drawn are large, however. They include:
+**Choice of tools.** The data analysed in detail are small (267 candidates, at most 40 variants per score, 525 samples), but the inputs are large: the GWAS Catalog (about 0.6 GB), the deCODE files (about 29 GB), the genome-wide reference panel and scoring files with up to 6.8 million variants. They are processed on one computer by reading only what each step needs: the GWAS Catalog and deCODE files in chunks, only the required columns of tabular inputs, the variant and scoring files line by line (the position-matched scores by chromosome), and the binary genotypes only through PLINK 2. PLINK 2 reads these genotypes directly and is widely used for LD and scoring (Chang et al., 2015). Hail, scikit-allel and bigsnpr were not evaluated; Hail and bigsnpr would add a Spark or R environment.
 
-- the GWAS Catalog association file (about 0.6 GB);
-- the 33 compressed deCODE files (about 29 GB in total);
-- the genome-wide reference panel;
-- published scoring files with up to 6.8 million variants.
+**Division of work.** PLINK 2 extracts variants and samples, counts alleles and estimates frequencies, computes the Step 8 r², exports dosages and sums weighted dosages. Python implements candidate selection, evidence, prioritisation, clumping decisions, harmonisation and call-rate filters, the Step 11 frequencies, the r² of Step 11 and the perceived-age comparison, the perceived-age score, standardisation and all statistics.
 
-These inputs are processed on a single computer, without a database or a cluster, by reading only what each step needs:
+**Dependency versions.** Each requirement has a lower bound and, except pyarrow, excludes the next major version. The lower bounds are not tested, because the tests install the newest permitted versions. Without a lock file, versions are known only where recorded. The pipeline manifests record only the PLINK 2 version. The main interval script and the sensitivity analysis recorded pandas 2.3.3, NumPy 2.5.5 and matplotlib 3.11.2, but the scoring comparison and the regional decomposition recorded pandas 2.2.3 and NumPy 2.0.2. The analyses were therefore not all run with the same library versions (Section 6.8).
 
-- The GWAS Catalog is read in chunks of 200,000 rows and the deCODE files in chunks of 2,000,000 rows, and only matching rows are kept.
-- Only the required columns are loaded from the GTEx, deCODE, HPA and Reactome files.
-- The reference variant file and the published scoring files are read line by line. The three published scores matched by position are processed one chromosome at a time (Section 6.4).
-- The binary genotype file is read only by PLINK 2, which extracts the required variants and samples before any further computation.
+**Storage.** All data are files: tab-separated tables (some gzip-compressed) and JSON settings and manifests, which can be inspected, compared between runs and versioned. Only the GTEx Parquet and PLINK 2 genotype files are binary. File-based storage suits a fixed sequence of steps on one computer, because every intermediate result stays available and can be checked against its checksum.
 
-PLINK 2 was used for the genotype operations because it reads the binary genotype format directly and is widely used for LD estimation and polygenic scoring (Chang et al., 2015). Frameworks such as Hail, scikit-allel or the R package bigsnpr provide comparable genotype operations. They were not evaluated for this workflow, and Hail and bigsnpr would add a further runtime environment (Spark or R). Two libraries serve a single task each: pyarrow is needed only because GTEx distributes its v10 significant pairs as Parquet, and requests only for the two web services.
+**Further implementation choices.**
 
-**Division of work between PLINK 2 and Python.** PLINK 2 performs the operations on the binary genotype files:
-
-- extracting variants and samples;
-- counting alleles in Step 8 and estimating allele frequencies for the published scores;
-- computing the Step 8 r²;
-- exporting genotype dosages;
-- computing the weighted dosage sums of Step 12 and of the benchmark.
-
-Python implements the rest:
-
-- candidate selection, the evidence layers and the prioritisation;
-- the clumping decisions, allele harmonisation and call-rate filters;
-- the reference allele frequencies of Step 11;
-- the r² of the trait-level clumping in Step 11 and of the perceived-age comparison;
-- the perceived-age score;
-- standardisation and the recomputation that checks the Step 12 scores;
-- all statistical comparisons.
-
-Step 11, Step 13 and the perceived-age comparison all calculate from dosages exported by PLINK 2. The differences between the two clumping procedures are described in Section 6.4.
-
-**Dependency versions.** The package metadata and the requirements file give the same version requirements (Table 6.5). Each requirement has a lower bound, and all except pyarrow also exclude the next major version. The lower bounds have not been tested as such, because the automated tests install the newest permitted versions (Section 6.7). No lock file of exact versions was kept, so the installed versions are known only where a manifest records them:
-
-- The manifests of Steps 1–13 and of the benchmarks record the PLINK 2 version, but no library versions.
-- The biological sensitivity analysis and the script that computes the main confidence intervals and figures recorded pandas 2.3.3, NumPy 2.5.5 and matplotlib 3.11.2, the versions of the documented environment.
-- The scoring comparison and the regional decomposition recorded pandas 2.2.3 and NumPy 2.0.2, and the scoring comparison also matplotlib 3.10.0.
-
-The reported analyses were therefore not all run with the same library versions. The consequences for repeating the analyses are discussed in Section 6.8.
-
-**Storage.** All data are stored as files; no database is used. Results and audit tables are tab-separated text, some of them compressed with gzip, and settings and manifests are JSON files. These can be inspected with a text editor, or after decompression with a spreadsheet program, compared between runs and kept under version control (Section 6.3). Some inputs are binary: the GTEx Parquet files require pandas with pyarrow, and the PLINK 2 genotype filesets require PLINK 2. File-based storage suits a workflow that runs as a fixed sequence of steps on one computer: each step reads the files of earlier steps and writes new ones, so every intermediate result remains available for inspection and can be checked against its recorded checksum. The raw inputs are not part of the repository (Section 5.9.1).
-
-**Further implementation choices.** Three lower-level choices affect the values used in the analysis, the order of candidates and the memory needed for checksums:
-
-- *Text-preserving table reading.* Where identifiers, alleles or p-values matter, tables are read as text. The GWAS Catalog and the candidate tables of Steps 1–9 are read with every column as text and without treating strings such as "NA" as missing. The `csv`-based modules keep all values as text by design. Numerical inputs, such as HPA expression values and deCODE p-values, are read as numbers (Section 6.3). This keeps identifiers and allele codes unchanged and leaves p-values unrounded until they are compared.
-- *Decimal comparison of p-values.* A standard double-precision number holds positive values down to about 2.2 × 10⁻³⁰⁸ at full precision and down to about 4.9 × 10⁻³²⁴ with reduced precision; smaller values become zero. GWAS Catalog p-values can be smaller still: in the reported run, 6 of the 267 candidates had p-values that would have become zero, the smallest being 2 × 10⁻⁹⁴⁶, so they would have tied. Where p-values decide an order, they are therefore parsed as exact decimal numbers. This applies to the deduplication of Step 1, the clumping order of Step 8 (reused in Step 9) and the clumping order of Step 11 (reused in the perceived-age comparison).
-- *Hashing in blocks.* Large files, such as the GWAS Catalog, the effect sources and the reference genotypes, are hashed in blocks of 8 MiB, so that they need not be held in memory. The block size does not affect the resulting checksum.
+- *Text-preserving reading:* identifiers, alleles and p-values are read as text, without treating "NA" as missing, so they remain unchanged and p-values are not rounded before comparison.
+- *Decimal p-values:* double-precision numbers become zero below about 4.9 × 10⁻³²⁴. Six of the 267 candidates had smaller p-values (down to 2 × 10⁻⁹⁴⁶), which would have tied. P-values that decide an order (Steps 1, 8 and 11) are therefore compared as exact decimals.
+- *Block-wise hashing:* large files are hashed in 8 MiB blocks, which does not affect the checksum.
 
 ### Notes for 6.5 (delete before submission)
 
@@ -640,30 +492,11 @@ The reported analyses were therefore not all run with the same library versions.
 
 ## 6.6. User Interface and Configuration
 
-Explain how a user runs and configures the system, whether through a command line, configuration file, notebook, or graphical interface.
+The system is operated from the command line, without a graphical interface or notebooks. The main workflow runs through the runner; the benchmarks, the perceived-age comparison and the follow-up analyses are separate commands. Complete commands are given in the README.
 
-### Draft
+**Running the workflow.** `run_pipeline.py` runs a contiguous range of steps, by default Steps 1–9 for all domains. `--start-from` and `--stop-after` select the steps, `--domains` restricts Step 1 to some domains, and `--no-cache` queries PubMed and UniProt anew. A run starting at a later step uses the existing outputs in the results folder, whose locations follow the configuration module or environment variables.
 
-The system is operated from the command line; it has no graphical interface and no notebooks. Users run the main workflow through the runner and run the benchmarks, the perceived-age comparison and the follow-up analyses as separate commands. Settings are taken from five sources: the central configuration module, constants in individual modules, environment variables, per-trait settings files and command-line options (Table 6.6). The README gives the complete commands; this section describes how the interface is organised.
-
-**Running the workflow.** The runner, `run_pipeline.py`, executes a contiguous range of steps. Without options it runs Steps 1 to 9 for all eight domains. Its general options are:
-
-- `--start-from` and `--stop-after`, which select the first and last step to run (1 to 13);
-- `--domains`, which restricts Step 1 to some of the eight domains;
-- `--no-cache`, which neither reads nor writes the local cache, so that PubMed and UniProt are queried anew.
-
-A run that starts at a later step uses the outputs that earlier runs left in the results folder; for example, Step 6 reads the tables of Steps 2 to 5, and Step 9 also needs the Step 8 manifest. Steps 1 to 9 have no output options: their file locations follow the configuration module or environment variables.
-
-**Trait-specific scores.** Steps 10 to 13 are run for one trait at a time and require a new output directory for each step (`--effects-output`, `--eligibility-output`, `--scores-output`, `--standardization-output`). Two settings files are passed on the command line:
-
-- `--score-config` names the study settings of Step 10, which identify the discovery GWAS and its effect file. Without it, Step 10 produces only a coverage audit of the GWAS Catalog, and the run cannot continue to Step 11.
-- `--eligibility-config` optionally names the settings of Step 11, such as the reference panel and the harmonisation evidence; omitted values take their defaults.
-
-A run can also start from existing checkpoints instead of earlier steps: `--effects-input` for Step 11 (repeatable, so that one Step 11 checkpoint can cover several traits), `--eligibility-input` for Step 12 and `--scores-input` for Step 13. A scoring step can thus be repeated without repeating the steps before it (Section 6.3).
-
-Biological weighting is optional and is enabled with `--biological-evidence`, which takes two paths: the Step 7 ranked candidate table and the Step 2 skin-expression table. Without it, Step 12 computes the GWAS-weighted and equal-weighted scores; with it, Step 12 adds the biologically weighted score, so that the three weighting methods of Section 5.4 are computed from the same inputs (Section 6.4). The option is accepted only when Step 12 is part of the run. For seven traits, the reported scores came from a single run with this option. For skin colour and tanning, Steps 12 and 13 were run a second time with the option, starting from the existing Step 11 checkpoint (Section 6.2).
-
-The following command illustrates a complete run for skin colour, with biological weighting and the benchmark against PGS001897. It extends the example in the README by the biological-weighting option. It is not the historical command of the reported results, which were produced in separate runs and are documented by the manifests in their run directories (Section 6.3).
+**Trait-specific scores.** Steps 10–13 run for one trait at a time, each into a new output directory (`--effects-output`, `--eligibility-output`, `--scores-output`, `--standardization-output`). `--score-config` names the Step 10 settings that identify the discovery GWAS; without it, Step 10 only produces a coverage audit. `--eligibility-config` optionally overrides the Step 11 defaults. `--effects-input`, `--eligibility-input` and `--scores-input` start from existing checkpoints, so a step can be repeated without its predecessors. `--biological-evidence`, which takes the Step 7 and Step 2 tables, adds the biologically weighted score in Step 12 and is accepted only when Step 12 is run. The following command illustrates a complete run for skin colour with biological weighting and the PGS001897 benchmark; it is not the historical command of the reported results, which are documented by their manifests.
 
 ```bash
 cfg=data/skin_colour_benchmark
@@ -681,31 +514,27 @@ python run_pipeline.py --start-from 10 --stop-after 13 \
   --pgs001897-output "$run/pgs001897"
 ```
 
-The command writes one directory per step under the run directory and a benchmark directory, `pgs001897`, which compares the three domain scores with the published score.
+**Benchmarks and follow-up analyses.** The runner options `--pgs001897-output` and `--pgs001937-output` are shortcuts for the two pigmentation benchmarks. The benchmark module is the general interface for all nine registered scores: it takes a Step 13 checkpoint (`--standardized-input`), a new output directory (`--output`) and a score identifier (`--score-id`), optionally another copy of the scoring file (`--score-file`); `--summary-root` rebuilds the summary of all benchmarks. The perceived-age comparison takes the summary statistics, chain file, reference panel and an output directory. The analysis scripts read the stored results; their options set the output folders and, where relevant, replicates, seed, increments or window.
 
-**Benchmarks and follow-up analyses.** The published scores can be computed in two ways. The runner options `--pgs001897-output` and `--pgs001937-output` run the benchmark for one of the two pigmentation scores directly after Step 13, as in the example; they are a shortcut for these two cases. The benchmark module is the general interface for all nine supported published scores. It is called with an existing Step 13 checkpoint (`--standardized-input`), a new output directory (`--output`) and the identifier of the published score (`--score-id`). By default it reads the scoring file from the folder of published scores; `--score-file` names another copy of the same scoring file. Only the nine scores registered in the module are accepted, and the header of the file must agree with the registry (Section 6.4). With `--summary-root`, the module instead rebuilds the summary table of all benchmarks.
-
-The perceived-age comparison is a separate command, which takes the summary statistics, the chain file for the coordinate conversion, the reference panel and a new output directory. The four analysis scripts read the stored score directories and write to their own output folders. Their options set these folders and, where applicable, the number of bootstrap replicates, the random seed, the biological increments of the sensitivity analysis or the window of the regional decomposition.
-
-**Configuration.** Table 6.6 shows where each kind of setting is kept, how it is changed and whether the manifests record it.
+**Configuration.** Table 6.6 shows where each kind of setting is kept and whether it is recorded.
 
 *Table 6.6. Configuration levels.*
 
-| Level                                       | Main settings                                                                                                                                                                            | How they are changed                                     | Recorded in manifests                                                                          |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Configuration module (`pipeline/config.py`) | Domain gene and keyword lists, PubMed terms, Reactome pathways per domain, evidence tiers and thresholds, priority-score weights, priority-class fractions, default paths and LD settings | Editing the module                                       | No; they depend on the code version                                                            |
-| Module constants                            | Biological increment of Step 12; benchmark registry; perceived-age thresholds, LD settings and bootstrap settings; request intervals for PubMed                                        | Editing the module                                       | Partly: the biological increment and the perceived-age settings are recorded                  |
-| Environment variables                       | Data, results and cache folders; input and output files of Steps 1–9; PLINK 2 executable; reference panel and build; LD threshold and window; NCBI API key                             | Setting the variable before a run                        | Where a step uses them: Steps 8 and 11 record the reference panel and LD settings             |
-| Per-trait settings files (JSON)             | Step 10: discovery GWAS, phenotype, build, effect type, units, effect file and its checksum, verification evidence. Step 11: reference panel and build, call-rate thresholds, LD threshold and window, sample lists, harmonisation evidence, domains | One file each, passed with `--score-config` and `--eligibility-config` | Yes, with the checksum of the file                                                             |
-| Command-line options                        | Steps to run, Step 1 domains, cache use, checkpoint directories, biological weighting, benchmark selection; script options such as replicates, seed, increments and window             | On each call                                             | Partly: checkpoint paths and script options are recorded; `--domains` and `--no-cache` are not |
+| Level                                         | Main settings                                                                                                                                                           | How they are changed                         | Recorded in manifests                            |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------ |
+| Configuration module (`pipeline/config.py`) | Domain genes and keywords, PubMed terms, Reactome pathways, evidence tiers, priority weights and classes, default paths, LD settings                                    | Editing the module                           | No; they depend on the code version              |
+| Module constants                              | Biological increment; benchmark registry; perceived-age thresholds, LD and bootstrap settings; PubMed request interval                                                  | Editing the module                           | Partly (increment and perceived-age settings)    |
+| Environment variables                         | Data, results and cache folders; Step 1–9 files; PLINK 2 executable; reference panel and build; LD threshold and window; NCBI API key                                  | Setting the variable                         | Where used (Steps 8 and 11)                      |
+| Per-trait settings files (JSON)               | Step 10: discovery GWAS, build, effect type, effect file and checksum, verification. Step 11: reference panel, call rates, LD settings, samples, harmonisation evidence | `--score-config`, `--eligibility-config` | Yes, with the file checksum                      |
+| Command-line options                          | Steps, domains, cache use, checkpoints, biological weighting, benchmarks; script options                                                                                | On each call                                 | Partly; `--domains` and `--no-cache` are not |
 
-The scientific choices of the prioritisation, Steps 1 to 7, are concentrated in the configuration module, but not all thresholds are: the biological increment, the perceived-age settings and the benchmark registry are defined in the modules that use them, and the defaults of the Step 11 settings are set in Step 11. The environment variables allow the workflow to use data and tools in other locations without changes to the code, and they also set the LD threshold and window of Step 8 and the defaults of Step 11. Where Steps 8 and 11 to 13, the benchmarks and the analysis scripts record their settings, a run can be traced to them directly; Steps 1 to 7 write no manifest, so their settings can be traced only through the version of the code.
+Most scientific choices of Steps 1–7 are in the configuration module, but the increment, the perceived-age settings and the benchmark registry are in their own modules. Steps 1–7 write no manifest, so their settings can be traced only through the code version.
 
-**Adding traits and benchmarks.** A new trait-specific score can be built without changes to the code if its discovery GWAS fits the supported formats: a study settings file, a curated effect extract with its checksum and, where needed, an eligibility settings file and harmonisation evidence. Step 10 accepts additive per-allele effects as signed betas, log-odds betas or odds ratios on GRCh37 or GRCh38. The candidates always come from the Step 7 ranking, so the trait is scored with the existing domains. A new published benchmark, by contrast, requires changes to the code: an entry in the registry of the benchmark module, which fixes the trait, domains, directions, weight type and matching mode, and possibly further matching or validation logic for the format of its scoring file. A different scoring file can therefore not be benchmarked simply by passing it with `--score-file`.
+**Extending the system.** A new trait can be scored without code changes if its discovery GWAS provides additive per-allele effects (beta, log-odds or odds ratio) on GRCh37 or GRCh38: a settings file and a curated effect extract with its checksum are sufficient. A new published benchmark requires a registry entry and possibly new matching logic, so it cannot be added simply through `--score-file`.
 
-**Protection against overwriting.** The protection differs between parts of the workflow. Steps 1 to 9 write to fixed files in the results folder and replace earlier versions of these files when they are run again. Steps 10 to 13, the benchmark module and the perceived-age comparison refuse to write into an existing output directory. The four analysis scripts replace an existing output folder only when called with `--replace`, and only if its manifest shows that the same script wrote it (Section 6.3).
+**Overwriting.** Steps 1–9 replace their files on rerun. Steps 10–13, the benchmark module and the perceived-age comparison refuse existing output directories. The analysis scripts replace an output folder only with `--replace` and only if the same script wrote it.
 
-**Limitations.** Several analysis settings cannot be changed without editing the source code, including the domain definitions, the evidence tiers, the priority-score weights, the biological increment of the main workflow and the benchmark registry. An alternative setting, such as other priority-score weights, therefore cannot be tried from the command line. Where such a setting is not recorded in a manifest, it is documented only by the version of the code that produced the result. Of these settings, only the biological increment can be varied without editing the code, through the sensitivity analysis script (Section 5.8).
+**Limitations.** The domain definitions, evidence tiers, priority weights, biological increment of the main workflow and benchmark registry can be changed only by editing the code, so alternatives such as other priority weights cannot be tried from the command line. Only the increment can be varied without editing, through the sensitivity script (Section 5.8).
 
 ### Notes for 6.6 (delete before submission)
 
@@ -739,53 +568,36 @@ The scientific choices of the prioritisation, Steps 1 to 7, are concentrated in 
 
 ## 6.7. Software Testing and Verification
 
-Describe how you check that the implementation behaves correctly, including component tests, integration tests, input validation, and handling of edge cases.
+The implementation was checked by automated tests on small inputs with known results, by validation checks that run on the real data at every execution, and by rerunning and comparing results after each correction. These checks address whether the software behaves as specified, not the biological validity or predictive accuracy of the scores (Chapter 5).
 
-### Draft
-
-The implementation was checked in three complementary ways: by automated tests on small inputs whose expected results are known; by validation checks in the code, which run on the real data at every execution; and by rerunning and comparing the affected results after each correction. These checks address whether the software does what it is specified to do. They do not establish the biological validity, predictive accuracy or clinical usefulness of the scores. The scientific evaluation, the agreement between scores, is described in Chapter 5.
-
-**Automated tests.** The test suite comprises 433 tests in 21 test files, written with pytest and mostly organised by module. Most tests build their inputs inside the test, so that the expected result is known exactly. Three small fixture files, of eight to ten records each, imitate the formats of the GWAS Catalog, the Human Protein Atlas and the Reactome mapping. They use some real gene and variant identifiers, but their studies and values are invented. One regression test reads the stored Step 8 result. Table 6.7 groups the tests by what they check.
+**Automated tests.** The suite comprises 433 pytest tests in 21 files, mostly organised by module. Most tests build their inputs inside the test, so the expected result is known exactly. Three small fixture files imitate the formats of the GWAS Catalog, the Human Protein Atlas and Reactome, with some real identifiers but invented values. Table 6.7 groups the tests.
 
 *Table 6.7. Kinds of automated tests.*
 
-| Kind | What is checked | Example |
-|---|---|---|
-| Unit tests | Individual functions: parsing, evidence tiers, ranking, weights and statistics | A keyword matches whole words only; tied priority scores share a rank; the Fisher-z interval matches its closed form at ρ = 0 |
-| Edge cases | Incomplete, malformed or ambiguous inputs, which must be rejected or recorded with a reason | Missing columns, invalid p-values, multi-SNP records, palindromic alleles, monomorphic variants, a missing r² that must not be read as independence |
-| Integration tests | Steps 10 to 13 and the benchmark run in sequence on synthetic effects and a synthetic reference panel of six samples, converted to PLINK 2 format within the test | Step 12 scores equal a hand calculation; a checkpoint changed after it was written is rejected |
-| Runner tests | The runner calls the right steps in the right order and passes on its options; most replace the step functions with stand-ins | By default the run stops after Step 9; a benchmark option is rejected unless Step 13 is part of the run |
-| Web services | PubMed and UniProt are replaced by stand-ins that return predefined responses or failures | A cached answer is used without a new request; a failed request is recorded as a failure and not cached |
-| Determinism and regression | Repeated runs give identical results, and corrected behaviour does not return | The clumping result does not depend on the order of the input rows or LD pairs; adding comparisons does not change a bootstrap interval; the stored Step 8 result still gives the reported panel counts |
+| Kind                       | What is checked                                                                                            | Example                                                                                                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests                 | Parsing, evidence tiers, ranking, weights, statistics                                                      | A keyword matches whole words only; tied scores share a rank; the Fisher-z interval matches its closed form at ρ = 0                                   |
+| Edge cases                 | Malformed or ambiguous inputs are rejected or recorded                                                     | Missing columns, invalid p-values, multi-SNP records, palindromic alleles, monomorphic variants, missing r²                                            |
+| Integration tests          | Steps 10–13 and the benchmark in sequence on synthetic effects and a six-sample synthetic reference panel | Step 12 scores equal a hand calculation; a modified checkpoint is rejected                                                                              |
+| Runner tests               | Steps are called in order with the right options (mostly with stand-ins)                                   | The default run stops after Step 9; a benchmark option is rejected without Step 13                                                                      |
+| Web services               | Stand-ins return predefined responses or failures                                                          | A cached answer avoids a new request; a failure is recorded and not cached                                                                              |
+| Determinism and regression | Identical results on repetition; corrected behaviour does not return                                       | Clumping is independent of row order; adding comparisons does not change a bootstrap interval; the stored Step 8 result gives the reported panel counts |
 
-The integration tests exercise the real code of Steps 10 to 13, but only on these synthetic inputs. No automated test runs the complete workflow from Step 1 on the original data. Likewise, the stand-ins for PubMed and UniProt test how the code handles responses, cached answers and failures, not the availability or content of the services themselves.
+No automated test runs the complete workflow on the original data, and the stand-ins test the handling of web responses, not the services themselves. On the computer that produced the results (Python 3.13.7, PLINK v2.0.0-a.7.10), all 433 tests passed and ruff reported no issues; without PLINK 2, 412 passed and 21 were skipped (confirmed on 16 December 2026).
 
-On the computer that produced the results (Python 3.13.7, PLINK v2.0.0-a.7.10), all 433 tests passed, and the style check (ruff) reported no issues. Twenty-one tests require PLINK 2 and are skipped when it is not installed; with PLINK 2 removed from the search path, 412 tests passed and 21 were skipped. These figures were confirmed on 16 December 2026.
+**Continuous integration.** GitHub Actions runs the tests and the style check on Python 3.10–3.12 for every push to the main branch and every pull request targeting it. PLINK 2 and the large databases are not installed there, so the 21 PLINK 2 tests are skipped.
 
-**Continuous integration.** The tests and the style check run automatically through GitHub Actions on every push to the main branch and on every pull request that targets it, on Python 3.10, 3.11 and 3.12. Each run tests the state that was pushed, not every intermediate commit. The large databases are not downloaded and PLINK 2 is not installed in this environment, so the 21 PLINK 2 tests are skipped there.
+**Validation in the code.** Problems with real inputs lead to one of three outcomes:
 
-**Validation in the code.** The tests check the code on constructed inputs; the validation checks protect the real analysis. They lead to one of three outcomes, depending on the problem:
+- *The run stops* for malformed or inconsistent input: missing columns, duplicates, invalid values, a contradictory genome build, a changed checksum, reference genotypes changing during a run, PLINK 2 using other variants or samples, a missing Step 8 r² or an inconsistent Step 8 table. Checksums are verified in Steps 9–13 and the benchmarks, not in Steps 1–8 (Section 6.3).
+- *An item is excluded and recorded* when it fails a criterion, such as harmonisation, reference matching or call rate.
+- *A value is kept with a status* when it should not remove the candidate: invalid p-values rank last, failed web requests score 0 and are marked, and candidates without a unique reference record keep their own status.
 
-- *The run stops* when an input is malformed or inconsistent. Examples are missing columns, duplicate identifiers and values outside their valid range. Further examples are a genome build that contradicts the configuration and a file that differs from the checksum recorded for it. The run also stops when the reference genotypes change during a run, when PLINK 2 does not use exactly the variants and samples passed to it, when an r² required by Step 8 is missing, and when the Step 8 table is internally inconsistent (Section 6.4). Checksums are verified where a step reads the checkpoint or manifest of an earlier step: in Steps 9 to 13 and the benchmarks. Steps 1 to 8 do not verify the files of their predecessors (Section 6.3).
-- *An item is excluded and recorded* when it fails a criterion but the run can continue. Examples are variants that fail allele harmonisation or reference matching, samples or variants with a low call rate, and published variants that cannot be matched. Each appears with its reason in an audit table.
-- *A value is kept with a status* when it is unusable for one purpose but should not remove the candidate. Invalid or missing GWAS p-values, for example, are ranked after all valid ones. A failed web request is recorded as such and scored 0. Candidates without a unique reference record remain in the Step 8 table with their own status.
+**Corrections and regression tests.** The correction log (Appendix X) covers implementation errors (such as substring keyword matching and multi-SNP records), method changes (domain-specific pathways, revised eQTL and pQTL rules) and one data extension (from 11 to 33 deCODE files). Each of the four code changes was committed with new or revised tests. After each change, the affected steps were rerun and the numbers of candidates and panel SNPs recorded, and for the two Step 3 changes also the effect on benchmark agreement.
 
-**Corrections and regression tests.** The corrections to Steps 1 to 9 are documented in a correction log and summarised in Appendix X. The log contains three kinds of change:
+**Checks in the analyses.** The analysis scripts stop if they do not reproduce the stored pipeline outputs (Section 5.5). For example, the sensitivity analysis must reproduce the GWAS-weighted score exactly at increment 0 and the stored agreement within 10⁻¹² at the default increment.
 
-- corrections of implementation errors, such as substring matching of trait keywords and the treatment of multi-SNP records;
-- changes to the method, such as domain-specific pathway scoring and the revised eQTL and pQTL rules;
-- one extension of the input data, from 11 to 33 deCODE protein files.
-
-Each of the four code changes was committed together with new or revised tests of the corrected behaviour; the data extension required no code change. After each change, the affected steps and the steps after them were rerun. The numbers of candidates and panel SNPs before and after were recorded, and for the two Step 3 changes also the effect on benchmark agreement. Together, the tests guard against the return of a corrected error, and the before-and-after comparison shows how far each change affected the results.
-
-**Checks in the analyses.** The analysis scripts compare their results with the stored pipeline outputs before they write anything, and stop if these disagree (Section 5.5). Two examples show the two kinds of comparison:
-
-- In the biological sensitivity analysis, the score at increment 0 must equal the GWAS-weighted score exactly.
-- The agreement at the default increment must reproduce the stored benchmark agreement within a numerical tolerance of 10⁻¹².
-
-The regional decomposition and the scoring comparison similarly check, within stated tolerances, that they reproduce the stored GWAS-weighted scores or their agreement before they use them. The split of a score into regional and outside parts is not counted as a check, because the two parts add up to the full score by construction.
-
-**Limitations.** Test coverage, the share of the code executed by the tests, was not measured, so the extent of untested code is unknown. Python 3.13, which produced the reported results, is not part of the automated runs, and neither are the PLINK 2 tests; both were run only locally. The tests use small constructed inputs, which cover the cases that were anticipated but cannot represent every input that the real resources may contain.
+**Limitations.** Test coverage was not measured. Python 3.13 and the PLINK 2 tests were run only locally. The constructed inputs cover anticipated cases but cannot represent every input that the real resources may contain.
 
 ### Notes for 6.7 (delete before submission)
 
@@ -827,56 +639,46 @@ The regional decomposition and the scoring comparison similarly check, within st
 
 ## 6.8. Packaging, Documentation, and Reproducible Execution
 
-Explain installation, dependency management, environment setup, versioning, and user documentation. Describe how another researcher can execute the workflow consistently.
+The workflow is distributed as a Git repository and runs from its top-level folder. The repository contains the code, tests, documentation, settings, curated effect extracts and reported results (Section 5.9.1), but not the raw inputs, reference genotypes, published scoring files or large intermediate files.
 
-### Draft
+**Installation.** A virtual environment with Python 3.10 or later is created and the dependencies are installed from the requirements file; a second file adds the test and style tools. The Makefile provides shortcuts for installation, tests, style check and Steps 1–9. `pyproject.toml` records the package metadata and dependency ranges but no build configuration, so installation as a package is neither documented nor tested. PLINK 2 is installed separately (Section 6.6).
 
-The workflow is distributed as a Git repository and is designed to run from a local copy of it: every command is started from the top-level folder of the repository. The repository contains the source code, the tests, the documentation, the configuration and per-trait settings, the curated effect extracts and the results reported in this thesis (Section 5.9.1). It does not contain everything needed to repeat the analysis. The raw inputs, the reference genotypes, the published scoring files and some large intermediate files must be obtained or regenerated separately.
+**External data and reference panel.** The raw inputs (Section 5.9.1) are placed in the data folder under the names given in the README or named through environment variables. A shell script prepares the reference panel from three PLINK 2 resource files: it extracts the 633 European individuals, checks their identifiers and populations, validates the fileset and writes counts. The checksums of the prepared files are stored, so a rebuilt panel can be compared with the one used, but the original downloads cannot be authenticated as a particular release.
 
-**Installation.** A virtual environment is created with Python 3.10 or later, and the dependencies are installed from the requirements file; a second requirements file adds the test and style-check tools. The Makefile provides short commands for these tasks and for running the tests, the style check and Steps 1 to 9. The file `pyproject.toml` records the package name, version, required Python version, licence and dependency ranges. It contains no build configuration, and installation as a Python package is neither documented nor tested. PLINK 2 is installed separately and is found as described in Section 6.6. The permitted dependency versions and those recorded for the reported analyses are given in Section 6.5.
-
-**External data and reference panel.** The raw inputs listed in Section 5.9.1 are downloaded from their sources and placed in the data folder under the file names given in the README, or named through environment variables. The per-trait settings, the curated effect extracts and the evidence tables of Steps 2 to 5 are part of the repository. The reference panel is prepared by a shell script in the repository from three files of the PLINK 2 resources page, which hold the 3,202 individuals of the 1000 Genomes high-coverage collection. The script extracts the 633 individuals of the European super-population and checks their sample identifiers and populations. It then validates the resulting PLINK 2 fileset and writes sample and variant counts. The analyses use the 525 pedigree founders among these 633 individuals (Section 5.2). The SHA-256 checksums of the three prepared genotype files are stored in the repository, so a rebuilt panel can be compared with the one used here. No download date or upstream checksum was recorded for the original files. A rebuilt panel can therefore be shown to be identical to the prepared files, but the original downloads cannot be authenticated as a particular upstream release.
-
-**Documentation.** The documentation is kept in the repository as Markdown files (Table 6.8).
+**Documentation.** The documentation is kept as Markdown files (Table 6.8).
 
 *Table 6.8. User documentation in the repository.*
 
-| Document | Location | Content |
-|---|---|---|
-| README | Repository root | Layout, requirements, setup, input data and their sources, reference-panel setup, commands for Steps 1 to 9, one trait example and the analysis scripts, tests and main results |
-| Benchmark guides | `data/*/README.md` (four) | For each trait: discovery GWAS and published score, how the effects were extracted and checked, and the commands for its scores and benchmark |
-| Method notes | `docs/` (four) | Prioritisation and ranking, LD clumping, panel assembly and benchmark confidence intervals |
-| Correction log | `docs/corrections.md` | The five changes to Steps 1 to 9, with counts before and after and the corresponding commits |
-| Reference panel guide | Reference panel folder | Origin of the genotype files, preparation, audit files and checksum check |
-| Docstrings and `--help` | Modules and scripts | Purpose, inputs, outputs and options |
+| Document                  | Location                    | Content                                                                                                                       |
+| ------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| README                    | Repository root             | Layout, setup, input data, reference panel, commands for Steps 1–9, one trait example, analysis scripts, tests, main results |
+| Benchmark guides          | `data/*/README.md` (four) | Discovery GWAS, published score, effect extraction and checks, commands per trait                                             |
+| Method notes              | `docs/` (four)            | Prioritisation, LD clumping, panel assembly, benchmark confidence intervals                                                   |
+| Correction log            | `docs/corrections.md`     | The five changes to Steps 1–9, with counts before and after and the commits                                                  |
+| Reference panel guide     | Reference panel folder      | Origin, preparation, audit files, checksum check                                                                              |
+| Docstrings and `--help` | Modules and scripts         | Purpose, inputs, outputs, options                                                                                             |
 
-The README is the entry point. For the traits other than skin colour, it refers to the benchmark guides, which hold the commands for each trait; the second biological runs for skin colour and tanning are documented in the pigmentation guide. The documentation is not yet fully consistent with the code and with this thesis in every detail; known discrepancies are listed for correction before submission.
+The README is the entry point and refers to the benchmark guides for the other traits. The documentation is not yet consistent with the code and the thesis in every detail; the known discrepancies are listed for correction before submission.
 
-**Versioning.** The source code and the results were tracked with Git throughout development and hosted on GitHub. The package version, 1.0.0, is not linked to a specific commit, and no release tag or archived version exists yet, so the version number alone does not identify the code behind the thesis results. Because results and code are kept in the same repository, the Git history shows which committed code was current when a result was committed. It does not establish that the result was produced with exactly that code, for example if it was generated before uncommitted changes were committed. The correction log documents the changes that altered the results of Steps 1 to 9, not every change to the code. The version used for this thesis is [release tag or commit, and DOI if archived; to be determined] (Section 5.9.1).
+**Versioning.** Code and results were tracked with Git and hosted on GitHub. The package version 1.0.0 is not linked to a commit, and no release tag or archive exists. Because code and results share the repository, the history shows which committed code was current when a result was committed, but not that the result was produced with exactly that code. The version used for this thesis is [release tag or commit, and DOI if archived; to be determined] (Section 5.9.1).
 
-**Reproducing the results.** The analysis is reproduced in the following order:
+**Reproducing the results.**
 
 1. Install the environment and PLINK 2, obtain the raw inputs and prepare the reference panel.
-2. Run Steps 1 to 7: candidate selection, the five evidence layers and the ranking.
-3. Run Steps 8 and 9 to build the domain candidate panel. This branch is independent of the next step, which also starts from the Step 7 ranking.
-4. For each of the nine benchmark traits, run Steps 10 to 13 and the benchmark against the published score with the commands in the trait's benchmark guide. For seven traits, Step 12 is run with biological weighting; for skin colour and tanning, Steps 12 and 13 are run a second time with biological weighting from the same Step 11 checkpoint. The nine traits give ten trait–domain comparisons, because actinic keratosis is scored in two domains: eight primary comparisons and two sensitivity comparisons for IL-6 and LOX-1 (Section 5.5).
+2. Run Steps 1–7.
+3. Run Steps 8–9 for the domain candidate panel.
+4. For each of the nine traits, run Steps 10–13 and the benchmark with the commands in its guide. Seven traits use biological weighting in the same run; for skin colour and tanning, Steps 12–13 are run a second time with biological weighting from the same Step 11 checkpoint.
 5. Rebuild the benchmark summary.
-6. Run the analysis scripts: the confidence intervals and figures, the biological sensitivity analysis, the lead-SNP and top-k comparison, and the regional decomposition with windows of 500 kb and 1 Mb.
-7. Run the perceived-age comparison, which is separate from the benchmark analyses and needs its own summary statistics and chain file.
+6. Run the analysis scripts: intervals and figures, sensitivity analysis, lead-SNP and top-k comparison, and regional decomposition at 500 kb and 1 Mb.
+7. Run the perceived-age comparison.
 
-**Reproducing alongside the stored results.** A fresh copy of the repository already contains the reported results, and the workflow does not overwrite them silently: Steps 10 to 13, the benchmark and the perceived-age comparison require new output directories, and the analysis scripts replace their own output only with `--replace` (Section 6.6). An independent reproduction should therefore write to a new folder and leave the stored results unchanged. Steps 1 to 9 write to the results folder, which can be redirected by an environment variable, and Steps 10 to 13 to a new score directory for each trait. The manifests of the stored checkpoints record absolute paths on the computer that produced them, and some later steps follow these paths. The benchmark module, the biological sensitivity analysis and the regional decomposition therefore cannot be run on the stored checkpoints on another computer. They need checkpoints produced on that computer. The regional decomposition also needs the variant-matching audits of the benchmarks, most of which are not kept in the repository because of their size, and these are regenerated only by running the benchmarks again. The confidence-interval and figure script and the lead-SNP comparison read only stored tables, through paths relative to the score folder.
+A reproduction should write to new folders: Steps 10–13, the benchmark and the perceived-age comparison require new output directories, the scripts overwrite only with `--replace`, and the Steps 1–9 results folder can be redirected. The stored manifests contain absolute paths of the original computer, so the benchmark module, the sensitivity analysis and the regional decomposition need checkpoints produced on the new computer; the decomposition also needs benchmark audits that are mostly not stored. The interval script and the lead-SNP comparison read only stored tables through relative paths.
 
-**Stored evidence and a complete rerun.** Steps 6 and 7 can be rerun from the evidence tables of Steps 2 to 5 stored in the repository, without repeating the evidence collection. Steps 8 and 9 then additionally need the reference panel and PLINK 2. This reproduces the reported ranking and panel from the same evidence. A complete rerun of Steps 1 to 5 at a later date repeats the evidence collection instead, and may give different evidence scores and a different ranking. The GWAS Catalog and the other databases are updated, their versions and download dates were not recorded (Section 5.2), and PubMed and UniProt are queried at run time. The local cache of these queries is not part of the repository.
+Steps 6–9 can be rerun from the stored evidence tables of Steps 2–5, which reproduces the reported ranking and panel. A full rerun of Steps 1–5 at a later date may give different evidence and rankings, because the databases change, their versions were not recorded, and the query cache is not stored.
 
-**Checking a reproduction.** Where a manifest or report records a checksum, a matching SHA-256 checksum shows that a file is byte-identical to the reported one. Checksums are not recorded for every file: Steps 1 to 7 write no manifests, Step 9 records its input checksum in a report, and the steps verify only some of the recorded checksums automatically (Section 6.3). Byte identity is also a stricter criterion than agreement of the results. Manifests and logs of equivalent runs differ in their local paths, their PLINK 2 logs and, where recorded, their software versions, while the result tables may still agree. The bootstrap uses a fixed seed and a new random-number generator for each comparison (Section 6.4), so it is repeatable under the same software conditions; with other library versions, the intervals may differ slightly (Section 6.5).
+**Checking a reproduction.** A matching checksum shows that a file is byte-identical to the reported one, but checksums are not recorded for every file (Section 6.3). Byte identity is also stricter than agreement: manifests of equivalent runs differ in paths, logs and versions while the result tables may agree. The bootstrap is repeatable under the same software; with other library versions, intervals may differ slightly.
 
-**Limitations.** Three properties of the current setup limit how easily and how exactly the results can be reproduced:
-
-- *No single command.* The analysis needs several documented commands. The trait commands are spread across four benchmark guides and must be repeated for each trait. No script runs the whole analysis in one step.
-- *Version ranges instead of exact versions.* The Python dependencies are specified as version ranges, and no lock file of exact versions was kept. An installation made later can receive other versions within the ranges, and the saved analyses themselves record different library versions (Section 6.5).
-- *No captured environment.* No container or environment file captures the operating system, Python, the dependencies and PLINK 2 together. PLINK 2 is installed by hand; its version is recorded in the manifests of the steps that call it, but it is not enforced.
-
-Further limitations follow from the points above: the absolute paths in the stored checkpoints, the benchmark audits that are not kept in the repository, the unrecorded versions and download dates of the external data, including the reference panel, and the missing release identifier. Together, the stored checkpoints, manifests, audit tables and checksums allow most reported results to be traced to their inputs and settings, and the prepared reference panel to be identified exactly. This traceability is incomplete where checksums or settings were not recorded, notably in Steps 1 to 7. Exact repetition depends on obtaining the same external data and software, which the current setup does not guarantee.
+**Limitations.** The analysis needs several commands spread across four guides, with no single reproduction script. Dependencies are specified as version ranges without a lock file, and the saved analyses record different library versions (Section 6.5). No container captures the operating system, Python, dependencies and PLINK 2 together. Further limitations are the absolute paths in stored checkpoints, the unstored benchmark audits, the unrecorded data versions and the missing release identifier. The stored records allow most results to be traced to their inputs and settings, except where nothing was recorded, notably in Steps 1–7, but exact repetition depends on obtaining the same data and software.
 
 ### Notes for 6.8 (delete before submission)
 
@@ -884,6 +686,7 @@ Further limitations follow from the points above: the absolute paths in the stor
 - **Your decision:** the current implementation and its limitations are documented. No reproduction script, lock file, container, tag or release was created.
 - **Issues that block an independent reproduction (should be resolved or stated before submission):**
   1. **Absolute paths followed by later steps.** The Step 11 manifests record the reference files as absolute paths (`/Users/michelepfister/…/European GRCh38 reference panel/input/1000G_EUR_hg38.*`), and the Step 13 manifests record `step11_checkpoint` and `step12_checkpoint` as absolute paths. The following code follows these paths:
+
      - `paired_scores._reference_snapshots`, used by Step 12 from a stored Step 11 checkpoint and by `scripts/biological_sensitivity.py`;
      - `pgs001897_benchmark.run_benchmark` (`Path(step13["step11_checkpoint"]).resolve(strict=True)`), used by the standalone benchmark and by `scripts/regional_overlap.py`;
      - `score_standardization` when no `--eligibility-input` is given;
@@ -920,39 +723,25 @@ Further limitations follow from the points above: the absolute paths in the stor
 
 ## 6.9. Use of AI tools
 
-### Draft
-
-AI tools were used to support the implementation, the documentation and the drafting of parts of this thesis. Table 6.9 lists the tools, the model where it is recorded, the period of use and the tasks. Responsibility for the analytical decisions, the code, the results and the text remained with the author.
+AI tools supported the implementation, the documentation and the drafting of parts of this thesis (Table 6.9). Responsibility for the analytical decisions, code, results and text remained with the author.
 
 *Table 6.9. AI tools used in this thesis.*
 
-| Tool | Model | Period of use | Use |
-|---|---|---|---|
-| Claude Code (Anthropic) | Claude Opus 5.5 | 6–16 December 2026 | Implementation, tests, reruns of analyses, documentation, and drafting and revision of Chapters 5 and 6 |
-| GitHub Copilot coding agent | Not recorded | 16 November – 6 December 2026 | Three changes: a compatibility fix with input checks in the domain ranking, updated test expectations, and formatting required by the style check |
-| Codex (OpenAI) | Not recorded | [period] | [use] |
+| Tool                        | Model           | Period of use                  | Use                                                                                                                                       |
+| --------------------------- | --------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code (Anthropic)     | Claude Opus 5.5 | 6–16 December 2026            | Implementation, tests, reruns of analyses, documentation, and drafting and revision of Chapters 5 and 6                                   |
+| GitHub Copilot coding agent | Not recorded    | 16 November – 6 December 2026 | Three changes: a compatibility fix with input checks in the domain ranking, updated test expectations, and formatting for the style check |
+| Codex (OpenAI)              | Not recorded    | [period]                       | [use]                                                                                                                                     |
 
-The periods are taken from the Git history, in which each commit an AI tool contributed to names the tool as co-author, with the exceptions described below. [Add any use that is not recorded in the Git history.]
+The periods are taken from the co-author entries in the Git history. [Add any use that is not recorded in the Git history.]
 
-**Code and analyses.** Claude Code worked in the repository at the author's request. It is named as co-author of 29 of the 62 commits in the main history, excluding merge commits, made between 6 and 15 December 2026. Four further commits, made on 16 December, were also prepared with Claude Code but carry no co-author entry. The work included:
+**Code and analyses.** Claude Code worked in the repository at the author's request. It is named as co-author of 29 of the 62 non-merge commits in the main history (6–15 December 2026); four further commits on 16 December were prepared with it but carry no co-author entry. Its work included new analyses and checks (the additional benchmark traits, the sensitivity analysis, the perceived-age comparison, the strongest-SNP baseline, the regional decomposition and the bootstrap intervals), the corrections of Steps 1 and 3 with the resulting reruns, tests for these changes and the documentation. The Copilot coding agent added input checks to the domain ranking and a compatibility module between Steps 6 and 7 that was later removed, updated test expectations after a data refresh, and reformatted code for the style check. [Describe what Codex was used for.]
 
-- new analyses and checks, among them the additional benchmark traits, the biological-increment sensitivity analysis, the perceived-age comparison, the strongest-SNP baseline, the regional decomposition and the bootstrap intervals;
-- the corrections of Steps 1 and 3 listed in the correction log, and the reruns of the affected steps;
-- tests for these changes;
-- documentation: the README, the method notes, the benchmark guides and the correction log.
+**Thesis text.** Claude Code drafted Chapters 5 and 6 section by section from the review notes, the author's answers, the code, the results and the Git history, and revised them in later review rounds. The author reviewed and revised the drafts and decided what was kept. [Confirm. State whether AI tools were used for any other chapter, for figures, for language editing only, or not at all.]
 
-The GitHub Copilot coding agent contributed to three changes. The first added input checks to the domain ranking and a compatibility module between Steps 6 and 7; the module was removed later. The second updated test expectations and the reported counts after a data refresh, and the third reformatted code to pass the style check. [Describe what Codex was used for.]
+**Verification.** AI output was checked like other code and text (Section 6.7). Code passed the tests and style check locally and in continuous integration, and the corrections and new analyses were committed with tests. After each correction, the affected steps were rerun and the effects recorded in the correction log, and the analysis scripts check that they reproduce the stored outputs. Statements in the text were checked against the code, results and Git history, which uncovered errors in the code documentation and in the AI-generated drafts themselves. For example, the documentation claimed that all three weightings always run, and one draft described a runner test that does not exist. References were checked against the original publications. [Confirm.]
 
-**Thesis text.** Claude Code was used to draft Chapters 5 and 6 section by section and to revise the drafts in later review rounds. Each draft was based on the review notes for that section, the author's answers to open questions, the code, the results and the Git history. The author reviewed and revised the drafts and decided what was kept. [Confirm. State whether AI tools were used for any other chapter, for figures, for language editing only, or not at all.]
-
-**Verification.** The output of the AI tools was checked in the same ways as code and text written without them (Section 6.7):
-
-- *Code* was run through the automated tests and the style check, locally and in continuous integration. The corrections and the new analyses were committed together with new or revised tests on small inputs with known results.
-- *Results*: after each correction to Steps 1 to 9, the affected steps were rerun, and the effect on the numbers of candidates and panel SNPs was recorded in the correction log. The analysis scripts check that they reproduce the stored pipeline outputs before using them.
-- *Statements in the text* about the workflow were checked against the code, the results and the Git history. This uncovered incorrect statements in the review notes, in the code documentation and in the AI-generated drafts themselves, which were then corrected. For example, the code documentation stated that all three weighting methods always run, although the biological weighting is optional. One draft described a test of the pipeline runner that does not exist.
-- *References* were checked against the original publications. [Confirm.]
-
-**Responsibility.** The scientific decisions were made by the author. These include the choice of the eight domains and their genes and keywords, and the evidence layers, thresholds and weights. They also include the choice of the benchmark traits and published scores, and the interpretation of the results. The AI tools carried out tasks within these decisions and proposed changes, which the author accepted, changed or rejected.
+**Responsibility.** The author made the scientific decisions: the domains, genes and keywords, the evidence layers, thresholds and weights, the benchmark traits and scores, and the interpretation of the results. The AI tools carried out tasks within these decisions and proposed changes, which the author accepted, changed or rejected.
 
 [Declaration as required by the institution: wording, form or appendix, to be added once confirmed.]
 
