@@ -1,10 +1,11 @@
 [project]
-name = "skin-genetics-prioritization"
+name = "skin-ageing-polygenic-scores"
 version = "1.0.0"
 description = "Domain-specific SNP prioritisation and multi-trait polygenic scoring for skin ageing"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "Michèle Pfister" }]
 dependencies = [
     "pandas>=2.0,<3.0",
     "numpy>=1.23,<3.0",
@@ -12,6 +13,9 @@ dependencies = [
     "requests>=2.31,<3.0",
     "matplotlib>=3.6,<4.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/michelepfister/skin-ageing-polygenic-scores"
 
 [tool.ruff]
 line-length = 110
