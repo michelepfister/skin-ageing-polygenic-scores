@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Biologically prioritised polygenic scores across skin-ageing domains: code and results for the MSc thesis"
+abstract: "Domain-specific SNP prioritisation and multi-trait polygenic scoring for skin ageing. Code, configuration and results of an MSc thesis in Life Sciences (Applied Computational Life Sciences), Zurich University of Applied Sciences (ZHAW)."
+authors:
+  - family-names: "Pfister"
+    given-names: "Michèle"
+    affiliation: "Zurich University of Applied Sciences (ZHAW), Institute of Computational Life Sciences"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/michelepfister/skin-ageing-polygenic-scores"
+keywords:
+  - skin ageing
+  - polygenic scores
+  - SNP prioritisation
+  - GWAS
+  - bioinformatics
