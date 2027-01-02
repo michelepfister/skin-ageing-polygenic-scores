@@ -356,7 +356,7 @@ the pipeline outputs.
 
 All except the strongest-SNP comparison need PLINK 2. The regional analysis
 needs the local published PGS files and variant audits. The perceived-age
-comparison needs the Haworth summary statistics and the UCSC hg38ToHg19 chain
+comparison needs the Haworth summary statistics and the UCSC hg19ToHg38 chain
 file. None of these inputs is in the repository.
 
 ## Tests
